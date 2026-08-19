@@ -21,6 +21,11 @@ ruamel.yaml>=0.18      # elicitation/copula.py, which round-trips comments
 
 # --- the corpus, and what maintains it -------------------------------------
 # Extraction records, their schema, and the target/cohort loaders.
+# NOT reproducible at a version: on 2026-08-19 this laptop and Rockfish both
+# reported 0.8.0 with DIFFERENT cross_scenario_target.py -- only one of them
+# requires observable.inputs[].readout, so the same corpus validated on one and
+# not the other. Pin an exact build before anything here depends on the schema
+# again; nothing in the fit does, which is why this is a note and not a blocker.
 maple-qsp>=0.8.0
 # Per-component MCMC/NPE calibration, aggregated into
 # parameters/submodel_priors.yaml, which is a campaign ROOT_INPUTS entry.
