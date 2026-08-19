@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Re-run submodel inference + regenerate `notes/calibration/submodel_priors.yaml`.
+"""Re-run submodel inference + regenerate `parameters/submodel_priors.yaml`.
 
 Canonical fast path for the iterative debugging loop. Wraps the same
 component-inference machinery `scripts/parameter_audit.py` uses, but skips the
@@ -12,7 +12,7 @@ What this DOES:
        empty (first run, or after `rm -rf .compare_cache/`), `--rebuild-all`
        forces inference on every component.
     2. Re-aggregates the joint posterior cache and rewrites
-       `notes/calibration/submodel_priors.yaml` (the canonical path read by
+       `parameters/submodel_priors.yaml` (the canonical path read by
        `workflows/sbi_runner.py`).
 
 What this DOES NOT do:
@@ -92,7 +92,7 @@ def main() -> int:
         type=Path,
         default=None,
         help=(
-            "Output path (default: <project-root>/notes/calibration/submodel_priors.yaml — "
+            "Output path (default: <project-root>/parameters/submodel_priors.yaml — "
             "the canonical path read by workflows/sbi_runner.py)."
         ),
     )

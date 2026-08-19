@@ -1,4 +1,4 @@
-"""Migrate calibration_targets/*.yaml `observable.code` from the legacy
+"""Migrate corpus/*.yaml `observable.code` from the legacy
 4-arg `compute_observable(time, species_dict, constants, ureg)` Pint API
 to the 3-arg `compute_observable(time, species_dict, constants)` raw-float
 API introduced in qsp-hpc-tools PR `feature/pintless-derive`.
@@ -19,7 +19,7 @@ Strategy (for non-prediction targets):
   3. Apply per-file scale factor on the final return statement when the
      return-side `.to(<target>)` was a non-trivial unit conversion.
 
-Prediction targets (calibration_targets/predictions/) are NOT touched here —
+Prediction targets (corpus/predictions/) are NOT touched here —
 the generator (`scripts/generate_prediction_yamls.py` on top of
 `scripts/clinical_endpoints.py`) is the source of truth and emits pintless
 code directly. Re-run that generator instead.
@@ -37,11 +37,11 @@ from typing import Iterable
 import yaml
 
 REPO = Path(__file__).resolve().parent.parent
-TARGETS_ROOT = REPO / "calibration_targets"
+TARGETS_ROOT = REPO / "corpus"
 
 # ----------------------------------------------------------------------
 # Per-file return-scale overrides (applied AFTER mechanical strip).
-# Key: relative path under calibration_targets/. Value: scale-factor to
+# Key: relative path under corpus/. Value: scale-factor to
 # multiply the final returned expression by, OR a callable taking the
 # stripped code and returning the migrated code.
 # ----------------------------------------------------------------------

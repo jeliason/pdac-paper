@@ -1,8 +1,8 @@
 #!/bin/bash
 # Run a campaign post-processing step on a compute node.
 #
-#   MODULE=workflows.campaign.reduce_species ARGS="--pool-root ... --out ..." \
-#     sbatch workflows/campaign/run.sbatch
+#   MODULE=reduce.reduce_species ARGS="--pool-root ... --out ..." \
+#     sbatch reduce/run.sbatch
 #
 # Not the login node, and not `transport.exec`: numpy and torch each default to
 # every visible core, and exec has a 30s timeout whose retry re-runs the command

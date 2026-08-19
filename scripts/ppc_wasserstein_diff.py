@@ -367,7 +367,7 @@ def render_markdown(history_dir: Path) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--repo-root", type=Path, default=Path.cwd(),
-                    help="Worktree root with calibration_targets/ (default: cwd).")
+                    help="Worktree root with corpus/ (default: cwd).")
     ap.add_argument("--cache-root", type=Path, default=None,
                     help="PPC pool cache root (default: <repo-root>/cache/sbi_simulations/).")
     ap.add_argument("--scenarios", nargs="+", default=None,

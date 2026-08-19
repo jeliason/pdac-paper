@@ -22,7 +22,7 @@ import pytest
 import yaml
 
 REPO = Path(__file__).resolve().parents[1]
-TARGETS_DIR = REPO / "calibration_targets"
+TARGETS_DIR = REPO / "corpus"
 FIXTURE = REPO / "tests" / "fixtures" / "typical_species.yaml"
 
 # Targets in these subtrees use a different schema (submodel, excluded)

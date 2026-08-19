@@ -4,7 +4,7 @@ This project's calibration targets are extraction records: one YAML per measured
 quantity carrying the source, the reading, the assumptions behind it, the code
 that derives a patient-level distribution, and the observable body that says what
 the model must compute. A fit reads a small part of that. This stage is the
-adapter, and it is the ONLY stage that opens ``calibration_targets/``.
+adapter, and it is the ONLY stage that opens ``corpus/``.
 
 That containment is the same rule stage 0 follows. :mod:`vpop.corpus` is a schema
 and says so -- a target is an id, a cohort, a readout, a kind, an assay and the
@@ -49,20 +49,24 @@ from vpop.ladder import sha256_config, sha256_file, stage_dir, write_meta
 
 __all__ = ["build", "load", "run"]
 
-#: Path components under ``calibration_targets/`` a fit never reads. Not config:
+#: Path components under ``corpus/`` a fit never reads. Not config:
 #: a target under ``excluded/`` was excluded for a reason recorded beside it, and
 #: one under ``to-review/`` has not been read by anyone yet. Neither is a number
 #: a reader of the paper would want to change.
 SKIP = frozenset({"excluded", "to-review"})
 
 
-def _documents(root: Path):
+def _documents(base: Path):
     """Every calibration target on disk, as ``(path, doc)``, in a stable order.
 
     A file is a target when it carries an ``observable``. The rest of the tree is
     cohort registries, reference tables and source PDFs.
+
+    Takes the directory rather than the root and joining a name onto it: the
+    corpus lives where ``targets_dir`` says, and a second spelling of that path
+    is a second thing to repoint. It was one, and it is why this argument
+    changed at the 2026-08-19 split.
     """
-    base = root / "calibration_targets"
     for path in sorted(base.rglob("*.yaml")):
         if SKIP & set(path.relative_to(base).parts):
             continue
@@ -113,7 +117,7 @@ def build(cfg: Config):
     aux_group: dict[str, str] = {}
     orphans: list[str] = []
 
-    for path, doc in _documents(cfg.root):
+    for path, doc in _documents(cfg.inputs['targets_dir']):
         cohort = doc.get("cohort_id")
         if cohort is None:
             continue                       # not a cohort summary; see the docstring

@@ -9,7 +9,7 @@ for known mismatch tags, so you don't have to grep five fields by hand.
 
 Usage:
     python scripts/audit_submodel_target_context.py k_M1_pol
-    python scripts/audit_submodel_target_context.py --realized-target calibration_targets/baseline_no_treatment/m1_m2_ratio_PDAC_deriv001.yaml k_M1_pol
+    python scripts/audit_submodel_target_context.py --realized-target corpus/baseline_no_treatment/m1_m2_ratio_PDAC_deriv001.yaml k_M1_pol
 
 When --realized-target is given, the script also extracts marker/method
 references from the realized target's `study_interpretation` and flags
@@ -27,7 +27,7 @@ from pathlib import Path
 import yaml
 
 REPO = Path(__file__).resolve().parent.parent
-SUBMODEL_DIR = REPO / "calibration_targets" / "submodel_targets"
+SUBMODEL_DIR = REPO / "corpus" / "submodel_targets"
 
 # Pattern dictionaries for known mismatch flags.
 MARKER_TOKENS = [

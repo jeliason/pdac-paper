@@ -10,7 +10,7 @@ Usage::
     from elicitation.copula import load_composite_prior_log
 
     prior, names = load_composite_prior_log(
-        "notes/calibration/submodel_priors.yaml", "parameters/pdac_priors.csv",
+        "parameters/submodel_priors.yaml", "parameters/pdac_priors.csv",
         derived_yaml="parameters/derived_priors.yaml")
     mu_0, sd_1 = prior.medians_and_log_sd()
 

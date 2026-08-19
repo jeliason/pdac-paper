@@ -5,7 +5,7 @@ Sends each badly-fitting component's targets, its CSV priors and its per-observa
 fit evidence to the API, and re-fits whatever comes back in an isolated directory
 so the edit is accepted on a measurement rather than on the reviewer's say-so.
 
-Nothing under calibration_targets/ is written. Accepted edits land in the work
+Nothing under corpus/ is written. Accepted edits land in the work
 directory for you to promote.
 
 Usage:
@@ -50,7 +50,7 @@ from qsp_submodel.submodel.ppc_audit import (
 from qsp_submodel.submodel.refit_check import compare_edit
 
 REPO = Path(__file__).resolve().parents[1]
-SUBMODEL_DIR = REPO / "calibration_targets" / "submodel_targets"
+SUBMODEL_DIR = REPO / "corpus" / "submodel_targets"
 CACHE_DIR = SUBMODEL_DIR / ".compare_cache"
 CONFIG = SUBMODEL_DIR / "submodel_config.yaml"
 PRIORS_CSV = REPO / "parameters" / "pdac_priors.csv"

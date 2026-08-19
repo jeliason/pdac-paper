@@ -41,7 +41,7 @@ def patch(path: Path) -> bool:
 
 
 if __name__ == "__main__":
-    targets = sorted(Path("calibration_targets").rglob("*pct_nonLA*.yaml"))
+    targets = sorted(Path("corpus").rglob("*pct_nonLA*.yaml"))
     n_patched = 0
     for t in targets:
         if patch(t):

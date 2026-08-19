@@ -17,6 +17,8 @@ from pathlib import Path
 
 import yaml
 
+from model_root import MODEL_ROOT
+
 ARMS = [
     "baseline_no_treatment",
     "clinical_progression",
@@ -30,7 +32,7 @@ def live_symbols(root: Path) -> tuple[list[str], int]:
     symbols: set[str] = set()
     n = 0
     for arm in ARMS:
-        for path in glob.glob(str(root / "calibration_targets" / arm / "**" / "*.yaml"),
+        for path in glob.glob(str(root / "corpus" / arm / "**" / "*.yaml"),
                               recursive=True):
             if "/excluded/" in path:
                 continue
@@ -46,13 +48,20 @@ def live_symbols(root: Path) -> tuple[list[str], int]:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--root", type=Path, default=Path.cwd())
+    ap.add_argument("--root", type=Path, default=Path.cwd(),
+                    help="this checkout, holding corpus/ and the output module.")
+    # The SBML is the one input here that is not in this repository: it is built
+    # from the model and stayed with it at the 2026-08-19 split. Its own flag
+    # rather than a second use of --root, which now names a different checkout.
+    ap.add_argument("--model-root", type=Path, default=MODEL_ROOT,
+                    help="the qspio-pdac checkout holding PDAC_model.sbml "
+                         "(default: $MODEL_ROOT, else ../pdac-build).")
     ap.add_argument("--sbml", type=Path, default=None)
     ap.add_argument("--out", type=Path, default=None)
     args = ap.parse_args()
 
-    sbml = args.sbml or args.root / "PDAC_model.sbml"
-    out = args.out or args.root / "core/generated/observables.py"
+    sbml = args.sbml or args.model_root / "PDAC_model.sbml"
+    out = args.out or args.root / "campaign/generated/observables.py"
 
     from qsp_codegen.codegen import SBMLModel
     from qsp_codegen.observables import emit, resolve

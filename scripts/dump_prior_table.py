@@ -3,7 +3,7 @@
 
 `parameters_PDAC.m` carries SimBiology defaults that the calibration does not
 use. The live centre is a composite: `parameters/pdac_priors.csv` is the base,
-`notes/calibration/submodel_priors.yaml` SHADOWS a row wherever a stage-1
+`parameters/submodel_priors.yaml` SHADOWS a row wherever a stage-1
 posterior exists for it, and `parameters/derived_priors.yaml` supplies the
 power-law children. Reading a magnitude off the `.m` file is therefore wrong for
 most parameters, and wrong by more than a rounding: `k_CD8_T_pro` is 0.05 in the
@@ -103,7 +103,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--csv", type=Path, default=REPO / "parameters/pdac_priors.csv")
     ap.add_argument("--submodel", type=Path,
-                    default=REPO / "notes/calibration/submodel_priors.yaml")
+                    default=REPO / "parameters/submodel_priors.yaml")
     ap.add_argument("--derived", type=Path,
                     default=REPO / "parameters/derived_priors.yaml")
     ap.add_argument("--out", type=Path, required=True)

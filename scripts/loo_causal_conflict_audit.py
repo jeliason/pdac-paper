@@ -49,6 +49,8 @@ import sys
 import time
 from pathlib import Path
 
+from model_root import MODEL_ROOT
+
 import numpy as np
 import pandas as pd
 
@@ -122,8 +124,10 @@ def build_simulator(scen_name: str, run_cfg: dict, priors_csv: Path, cache_dir: 
     from qsp_hpc.simulation.cpp_simulator import CppSimulator
     from calibration_loading import load_targets
     scen_cfg = run_cfg["scenarios"][scen_name]
+    # "calibration_targets" is a KEY in the model checkout's run config, not a
+    # path in this repo, so it did not move with the corpus at the split.
     cal_targets = [REPO / d for d in scen_cfg["calibration_targets"]]
-    scenario_yaml = REPO / "scenarios" / f"{scen_name}.yaml"
+    scenario_yaml = MODEL_ROOT / "scenarios" / f"{scen_name}.yaml"
     return CppSimulator(
         priors_csv=priors_csv,
         binary_path=run_cfg["cpp_binary_path"],

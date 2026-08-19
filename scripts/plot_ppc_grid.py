@@ -88,7 +88,7 @@ SCEN_SHORT = {
 
 
 def _cal_targets_root(repo_root: Path) -> Path:
-    return repo_root / "calibration_targets"
+    return repo_root / "corpus"
 
 
 def _search_dir(scen_dir: Path, obs_name: str) -> Path | None:
@@ -617,7 +617,7 @@ def plot_grid(rows: list[dict], out_path: Path, title_suffix: str = "",
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--repo-root", type=Path, default=Path.cwd(),
-                    help="Worktree root containing calibration_targets/ "
+                    help="Worktree root containing corpus/ "
                          "(default: cwd; set when running cross-worktree)")
     ap.add_argument("--run-dir", type=Path, default=None,
                     help="SBI run directory (default: <repo-root>/figures/sbi_multi/)")

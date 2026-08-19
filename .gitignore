@@ -1,6 +1,6 @@
 # Carried from qspio-pdac at the 2026-08-19 split and remapped to this
-# repo's layout: calibration_targets/ -> corpus/, workflows/campaign/ ->
-# reduce/. The MATLAB and C++ rules stayed with the model and are not
+# repo's layout: calibration_targets/ -> corpus/, workflows/campaign/
+# -> reduce/. The MATLAB and C++ rules stayed with the model and are not
 # repeated here.
 
 # Python

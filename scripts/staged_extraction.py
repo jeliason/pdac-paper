@@ -30,8 +30,8 @@ Workflow overview (each stage caches results — re-running skips completed work
                             for submodel kind, distribution_code + observable.code for
                             cal kind), snippet validation.
                             Promotion targets:
-                              submodel kind -> calibration_targets/submodel_targets/
-                              cal kind      -> calibration_targets/<scenario>/
+                              submodel kind -> corpus/submodel_targets/
+                              cal kind      -> corpus/<scenario>/
 
 Side effects to be aware of:
   - apply_plan_swaps():         Modifies assessment.json (replaces primary with alt plan)
@@ -83,10 +83,10 @@ from maple.extraction import (
 # Pipeline mode:
 #   "submodel" — assemble SubmodelTarget YAMLs (in vitro / isolated-system data,
 #                ODE forward model + error model, output to
-#                calibration_targets/submodel_targets/). Reads notes/targets.csv.
+#                corpus/submodel_targets/). Reads notes/targets.csv.
 #   "cal"      — assemble CalibrationTarget YAMLs (in vivo / cohort observables
 #                of the full QSP model, e.g. PDAC tumor TGFb concentration,
-#                output to calibration_targets/<scenario>/). Reads
+#                output to corpus/<scenario>/). Reads
 #                notes/cytokine_targets.csv (or any CSV with the cal-mode
 #                columns: target_id, parameters, cancer_type, scenario,
 #                observable_description, model_species, model_indication,
@@ -308,8 +308,8 @@ await run_derivation_review(targets, WORK_DIR, derivation_review_agent)
 #                computed median/CI95 vs declared empirical_data tolerance).
 #   3. Snippet validation (checks value_snippets against PDF text)
 # Passing targets auto-promote:
-#   - submodel kind: -> calibration_targets/submodel_targets/
-#   - cal kind:      -> calibration_targets/<scenario>/  (scenario from
+#   - submodel kind: -> corpus/submodel_targets/
+#   - cal kind:      -> corpus/<scenario>/  (scenario from
 #                       t['scenario'] or t['model_treatment_history'])
 # Already-promoted targets are skipped.
 # ===========================================================================
@@ -328,7 +328,7 @@ _validation = run_validate_all(
 #
 # Independent of distribution_code / observable.code validation — surfaces
 # inconsistencies in observable.auxiliary_parameters declarations across the
-# *full* calibration_targets/ tree (not just newly-extracted ones), so an
+# *full* corpus/ tree (not just newly-extracted ones), so an
 # LLM-authored target that picks the wrong group name or units gets caught
 # before it's promoted into a workflow.
 #
@@ -348,7 +348,7 @@ print("Stage 3c.aux: Cross-target auxiliary-parameter validation")
 print("=" * 60)
 
 _AUX_CONFIG_PATH = Path("auxiliary_config.yaml")
-_CAL_TARGETS_ROOT = Path("calibration_targets")
+_CAL_TARGETS_ROOT = Path("corpus")
 
 if not _CAL_TARGETS_ROOT.exists():
     print(f"  Skipped: {_CAL_TARGETS_ROOT} does not exist.")
@@ -373,7 +373,7 @@ else:
                 print(f"    {_line}")
             print(
                 "  Fix the offending YAMLs (or auxiliary_config.yaml) and rerun. "
-                "Newly-extracted YAMLs may still have landed in calibration_targets/, "
+                "Newly-extracted YAMLs may still have landed in corpus/, "
                 "but downstream sbi_runner will refuse to consume them until the "
                 "cross-target consistency is restored."
             )

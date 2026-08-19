@@ -176,7 +176,7 @@ def test_a_surplus_of_draws_is_not_a_shortage_of_them():
     --allow-incomplete, which would have accepted 512 duplicated draws. A smoke
     run and the full array had shared a tag."""
     pd = pytest.importorskip("pandas")
-    from workflows.campaign.reduce_species import check_complete
+    from reduce.reduce_species import check_complete
 
     ok = pd.Series(range(10))
     check_complete("arm", ok, 10)                      # exact: silent
@@ -195,7 +195,7 @@ def test_a_gap_names_the_absent_draws_and_can_be_accepted_deliberately():
     """The opposite fault: a held or failed array task, which leaves no trace
     but a shorter table."""
     pd = pytest.importorskip("pandas")
-    from workflows.campaign.reduce_species import check_complete
+    from reduce.reduce_species import check_complete
 
     short = pd.Series([0, 1, 2, 5, 6])
     with pytest.raises(SystemExit, match="2 draws absent"):

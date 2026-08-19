@@ -14,11 +14,15 @@ import re
 import sys
 from pathlib import Path
 
+from model_root import MODEL_ROOT
+
 REPO = Path(__file__).resolve().parent.parent
-PARAMS_M = REPO / "parameters" / "parameters_PDAC.m"
+# The point of this check is that the two sides agree, so it reads one of each:
+# the .m declarations from the model checkout, the priors from this one.
+PARAMS_M = MODEL_ROOT / "parameters" / "parameters_PDAC.m"
 PRIORS_CSV = REPO / "parameters" / "pdac_priors.csv"
-MODULES_DIR = REPO / "core" / "modules"
-MAIN_MODEL = REPO / "scripts" / "immune_oncology_model_PDAC.m"
+MODULES_DIR = MODEL_ROOT / "core" / "modules"
+MAIN_MODEL = MODEL_ROOT / "scripts" / "immune_oncology_model_PDAC.m"
 
 # `params.<name>.Value = ...` in parameters_PDAC.m
 PARAM_RE = re.compile(r"^\s*params\.([A-Za-z_][A-Za-z0-9_]*)\.Value\s*=", re.M)

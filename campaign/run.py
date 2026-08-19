@@ -69,7 +69,7 @@ def _simulate(cfg: Config):
     raise Barrier(
         f"no chunks yet for {', '.join(empty)} under {root}/{tag}_*\n\n" +
         "Stage 2 runs on the simulation cluster, over the pool stage 1 drew.\n\n"
-        f"  python workflows/campaign/submit.py \\\n"
+        f"  python reduce/submit.py \\\n"
         f"      --pool-dir {cfg.out / 'pool'} \\\n"
         f"      --cpp-branch <the pushed pdac-build branch> \\\n"
         f"      --tag {tag}\n\n"
@@ -137,12 +137,12 @@ def _reduce(cfg: Config):
 
     raise Barrier(
         "Stage 3 runs on the cluster, over what the simulator wrote.\n\n"
-        "  MODULE=workflows.campaign.reduce_species \\\n"
+        "  MODULE=reduce.reduce_species \\\n"
         f"  ARGS=\"--pool-root {cfg.simulate['pool_root']} "
         f"--tag {cfg.simulate['tag']} \\\n"
         f"        --out {cfg.out / 'reduced'} \\\n"
         f"        --pool-meta {cfg.out / 'pool' / 'pool_meta.json'}\" \\\n"
-        "    sbatch workflows/campaign/run.sbatch\n\n"
+        "    sbatch reduce/run.sbatch\n\n"
         "--pool-root is NOT the pool dir. The pool dir holds theta.csv, the "
         "inputs; --pool-root is where the simulator wrote its chunks. Getting it "
         "wrong fails loudly (`no chunks under ...`), which is the one mercy "

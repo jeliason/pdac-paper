@@ -28,7 +28,7 @@ import numpy as np
 import yaml
 
 REPO = Path(__file__).resolve().parent.parent
-CT = REPO / "calibration_targets"
+CT = REPO / "corpus"
 
 BASE = CT / "baseline_no_treatment/cd8gzmb_pct_baseline_li2022_PDAC_deriv001.yaml"
 

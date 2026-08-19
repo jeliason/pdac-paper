@@ -85,7 +85,7 @@ builds the wrong simulator.
 
 ```bash
 OUT=$SCRATCH/vpop/pool_2026-08 N_TOTAL=65536 N_SCORE=8192 \
-  sbatch workflows/campaign/make_pool.sbatch
+  sbatch reduce/make_pool.sbatch
 ```
 
 Check the job log for the two commit lines and `design 65536 scoring 8192`.
@@ -99,7 +99,7 @@ as current.
 Runs locally, control traffic only.
 
 ```bash
-python workflows/campaign/submit.py \
+python reduce/submit.py \
   --pool-dir $SCRATCH/vpop/pool_2026-08 \
   --cpp-branch feature/vpop-between-patient-correlation \
   --tag vpop_2026_08
@@ -126,11 +126,11 @@ is too stiff. In the 2026-08-06 pilot the split was 338 rejected to 170 solver.
 POOLS=$(python -c "from qsp_hpc.batch.hpc_job_manager import HPCJobManager
 print(HPCJobManager(verbose=False).config.simulation_pool_path)")
 
-MODULE=workflows.campaign.reduce_species \
+MODULE=reduce.reduce_species \
 ARGS="--pool-root $POOLS --tag vpop_2026_08 \
       --out $SCRATCH/vpop/train_2026-08 \
       --pool-meta $SCRATCH/vpop/pool_2026-08/pool_meta.json" \
-  sbatch workflows/campaign/run.sbatch
+  sbatch reduce/run.sbatch
 ```
 
 **`--pool-root` is not the pool dir.** The pool dir holds `theta.csv`, the inputs;
@@ -145,11 +145,11 @@ A gap here means draws went missing, not that the pool was smaller.
 ## 4. Train
 
 ```bash
-MODULE=workflows.campaign.train_emulator \
+MODULE=reduce.train_emulator \
 ARGS="--train-dir $SCRATCH/vpop/train_2026-08 \
       --out $SCRATCH/vpop/emulator_2026-08 \
       --pool-meta $SCRATCH/vpop/pool_2026-08/pool_meta.json" \
-  sbatch workflows/campaign/run.sbatch
+  sbatch reduce/run.sbatch
 ```
 
 `--pool-meta` is load-bearing here: `pool_meta.json` sits next to `theta.csv`, not
@@ -299,7 +299,7 @@ chains barely dispersed. Read divergences and n_eff first.
 ### Measuring something about the fit
 
 Anything that probes the fit rather than running it starts from
-`workflows/campaign/probe.py`, not from `build_mechanism` and `build_problem`
+`reduce/probe.py`, not from `build_mechanism` and `build_problem`
 directly.
 
 ```python
@@ -468,7 +468,7 @@ failed to settle.
 
 WALNUTS does it, and the run that works is:
 
-    python workflows/campaign/alt_sampler.py --sampler walnuts \
+    python reduce/alt_sampler.py --sampler walnuts \
       --eligibility --gate $V/gates/gate_08d_wd1e-3.npz --no-early-stop \
       --n-cloud 1000 --fix-s --mu-basis $V/basis_w_k16_122.npz \
       --fix-omega initial_tumour_diameter \

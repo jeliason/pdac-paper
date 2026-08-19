@@ -54,6 +54,6 @@ fi
 
 cd "$REPO"
 echo "host $(hostname)  cpus ${SLURM_CPUS_PER_TASK:-?}  design $N_TOTAL  scoring $N_SCORE  pool_tau_s $POOL_TAU_S"
-time PYTHONPATH="$PYTHONPATH" "$VENV/bin/python" -m workflows.campaign.make_pool \
+time PYTHONPATH="$PYTHONPATH" "$VENV/bin/python" -m reduce.make_pool \
   --root "$REPO" --out "$OUT" --n-total "$N_TOTAL" --n-score "$N_SCORE" \
   --pool-tau-s "$POOL_TAU_S"

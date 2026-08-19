@@ -1,6 +1,6 @@
 """Schema + executability tests for the generated prediction YAMLs.
 
-Checks that every file under ``calibration_targets/predictions/`` validates
+Checks that every file under ``corpus/predictions/`` validates
 against :class:`scripts.prediction_target.PredictionTarget`, that its
 ``observable.code`` compiles and defines ``compute_observable``, and that the
 function produces a finite numpy array on a synthetic trajectory. The
@@ -25,7 +25,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = ROOT / "scripts"
-PRED_DIR = ROOT / "calibration_targets" / "predictions"
+PRED_DIR = ROOT / "corpus" / "predictions"
 
 sys.path.insert(0, str(SCRIPTS))
 

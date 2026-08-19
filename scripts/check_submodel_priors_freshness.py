@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check whether `notes/calibration/submodel_priors.yaml` is fresh.
+"""Check whether `parameters/submodel_priors.yaml` is fresh.
 
 Reads the per-component fingerprint manifest stamped into the YAML
 header by ``regen_submodel_priors.py`` / ``parameter_audit.py``, then
@@ -16,7 +16,7 @@ Exit codes:
 Usage:
     .venv/bin/python scripts/check_submodel_priors_freshness.py
         Default paths: submodel_priors.yaml at notes/calibration/,
-        submodel targets at calibration_targets/submodel_targets/,
+        submodel targets at corpus/submodel_targets/,
         priors CSV at parameters/pdac_priors.csv.
 
     .venv/bin/python scripts/check_submodel_priors_freshness.py \\
@@ -49,13 +49,13 @@ def main() -> int:
         "--submodel-priors-yaml",
         type=Path,
         default=None,
-        help="Path to submodel_priors.yaml (default: <root>/notes/calibration/submodel_priors.yaml).",
+        help="Path to submodel_priors.yaml (default: <root>/parameters/submodel_priors.yaml).",
     )
     parser.add_argument(
         "--submodel-dir",
         type=Path,
         default=None,
-        help="Submodel target directory (default: <root>/calibration_targets/submodel_targets).",
+        help="Submodel target directory (default: <root>/corpus/submodel_targets).",
     )
     parser.add_argument(
         "--priors-csv",
@@ -81,7 +81,7 @@ def main() -> int:
 
     root = args.project_root.resolve()
     yaml_path = args.submodel_priors_yaml or root / "notes" / "calibration" / "submodel_priors.yaml"
-    submodel_dir = args.submodel_dir or root / "calibration_targets" / "submodel_targets"
+    submodel_dir = args.submodel_dir or root / "corpus" / "submodel_targets"
     priors_csv = args.priors_csv or root / "parameters" / "pdac_priors.csv"
 
     if not yaml_path.exists():

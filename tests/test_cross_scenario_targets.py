@@ -1,5 +1,5 @@
 """Schema + smoke-dispatch tests for the cross-scenario calibration targets
-shipped under calibration_targets/cross_scenario/.
+shipped under corpus/cross_scenario/.
 
 Schema validation: every YAML in the directory parses cleanly via maple's
 CrossScenarioCalibrationTarget Pydantic model.
@@ -27,7 +27,7 @@ from qsp_hpc.batch.cross_scenario_derive import cross_input_column_key
 from qsp_hpc.batch.cross_scenario_worker import compute_cross_scenario_statistics
 from maple.core.calibration import load_cross_scenario_targets
 
-CROSS_SCENARIO_DIR = Path(__file__).parent.parent / "calibration_targets" / "cross_scenario"
+CROSS_SCENARIO_DIR = Path(__file__).parent.parent / "corpus" / "cross_scenario"
 
 
 def _yaml_paths() -> list[Path]:
@@ -88,12 +88,3 @@ def test_smoke_dispatch_with_synthetic_inputs(path: Path) -> None:
     assert np.all(np.isfinite(out)), f"Composer produced NaN for {target_id}: {out}"
 
 
-def test_sbi_runner_cfg_field_default_wires_cross_dir() -> None:
-    """RunConfig.cross_scenario_targets defaults to the cross_scenario dir so
-    the invariance target is wired into runs by default."""
-    # Import from workflows.run_config (the heavy-import-free split) so this
-    # smoke test doesn't pull torch + sbi just to read a dataclass default.
-    from workflows.run_config import RunConfig
-
-    cfg = RunConfig()
-    assert cfg.cross_scenario_targets == ["calibration_targets/cross_scenario"]

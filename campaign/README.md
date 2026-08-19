@@ -179,7 +179,7 @@ fit have identical latent spaces.
 
 To simulate a population, write one of its `S` slices in the same
 `sample_index,<param>...` layout `pool/theta.csv` uses; that is what
-`workflows/campaign/submit.py` reads.
+`reduce/submit.py` reads.
 
 ## What is ours and what is the library's
 

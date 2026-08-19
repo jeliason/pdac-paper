@@ -1,6 +1,6 @@
 """Verify every submodel target YAML references parameters that exist in the model.
 
-Parses ``calibration_targets/submodel_targets/*.yaml``, reads each target's
+Parses ``corpus/submodel_targets/*.yaml``, reads each target's
 ``parameters:`` field, and fails when any named parameter is absent from
 ``parameters_PDAC.m``. YAMLs flagged ``deprecated: true`` are skipped (they
 are retained for provenance but not used for calibration).
@@ -15,13 +15,15 @@ import re
 import sys
 from pathlib import Path
 
+from model_root import MODEL_ROOT
+
 import yaml
 
 REPO = Path(__file__).resolve().parent.parent
-PARAMS_M = REPO / "parameters" / "parameters_PDAC.m"
-MODULES_DIR = REPO / "core" / "modules"
-MAIN_MODEL = REPO / "scripts" / "immune_oncology_model_PDAC.m"
-TARGETS_DIR = REPO / "calibration_targets" / "submodel_targets"
+PARAMS_M = MODEL_ROOT / "parameters" / "parameters_PDAC.m"
+MODULES_DIR = MODEL_ROOT / "core" / "modules"
+MAIN_MODEL = MODEL_ROOT / "scripts" / "immune_oncology_model_PDAC.m"
+TARGETS_DIR = REPO / "corpus" / "submodel_targets"
 CONFIG_YAML = TARGETS_DIR / "submodel_config.yaml"
 
 PARAM_RE = re.compile(r"^\s*params\.([A-Za-z_][A-Za-z0-9_]*)\.Value\s*=", re.M)

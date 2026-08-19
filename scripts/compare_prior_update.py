@@ -20,6 +20,8 @@ import subprocess
 from io import StringIO
 from pathlib import Path
 
+from model_root import MODEL_ROOT
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -30,7 +32,8 @@ from scipy.stats import lognorm
 # ---------------------------------------------------------------------------
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PRIORS = PROJECT_ROOT / "parameters" / "pdac_priors.csv"
-DEFAULT_SCENARIO = PROJECT_ROOT / "scenarios" / "clinical_progression.yaml"
+# scenarios/ stayed with the model at the 2026-08-19 split.
+DEFAULT_SCENARIO = MODEL_ROOT / "scenarios" / "clinical_progression.yaml"
 OUT_DIR = PROJECT_ROOT / "figures" / "prior_comparison"
 CACHE_DIR = PROJECT_ROOT / "cache" / "prior_comparison"
 

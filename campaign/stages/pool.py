@@ -2,7 +2,7 @@
 
 The draw itself is :func:`vpop.pool.training_pool`, which is the mixture design
 with its constants settled in code. This stage is the writer: it puts
-``theta.csv`` and ``pool_meta.json`` where ``workflows/campaign/submit.py`` and
+``theta.csv`` and ``pool_meta.json`` where ``reduce/submit.py`` and
 ``reduce_species.py`` already expect them, so stages 2 and 3 need no change and
 stay where they are.
 

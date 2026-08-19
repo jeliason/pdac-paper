@@ -30,17 +30,17 @@ __all__ = ["ROOT_INPUTS", "SCHEMA", "Config", "load_config"]
 ROOT_INPUTS = (
     # -- stage 0, the prior
     ("priors_csv", "parameters/pdac_priors.csv", True),
-    ("submodel_priors", "notes/calibration/submodel_priors.yaml", True),
+    ("submodel_priors", "parameters/submodel_priors.yaml", True),
     ("derived_priors", "parameters/derived_priors.yaml", True),
     ("omega_roles", "parameters/omega_priors.csv", True),
     ("omega_axes", "parameters/omega_axes.yaml", True),
     ("omega_loadings", "parameters/elicitation/drivers/loadings.json", True),
     ("omega_votes", "parameters/elicitation/role/votes.json", False),
     # -- stages 5-6, the corpus and what reads it
-    ("auxiliary_config", "auxiliary_config.yaml", True),
-    ("observables", "core/generated/observables.py", True),
-    ("cohorts", "calibration_targets/cohorts.yaml", True),
-    ("targets_dir", "calibration_targets", True),
+    ("auxiliary_config", "campaign/auxiliary_config.yaml", True),
+    ("observables", "campaign/generated/observables.py", True),
+    ("cohorts", "corpus/cohorts.yaml", True),
+    ("targets_dir", "corpus", True),
 )
 
 #: Every section ``campaign.yaml`` may declare, and the keys inside it. Unknown

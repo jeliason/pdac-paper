@@ -13,7 +13,7 @@ from typing import List
 from maple.core.calibration import load_calibration_targets
 
 REPO = Path(__file__).resolve().parents[1]
-COHORTS = REPO / "calibration_targets" / "cohorts.yaml"
+COHORTS = REPO / "corpus" / "cohorts.yaml"
 
 
 def load_targets(yaml_dir: Path | str | List):

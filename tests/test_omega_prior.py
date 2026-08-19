@@ -3,18 +3,36 @@
 from __future__ import annotations
 
 import csv
+from pathlib import Path
 
 import numpy as np
 import pytest
+import yaml
 
-from workflows.omega_prior import (
-    OMEGA_GLOBAL_DEFAULT,
-    ROLE_OMEGA,
-    build_omega_center,
-    load_omega_overrides,
-    load_population_n,
-    write_provenance,
-)
+from elicitation.omega import build_omega_center as _build_omega_center
+from elicitation.omega import load_omega_overrides
+from elicitation.roles import (CLASS_PRIOR_TAU, DEFAULT_OMEGA_CSV,
+                               OMEGA_GLOBAL_DEFAULT, ROLE_OMEGA)
+
+
+def build_omega_center(param_names, *, overrides_path=DEFAULT_OMEGA_CSV, **kw):
+    """The project binding, which ``elicitation.omega`` deliberately does not make.
+
+    That module is generic over the role map, the global default and the tau,
+    so every caller injects this project's three -- the campaign does it in
+    ``campaign/stages/prior.py``. Repeated here rather than imported because
+    there is no shared binding to import, and stating it once at the top beats
+    threading three kwargs through nineteen call sites.
+
+    Before the 2026-08-19 split this file imported ``workflows.omega_prior``,
+    which was that binding and stayed with the model. Level 4's reader,
+    ``load_population_n``, is not carried at all: no pdac parameter resolves at
+    that level today, so the two tests that passed it were asserting a layer
+    the live path can no longer reach.
+    """
+    return _build_omega_center(
+        param_names, role_omega=ROLE_OMEGA, global_default=OMEGA_GLOBAL_DEFAULT,
+        overrides_path=overrides_path, tau=CLASS_PRIOR_TAU, **kw)
 
 # The shrinkage math itself (shrink_toward_prior monotonicity / uninformative-n)
 # is tested in qsp-inference (tests/unit/test_targets_omega.py); here we test the
@@ -65,14 +83,14 @@ def test_unknown_role_rejected(tmp_path):
     p = tmp_path / "bad.csv"
     p.write_text("name,role,omega,rationale\nk_a,not_a_role,,x\n")
     with pytest.raises(ValueError, match="unknown role"):
-        load_omega_overrides(p)
+        load_omega_overrides(p, role_omega=ROLE_OMEGA)
 
 
 def test_implausible_explicit_omega_rejected(tmp_path):
     p = tmp_path / "bad.csv"
     p.write_text("name,role,omega,rationale\nk_a,default,50,x\n")
     with pytest.raises(ValueError, match="implausible omega"):
-        load_omega_overrides(p)
+        load_omega_overrides(p, role_omega=ROLE_OMEGA)
 
 
 # --- level 4: data shrinkage (MBMA), not substitution -----------------------
@@ -118,7 +136,7 @@ def test_data_cannot_smuggle_past_a_tight_role(overrides_csv):
 def test_real_priors_are_no_longer_over_dispersed():
     """Every real parameter must come out with a defensible omega, not a flat-SBI width."""
     names = [r["name"] for r in csv.DictReader(open("parameters/pdac_priors.csv"))]
-    omega, prov = build_omega_center(names, population_n=load_population_n())
+    omega, prov = build_omega_center(names)
     assert len(omega) == len(names)
     # Nothing rides a 150%+ CV any more. The bound is the widest declared role
     # rather than a fixed number: a wide omega is fine when a role asserted it and
@@ -164,30 +182,27 @@ def test_the_gate_width_is_the_derived_one_and_not_its_role():
     the pool guard refused a moved hash in EITHER direction, which stranded a
     tightening as surely as a widening. That guard reads direction now, so this
     asserts the value rather than the reason it could not be written.
+
+    It left ``omega_priors.csv`` on 2026-08-18 for ``campaign.yaml``'s
+    ``asserted`` block, which is why the role table no longer answers for it and
+    this reads the campaign instead. The point of the test is unchanged: the
+    width in force is the measured 0.40 and not a role's 0.70.
     """
-    omega, prov = build_omega_center(["initial_tumour_diameter"])
-    assert prov[0].role == "patient_trait"
-    # Explicit, not roled: the number is the derivation's, and does not move if
-    # somebody retunes what a patient_trait is worth.
-    assert prov[0].level == "explicit"
-    assert omega[0] == pytest.approx(0.40)
-    assert omega[0] < ROLE_OMEGA["patient_trait"]
+    _, prov = build_omega_center(["initial_tumour_diameter"])
+    # Not in the elicitation any more -- a number nobody elicited must not read
+    # from a role table as though somebody had.
+    assert prov[0].level == "global_default"
+
+    cfg = yaml.safe_load(Path("campaign/campaign.yaml").read_text())
+    held = cfg["asserted"]["initial_tumour_diameter"]
+    assert held["omega"] == pytest.approx(0.40)
+    assert held["omega"] < ROLE_OMEGA["patient_trait"]
 
 
 def test_the_role_table_spans_both_directions():
     """A table that can only tighten under-disperses the axes that separate patients."""
     assert max(ROLE_OMEGA.values()) > OMEGA_GLOBAL_DEFAULT
     assert min(ROLE_OMEGA.values()) < OMEGA_GLOBAL_DEFAULT
-
-
-def test_provenance_roundtrips(tmp_path):
-    names = ["rho_CD8_max", "k_whatever"]
-    _, prov = build_omega_center(names, population_n=load_population_n())
-    out = tmp_path / "prov.csv"
-    write_provenance(prov, out)
-    rows = list(csv.DictReader(out.open()))
-    assert [r["name"] for r in rows] == names
-    assert rows[0]["level"] == "role"
 
 
 def test_every_role_states_a_warrant_not_a_width():
@@ -205,11 +220,3 @@ def test_lumped_sits_at_the_log_midpoint_of_its_neighbours():
 def test_structural_is_tighter_than_a_material_constant():
     """A numerical gate is not a physical quantity, so it does not even get one's spread."""
     assert ROLE_OMEGA["structural"] < ROLE_OMEGA["material_constant"]
-
-
-def test_tau_u_still_leaves_four_sd_to_the_nearest_role_boundary():
-    """u must not carry a parameter across a role gap; vpop_fit derives TAU_U here."""
-    from workflows.vpop_fit import TAU_U
-
-    gaps = np.diff(np.log(sorted(ROLE_OMEGA.values())))
-    assert TAU_U == pytest.approx(round(gaps.min() / 4, 3), abs=0.002)

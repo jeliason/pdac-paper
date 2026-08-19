@@ -12,11 +12,17 @@ we avoid unnecessary writes.
 import json
 from pathlib import Path
 
+from model_root import MODEL_ROOT
+
 from qsp_submodel.submodel.aggregate import export_posterior_medians
 
 ROOT = Path(__file__).resolve().parent.parent
-CACHE_DIR = ROOT / "calibration_targets" / "submodel_targets" / ".compare_cache"
-OUTPUT = ROOT / "parameters" / "posterior_medians.json"
+CACHE_DIR = ROOT / "corpus" / "submodel_targets" / ".compare_cache"
+# Written into the model checkout, not this one: the only reader is
+# run_median_simulation.m, and posterior_medians.json stayed beside it at the
+# 2026-08-19 split. A writer here and a reader there is the one direction this
+# boundary is crossed in.
+OUTPUT = MODEL_ROOT / "parameters" / "posterior_medians.json"
 
 if __name__ == "__main__":
     if not CACHE_DIR.exists():

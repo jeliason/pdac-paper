@@ -30,6 +30,8 @@ from pathlib import Path
 
 from openai import APITimeoutError, BadRequestError, OpenAI
 
+from model_root import MODEL_ROOT
+
 REPO = Path(__file__).resolve().parent.parent
 
 # Modules the three prior audits actually read (immune + stromal arms).
@@ -244,7 +246,7 @@ def build_evidence(run_dir: Path) -> str:
     loc = pd.DataFrame({"parameter": names, "contraction_at_xobs": contraction})
 
     covered: dict[str, list[str]] = {}
-    for f in glob.glob(str(REPO / "calibration_targets/submodel_targets/*.yaml")):
+    for f in glob.glob(str(REPO / "corpus/submodel_targets/*.yaml")):
         try:
             y = yaml.safe_load(open(f))
         except Exception:
@@ -354,7 +356,9 @@ def load_env_key(env_path: Path, key_name: str) -> str:
 def build_bundle(files: list[str]) -> str:
     chunks = []
     for rel in files:
-        p = REPO / rel
+        # Every entry below is model source, which is a separate checkout since
+        # the 2026-08-19 split. Only pdac_priors.csv, read further down, is here.
+        p = MODEL_ROOT / rel
         if not p.exists():
             print(f"  warning: skipping missing file {rel}", file=sys.stderr)
             continue

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate ``calibration_targets/predictions/<scenario>/*.yaml`` from clinical_endpoints.py.
+"""Generate ``corpus/predictions/<scenario>/*.yaml`` from clinical_endpoints.py.
 
 Each prediction YAML inlines the endpoint function + its private helpers into
 a self-contained ``compute_observable`` code block (no sys.path gymnastics
@@ -9,7 +9,7 @@ simulator executes.
 
 Layout
 ------
-``calibration_targets/predictions/<scenario>/<endpoint_id>.yaml``, one file per
+``corpus/predictions/<scenario>/<endpoint_id>.yaml``, one file per
 (scenario, endpoint). The endpoint manifest is the cross-product of
 :data:`SCENARIOS` (each with its long-horizon ``stop_time``) and
 :data:`ENDPOINT_TEMPLATES` (each an endpoint function + kwargs + optional
@@ -35,7 +35,7 @@ from pydantic import ValidationError
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = ROOT / "scripts"
-OUT_DIR = ROOT / "calibration_targets" / "predictions"
+OUT_DIR = ROOT / "corpus" / "predictions"
 
 sys.path.insert(0, str(SCRIPTS))
 

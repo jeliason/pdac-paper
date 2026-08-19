@@ -1,0 +1,56 @@
+# pdac-paper
+
+The virtual-population fit to published PDAC cohort summaries, and the corpus it
+is fitted to. This is the analysis behind the npj Systems Biology manuscript;
+the QSP model it simulates lives in [popellab/qspio-pdac](https://github.com/popellab/qspio-pdac).
+
+Split out of `qspio-pdac` on 2026-08-19, with history preserved.
+
+## What is here
+
+| | |
+|---|---|
+| `corpus/` | the extraction records — one YAML per measured quantity, with its source, reading and assumptions |
+| `parameters/` | the priors: `pdac_priors.csv`, the submodel posteriors, the omega elicitation |
+| `campaign/` | the ladder — prior, pool, corpus, mechanism, problem, basis, train, gate, fit, emit |
+| `elicitation/` | the composite log-space prior: copula, loadings, omega roles |
+| `reduce/` | the two cluster rungs, which submit the simulator and reduce its output |
+| `scripts/` | corpus maintenance, sync checks, diagnostics |
+| `notes/` | the calibration and inference record |
+
+## Running the fit
+
+The campaign reads eleven inputs, all of them in this checkout, and nothing else:
+
+```bash
+pip install -r requirements.txt
+python -m campaign.run fit            # or any rung; it climbs to the one you name
+python -m campaign.run emit --replan  # what is stale, without running anything
+```
+
+Each rung is fingerprinted by the content of its inputs, so a rung whose inputs
+have not changed is skipped rather than recomputed. `campaign/README.md` has the
+rung-by-rung detail.
+
+## The model checkout
+
+The fit needs nothing from the model repository at run time — that is what makes
+the command above work from a clone of this one. What does need it is the sync
+checks, which exist to compare the two sides:
+
+```bash
+git clone git@github.com:popellab/qspio-pdac.git ../pdac-build
+make check-priors-sync          # parameters_PDAC.m vs pdac_priors.csv
+make check-cpp-sync             # live priors vs the C++ param XML
+make check-observables-sync     # is the generated observables module stale?
+```
+
+`MODEL_ROOT` names that checkout and defaults to `../pdac-build`; both the
+Makefile and the Python side read it, so they cannot disagree about which
+checkout they mean. `make help` lists the rest.
+
+## Where the fitted objects are
+
+Stage artifacts are gitignored and run to gigabytes. The 2026-08 campaign is
+archived on Rockfish with checksums; `notes/campaign-2026-08-where-things-are.md`
+records the paths, the provenance and what it costs to rebuild each rung.

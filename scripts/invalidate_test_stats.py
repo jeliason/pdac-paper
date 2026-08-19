@@ -19,15 +19,15 @@ from qsp_hpc.simulation.qsp_simulator import QSPSimulator
 from calibration_loading import load_targets
 
 SCENARIOS = [
-    ("baseline_no_treatment", "calibration_targets/baseline_no_treatment"),
-    ("clinical_progression", "calibration_targets/clinical_progression"),
-    ("gvax_neoadjuvant_zheng2022", "calibration_targets/gvax_neoadjuvant"),
-    ("gvax_nivo_neoadjuvant_zheng2022", "calibration_targets/gvax_nivo_neoadjuvant"),
+    ("baseline_no_treatment", "corpus/baseline_no_treatment"),
+    ("clinical_progression", "corpus/clinical_progression"),
+    ("gvax_neoadjuvant_zheng2022", "corpus/gvax_neoadjuvant"),
+    ("gvax_nivo_neoadjuvant_zheng2022", "corpus/gvax_nivo_neoadjuvant"),
 ]
 
 COMMON = dict(
     priors_csv="parameters/pdac_priors.csv",
-    submodel_priors_yaml="notes/calibration/submodel_priors.yaml",
+    submodel_priors_yaml="parameters/submodel_priors.yaml",
     model_structure_file="model_structure.json",
     model_script="immune_oncology_model_PDAC",
     model_version="multi_scenario_v4_all_scenarios",
