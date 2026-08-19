@@ -1,0 +1,94 @@
+# Carried from qspio-pdac at the 2026-08-19 split and remapped to this
+# repo's layout: calibration_targets/ -> corpus/, workflows/campaign/ ->
+# reduce/. The MATLAB and C++ rules stayed with the model and are not
+# repeated here.
+
+# Python
+venv/
+env/
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+.coverage
+.jax_cache/
+
+# IDE and OS
+.DS_Store
+.claude
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+.mcp.json
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Large source documents and rendered output. The corpus cites these; it
+# does not carry them, and they run to 427 MB.
+*.html
+*.pdf
+*.xlsx
+sources
+
+# Per-paper source folders for submodel target extraction
+corpus/submodel_targets/papers/
+
+# Submodel comparison cache
+corpus/submodel_targets/.compare_cache/
+# Aggregate inference output that run_comparison() writes into the same dir
+# as schema-validated submodel targets, so the SubmodelTarget validator does
+# not try to parse it.
+corpus/submodel_targets/compare_inference_results.yaml
+
+# LaTeX intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Quarto rendering artifacts
+**/libs/bootstrap/
+**/libs/clipboard/
+**/libs/quarto-html/
+notes/calibration/parameter_audit_report_files/*.png
+notes/calibration/parameter_audit_report_files/*.svg
+
+# Generated figures
+figures/
+**/figures/
+
+# Working and scratch directories
+scratch
+batch_jobs
+cache
+work/
+jobs
+to-review
+results/
+validation-outputs
+sbi-logs
+morris-cache
+.qsp-hpc/
+
+# Fetched simulator pools and stage artifacts, not artifacts of this repo.
+artifacts/
+
+# omega elicitation build products. Both regenerate in seconds from
+# committed inputs, and a 500 KB matrix in a diff is not reviewable.
+#   packs.json    <- elicit_omega.py pack
+#   omega_corr.*  <- elicit_omega.py build-matrix
+parameters/elicitation/packs.json
+parameters/omega_corr.csv
+parameters/omega_corr.npz
+
+# Office temp files
+~$*
