@@ -14,8 +14,13 @@ SHELL      := /bin/bash
 MODEL_ROOT ?= ../pdac-build
 export MODEL_ROOT
 
-PY         := $(MODEL_ROOT)/.venv/bin/python
-PYTEST     := $(MODEL_ROOT)/.venv/bin/pytest
+# The interpreter. The default is the model checkout's venv, which is where it
+# sits on a laptop; Rockfish keeps one venv for every project, so override:
+#   make PY=~/qsp-projects/.venv/hpc-qsp-312/bin/python <target>
+# ?= rather than :=, so PY=... in the environment works as well as on the
+# command line. Found by running Phase 3 on the cluster, where := did not.
+PY         ?= $(MODEL_ROOT)/.venv/bin/python
+PYTEST     ?= $(PY) -m pytest
 
 OBSERVABLES := campaign/generated/observables.py
 LIVE_ARMS   := baseline_no_treatment clinical_progression gvax_neoadjuvant \
@@ -46,6 +51,9 @@ check-model-root:
 	  echo "MODEL_ROOT=$(MODEL_ROOT) is not a qspio-pdac checkout."; \
 	  echo "  git clone git@github.com:popellab/qspio-pdac.git $(MODEL_ROOT)"; \
 	  echo "  or: make MODEL_ROOT=/path/to/qspio-pdac <target>"; exit 1; }
+	@command -v $(PY) >/dev/null 2>&1 || test -x $(PY) || { \
+	  echo "PY=$(PY) is not executable."; \
+	  echo "  make PY=/path/to/python <target>"; exit 1; }
 
 check-priors-sync: check-model-root
 	@$(PY) scripts/check_priors_sync.py

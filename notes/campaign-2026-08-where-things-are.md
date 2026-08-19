@@ -4,6 +4,10 @@ The first virtual-population fit to run the ladder end to end, 2026-08-18.
 Everything is on Rockfish; nothing is on a laptop, and nothing here is in git
 (`artifacts/` is gitignored, and the files run to gigabytes).
 
+Written before the 2026-08-19 repository split and still accurate about where
+the artifacts are — they did not move. What changed is which repository the
+provenance commits belong to; see **Provenance** below.
+
 ## The answer, if you only read one line
 
     ~/data-apopel1/jeliaso2/vpop_archive/campaign_2026-08_fit_20260818/
@@ -67,6 +71,33 @@ Converged. Sampled space is 45 coordinates: `mu_c` 16, `u_c` 12, `a` 8, `b` 8,
 
     pdac-build  ab1a5ed  feature/vpop-between-patient-correlation
     vpop        9ea8e04  merged to main 2026-08-18 as 4cb0f79 (PR #1)
+
+**`ab1a5ed` is a commit of a repository that no longer holds these paths.** On
+2026-08-19 `pdac-build` was split: the model kept the name `popellab/qspio-pdac`
+and this analysis became `jeliason/pdac-paper`, with the corpus renamed
+`calibration_targets/` -> `corpus/` and the campaign's other inputs moved under
+`parameters/` and `campaign/`. The commit is still reachable and still checks
+out — the split rewrote history into a new repository rather than editing the
+old one, and `jeliason/pdac-build` is a frozen mirror of the pre-split tree at
+`5af4f073`. So `ab1a5ed` resolves in **`jeliason/pdac-build`**, not in either
+live repository, and that is where to go to see the tree the chains ran under.
+
+    pdac-paper  5e1e193  the split's Phase 3, this checkout
+    archive     unchanged; sha256sum -c verified all 14 files after the split
+
+The renames cost no recompute, which was checked rather than assumed: with
+pdac-paper cloned beside the model checkout on Rockfish, `python -m campaign.run
+emit --replan` reported **eleven of twelve rungs `skip: current`**. The twelfth
+was `corpus`, stale only because `auxiliary_config.yaml`'s comments named the
+old directory; re-running it reproduced fingerprint `ca27efe373d42c76` exactly,
+so nothing downstream moved. `sha256_dir` of the corpus is `77b93c137433558b`
+before the rename and after.
+
+One consequence of the split for anyone re-running this: `campaign.yaml`'s `out`
+points at `../../pdac-build/artifacts/campaign_2026-08`, so **the two checkouts
+have to be siblings** — `~/qsp-projects/{pdac-build,pdac-paper}` on Rockfish.
+The artifacts deliberately did not move: this file and `CHECKSUMS.txt` record
+them by that path.
 
 The vpop branch is gone; the commit is not. `9ea8e04` is reachable from `main`,
 so `git checkout 9ea8e04` still gets you exactly what the chains ran under, and
