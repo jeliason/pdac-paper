@@ -83,11 +83,11 @@ from maple.extraction import (
 # Pipeline mode:
 #   "submodel" — assemble SubmodelTarget YAMLs (in vitro / isolated-system data,
 #                ODE forward model + error model, output to
-#                corpus/submodel_targets/). Reads corpus/targets.csv.
+#                corpus/submodel_targets/). Reads extraction/targets.csv.
 #   "cal"      — assemble CalibrationTarget YAMLs (in vivo / cohort observables
 #                of the full QSP model, e.g. PDAC tumor TGFb concentration,
 #                output to corpus/<scenario>/). Reads
-#                corpus/cal_targets.csv (or any CSV with the cal-mode
+#                extraction/cal_targets.csv (or any CSV with the cal-mode
 #                columns: target_id, parameters, cancer_type, scenario,
 #                observable_description, model_species, model_indication,
 #                model_compartment, model_system, model_treatment_history,
@@ -96,8 +96,8 @@ from maple.extraction import (
 #                run_validate_all (maple PRs #29 + #30 + #31).
 TARGET_KIND = "submodel"
 TARGETS_CSV = (
-    Path("corpus/targets.csv") if TARGET_KIND == "submodel"
-    else Path("corpus/cal_targets.csv")
+    Path("extraction/targets.csv") if TARGET_KIND == "submodel"
+    else Path("extraction/cal_targets.csv")
 )
 WORK_DIR = (
     Path("work/staged_extraction") if TARGET_KIND == "submodel"
