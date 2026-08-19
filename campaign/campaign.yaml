@@ -8,7 +8,7 @@ root: ..                                # the checkout whose parameters/ and
                                         # corpus/ everything reads
 # The 3.1 G of stage artifacts stayed in the model checkout at the 2026-08-19
 # split rather than moving with the campaign: the archive's CHECKSUMS.txt and
-# notes/campaign-2026-08-where-things-are.md both record them by that path, and
+# campaign/where-things-are.md both record them by that path, and
 # moving them would invalidate a provenance record to gain nothing. The two
 # checkouts are siblings, so this resolves the same on the laptop and Rockfish.
 out: ../../pdac-build/artifacts/campaign_2026-08

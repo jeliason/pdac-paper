@@ -16,7 +16,6 @@ Split out of `qspio-pdac` on 2026-08-19, with history preserved.
 | `elicitation/` | the composite log-space prior: copula, loadings, omega roles |
 | `reduce/` | the two cluster rungs, which submit the simulator and reduce its output |
 | `scripts/` | corpus maintenance, sync checks, diagnostics |
-| `notes/` | the calibration and inference record |
 
 ## Running the fit
 
@@ -52,5 +51,10 @@ checkout they mean. `make help` lists the rest.
 ## Where the fitted objects are
 
 Stage artifacts are gitignored and run to gigabytes. The 2026-08 campaign is
-archived on Rockfish with checksums; `notes/campaign-2026-08-where-things-are.md`
-records the paths, the provenance and what it costs to rebuild each rung.
+archived on Rockfish with checksums; `campaign/where-things-are.md` records the
+paths, the provenance and what it costs to rebuild each rung.
+
+The calibration and inference notes were dropped on 2026-08-19 — they documented
+the SBI-era work the campaign replaced. Corpus YAMLs still cite `notes/...`
+paths as provenance for a reading or an exclusion; those resolve in the frozen
+`jeliason/pdac-build` mirror, not in this repository.

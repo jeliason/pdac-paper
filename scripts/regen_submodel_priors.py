@@ -17,7 +17,8 @@ What this DOES:
 
 What this DOES NOT do:
     - Posterior predictive checks
-    - Markdown report (`notes/calibration/parameter_audit_report.md`)
+    - Markdown report (written beside the run; the tracked copy of the
+      2026-08 report went with the notes on 2026-08-19)
     - SBI Stage-2 cross-checks
 
 For the full audit (PPC + report + plots), use `scripts/parameter_audit.py`.

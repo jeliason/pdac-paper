@@ -15,7 +15,7 @@ Exit codes:
 
 Usage:
     .venv/bin/python scripts/check_submodel_priors_freshness.py
-        Default paths: submodel_priors.yaml at notes/calibration/,
+        Default paths: submodel_priors.yaml at parameters/,
         submodel targets at corpus/submodel_targets/,
         priors CSV at parameters/pdac_priors.csv.
 
@@ -80,7 +80,10 @@ def main() -> int:
     args = parser.parse_args()
 
     root = args.project_root.resolve()
-    yaml_path = args.submodel_priors_yaml or root / "notes" / "calibration" / "submodel_priors.yaml"
+    # parameters/, not notes/calibration/: submodel_priors.yaml is a campaign
+    # ROOT_INPUTS entry and moved there at the 2026-08-19 split. Built piecewise,
+    # which is why the split's path rename did not catch this one.
+    yaml_path = args.submodel_priors_yaml or root / "parameters" / "submodel_priors.yaml"
     submodel_dir = args.submodel_dir or root / "corpus" / "submodel_targets"
     priors_csv = args.priors_csv or root / "parameters" / "pdac_priors.csv"
 

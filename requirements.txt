@@ -43,6 +43,13 @@ qsp-hpc-tools @ git+ssh://git@github.com/popellab/qsp-hpc-tools.git@main
 pyarrow>=10.0.0        # the pools are parquet
 
 # --- analysis and extraction scripts ---------------------------------------
+# The LLM-assisted extraction pass: staged_extraction.py and
+# repair_submodel_targets.py drive an agent over a source PDF and record the
+# run. Missing from this file until 2026-08-19, when a fresh-install check
+# found both scripts importing packages nothing declared.
+pydantic-ai>=0.0.14
+logfire>=0.30
+python-dotenv>=1.0
 matplotlib>=3.7        # PPC and diagnostic figures under scripts/
 openai>=1.0.0          # scripts/cross_model_audit.py
 openpyxl>=3.0.0        # source spreadsheets behind the corpus

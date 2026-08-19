@@ -84,7 +84,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--submodel-yaml", type=Path, default=DEFAULT_SUBMODEL,
-                    help="submodel_priors.yaml to read (default: notes/calibration/...)")
+                    help="submodel_priors.yaml to read (default: parameters/...)")
     ap.add_argument("--out-json", type=Path, required=True,
                     help="output JSON path, written as {\"medians\": {name: value}}")
     args = ap.parse_args()
