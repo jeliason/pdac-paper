@@ -1,60 +1,52 @@
 # Python requirements for pdac-paper — the corpus, the priors and the campaign.
 #
-# Split out of qspio-pdac on 2026-08-19. The model's own requirements stayed
-# there; what is left here is what the campaign and the extraction scripts need.
-# The heavy SBI stack (torch + sbi) is deliberately absent: the campaign imports
-# neither, and only the SBI-era scripts under scripts/ still do.
+# Derived from what the tracked Python actually imports, re-measured
+# 2026-08-19 after the extraction and SBI-era tooling was cut. No torch, no
+# sbi, no matplotlib, no LLM client: the fit needs none of them, and the
+# posterior is ArviZ InferenceData so trace/pair/ess/loo figures come from
+# ArviZ rather than from plotting code kept here.
 
-# --- the campaign ----------------------------------------------------------
+# --- the fit ---------------------------------------------------------------
 # vpop is the fit itself. Pre-release and not on PyPI, so it installs from the
 # repository; use an editable local checkout while both move together:
 #     pip install -e ../vpop
 vpop @ git+ssh://git@github.com/popellab/vpop.git@main
 
-PyYAML>=6.0
 numpy>=1.20.0
 scipy>=1.7.0
 pandas>=1.5.0
+PyYAML>=6.0
 arviz>=0.17            # the posterior is InferenceData; vpop writes NetCDF
-jax>=0.4.30            # the fit's forward pass and its gradients
+jax>=0.4.30            # the forward pass and its gradients
 ruamel.yaml>=0.18      # elicitation/copula.py, which round-trips comments
 
-# --- the corpus, and what maintains it -------------------------------------
-# Extraction records, their schema, and the target/cohort loaders.
-# NOT reproducible at a version: on 2026-08-19 this laptop and Rockfish both
-# reported 0.8.0 with DIFFERENT cross_scenario_target.py -- only one of them
-# requires observable.inputs[].readout, so the same corpus validated on one and
-# not the other. Pin an exact build before anything here depends on the schema
-# again; nothing in the fit does, which is why this is a note and not a blocker.
-maple-qsp>=0.8.0
-# Per-component MCMC/NPE calibration, aggregated into
-# parameters/submodel_priors.yaml, which is a campaign ROOT_INPUTS entry.
+# --- the priors ------------------------------------------------------------
+# Per-component MCMC/NPE, aggregated into parameters/submodel_priors.yaml,
+# which is a campaign ROOT_INPUTS entry. Read by regen_submodel_priors.py and
+# the freshness check that says whether that entry is stale.
 qsp-submodel @ git+ssh://git@github.com/popellab/qsp-submodel.git@main
-pint>=0.23             # units on every extraction record
 
 # --- reading across to the model checkout ----------------------------------
-# emit_observables and test_cpp_xml_sync compare this repo against qspio-pdac.
-# See scripts/model_root.py for how that checkout is located.
+# emit_observables.py and tests/test_cpp_xml_sync.py compare this repo against
+# qspio-pdac. See scripts/model_root.py for how that checkout is located.
 qsp-codegen @ git+ssh://git@github.com/popellab/qsp-codegen.git@main
 
 # --- the cluster rungs -----------------------------------------------------
-# reduce/ submits and reduces the simulator pools.
+# reduce/ submits the simulator and reduces its output. Pulls pyarrow, which is
+# what the pools are written as.
 qsp-hpc-tools @ git+ssh://git@github.com/popellab/qsp-hpc-tools.git@main
-pyarrow>=10.0.0        # the pools are parquet
 
-# --- analysis and extraction scripts ---------------------------------------
-# The LLM-assisted extraction pass: staged_extraction.py and
-# repair_submodel_targets.py drive an agent over a source PDF and record the
-# run. Missing from this file until 2026-08-19, when a fresh-install check
-# found both scripts importing packages nothing declared.
-pydantic-ai>=0.0.14
-logfire>=0.30
-python-dotenv>=1.0
-matplotlib>=3.7        # PPC and diagnostic figures under scripts/
-openai>=1.0.0          # scripts/cross_model_audit.py
-openpyxl>=3.0.0        # source spreadsheets behind the corpus
-requests>=2.28.0
+# --- the prediction-target schema ------------------------------------------
+pydantic>=2.0
 
-# --- testing ---------------------------------------------------------------
 pytest>=7.0.0
-pytest-mock>=3.10.0
+
+# NOT a dependency any more, deliberately: maple. The extraction pipeline that
+# used it was cut on 2026-08-19, and neither the campaign nor vpop reads a
+# target's `distribution_code` -- the fit reads the corpus through vpop.corpus.
+# 41 corpus YAMLs still carry `from maple.core.calibration import population`
+# inside that stored derivation code, so RE-DERIVING a patient-level
+# distribution needs maple installed; reading the corpus does not. Worth
+# keeping out: on 2026-08-19 this laptop and Rockfish both reported maple-qsp
+# 0.8.0 with different schemas, so the same corpus validated on one and not
+# the other.

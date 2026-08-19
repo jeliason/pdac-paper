@@ -15,7 +15,7 @@ Split out of `qspio-pdac` on 2026-08-19, with history preserved.
 | `campaign/` | the ladder — prior, pool, corpus, mechanism, problem, basis, train, gate, fit, emit |
 | `elicitation/` | the composite log-space prior: copula, loadings, omega roles |
 | `reduce/` | the two cluster rungs, which submit the simulator and reduce its output |
-| `scripts/` | corpus maintenance, sync checks, diagnostics |
+| `scripts/` | the sync checks, the submodel-prior pipeline, the prediction-target schema |
 
 ## Running the fit
 
