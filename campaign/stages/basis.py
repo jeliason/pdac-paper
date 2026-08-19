@@ -165,7 +165,11 @@ def run(cfg: Config) -> Path:
     save_basis(out / "basis_u.npz", Basis(
         B=parts["B_u"], A=parts["A_u"], singular_values=parts["sv_u"],
         cumulative=parts["cumulative_u"], names=tuple(names),
-        held=tuple(held), reach=parts["reach_u"]))
+        held=tuple(held), reach=parts["reach_u"],
+        # eq:omegaassumed centres u, so the width complement lives in the centred
+        # subspace and the centre's does not. Recording the site is what lets
+        # truncation_blocks price the two differently without being told twice.
+        site="u_raw"))
 
     order = sorted(zc["cost"], key=lambda c: zc["cost"][c])
     print(f"  eq:zcost     mechanism move to imitate a Z column, in prior sd "
@@ -242,16 +246,29 @@ def run(cfg: Config) -> Path:
 def load(cfg: Config):
     """``(centre, widths, held)``: the two frozen spans and what they hold.
 
-    Each span is ``(B, A)``. ``A`` travels with ``B`` because
-    :func:`~vpop.model.blocks.truncation_V` needs both, and recomputing it means
-    another Jacobian over the whole corpus.
+    Whole :class:`~vpop.model.basis.Basis` objects rather than ``(B, A)`` pairs.
+    ``A`` travels with ``B`` because the truncation term needs both and
+    recomputing it means another Jacobian over the whole corpus; ``held`` and
+    ``site`` travel with them because those are what decide the complement's LAW,
+    and a caller restating either is a caller that can restate it wrongly.
 
     ``held`` is shared: a coordinate the corpus is not entitled to infer is not
-    entitled to a width either, which is the asymmetry this pair removed.
+    entitled to a width either, which is the asymmetry this pair removed. It is
+    ASSERTED rather than merely dropped -- ``Prior.asserted`` is the whole of
+    what fills it -- so it carries no truncation variance and no complement draw.
     """
     from vpop.model.basis import read_basis
 
     read_meta(cfg, "basis")
     b = read_basis(cfg.out / "basis" / "basis.npz")
     u = read_basis(cfg.out / "basis" / "basis_u.npz")
-    return (b.B, b.A), (u.B, u.A), list(b.held)
+    # `site` decides whether the complement is centred, and a file written before
+    # the field existed reads back as a centre basis. That would price the width
+    # term against the wrong projector and raise nothing, so it is refused here
+    # rather than defaulted: re-run this stage.
+    if u.site != "u_raw":
+        raise SystemExit(
+            f"basis_u.npz records site {u.site!r}, so it predates the field that "
+            f"says the width complement is centred. Re-run the basis stage; "
+            f"reading it as written prices eq:truncu against the wrong projector.")
+    return b, u, list(b.held)

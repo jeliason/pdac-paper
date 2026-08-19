@@ -56,10 +56,12 @@ def build(cfg: Config):
     import jax.numpy as jnp
 
     from vpop.emit import Labels
-    from vpop.model.blocks import assemble_V, truncation_V
+    from vpop.model.basis import truncation_blocks
+    from vpop.model.blocks import assemble_V
 
     problem, _cov, observed, parts = problem_stage.load(cfg)
-    (B, A), (B_u, A_u), held = basis_stage.load(cfg)
+    centre_basis, width_basis, held = basis_stage.load(cfg)
+    B, B_u = centre_basis.B, width_basis.B
     sizes = [len(o) for o in observed]
 
     # The prior variance of the directions each span drops, in the rows' own
@@ -73,23 +75,19 @@ def build(cfg: Config):
     # two complements are independent priors, so their contributions to tau's
     # covariance add.
     #
-    # B_u is augmented with the centring direction for this term only. It is not
-    # dropped for economy: build_omega centres u, so that direction maps to
-    # nothing and the level lives in s, which fix_s asserts at omega_0. Counting
-    # it as unmeasured would inflate V for a number the model states, which is
-    # exactly the distinction `held` exists to make -- expressed as a direction
-    # here because it is not a coordinate.
-    free = [j for j in range(B_u.shape[0]) if j not in set(held)]
-    centre = np.zeros(B_u.shape[0])
-    centre[free] = 1.0 / np.sqrt(len(free))
-    trunc_mu = truncation_V(A, B, sizes, held=held)
-    trunc_u = truncation_V(A_u, np.column_stack([B_u, centre]), sizes,
-                           held=held)
-    trunc = [tm + tu for tm, tu in zip(trunc_mu, trunc_u)]
+    # `truncation_blocks` rather than this stage's own arithmetic. Until
+    # 2026-08-19 the width term was built here by augmenting B_u with the
+    # centring direction, which is the right matrix and was the package path's
+    # equal only by coincidence: the two implementations were not the same code,
+    # and the package's was scaling tau_u twice. One call now prices both blocks,
+    # from the Basis objects that carry their own held set and their own site, so
+    # the campaign and the package cannot disagree again.
+    trunc = truncation_blocks(sizes, centre=centre_basis, widths=width_basis)
     cov = assemble_V(problem.plans, parts["v_boot"], parts["E"],
                      eta=parts["eta"], trunc=trunc)
 
-    spec = problem_stage.fit_spec(cfg, parts, mu_basis=B, u_basis=B_u)
+    spec = problem_stage.fit_spec(cfg, parts, mu_basis=B, u_basis=B_u,
+                                  held=tuple(held))
     names = list(parts["prior"].names)
     design = parts["design"]
     labels = Labels(param=names, z_a=list(design.columns),
@@ -97,9 +95,10 @@ def build(cfg: Config):
 
     return (spec, problem, [jnp.asarray(L) for L in cov.chol],
             [jnp.asarray(o) for o in observed], labels,
-            {**parts, "cov": cov, "trunc": trunc, "trunc_mu": trunc_mu,
-             "trunc_u": trunc_u, "B": B, "B_u": B_u, "held": held,
-             "names": names})
+            {**parts, "cov": cov, "trunc": trunc,
+             "trunc_mu": truncation_blocks(sizes, centre=centre_basis),
+             "trunc_u": truncation_blocks(sizes, widths=width_basis),
+             "B": B, "B_u": B_u, "held": held, "names": names})
 
 
 def _fit_command(cfg: Config, chains: int, absent: list[int]) -> str:
@@ -202,7 +201,14 @@ def fit_one(cfg: Config, chain: int) -> Path:
                     seed=int(cfg.fit["seed"]) + chain,
                     max_doublings=int(cfg.fit["max_doublings"]),
                     jitter=float(cfg.fit["jitter"]),
-                    inv_metric=inv, labels=labels)
+                    inv_metric=inv, labels=labels,
+                    # eq:mucond. V BEFORE the truncation term is the covariance
+                    # the observation noise is drawn against, and assemble_V is
+                    # the only place the two halves still exist apart. Without it
+                    # mu_pop and omega_pop carry PRIOR complements, which is
+                    # right only where the dropped directions move no row -- and
+                    # the truncation term above is the statement that they do.
+                    V0_chol=parts["cov"].chol_untruncated)
     wall = time.time() - t0
     path = out / f"chain_{chain}.nc"
     idata.to_netcdf(path)

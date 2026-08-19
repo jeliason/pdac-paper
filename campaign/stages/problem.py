@@ -89,7 +89,7 @@ def _plug_in(prior, aux):
             jnp.asarray(aux) if len(aux) else None)
 
 
-def fit_spec(cfg: Config, parts, *, mu_basis=None, u_basis=None):
+def fit_spec(cfg: Config, parts, *, mu_basis=None, u_basis=None, held=()):
     """eq:muprior through eq:auxprior as a :class:`~vpop.model.fit.FitSpec`.
 
     The other half of the fixed side, and it lives here rather than in stage 9
@@ -132,6 +132,13 @@ def fit_spec(cfg: Config, parts, *, mu_basis=None, u_basis=None):
         # coordinate-wise reduction of the same block, so the diameter's width
         # is held by the basis and not by a fix list.
         u_basis=u_basis,
+        # Which of the dropped coordinates the model ASSERTS, as against dropped
+        # for economy. Both have zero rows in B and the likelihood cannot tell
+        # them apart; only the first carries no truncation variance and gets no
+        # complement draw when the population is reported. `Prior.asserted` is
+        # the whole of it, and it is the same list the basis stage holds out.
+        mu_held=tuple(held) if mu_basis is not None else (),
+        u_held=tuple(held) if u_basis is not None else (),
     )
 
 

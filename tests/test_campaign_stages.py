@@ -367,3 +367,79 @@ def test_a_run_the_solver_lost_is_enrolled_and_an_unsided_code_is_refused(tmp_pa
 
     with pytest.raises(SystemExit, match="in neither reject_below"):
         sides(cfg, [0, 3, 4, 5])
+
+
+# ----------------------------------------------------------------- stage 9
+
+def test_the_production_fit_hands_the_pre_truncation_factor_to_the_sampler():
+    """eq:mucond draws its observation noise against ``V`` BEFORE the truncation
+    term, and ``walnuts`` defaults ``V0_chol`` to None. A driver that forgets it
+    reports PRIOR complements in mu_pop and omega_pop -- right only where the
+    dropped directions move no row, and the truncation term this stage adds is
+    the statement that they do.
+
+    Checked on the source because nothing else can check it: the call is one line
+    of a 2.7 h fit, the fallback raises nothing, and the numbers it produces are
+    the numbers the paper quotes."""
+    import ast
+    import inspect
+
+    from campaign.stages import fit as fit_stage
+
+    tree = ast.parse(inspect.getsource(fit_stage))
+    calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)
+             and getattr(n.func, "id", "") in {"walnuts", "nuts"}]
+    assert calls, "stage 9 no longer calls a sampler under a name we recognise"
+    for c in calls:
+        assert "V0_chol" in {k.arg for k in c.keywords}, (
+            "the sampler is called without V0_chol, so a reduced fit reports "
+            "prior complements and says nothing about it")
+
+
+def test_the_truncation_term_is_the_package_path_and_not_this_stage_s_own():
+    """Until 2026-08-19 this stage built the width term itself, by augmenting B_u
+    with the centring direction. That matrix was right and the package's was not
+    -- it was scaling tau_u twice -- which is the whole argument for there being
+    one implementation rather than two that agree by inspection."""
+    import inspect
+
+    from campaign.stages import fit as fit_stage
+
+    src = inspect.getsource(fit_stage.build)
+    assert "truncation_blocks(" in src
+    assert "column_stack" not in src, (
+        "stage 9 is building its own centring column again; the package prices "
+        "both blocks from the Basis objects, which carry the site and the hold")
+
+
+def test_an_asserted_marginal_reaches_the_fit_spec_as_a_held_coordinate(tmp_path):
+    """`Prior.asserted` is the project's claim that it STATES a marginal rather
+    than eliciting it. The basis holds those coordinates out of both spans, and
+    the spec has to say which of the dropped ones are asserted: a zero row of B
+    says only that the fit does not sample the coordinate, and the reporting draw
+    hands back everything it is not told to withhold."""
+    from campaign.stages import problem as problem_stage
+
+    cfg = load_config(_write_config(tmp_path))
+    rng = np.random.default_rng(3)
+    held = (2,)
+
+    def basis(k, centred):
+        free = np.ones(P, dtype=bool)
+        free[list(held)] = False
+        M = rng.normal(size=(P, k + 1))
+        M[list(held)] = 0.0
+        M[:, 0] = np.where(free, 1.0, 0.0) / np.sqrt(free.sum())
+        B = np.linalg.qr(M)[0][:, 1:] if centred else np.linalg.qr(M[:, 1:])[0]
+        B[list(held)] = 0.0
+        return B
+
+    parts = {"prior": _tiny_prior(), "dim_a": 2, "dim_b": 1,
+             "log_R_0": np.zeros(0), "sigma_R": np.zeros(0)}
+    spec = problem_stage.fit_spec(cfg, parts, mu_basis=basis(2, False),
+                                  u_basis=basis(2, True), held=held)
+    assert spec.mu_held == held and spec.u_held == held
+
+    # and an unreduced spec asserts nothing, because there is nothing dropped
+    plain = problem_stage.fit_spec(cfg, parts, held=held)
+    assert plain.mu_held == () and plain.u_held == ()
