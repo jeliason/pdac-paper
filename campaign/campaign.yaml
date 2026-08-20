@@ -284,8 +284,8 @@ asserted:
 prior:
   tau_s: 0.30                           # eq:omegaassumed, the global width level
   tau_u: 0.30                           # per-parameter width deviations
-  sigma_a: 0.29                         # eq:disc, additive, log units
-  sigma_b: 0.29                         # eq:disc, multiplicative, on log kappa
+  sigma_a: 0.29                         # eq:disc calibration-intercept contrasts
+  sigma_b: 0.29                         # eq:disc calibration-slope contrasts
   tau_beta: 0.15                        # eq:betaprior
   tau_eta: 0.0                          # eq:studyeff. 0 is OFF
 
