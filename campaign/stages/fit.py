@@ -33,6 +33,7 @@ this stage is entitled to apply.
 """
 from __future__ import annotations
 
+import json
 import time
 from pathlib import Path
 
@@ -272,6 +273,29 @@ def run(cfg: Config) -> Path:
     wall = time.time() - t0
     idata.to_netcdf(out / "posterior.nc")
 
+    # eq:moved.  Eigenvector movement lives in the standardized latent
+    # coordinates the bases were built in; named-parameter movement lives on
+    # the physical mu_j and log omega_j marginals.  Combining those as one set
+    # of axes is wrong whenever L_sigma_1 is correlated.  The complete profile
+    # is an artifact rather than a few selected values printed after inspection.
+    from vpop.checks import posterior_movement
+
+    movement = posterior_movement(
+        spec, idata, centre_directions=parts["B"],
+        width_directions=parts["B_u"], labels=parts["names"],
+        seed=int(cfg.fit["seed"]))
+    (out / "movement.json").write_text(json.dumps(movement, indent=2))
+
+    def movement_summary(group):
+        values = movement[group]
+        w = np.array([v["wasserstein_1"] for v in values.values()])
+        return {"n": len(w), "max_w1": float(w.max()) if len(w) else None,
+                "n_w1_at_least_0_1": int((w >= 0.1).sum())}
+
+    moved = {group: movement_summary(group) for group in
+             ("centre_directions", "width_directions",
+              "centre_marginals", "width_marginals")}
+
     # The run saying what happened, not a gate; see the module docstring.
     #
     # On the SAMPLED sites, which for a reduced fit means mu_c and not mu. Two
@@ -309,6 +333,7 @@ def run(cfg: Config) -> Path:
         "step_size": [float(s) for s in
                       np.asarray(idata.sample_stats["step_size"])[:, 0]],
         "hold": [parts["names"][j] for j in parts["held"]],
+        "movement": moved,
     })
 
     print(f"  R-hat        max {r_hat.max():.4f} ({worst}), "
@@ -316,6 +341,9 @@ def run(cfg: Config) -> Path:
     print(f"  ESS bulk     min {ess.min():.0f} ({ess.idxmin()})")
     print("  step size    " + ", ".join(
         f"{s:.3g}" for s in np.asarray(idata.sample_stats["step_size"])[:, 0]))
+    print("  movement     " + ", ".join(
+        f"{g} {r['n_w1_at_least_0_1']}/{r['n']} >= 0.1"
+        for g, r in moved.items()))
     print(f"  -> {out / 'posterior.nc'}")
     return out
 

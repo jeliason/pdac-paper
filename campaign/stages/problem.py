@@ -298,6 +298,7 @@ def build(cfg: Config):
 def run(cfg: Config) -> Path:
     """Build the fixed side and freeze it. Returns the artifact directory."""
     from vpop.checks import width_shortfall
+    from vpop.model.basis import row_sensitivity
     from vpop.model.blocks import dbar_absorption, save_block_parts
 
     problem, parts = build(cfg)
@@ -334,23 +335,23 @@ def run(cfg: Config) -> Path:
     se = np.concatenate([np.sqrt(np.diag(np.asarray(e)) / max(n_diff, 1))
                          for e in E])
     bias_z = np.abs(bias) / np.maximum(se, 1e-300)
-    # eq:absorbfrac. Nothing subtracts the offset because eq:disc's `a` acts
-    # directly on these rows and pays for whatever it can represent; this is how
-    # much that is. Near 0 the offset lands on mu instead.
+    # eq:absorbfrac. Differentiate the actual patient-map -> natural-unit-row
+    # chain: a calibration intercept is not location-only after the inverse link,
+    # and a slope can move location, spread and shape.
     # eq:ratio, the draft's first check: can the model produce the spread the
     # sources report? The prior predictive residual on the rows that carry
-    # width, at phi_0, so it needs no fit. `s` and `b_1` enter a scale row
-    # additively, so the widening available to the model is the prior sd of
-    # their sum.
-    budget = float(np.hypot(float(cfg.prior["tau_s"]), float(cfg.prior["sigma_b"])))
-    width = width_shortfall(parts["observed"], fit_spec(cfg, parts), problem,
+    # width, at phi_0, so it needs no fit. s is now the ONLY global width level;
+    # b contains zero-sum relative calibration slopes and contributes no global
+    # budget.
+    budget = float(cfg.prior["tau_s"])
+    spec = fit_spec(cfg, parts)
+    width = width_shortfall(parts["observed"], spec, problem,
                             parts["cov"].V, budget=budget)
 
     mech = problem.mech
-    captured = dbar_absorption(
-        parts["E_means"], parts["cov"].chol, problem.plans,
-        problem.specs_by_cohort, mech.measurement.Z_a, mech.measurement.Z_b,
-        {r: i for i, r in enumerate(mech.surrogate.readouts)})
+    effects = [row_sensitivity(spec, problem, site=site)
+               for site, dim in (("a", spec.dim_a), ("b", spec.dim_b)) if dim]
+    captured = dbar_absorption(parts["E_means"], parts["cov"].chol, effects)
     k = sum(len(o) for o in parts["observed"])
 
     write_meta(cfg, "problem", {

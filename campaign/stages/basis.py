@@ -146,18 +146,15 @@ def run(cfg: Config) -> Path:
 
     # eq:zcost, the draft's third check. Asking whether the mechanism CAN
     # imitate a column of Z is vacuous at P >> K -- the Jacobian spans row
-    # space, so every column passes -- so price it instead: the smallest
-    # mechanism move reproducing the column's row effect, in prior sd.
+    # space, so every column passes -- so price the whole calibration subspace
+    # instead. Its cost singular values are invariant to an orthogonal rotation
+    # of the arbitrary zero-sum contrast basis.
     #
-    # Large means eq:disc is identified against the mechanism. Small means the
-    # two are confounded and the priors decide the split, which is the qualifier
-    # on stage 7's eq:absorbfrac: a cheap column hands an absorbed emulator
-    # offset straight back to mu.
+    # Large means eq:disc is locally separated from the mechanism. Small means
+    # the two are confounded and the priors decide the split, provided the
+    # reported unmatched fraction is negligible.
     problem, cov, spec = parts["problem"], parts["cov"], parts["spec"]
-    mech = problem.mech
-    zc = z_cost(spec, problem, cov.chol, mech.measurement.Z_a,
-                mech.measurement.Z_b,
-                {r: i for i, r in enumerate(mech.surrogate.readouts)})
+    zc = z_cost(spec, problem, cov.chol)
 
     save_basis(out / "basis.npz", Basis(
         B=B, A=parts["A"], singular_values=sv, cumulative=cum,
@@ -171,17 +168,17 @@ def run(cfg: Config) -> Path:
         # truncation_blocks price the two differently without being told twice.
         site="u_raw"))
 
-    order = sorted(zc["cost"], key=lambda c: zc["cost"][c])
-    print(f"  eq:zcost     mechanism move to imitate a Z column, in prior sd "
+    print(f"  eq:zcost     mechanism move to imitate calibration subspace, "
+          f"in prior sd "
           f"(J rank {zc['rank']} of {zc['n_rows']} rows)")
-    for c in order[:3]:
-        print(f"    cheapest   {c:<12}{zc['cost'][c]:>9.3f}")
-    for c in order[-2:]:
-        print(f"    dearest    {c:<12}{zc['cost'][c]:>9.3f}")
+    for name, report in zc["subspace"].items():
+        print(f"    {name:<10} cheapest {report['cheapest']:.3f}, "
+              f"median {report['median']:.3f}, dearest {report['dearest']:.3f}, "
+              f"unmatched {report['unmatched_fraction']:.3%}")
 
     write_meta(cfg, "basis", {
         "fingerprint": sha256_array(B),
-        "z_cost": zc["cost"], "z_cost_jacobian_rank": zc["rank"],
+        "z_cost": zc["subspace"], "z_cost_jacobian_rank": zc["rank"],
         "reads": {"stage:problem": read_meta(cfg, "problem")["fingerprint"],
                   **config_dep(cfg, "fit", ("basis_rank", "u_basis_rank")),
                   "config:prior": sha256_config(cfg, "prior")},
