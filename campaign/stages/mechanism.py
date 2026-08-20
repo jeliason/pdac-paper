@@ -204,7 +204,9 @@ def build(cfg: Config):
                             logit=None if prior.logit is None
                             else jnp.asarray(prior.logit))
 
-    # eq:disc's offset and its spread take the SAME crossed kind-by-assay design.
+    # eq:disc's calibration intercept and slope take the SAME rank-reduced,
+    # zero-sum kind-by-assay contrast space. There is no global column: s is the
+    # sole global population-width level.
     # Giving b the coarser denominator basis instead was measured on 2026-08-10
     # and cost omega n_eff 84.8 -> 25.6 and s R-hat 1.279 -> 1.861, for no gain in
     # b's own n_eff. build_Z_from_labels stays reachable in vpop; it is not the
