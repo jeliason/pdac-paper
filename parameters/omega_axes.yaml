@@ -35,8 +35,8 @@ axes:
 
   - name: treg_apcaf_tolerance
     description: >-
-      High patients have Treg- and apCAF-dominated tolerance with strong CCR5
-      recruitment, local Treg expansion, and Th-to-Treg conversion.
+      High patients have Treg- and apCAF-dominated tolerance with local Treg
+      expansion and Th-to-Treg conversion.
     proposed_by: all five
 
   - name: effector_t_inflamed

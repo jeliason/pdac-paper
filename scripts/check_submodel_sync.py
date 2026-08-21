@@ -32,7 +32,13 @@ ADDPARAM_RE = re.compile(
 )
 MODULE_CALL_RE = re.compile(r"^\s*model\s*=\s*([A-Za-z_][A-Za-z0-9_]*)\s*\(", re.M)
 
-SKIP_FILES = {"submodel_priors.yaml", "submodel_config.yaml", "reference_values.yaml"}
+SKIP_FILES = {
+    "submodel_priors.yaml",
+    "submodel_config.yaml",
+    "reference_values.yaml",
+    # Generated inference report, not an active target specification.
+    "compare_inference_results.yaml",
+}
 SKIP_DIRS = {"excluded", "retired", "to-review"}
 
 

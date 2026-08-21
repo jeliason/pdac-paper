@@ -2014,85 +2014,11 @@
     "contested": false
   },
   {
-    "name": "k_CCL5_sec",
-    "loadings": [
-      {
-        "axis": "treg_apcaf_tolerance",
-        "sign": "+",
-        "strength": "primary",
-        "support": "5/5"
-      }
-    ],
-    "n": 5,
-    "votes": {
-      "treg_apcaf_tolerance+": 5
-    },
-    "reason": "This is the cancer-cell CCL5 source feeding CCR5-dependent Treg recruitment. The Treg/apCAF tolerance axis explicitly contains strong CCR5 recruitment and Treg-dominated tolerance, so high-axis patients should have higher per-cell CCL5 production if this source varies between patients.",
-    "contested": false
-  },
-  {
-    "name": "k_CCL5_deg",
-    "loadings": [],
-    "n": 5,
-    "votes": {},
-    "reason": "",
-    "contested": false
-  },
-  {
-    "name": "CCL5_50_Treg",
-    "loadings": [],
-    "n": 5,
-    "votes": {},
-    "reason": "",
-    "contested": false
-  },
-  {
-    "name": "k_CCR5_Treg_rec",
-    "loadings": [
-      {
-        "axis": "treg_apcaf_tolerance",
-        "sign": "+",
-        "strength": "primary",
-        "support": "5/5"
-      }
-    ],
-    "n": 5,
-    "votes": {
-      "treg_apcaf_tolerance+": 5
-    },
-    "reason": "This parameter is specifically the strength of CCR5-dependent Treg recruitment into tumour. The high treg_apcaf_tolerance axis is defined in part by strong CCR5 recruitment and Treg accumulation, so if this rate varies by patient phenotype, that axis is the main reason.",
-    "contested": false
-  },
-  {
     "name": "k_CD8_exh_death",
     "loadings": [],
     "n": 5,
     "votes": {},
     "reason": "",
-    "contested": false
-  },
-  {
-    "name": "k_CCL5_sec_iCAF",
-    "loadings": [
-      {
-        "axis": "treg_apcaf_tolerance",
-        "sign": "+",
-        "strength": "secondary",
-        "support": "4/5"
-      },
-      {
-        "axis": "icaf_chemokine_exclusion",
-        "sign": "+",
-        "strength": "weak",
-        "support": "3/5"
-      }
-    ],
-    "n": 5,
-    "votes": {
-      "treg_apcaf_tolerance+": 4,
-      "icaf_chemokine_exclusion+": 3
-    },
-    "reason": "This is a per-iCAF RANTES/CCL5 output, so any true patient covariation would be with an inflammatory CAF secretory programme and, more directly, with the CCR5/Treg-recruiting tolerance phenotype. I keep both weak because most PDAC variation here should be iCAF and Treg numbers, not a conserved per-cell secretion rate.",
     "contested": false
   },
   {
@@ -2473,7 +2399,7 @@
     "votes": {
       "treg_apcaf_tolerance-": 2
     },
-    "reason": "A low antigen threshold for tolerogenic apCAF-driven Treg induction is a plausible contributor to an apCAF/Treg-tolerant tumour, but much of that axis should instead be carried by apCAF abundance, Tregs, CCL5/CCR5 recruitment, and local expansion, so this is only a weak loading.",
+    "reason": "A low antigen threshold for tolerogenic apCAF-driven Treg induction is a plausible contributor to an apCAF/Treg-tolerant tumour, but much of that axis should instead be carried by apCAF abundance, Tregs, and local expansion, so this is only a weak loading.",
     "contested": true
   },
   {
