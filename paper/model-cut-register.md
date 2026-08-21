@@ -9,7 +9,8 @@ paper-model refit. It does not use held-out clinical endpoints.
 
 ## Implementation status (2026-08-21)
 
-C01–C04 are implemented on `qspio-pdac` branch `reduce/c01-c04`:
+C01–C04 were implemented in `qspio-pdac` commit `57ef59a` on the pushed
+`reduce/c01-c04` branch:
 
 - C01 removed the 22 anti-PD-L1/anti-CTLA-4 drug species, 27 reactions, and
   26 assembled parameters registered below. Endogenous PD-1/PD-L1/PD-L2 and
@@ -21,7 +22,7 @@ C01–C04 are implemented on `qspio-pdac` branch `reduce/c01-c04`:
 - C04 archived the SBRT and treated long-horizon scenarios from the active
   model repository; untreated long-horizon progression remains.
 
-The reduced model assembles with 155 species, 306 reactions, and 515
+After C01–C04, the model assembled with 155 species, 306 reactions, and 515
 parameters. Five retained MATLAB scenarios shared 275 outputs with the full
 model and had no added outputs; active trajectories differed by less than
 0.1% of their trajectory scale (larger relative values occurred only for
@@ -137,12 +138,12 @@ this table come from the obsolete-sampler archive and are tentative. Structural
 counts, intervention scope, target mappings, and sensitivity-basis reach do not
 depend on that posterior.
 
-| ID | Candidate | Intervention in scope? | Unique direct evidence | Existing materiality/identification evidence | Simpler absorber | Claim lost if excluded | Proposed disposition |
+| ID | Candidate | Intervention in scope? | Unique direct evidence | Existing materiality/identification evidence | Simpler absorber | Claim lost if excluded | Disposition |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| C01 | Anti-PD-L1 and anti-CTLA-4 drug PK/binding | No | None | Drug concentrations are zero in every current scenario. The drug-specific machinery contributes 22 species, 27 reactions, and 26 parameters. | Remove only drug and drug-bound states; retain any required basal checkpoint effect in reduced form. | Durvalumab and tremelimumab predictions. | **Archive; remove now.** Structural no-op verification only. |
-| C02 | Unassembled cabozantinib, nab-paclitaxel, cabozantinib-PK, and `TCR_RO` modules | No | None | Not called by the assembly; therefore absent from the generated model. | None needed. | Ability to reactivate unfinished therapies by uncommenting a line. | **Archive; remove now.** Code-only cleanup. |
-| C03 | Disabled entinostat and anti-CD47 drug hooks | No | None | `MDSC_module(..., inostat=0)` does not assemble the entinostat block; `aCD47=0` does not assemble anti-CD47 drug binding. | Retain drug-free MDSC and effective phagocytosis models. | Future entinostat or anti-CD47 simulations. | **Archive after refactor.** Remove inactive branches from active modules. |
-| C04 | SBRT scenario and treated long-horizon clinical scenarios | SBRT is named but not modeled; long-term treated clinical care is incomplete | No fitted SBRT target; no surgery/adjuvant-treatment mechanism | The SBRT YAML states that radiation is absent and would be absorbed into immunotherapy effects. The paper plan already limits absolute long-horizon claims to untreated disease. | Untreated long-horizon scenario; day-21 treated pharmacodynamics. | SBRT or treated OS/DFS/RECIST claims, which the model cannot currently support. | **Exclude from paper scope; archive SBRT scenario.** |
+| C01 | Anti-PD-L1 and anti-CTLA-4 drug PK/binding | No | None | Drug concentrations were zero in every retained scenario. Removing the drug-specific machinery deleted 22 species, 27 reactions, and 26 assembled parameters. Five retained scenarios shared all 275 expected outputs with the full model, with active trajectories differing by less than 0.1% of trajectory scale. | Drug and drug-bound states were removed; endogenous checkpoint signaling and nivolumab remain. | Durvalumab and tremelimumab predictions. | **Completed in `57ef59a`; archived outside the active paper model and structurally verified.** |
+| C02 | Unassembled cabozantinib, nab-paclitaxel, cabozantinib-PK, and `TCR_RO` modules | No | None | The four source modules were not called by assembly and were absent from generated MATLAB/SBML/C++ structure. | None needed. | Ability to reactivate unfinished therapies by uncommenting a line. | **Completed in `57ef59a`; unassembled source modules and unused parameter/dosing support removed.** |
+| C03 | Disabled entinostat and anti-CD47 drug hooks | No | None | `MDSC_module(..., inostat=0)` did not assemble the entinostat block; `aCD47=0` did not assemble anti-CD47 drug binding. Removal therefore did not alter active trajectories. | Drug-free MDSC suppression and basal CD47/SIRPα/macrophage-PD-1 phagocytosis remain. | Future entinostat or anti-CD47 simulations. | **Completed in `57ef59a`; inactive treatment branches removed while drug-free biology was retained.** |
+| C04 | SBRT scenario and treated long-horizon clinical scenarios | SBRT is named but not modeled; long-term treated clinical care is incomplete | No fitted SBRT target; no surgery/adjuvant-treatment mechanism | The SBRT YAML stated that radiation was absent and would be absorbed into immunotherapy effects. Archiving these scenarios changed no model equations. | Untreated long-horizon progression and short-horizon treated pharmacodynamics remain. | SBRT or treated OS/DFS/RECIST claims, which the model cannot currently support. | **Completed in `57ef59a`; unsupported scenarios archived and paper scope restricted accordingly.** |
 | C05 | CCL5/CCR5-specific Treg recruitment | No CCR5/CCL5 intervention | None; Treg targets observe only total Treg levels/fractions | Both posterior-independent audits passed. The structural 128-patient comparison gave target median/p95 0.0000272/0.00182 observational SD, maximum central arm-contrast change 1.10%, untreated tumor p95 below 0.09%, no sign changes, and no solver failures. The removed approximation was also sign-incomplete: it represented Treg recruitment but not documented context-dependent effector recruitment. | Basal Treg influx, local Treg proliferation, and TGFβ-mediated Th→Treg conversion. | CCR5 blockade, source-specific CCL5 predictions, and context-dependent regulatory versus effector recruitment. | **Removed from the paper model; balanced biology deferred to a future extension.** |
 | C06 | apCAF antigen sink and apCAF-specific Th→Treg conversion | No | None; the apCAF target observes abundance, not either function | Four sampled functional parameters have center reach 0.041–0.092, width reach 0.017–0.028, center shifts within 0.05 prior SD, and width ratios 0.993–1.004. | Existing antigen uptake/presentation and TGFβ-mediated Th→Treg conversion. | Antigen-specific apCAF tolerance. | **Remove, subject to one ablation.** |
 | C07 | apCAF population as a third CAF subtype | No | One baseline apCAF-fraction row; tentatively covered by the archived 90% PPC | Once C06 is removed, apCAF has no unique causal effect. Eleven apCAF-named sampled parameters are mostly weakly reached; the archived posterior tentatively moved the composition bookkeeping rather than establishing an apCAF function. | Two-state iCAF/myCAF model with total CAF conserved and the small apCAF fraction reassigned. | Reporting a three-way CAF composition and any future apCAF intervention. | **Contested scope cut. Recommend remove unless CAF subtype composition becomes a paper result.** |
@@ -209,7 +210,7 @@ Held-out endpoints are opened only after the reduced structure is frozen.
 
 The first reduction branch should contain only the least controversial changes:
 
-1. C01–C04: remove unused drugs/modules and unsupported scenarios;
+1. C01–C04: complete — unused drugs/modules and unsupported scenarios removed;
 2. C06: remove apCAF functional duplication (C05 is complete);
 3. C08: remove the extra nivolumab APC-costimulation edge;
 4. C11–C12: merge IL-6 sources and GVAX spreading amplitudes.
