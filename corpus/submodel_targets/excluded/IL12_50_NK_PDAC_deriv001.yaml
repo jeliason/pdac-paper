@@ -1,4 +1,5 @@
 target_id: IL12_50_NK_cheng2012
+deprecated: true
 inputs:
 - name: ed50_mean_ngml
   value: 0.1133

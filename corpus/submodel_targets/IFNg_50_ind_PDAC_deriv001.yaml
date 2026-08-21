@@ -56,7 +56,7 @@ inputs:
   units: kilodalton
   input_type: reference_value
   rationale: Molecular weight of the IFN-gamma monomer. The QSP V_T.IFNg species and
-    the sibling IFN-gamma submodel targets (k_IFNg_Tsec, IFNg_50_CXCL9) use the
+    the IFN-gamma secretion target uses the
     monomer-equivalent (ELISA, 17 kDa) basis for mass<->molar conversion, even though
     the bioactive form is a 34 kDa homodimer. Used here to convert the fitted EC50
     (ng/mL) to monomer-equivalent pM matching IFNg_50_ind units.
@@ -208,7 +208,7 @@ key_assumptions:
   are internal replicates whose Hill-fit EC50s estimate one EC50 with empirical spread;
   the mild observed time-drift is absorbed into that spread.
 - IFN-gamma mass<->molar conversion uses the 17 kDa monomer basis, matching V_T.IFNg
-  and the sibling IFN-gamma submodel targets (k_IFNg_Tsec, IFNg_50_CXCL9).
+  and the IFN-gamma secretion target.
 - The high-dose decline (>35 ng/mL) is a separate biphasic effect not represented by
   the model's monotonic Hill, so only the ascending range is fit.
 - UM-SCC-47 IFN-gamma sensitivity for PD-L1 induction is comparable to PDAC cancer

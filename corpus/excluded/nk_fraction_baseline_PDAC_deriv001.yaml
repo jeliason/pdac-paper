@@ -166,7 +166,9 @@ primary_data_source:
     - SD (0.50%) exceeds mean (0.34%); represented as a lognormal by method of moments.
 secondary_data_sources: []
 calibration_target_id: nk_fraction_baseline
+deprecated: true
 cancer_type: PDAC
 tags:
 - ai-generated
 - human-curated
+- deferred-later-timepoint-biology

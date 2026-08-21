@@ -135,7 +135,6 @@ ArgI_50_Teff,lumped,,,"Arginase-mediated T-cell suppression depends on enzyme ac
 CD137_50,lumped,,,"The tumour urelumab half-effect concentration for TLA-local activation combines receptor engagement, intratumoural distribution, Fc/agonism requirements, and local TLA context into one effective threshold."
 CXCL12_50_Texcl,lumped,,,"Although anchored to CXCL12-CXCR4 affinity, its model use is a bulk EC50 for tissue T cell exclusion and therefore absorbs chemokine gradients, receptor expression, and spatial barrier structure."
 CXCL13_50_TLA,structural,,,"This is explicitly a model-internal phenomenological threshold on an artificial CXCL13 signal, not a biochemical CXCL13 EC50 measured in tissue."
-CXCL9_50_Trec,lumped,,,The provenance explicitly says this is a bulk-referenced effective EC50 absorbing the unresolved local endothelial/GAG-bound chemokine gradient and enrichment factor.
 Cy_50_Treg,lumped,,,"The cyclophosphamide Treg-depletion EC50 is a coarse exposure-response parameter in mg units that absorbs active-metabolite formation, tumour exposure, and Treg susceptibility rather than a single mechanistic affinity."
 EC50_P1_mature,lumped,,,"This antigen-dependent APC maturation EC50 is an effective bulk threshold for antigen sensing and processing at the vaccine site, not a patient tissue trait I have seen measured directly."
 E_50_Texh,lumped,,,"The half-maximal bulk stiffness for T-cell exhaustion absorbs cell-scale mechanosensing, PD-L1 induction, and spatial stiffness heterogeneity not resolved by the model."
@@ -148,11 +147,9 @@ IL6_50_iCAF,lumped,,,"This EC50 is explicitly using IL-6 as a surrogate for the 
 K_C2_recruit,structural,,,"The provenance explicitly describes this as a near-zero tumour-present switch and post-eradication drain threshold, not as a biological tumour-size half-saturation constant."
 K_C_exh,lumped,,,A cancer-cell-count threshold for exhaustion is a bulk surrogate for chronic antigenic stimulation and tumor spatial burden rather than a directly measurable molecular threshold.
 K_M1_phago,lumped,,,"This is an effective M1:cancer ratio for phagocytosis in a well-mixed tumor equation, so it absorbs unresolved encounter geometry and macrophage-cancer contact structure rather than a molecular association constant."
-K_NK_C,lumped,,,"The NK:tumor saturation coefficient is an effective contact/encounter term in a well-mixed killing law, so it absorbs unresolved spatial access and synapse-formation structure."
 K_apCAF_Treg,lumped,,,"A whole-tumour apCAF count for half-maximal tolerogenic conversion absorbs tumour size, CAF spatial mixing, and local contact structure into one effective threshold."
 K_initial,structural,,,"This appears to be an initial carrying-capacity seed with no direct active reactions, not an independently varying biological trait once initial tumour diameter is specified separately."
 K_stiff_niche,patient_trait,,,"A biological niche capacity, not a physical limit: it scales with the stromal compartment it describes, so it belongs with the fibrosis axis and not with the packing ceilings it superficially resembles."
-NK_P_steady,patient_trait,,,"A steady peripheral NK cell count is a patient blood immune-cell abundance, and abundances vary more across patients than per-cell NK kinetic behavior."
 Q_nCD8_thym,patient_trait,,,"Naive CD8 thymic output varies markedly between people with age and thymic involution, making it a systemic patient trait rather than a local per-cell tumor kinetic rate."
 R50_Treg,lumped,,,"A bulk Treg:Teff ratio for 50% suppression stands in for unresolved spatial colocalization, contact rates, and suppressive mechanisms in the tumour."
 TGFb_50_APC,lumped,,,"A bulk TGFβ half-maximal concentration for APC maturation inhibition absorbs unresolved local TGFβ activation, gradients, and DC-contact microenvironment rather than representing a directly observed patient trait."
@@ -178,8 +175,6 @@ k_CAF_encounter,lumped,,,This encounter term represents unresolved tumour expans
 k_CD137_latch_off,structural,,,"The latch decay rate controls persistence of an artificial activation-memory state variable, so varying it widely would vary a model artifact rather than a measured patient property."
 k_CD137_latch_on,structural,,,"The latch was introduced to preserve a delayed urelumab activation state after washout, so this rate controls a modeling device rather than a directly physical patient-varying quantity."
 k_CXCL13_ff,lumped,,,The CD8-driven CXCL13 feed-forward term is an effective shortcut for unresolved TLA-maintenance organizer biology rather than a directly measured CD8 secretion trait.
-k_CXCL9_sec,lumped,,,"One IFNγ-induced CXCL9/10 secretion rate is applied to tumor cells, M1 macrophages, and cDC1s using a proxy dataset, so the parameter absorbs unresolved producer-specific and ligand-lumping structure."
-k_CXCR3_NK_rec,lumped,,,"This null-source NK recruitment coefficient is explicitly a pending submodel placeholder and absorbs the unresolved source, trafficking, and tumor-access machinery into one effective influx term."
 k_Cy_clear,patient_trait,,,"Cyclophosphamide clearance is a patient pharmacokinetic trait that varies clinically with body size, hepatic activation, renal function, and performance status."
 k_GMCSF_prod,material_constant,,,GM-CSF production per GVAX cell is an attribute of the administered engineered-cell product rather than something varying on PDAC tumour sections from one patient to the next.
 k_GVAX_present,lumped,,,"The vaccine-antigen presentation uptake rate maps depot antigen directly into a shared endosomal pMHC pool, so it absorbs unresolved antigen capture, trafficking, and APC-site geometry."
@@ -188,7 +183,6 @@ k_IL10_deg,lumped,,,"The note describes this as an effective tumour-tissue clear
 k_MDSC_rec,patient_trait,,,"Tumour myeloid infiltration is one of the PDAC features that varies conspicuously from patient to patient, and this recruitment rate is the model handle for that phenotype."
 k_MMP_M2,lumped,,,"The per-M2 collagen degradation rate collapses enzyme production, matrix accessibility, and in vivo-versus-assay degradation context into one effective coefficient."
 k_Mac_rec,patient_trait,,,"Macrophage-rich versus macrophage-poor PDAC is readily seen on IHC across resections, and this recruitment rate sets that between-patient myeloid burden."
-k_NK_rec,patient_trait,,,"NK infiltration in PDAC tumour tissue is sparse but genuinely variable between patients, so a tumour-entry rate anchored to that density carries patient heterogeneity."
 k_TLA_egress,lumped,,,The egress rate maps an unresolved spatial transition from within-TLA cells to a neoplastic-vicinity effector pool into one effective parameter.
 k_TLA_form,lumped,,,"A single logistic TLA formation rate collapses lymphoid neogenesis, spatial assembly, and missing B/Tfh/FDC-like organizer dynamics into one effective parameter."
 k_TLA_seq,lumped,,,"The note says only the product k_TLA_seq*a_TLA is identifiable from a spatial density ratio, so this parameter carries unresolved area-partition structure."

@@ -35,7 +35,7 @@ metadata:
   source: live-cloud sensitivity  max|corr(log theta, log obs)|
   seeded_by: draft_vary_list_v2
   n_params_total: 271
-  n_vary: 50  # top-50; the two #257 hand-pins are now omega claims, not pool pins
+  n_vary: 48  # two C14 NK entries retired with the structural cut
   weakest_included: k_Treg_pro_tumor  # max|corr|=0.265
 vary:
   - k_IL6_sec_C                 # max|corr|=0.681
@@ -48,7 +48,6 @@ vary:
   - k_MDSC_rec                  # max|corr|=0.587
   - q_nCD8_P_out                # max|corr|=0.577
   - cDC1_recruit_target_T       # max|corr|=0.569
-  - k_NK_rec                    # max|corr|=0.565
   - f_iCAF_of_non_apCAF         # max|corr|=0.562
   - k_CCL2_sec                  # max|corr|=0.534
   - k_CCL2_deg                  # max|corr|=0.497
@@ -74,7 +73,6 @@ vary:
   - k_CD8_T_pro                 # max|corr|=0.377
   - k_IL6_sec_iCAF              # max|corr|=0.332
   - k_C1_growth                 # max|corr|=0.323
-  - k_NK_death                  # max|corr|=0.321
   - k_MDSC_death                # max|corr|=0.317
   - k_Treg_death                # max|corr|=0.315
   - k_CD8_exh_death             # max|corr|=0.303

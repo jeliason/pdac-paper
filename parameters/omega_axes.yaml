@@ -41,8 +41,8 @@ axes:
 
   - name: effector_t_inflamed
     description: >-
-      High patients have a CD8/Th1-inflamed tumour with CXCL9/CXCR3 trafficking,
-      local T-cell expansion, competent contact killing, and larger effector niches.
+      High patients have a CD8/Th1-inflamed tumour with strong local T-cell
+      expansion, competent contact killing, and larger effector niches.
     proposed_by: all five
 
   - name: growth_angiogenesis
@@ -54,11 +54,11 @@ axes:
   - name: antigenicity_priming
     description: >-
       High patients have more immunogenic cancer (the mutation-rich or MSI/medullary
-      phenotype) together with the cDC1/NK-rich innate niche that captures, matures,
+      phenotype) together with a cDC1-rich innate niche that captures, matures,
       and cross-presents it, so antigen yield, pMHC generation, and clone breadth
       all move together with priming competence.
     proposed_by: >-
-      Merged. Three personas proposed tumour antigenicity, three proposed DC/NK
+      Merged. Three personas proposed tumour antigenicity, three proposed DC
       priming competence, and only the immunologist proposed both; combined here
       because a model with no route from antigen to a primed T cell cannot separate
       how antigenic a tumour is from whether it gets presented.

@@ -1,4 +1,5 @@
 target_id: TGFb_50_NK_lee2014
+deprecated: true
 inputs:
 - name: TGFb_dose0_pg_per_mL
   value: 0.0

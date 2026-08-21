@@ -1,4 +1,5 @@
 target_id: IL10_50_NK
+deprecated: true
 inputs:
 - name: IL10_dose_5_ngml
   value: 5.0

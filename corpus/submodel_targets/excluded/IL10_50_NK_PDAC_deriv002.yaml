@@ -1,4 +1,5 @@
 target_id: IL10_50_NK_carson1995
+deprecated: true
 inputs:
 - name: IL10_dose_0005_ngml
   value: 0.005

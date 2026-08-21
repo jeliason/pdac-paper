@@ -20,7 +20,6 @@ STATES = (
     'V_T.MDSC',
     'V_T.Mac_M1',
     'V_T.Mac_M2',
-    'V_T.NK',
     'V_T.Th',
     'V_T.Th_exh',
     'V_T.Treg',
@@ -73,7 +72,6 @@ SI_FACTOR = {
     'V_T.MDSC': 1.66053872801495e-24,
     'V_T.Mac_M1': 1.66053872801495e-24,
     'V_T.Mac_M2': 1.66053872801495e-24,
-    'V_T.NK': 1.66053872801495e-24,
     'V_T.Th': 1.66053872801495e-24,
     'V_T.Th_exh': 1.66053872801495e-24,
     'V_T.Treg': 1.66053872801495e-24,
@@ -113,7 +111,6 @@ SI_FACTOR = {
     'V_T': 1e-06,
     'V_T.C1': 1.66053872801495e-24,
     'V_T.CCL2': 1e-12,
-    'V_T.CD8': 1.66053872801495e-24,
     'V_T.CD8_TLA': 1.66053872801495e-24,
     'V_T.CD8_TLA_act': 1.66053872801495e-24,
     'V_T.IL10': 1e-12,
@@ -121,7 +118,6 @@ SI_FACTOR = {
     'V_T.MDSC': 1.66053872801495e-24,
     'V_T.Mac_M1': 1.66053872801495e-24,
     'V_T.Mac_M2': 1.66053872801495e-24,
-    'V_T.NK': 1.66053872801495e-24,
     'V_T.Th_exh': 1.66053872801495e-24,
     'V_T.Treg': 1.66053872801495e-24,
     'V_T.VEGF': 1e-15,
@@ -130,7 +126,6 @@ SI_FACTOR = {
     'cDC1_lineage_T': 1.66053872801495e-24,
     'cDC2_lineage_T': 1.66053872801495e-24,
     'immune_total_T': 1.66053872801495e-24,
-    'lymphocyte_total_T': 1.66053872801495e-24,
     'mDC_total_T': 1.66053872801495e-24,
     'nucleated_total_T': 1.66053872801495e-24,
     'phi_collagen': 1.0,
@@ -151,7 +146,6 @@ OBSERVABLES = (
     'V_T',
     'V_T.C1',
     'V_T.CCL2',
-    'V_T.CD8',
     'V_T.CD8_TLA',
     'V_T.CD8_TLA_act',
     'V_T.IL10',
@@ -159,7 +153,6 @@ OBSERVABLES = (
     'V_T.MDSC',
     'V_T.Mac_M1',
     'V_T.Mac_M2',
-    'V_T.NK',
     'V_T.Th_exh',
     'V_T.Treg',
     'V_T.VEGF',
@@ -168,7 +161,6 @@ OBSERVABLES = (
     'cDC1_lineage_T',
     'cDC2_lineage_T',
     'immune_total_T',
-    'lymphocyte_total_T',
     'mDC_total_T',
     'nucleated_total_T',
     'phi_collagen',
@@ -197,7 +189,6 @@ def observables(states, constants=CONSTANTS):
     V_T_MDSC = states['V_T.MDSC'] * 1.66053872801495e-24
     V_T_Mac_M1 = states['V_T.Mac_M1'] * 1.66053872801495e-24
     V_T_Mac_M2 = states['V_T.Mac_M2'] * 1.66053872801495e-24
-    V_T_NK = states['V_T.NK'] * 1.66053872801495e-24
     V_T_Th = states['V_T.Th'] * 1.66053872801495e-24
     V_T_Th_exh = states['V_T.Th_exh'] * 1.66053872801495e-24
     V_T_Treg = states['V_T.Treg'] * 1.66053872801495e-24
@@ -241,7 +232,6 @@ def observables(states, constants=CONSTANTS):
     cDC1_lineage_T = V_T_cDC1 + V_T_mcDC1
     cDC2_lineage_T = V_T_cDC2 + V_T_mcDC2
     immune_total_T = Tcell_total_T + Mac_total_T + V_T_MDSC + DC_total_T
-    lymphocyte_total_T = Tcell_total_T + V_T_NK
     mDC_total_T = V_T_mcDC1 + V_T_mcDC2
     nucleated_total_T = V_T_C1 + V_T_C_x + CD8_total_T + V_T_Th + V_T_Th_exh + V_T_Treg + V_T_Mac_M1 + V_T_Mac_M2 + V_T_MDSC + V_T_cDC1 + V_T_cDC2 + V_T_mcDC1 + V_T_mcDC2 + V_T_qPSC + V_T_iCAF + V_T_myCAF + V_T_apCAF
     phi_collagen = V_T_collagen / rho_collagen / (V_T_collagen / rho_collagen + ((((V_T_C_x + C_total) * vol_cell) + ((V_T_CD8_exh + V_T_CD8_pex + V_T_Th_exh + T_total) * vol_Tcell) + M_total * vol_Mcell + V_T_qPSC * vol_qPSCcell + V_T_iCAF * vol_iCAFcell + V_T_myCAF * vol_myCAFcell + V_T_apCAF * vol_apCAFcell) / Ve_T) + V_Tmin)
@@ -260,7 +250,6 @@ def observables(states, constants=CONSTANTS):
         'V_T': V_T / 1e-06,
         'V_T.C1': V_T_C1 / 1.66053872801495e-24,
         'V_T.CCL2': V_T_CCL2 / 1e-12,
-        'V_T.CD8': V_T_CD8 / 1.66053872801495e-24,
         'V_T.CD8_TLA': V_T_CD8_TLA / 1.66053872801495e-24,
         'V_T.CD8_TLA_act': V_T_CD8_TLA_act / 1.66053872801495e-24,
         'V_T.IL10': V_T_IL10 / 1e-12,
@@ -268,7 +257,6 @@ def observables(states, constants=CONSTANTS):
         'V_T.MDSC': V_T_MDSC / 1.66053872801495e-24,
         'V_T.Mac_M1': V_T_Mac_M1 / 1.66053872801495e-24,
         'V_T.Mac_M2': V_T_Mac_M2 / 1.66053872801495e-24,
-        'V_T.NK': V_T_NK / 1.66053872801495e-24,
         'V_T.Th_exh': V_T_Th_exh / 1.66053872801495e-24,
         'V_T.Treg': V_T_Treg / 1.66053872801495e-24,
         'V_T.VEGF': V_T_VEGF / 1e-15,
@@ -277,7 +265,6 @@ def observables(states, constants=CONSTANTS):
         'cDC1_lineage_T': cDC1_lineage_T / 1.66053872801495e-24,
         'cDC2_lineage_T': cDC2_lineage_T / 1.66053872801495e-24,
         'immune_total_T': immune_total_T / 1.66053872801495e-24,
-        'lymphocyte_total_T': lymphocyte_total_T / 1.66053872801495e-24,
         'mDC_total_T': mDC_total_T / 1.66053872801495e-24,
         'nucleated_total_T': nucleated_total_T / 1.66053872801495e-24,
         'phi_collagen': phi_collagen,

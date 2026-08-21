@@ -126,10 +126,13 @@ def run_one(
     *, candidate: int, condition: str, arm: str, theta: np.ndarray,
     names: list[str], binary: Path, model_root: Path, timeout_s: float,
     filter_parameters: bool = False,
+    overrides: dict[str, float] | None = None,
 ) -> RunResult:
     params = dict(zip(names, theta.tolist()))
     if condition == "ablated":
         params[ABLATION_PARAMETER] = ABLATION_VALUE
+    if overrides:
+        params.update(overrides)
     started = time.perf_counter()
     try:
         runner = CppRunner(
@@ -279,7 +282,9 @@ def percentile(values: list[float], q: float) -> float | None:
 def summarize(
     *, accepted: list[int], all_runs: list[RunResult], rows_path: Path,
     readouts_path: Path, cohorts_path: Path, observables_path: Path,
+    contract_excluded_targets: set[str] | None = None,
 ) -> dict[str, Any]:
+    contract_excluded_targets = contract_excluded_targets or set()
     keyed = {(r.candidate, r.condition, r.arm): r for r in all_runs}
     rows = list(csv.DictReader(rows_path.open()))
     readouts = json.loads(readouts_path.read_text())["readouts"]
@@ -301,8 +306,9 @@ def summarize(
                 abs_rel.append(abs(cut - full) / max(abs(full), 1e-30))
                 if sd_of[target] is not None:
                     abs_z.append(abs(cut - full) / sd_of[target])
-        standardized.extend(abs_z)
-        relative.extend(abs_rel)
+        if target not in contract_excluded_targets:
+            standardized.extend(abs_z)
+            relative.extend(abs_rel)
         per_target[target] = {
             "arm": arm,
             "observation_sd_proxy": sd_of[target],
@@ -372,8 +378,12 @@ def summarize(
         for r in all_runs if r.condition == "ablated" and not r.ok
     ]
 
-    no_sd = {
+    included_targets = {
         target: values for target, values in per_target.items()
+        if target not in contract_excluded_targets
+    }
+    no_sd = {
+        target: values for target, values in included_targets.items()
         if values["observation_sd_proxy"] is None
     }
     no_sd_pass = all(
@@ -396,8 +406,9 @@ def summarize(
             "p95_abs_observation_sd": percentile(standardized, 95),
             "median_abs_relative_change": percentile(relative, 50),
             "p95_abs_relative_change": percentile(relative, 95),
-            "targets_with_observation_sd": len(per_target) - len(no_sd),
+            "targets_with_observation_sd": len(included_targets) - len(no_sd),
             "targets_without_observation_sd": sorted(no_sd),
+            "contract_excluded_targets": sorted(contract_excluded_targets),
             "unstandardized_targets_pass_5pct_relative_p95": no_sd_pass,
             "passes_contract": bool(target_pass),
             "per_target": per_target,

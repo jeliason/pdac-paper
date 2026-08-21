@@ -1,4 +1,5 @@
 target_id: XCL1_50_cDC1_bachem2010
+deprecated: true
 inputs:
 - name: XCL1_dose0_ngml
   value: 0.0

@@ -1,4 +1,5 @@
 target_id: TGFb_50_NK
+deprecated: true
 inputs:
 - name: TGFb_dose0_ng_per_mL
   value: 0.0
