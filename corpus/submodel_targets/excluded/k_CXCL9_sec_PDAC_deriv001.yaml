@@ -1,4 +1,5 @@
 target_id: k_CXCL9_sec
+deprecated: true
 inputs:
 - name: cxcl9_10000U_mean_pgml
   value: 256.7

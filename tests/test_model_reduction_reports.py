@@ -12,6 +12,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "paper/c05-ablation.json"
 STRUCTURAL_REPORT = ROOT / "paper/c05-structural-audit.json"
+C14_REPORT = ROOT / "paper/c14-nominal-check.json"
 
 
 def _sha256(path: Path) -> str:
@@ -31,7 +32,7 @@ def test_c05_report_is_posterior_independent_and_complete():
     assert len(report["results"]["readout_effects"]["per_target"]) == 48
 
 
-def test_c05_report_inputs_are_current():
+def test_c05_report_input_provenance_is_intact():
     report = json.loads(REPORT.read_text())
     prior = ROOT / "artifacts/rockfish-mirror-2026-08/prior/prior.npz"
     expected = {
@@ -39,13 +40,15 @@ def test_c05_report_inputs_are_current():
         "readouts_sha256":
             ROOT / "artifacts/rockfish-mirror-2026-08/corpus/readouts.json",
         "cohorts_sha256": ROOT / "corpus/cohorts.yaml",
-        "observables_sha256": ROOT / "campaign/generated/observables.py",
     }
     if not prior.exists() or any(not path.exists() for path in expected.values()):
         pytest.skip("the gitignored Rockfish artifact mirror is not installed")
     assert report["design"]["prior_sha256"] == _sha256(prior)
     for key, path in expected.items():
         assert report["inputs"][key] == _sha256(path)
+    # The observable closure intentionally changed after C14. The C05 report
+    # retains the hash of the historical closure it actually used.
+    assert len(report["inputs"]["observables_sha256"]) == 64
 
 
 def test_c05_passes_prespecified_materiality_contract():
@@ -87,3 +90,31 @@ def test_c05_structural_cut_passes_materiality_contract():
     assert all(v["passes_5pct"] for contrast in result["arm_contrasts"].values()
                for v in contrast.values())
     assert result["decision_contract"]["passes_all"]
+
+
+def test_c14_is_a_ten_simulation_nominal_dependency_check():
+    report = json.loads(C14_REPORT.read_text())
+    assert report["schema"] == "pdac-model-cut-nominal-check-v1"
+    assert report["cut_id"] == "C14"
+    assert report["posterior_used"] is False
+    assert report["design"]["accepted_count"] == 1
+    assert report["design"]["simulation_count"] == 10
+    assert set(report["ablations"]) == {"whole_c14_branch"}
+    assert set(report["ablations"]["whole_c14_branch"]["overrides"]) == {
+        "k_NK_rec", "k_CXCR3_NK_rec", "k_NK_kill", "k_IFNg_NK_sec",
+        "k_XCL1_NK", "Emax_XCL1", "k_CXCR3_rec", "k_CXCR3_Th_rec",
+    }
+
+
+def test_c14_records_hidden_dependencies_as_refit_criteria():
+    result = json.loads(C14_REPORT.read_text())["ablations"]["whole_c14_branch"]
+    inclusive = result["all_targets"]
+    downstream = result["excluding_direct_nk_target"]
+    assert not inclusive["decision_contract"]["passes_all"]
+    assert not downstream["decision_contract"]["passes_all"]
+    assert inclusive["readout_effects"]["per_target"]["nk_fraction_baseline"][
+        "median_abs_observation_sd"] > 5
+    assert downstream["readout_effects"]["p95_abs_observation_sd"] > 0.7
+    assert all(v["passes_5pct_p95"]
+               for v in downstream["tumour_trajectory"].values())
+    assert downstream["solver"]["passes_contract"]

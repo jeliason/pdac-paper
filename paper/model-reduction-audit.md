@@ -22,6 +22,19 @@ The production paper run should remain pinned to the commit above. Model reducti
 should proceed on a separate branch and must not use held-out endpoints to select
 mechanisms.
 
+## Current reduction-branch state (2026-08-21)
+
+C01–C05 and C14 are now structurally removed on the reduction branch. The C14
+scope cut removed the NK, XCL1→cDC1, and CXCL9/CXCR3 recruitment modules plus
+their direct NK observable, leaving 150 SimBiology species, 288 reactions, and
+480 assembled parameters. The literature extractions and the primary-human NK
+target were retained under excluded provenance for a future later-timepoint
+extension. The reduced model passed assembly, C++ smoke, seven diagnosis tests,
+and five MATLAB↔C++ parity cases. A single ten-simulation nominal check exposed
+treated CD4/Treg dependencies that must be recovered by the updated-sampler
+refit; no population-equivalence ensemble was used or needed for the scope
+decision.
+
 ## Current model surface
 
 The assembled model contains 177 species, 333 reactions, 541 parameters, and 11
@@ -40,6 +53,7 @@ deleted without a refit.
 | 1 | Nivolumab APC-priming costimulation edge (`alpha_PD1_costim`) | The older reduction audit found this edge weakly identified relative to the tumor-synapse PD-1 mechanism. | Core PD-1 tumor-synapse effect and `k_reinvig`. | Remove the edge, refit, and compare calibration likelihood and powered treatment contrasts. |
 | 1 | CCL5/CCR5 Treg recruitment | No direct full-model CCL5 target is present; only a submodel anchor for `k_CCL5_sec_iCAF`. The assembled module adds one species, four reactions, and six matching parameters. Its one-directional Treg-recruitment effect also omits documented context-dependent effector-T-cell recruitment. | Other supported Treg recruitment and trafficking mechanisms. | Removed after posterior-independent functional and structural audits; defer a balanced CCL5 extension unless a future question directly interrogates the axis. |
 | 1 | apCAF antigen sink and apCAF-specific Th-to-Treg conversion | apCAF abundance is observed, but these two functional effects are not separately constrained. | The apCAF population and its observed fraction. | Remove the two functional reactions while retaining apCAF state dynamics, then refit. |
+| 1 | NK/XCL1 and CXCL9/CXCR3 recruitment branch | No in-scope intervention requires the branch; only one direct NK target existed, while the module carried many weakly anchored parameters and several causal claims. | Retained T-cell/APC recruitment and expansion; the excluded NK evidence remains available for a later-timepoint extension. | Structurally removed. The updated-sampler refit must recover treated CD4/Treg composition; if it fails, restore only the smallest supported recruitment layer. |
 | 1 | Macrophage CD47/SIRP-alpha and macrophage-PD-1 synapse detail | No anti-CD47 scenario or observable powers this detail. The current macrophage-cancer synapse contributes 17 species, 13 reactions, and roughly nine matching parameters. | An effective M1 phagocytosis mechanism. | Replace with an effective phagocytosis term and refit macrophage/tumor targets. |
 | 1 | CXCL13/TLA organizer | The current CD8-to-CD8_TLA sequestration is not clearly gated by TLA, CXCL13, or GVAX; the TLA-formation target is excluded from the current corpus. | Retain only if a prespecified TLA endpoint or mechanistic claim requires it. | First test removal; if TLA is retained, rewire it so the transition is causally gated and calibratable. |
 | 2 | Three separately fitted IL-6 sources | One bulk IL-6 target cannot identify separate iCAF, cancer-cell, and TAM source strengths. | One effective source or fixed source weights. | Collapse the source terms and refit IL-6 and stromal targets. |

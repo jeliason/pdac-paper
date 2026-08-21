@@ -1,6 +1,6 @@
 metadata:
   generated_by: qsp_inference.audit.report
-  n_parameters: 176
+  n_parameters: 169
   n_samples: 8000
   freshness:
     comp_013b8ec18ae4c921:
@@ -110,16 +110,6 @@ metadata:
           k_IL12_sec_PDAC_deriv001.yaml: 7d6170787b15ae9575ddcf12515154f82d177ab7464351fcc3b7dbcb4e2cad40
         prior_rows:
           k_IL12_sec: 9cbd3f81d1f0c9610ccff4ee9eaddd223fda49a8b0ca5851f3d4957bb2b11d16
-        submodel_config_slice: empty
-        reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
-    comp_0e34952120583d6d:
-      content_hash: f2379fffab29537e0dd7156e71f7456a015542bb4800309703e8fdf3e526ed33
-      inputs:
-        qsp_inference_version: 0.1.0
-        target_yamls:
-          k_CXCL9_sec_PDAC_deriv001.yaml: a9ce69aae3b8e613e201ef813f21214b27cf8659727b7373d0e525301a7483db
-        prior_rows:
-          k_CXCL9_sec: 7b4adb5cdf4e96597266d4fbeeb3866ec41aac1ea8cb0a78f103bb9cff704d77
         submodel_config_slice: empty
         reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
     comp_0e6e19ebf8ed8872:
@@ -569,16 +559,6 @@ metadata:
           k_APC_mat_cDC1: ad7f007d2c2c1f8eb440b9d48557a678c9427e734cfcbc1a3adcdf4e7e3bc55d
         submodel_config_slice: empty
         reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
-    comp_7f31c565aedf502f:
-      content_hash: 60a380aba5497b9a2b5155b7dc666c966ec9a6b6d7d4e3053811196852da37d8
-      inputs:
-        qsp_inference_version: 0.1.0
-        target_yamls:
-          IL12_50_NK_PDAC_deriv001.yaml: 4edda2e47f3b94f362bf4220bd4dac7183350bd45f6591f6836d5bf10587eae8
-        prior_rows:
-          IL12_50_NK: 3d9245b8ea4aadc63448e5c6a9f2e850dd439b4f3a856e0b0c357e3dc041198d
-        submodel_config_slice: empty
-        reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
     comp_7f41e8c97cd26d7d:
       content_hash: e6bb44429a12b88bcf5500b6ab6059d7443e133ada36c0e90e5da296dfde23ad
       inputs:
@@ -674,16 +654,6 @@ metadata:
         prior_rows:
           k_cDC1_Ag_transfer: b983176e79848662c0d3423f642e78e3febc51a5df2f3a9675a09f5fc69aba49
           k_mAPC_death: 49680ace14bca6996dd7372842c66d942d26f32b59dac83d40943168ba5ab755
-        submodel_config_slice: empty
-        reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
-    comp_92be75f96f060c83:
-      content_hash: caefe7ecc7a0ec7918d8719e09857bd77aa0878786a193e0a1a26bbfd63efafd
-      inputs:
-        qsp_inference_version: 0.1.0
-        target_yamls:
-          XCL1_50_cDC1_PDAC_deriv001.yaml: 40275b7357487921e06a1760176bbaab9359b719a60fe2738fd8d4ebaf1270ff
-        prior_rows:
-          XCL1_50_cDC1: 84b7d543aa31b2b34129dbc2a01d925e3c0bdc5091c94fd0ca5f3187462380a3
         submodel_config_slice: empty
         reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
     comp_92e3b15fea8ca7ee:
@@ -886,17 +856,6 @@ metadata:
           n_IL1: 6c725a6b3fb35447750a8f6281d5626b518cbca0a99674dd7df46bc779c86ae3
         submodel_config_slice: empty
         reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
-    comp_ac8b035cdc485048:
-      content_hash: 2a0a9c04579172d41fe7f9360f9c7c093cb86fcbc25bce26989ef4091830b1ad
-      inputs:
-        qsp_inference_version: 0.1.0
-        target_yamls:
-          TGFb_50_NK_PDAC_deriv001.yaml: 7cb512d55bb5998af92e740f83061cb3445994d22d3c3c5e8625d7174f4896f7
-          TGFb_50_NK_PDAC_deriv002.yaml: 376b2dbf40550b1849bbeb3403b80984640383fffbcc0aacf4161056b1870187
-        prior_rows:
-          TGFb_50_NK: 4373bd62cb03012ad1eaa2c085590a93d2d29031653aeca5176a45a49d614dfe
-        submodel_config_slice: empty
-        reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
     comp_ace7b497599dc2ee:
       content_hash: ccf3ba3865495cecc8a09eba2fd162e9ba65febe93b5d8ad7e15882f770a37e3
       inputs:
@@ -965,17 +924,6 @@ metadata:
           k_GVAX_clearance_PDAC_deriv001.yaml: bf5dabd59cb93a019519632af47be12bc32c82a5ba16a0e5ea8c7155b7dedfde
         prior_rows:
           k_GVAX_clearance: f9e78f30c3ad0f6499009842e2f789458aece1d54d9a29b506c6ed50e2778938
-        submodel_config_slice: empty
-        reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
-    comp_bf183c1a0153e5d4:
-      content_hash: 557fc67468097152fd2005e1f54586dcf5f2a625171083e1cc1ebe1d994b9b30
-      inputs:
-        qsp_inference_version: 0.1.0
-        target_yamls:
-          IL10_50_NK_PDAC_deriv001.yaml: b3a25b3aa0ae6af198f6df4da888d41d27557beada495b294d017de27af659de
-          IL10_50_NK_PDAC_deriv002.yaml: ee8a18a84b4e3ffcf185a928f842db9736fa3fde5ea6362d27f6dc7b79ab94ca
-        prior_rows:
-          IL10_50_NK: ee33a9f08c436b1e1016b640b7a057c1cee0a8f399234d5be0aa695a2a86064e
         submodel_config_slice: empty
         reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
     comp_bfb43a0410c0c29f:
@@ -1104,16 +1052,6 @@ metadata:
           k_myCAF_to_iCAF: 4122ae263a3812b0fa4452ca5da6e60a19795b0882a180549d0c445f21387391
         submodel_config_slice: empty
         reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
-    comp_d43cc610bcf88030:
-      content_hash: b1716f4f717a014916b19b53146d24cbd69061fd6b7a6fd9ccd3007729046c0b
-      inputs:
-        qsp_inference_version: 0.1.0
-        target_yamls:
-          k_NK_kill_PDAC_deriv001.yaml: e4d21d79fb9f608f95184b707c6e0671b3906252ee292da3b672de376e75694a
-        prior_rows:
-          k_NK_kill: 90e87b6c6840a8d896f3519aa06e5b4c86eeadeaeead230435b11db9f2adc880
-        submodel_config_slice: empty
-        reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
     comp_d5d54252d4c91086:
       content_hash: a6bc201fcc2dbe4b61608eb1339b480d84802e9b2be3746918d55d611a60d5a2
       inputs:
@@ -1217,16 +1155,6 @@ metadata:
           k_mAPC_death_PDAC_deriv001.yaml: ca3405b649f8902326e0066d138ee797f186880759d1d869b670c033a133e67a
         prior_rows:
           k_mAPC_death: 49680ace14bca6996dd7372842c66d942d26f32b59dac83d40943168ba5ab755
-        submodel_config_slice: empty
-        reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
-    comp_ea696479ef6a8d29:
-      content_hash: 00107f2b59ddde7b3b58f89d1278159f89f1e7794e2d56c54ad451c079e3fc30
-      inputs:
-        qsp_inference_version: 0.1.0
-        target_yamls:
-          IFNg_50_CXCL9_PDAC_deriv001.yaml: 04cc174a9c3c0939ebd68756cf96b753673fc306cd5bcb6997cefdac19afcaac
-        prior_rows:
-          IFNg_50_CXCL9: 8e021118e7a5191d9a3f9905367f92261885bdebdfb948ed0f59168dfd198505
         submodel_config_slice: empty
         reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
     comp_ebeb51f5de75542e:
@@ -1343,7 +1271,7 @@ metadata:
   grid_sidecar:
     file: submodel_priors.npz
     sha256: 62275de25d37ea166b10fd5bba4fd36e485c8002aafa0945196bc1b29b839515
-    n_parameters: 176
+    n_parameters: 169
     n_grid: 199
 parameters:
 - name: ArgI_50_Treg
@@ -1448,15 +1376,6 @@ parameters:
     index: 10
   source_targets:
   - cy_treg_recovery
-- name: IFNg_50_CXCL9
-  marginal:
-    distribution: empirical_log
-    median: 0.00606328
-    cv: 3.88651
-    grid: submodel_priors.npz
-    index: 11
-  source_targets:
-  - ifng_50_cxcl9_antonelli2010
 - name: IFNg_50_ind
   marginal:
     distribution: empirical_log
@@ -1484,16 +1403,6 @@ parameters:
     index: 14
   source_targets:
   - IL10_50_M2
-- name: IL10_50_NK
-  marginal:
-    distribution: empirical_log
-    median: 0.0329961
-    cv: 3.11344
-    grid: submodel_priors.npz
-    index: 15
-  source_targets:
-  - IL10_50_NK
-  - IL10_50_NK_carson1995
 - name: IL10_50_Treg
   marginal:
     distribution: empirical_log
@@ -1512,15 +1421,6 @@ parameters:
     index: 17
   source_targets:
   - IL12_50
-- name: IL12_50_NK
-  marginal:
-    distribution: empirical_log
-    median: 0.00176929
-    cv: 0.750881
-    grid: submodel_priors.npz
-    index: 18
-  source_targets:
-  - IL12_50_NK_cheng2012
 - name: IL1_50
   marginal:
     distribution: empirical_log
@@ -1675,16 +1575,6 @@ parameters:
     index: 34
   source_targets:
   - TGFb_50_M2pol_Cheng2020_CD163_dose_response
-- name: TGFb_50_NK
-  marginal:
-    distribution: empirical_log
-    median: 0.166203
-    cv: 1.63635
-    grid: submodel_priors.npz
-    index: 35
-  source_targets:
-  - TGFb_50_NK
-  - TGFb_50_NK_lee2014
 - name: TGFb_50_Teff
   marginal:
     distribution: empirical_log
@@ -1749,15 +1639,6 @@ parameters:
     index: 42
   source_targets:
   - Ve_T_PDAC_wang2023_deriv001
-- name: XCL1_50_cDC1
-  marginal:
-    distribution: empirical_log
-    median: 6.10987
-    cv: 0.780125
-    grid: submodel_priors.npz
-    index: 43
-  source_targets:
-  - XCL1_50_cDC1_bachem2010
 - name: d_crit_APC
   marginal:
     distribution: empirical_log
@@ -2073,15 +1954,6 @@ parameters:
     index: 78
   source_targets:
   - k_CXCL13_sec
-- name: k_CXCL9_sec
-  marginal:
-    distribution: empirical_log
-    median: 1.3884e-09
-    cv: 0.689269
-    grid: submodel_priors.npz
-    index: 79
-  source_targets:
-  - k_CXCL9_sec
 - name: k_C_CD8_exh
   marginal:
     distribution: empirical_log
@@ -2353,15 +2225,6 @@ parameters:
     index: 109
   source_targets:
   - k_Mac_rec_Chen2015_CD68_PDAC_IHC
-- name: k_NK_kill
-  marginal:
-    distribution: empirical_log
-    median: 2.40421
-    cv: 1.01497
-    grid: submodel_priors.npz
-    index: 110
-  source_targets:
-  - k_NK_kill_serial_killing_bhat2007
 - name: k_P1_deg
   marginal:
     distribution: empirical_log

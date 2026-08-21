@@ -65,6 +65,33 @@ should represent competing regulatory and effector recruitment, relevant
 cellular sources, and treatment context together; the paper model does not
 retain the prior one-directional suppressive approximation.
 
+C14 has now been removed structurally for the next reduced-model refit. Before
+deletion, one elicited-prior-centre patient was run in the five paper arms with
+the entire NK/XCL1/CXCL9/CXCR3 branch on and off: ten local simulations total,
+with no posterior or virtual-population ensemble. The check deliberately did
+not establish equivalence. It exposed a real dependency: after excluding the
+direct NK-fraction target, target changes had median/p95 0.0351/0.7507
+observational SD. The largest relevant treated-composition shifts were about
+14–16% for CD4 and 16–18% for Treg. Untreated tumour burden moved only 0.344%
+at day 90 and 1.345% at day 365, and all solves completed. These treated-arm
+shifts are explicit refit criteria, not a reason to retain an otherwise
+weakly identified 20-plus-parameter branch.
+
+The structural cut removed four SimBiology species, fourteen reactions, and
+twenty-nine assembled parameters, leaving 150 species, 288 reactions, and 480
+parameters. The direct NK target moved to the excluded corpus; its primary-human
+evidence and nine C14 submodel targets remain as provenance for a later-timepoint
+immune-recruitment extension. Twenty-one natural prior rows and their active
+population-variation hooks were removed. The live corpus now has 47 targets.
+The reduced model passed the three fast repository tests, all seven
+evolve-to-diagnosis assertions, one baseline C++ smoke run, and all five
+MATLAB↔C++ parity cases.
+
+The updated-sampler refit now decides adequacy. Keep the reduced structure if it
+recovers the held-in treated CD4/Treg composition and other calibration targets.
+If it does not, add back the smallest supported recruitment layer implicated by
+the failure rather than restoring the full ancestral NK/XCL1/CXCL9/CXCR3 module.
+
 ## Inclusion rule
 
 A mechanism belongs in the assembled paper model only if at least one of these
@@ -153,23 +180,27 @@ depend on that posterior.
 | C11 | Three independently fitted IL-6 sources | No source-selective intervention | One IL-6 target with two rows; neither row is covered by the archived 90% PPC (tentative) | Source-parameter center reach is 0.054–0.170. The archived posterior tentatively leaves their widths and centers near prior; this must not be treated as final sampler evidence. Three independently adjustable sources are still structurally unidentifiable from one bulk target. | One effective tumor/stromal IL-6 source or fixed literature weights with a single inferred scale. | Attribution of total IL-6 to cancer, iCAF, and TAM sources. | **Merge, then refit.** |
 | C12 | Separate CD4 and CD8 GVAX epitope-spreading amplitudes | GVAX is in scope | CD4 and CD8 treatment targets exist, but none uniquely identifies two independent spreading amplitudes | Center reach 0.030/0.045, width reach 0.028/0.025, center shifts 0.048/0.034 prior SD, width ratios 1.009/0.994. | One shared spreading amplitude, optionally with a fixed CD4:CD8 ratio. | Independent patient variation in CD4 versus CD8 epitope spreading. | **Merge, subject to CD4/CD8 treatment-output ablation.** |
 | C13 | Urelumab PK plus CXCL13/TLA/CD137 functional branch | Urelumab is dosed in one arm | Nine rows: CD137+ fraction within TLA for GVAX, GVAX+nivo, and +urelumab; six of nine are covered by the archived 90% PPC (tentative). No tumor-response or survival target is present. | At least 7 dedicated species, about 22 reactions, and 30+ named PK/PD quantities. Fifteen are sampled. Sensitivity reach is concentrated in a few activation/organizer quantities; the archived posterior movement is tentative. Most egress, killing, and Tpex quantities have no unique observable regardless of sampler. | If the arm must remain, one biomarker-only persistent CD137 activation state that does not change CD8 number or tumor killing. Otherwise no absorber is needed. | Reproduction of the Heumann within-TLA CD137 biomarker contrast; there is currently no supported functional antitumor claim to lose. | **Major scope decision. Recommend exclude the arm; fallback is a marker-only extension.** |
-| C14 | NK/XCL1 and CXCL9/CXCR3 recruitment branch | No NK- or chemokine-directed intervention | One baseline NK target with two rows; neither is covered by the archived 90% PPC (tentative). No XCL1/XCL9 target. | Roughly 25–29 sampled matching parameters; most have center reach below 0.2. `k_NK_rec` and `k_NK_death` are exceptions with appreciable sensitivity-basis reach, so static evidence alone is insufficient. Archived posterior movement is tentative. | Effective lymphocyte/APC recruitment; retain an NK population only if it materially affects tumor or GVAX outputs. | NK-specific killing, IFNγ, XCL1→cDC1, and CXCR3 recruitment predictions. | **Unresolved. Run ablation before deciding; do not defend the current full branch merely because it is present.** |
+| C14 | NK/XCL1 and CXCL9/CXCR3 recruitment branch | No NK- or chemokine-directed intervention | The sole direct NK target has been deferred with its primary-human provenance; no XCL1/CXCL9 target exists. | A ten-simulation prior-centre check exposed treated CD4/Treg dependencies (roughly 14–18%) while untreated tumour changed 0.34%/1.35% at days 90/365. This is a refit requirement, not equivalence evidence. Structural deletion removed 4 species, 14 reactions, and 29 assembled parameters; all smoke, diagnosis, and parity checks passed. | Retained baseline T-cell/APC recruitment and expansion; if refit fails, add the smallest supported recruitment layer rather than the ancestral branch. | NK-specific killing, IFNγ, XCL1→cDC1, and CXCR3 recruitment predictions; later-timepoint recruitment biology is deferred. | **Structurally removed for the updated-sampler refit; final adequacy depends on recovering held-in treated composition targets.** |
 
 Counts in overlapping mechanisms are not additive. For example, drug-bound
 checkpoint states are included in both C01 and the larger C09 checkpoint
 refactor.
 
-## Quantitative ablation contract
+## Reduction evidence workflow
 
-The full model is the immutable reference. Each candidate is tested separately
-before candidates are combined.
+The full model is the immutable reference, but a large simulation screen is not
+the default decision maker. First decide whether the mechanism is in paper scope
+and whether its causal implementation is complete enough to defend. Then use one
+nominal on/off comparison only to expose hidden dependencies before structural
+deletion. Regenerate, smoke-test, and refit the reduced model with the updated
+sampler. A population ablation is reserved for a genuinely unresolved decision
+that hinges on pre-refit invariance; it is not required merely because a
+mechanism can be zeroed.
 
 ### Evaluation set
 
-Run the nominal parameterization plus a fixed, provenance-recorded sample of 128
-accepted design-space points spanning the current prior. The archived posterior
-may be run as a secondary stress test, but it cannot determine disposition.
-Evaluate:
+For the nominal dependency check and, only when justified, a fixed
+provenance-recorded design-space sample, evaluate:
 
 - all 48 calibration targets at their registered readout times;
 - untreated tumor doubling and the prespecified untreated long-horizon outputs;
@@ -190,9 +221,11 @@ A zeroing/removal is provisionally immaterial when all of the following hold:
 4. untreated day-90 and day-365 tumor outputs change by less than 5%;
 5. no new qualitative-test or solver failure appears.
 
-These thresholds are screening rules, not evidence of equivalence after a
-structural refit. A candidate that fails only because another retained parameter
-can absorb the effect proceeds to a reduced-model calibration test.
+These thresholds are optional screening rules, not a prerequisite for a
+scope-driven cut and not evidence of equivalence after a structural refit. A
+candidate may fail the screen and still proceed to reduced-model calibration
+when the removed effect is expected to be absorbed by simpler retained biology;
+the failure becomes a prespecified refit criterion.
 
 ### Refit decision
 

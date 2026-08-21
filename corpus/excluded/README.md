@@ -10,6 +10,14 @@ discovered as auxiliary-parameter members**:
 They are kept for provenance and in case the decision is revisited — they
 are valid, current-schema targets, just not used in inference.
 
+## 2026-08-21 — `nk_fraction_baseline`, deferred with the C14 scope cut
+
+`nk_fraction_baseline_PDAC_deriv001.yaml` directly required the NK state and a
+lymphocyte aggregate used nowhere else. The paper's present treatment window
+does not justify carrying the full NK/XCL1/CXCL9/CXCR3 recruitment branch solely
+for that baseline constraint. The target and its primary-human provenance are
+retained here for a future later-timepoint recruitment extension.
+
 ## 2026-08-13 — `treg_fraction_baseline`, a ratio of medians read as a median of ratios
 
 | File | Was in |

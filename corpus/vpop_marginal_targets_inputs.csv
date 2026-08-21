@@ -464,14 +464,6 @@ baseline_no_treatment,mycaf_fraction_of_caf,synthesized,acta2_fib_proportion_q3,
 baseline_no_treatment,mycaf_fraction_of_caf,synthesized,fap_fib_proportion_median,12.1,percent,Median FAP-dominant fibroblast proportion of desmoplastic area,Ogawa2021_CCR_StromaTypes,"Results section, paragraph 1","FAP-dominant fibroblast, 13.0% [mean] (median 12.1%; IQR 8.2-17.4%)"
 baseline_no_treatment,mycaf_fraction_of_caf,synthesized,fap_fib_proportion_q1,8.2,percent,Q1 of FAP-dominant fibroblast proportion,Ogawa2021_CCR_StromaTypes,"Results section, paragraph 1",IQR 8.2-17.4%
 baseline_no_treatment,mycaf_fraction_of_caf,synthesized,fap_fib_proportion_q3,17.4,percent,Q3 of FAP-dominant fibroblast proportion,Ogawa2021_CCR_StromaTypes,"Results section, paragraph 1",IQR 8.2-17.4%
-baseline_no_treatment,nk_fraction_baseline,synthesized,nk_fraction_til_mean,0.34,percent,"Mean intratumoral NK-cell percentage among tumor lymphocytes (CD3-CD56+), flow cytometry on collagenase-digested resected PDAC.
-",Lim2019,"Results (""NK Cells Are Present at a Very Low Frequency in Tumors Resected From Patients With PDAC"") and Figure 1A/B.
-","very little NK cells (0.34 ± 0.50%) were found within TILs of such patients
-"
-baseline_no_treatment,nk_fraction_baseline,synthesized,sd_nk_fraction_til,0.5,percent,"Standard deviation of the intratumoral NK-cell percentage among tumor lymphocytes (n=21). SD exceeds the mean, indicating a right-skewed near-floor distribution.
-",Lim2019,"Results and Figure 1B (mean +/- SD table).
-","very little NK cells (0.34 ± 0.50%) were found within TILs of such patients
-"
 baseline_no_treatment,pdac_peripheral_blood_total_cd8_preoperative_sierzega2016,synthesized,median_cd8_nlr_high,244.0,cell/microliter,Median absolute peripheral-blood CD3+CD8+ cytotoxic T-cell concentration in treatment-naive resectable PDAC patients with NLR >=5.,Sierzega2016,Table 3,
 baseline_no_treatment,pdac_peripheral_blood_total_cd8_preoperative_sierzega2016,synthesized,median_cd8_nlr_low,421.0,cell/microliter,Median absolute peripheral-blood CD3+CD8+ cytotoxic T-cell concentration in treatment-naive resectable PDAC patients with NLR <5.,Sierzega2016,Table 3,
 baseline_no_treatment,pdac_peripheral_blood_total_cd8_preoperative_sierzega2016,synthesized,n_nlr_high,15.0,dimensionless,Number of patients in the NLR >=5 stratum.,Sierzega2016,Table 3 and cohort stratification,

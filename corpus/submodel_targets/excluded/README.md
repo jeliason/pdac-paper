@@ -1,9 +1,9 @@
 # Excluded submodel targets
 
 YAMLs here pass Pydantic schema validation but target **parameters that are
-not currently in the active PDAC model** — their upstream modules (e.g.,
-`chemotaxis_module`, `NK_module`, `hypoxia_module`) exist in `core/modules/`
-but are not wired into `scripts/immune_oncology_model_PDAC.m`.
+not currently in the active PDAC model**. Some upstream modules are dormant;
+the C14 NK/XCL1/CXCL9/CXCR3 source modules were structurally deleted in 2026-08
+and remain recoverable from Git history.
 
 Retained for provenance so the literature extractions aren't lost. If you
 wire the module back in, move the YAML back to `../` and re-run
@@ -13,6 +13,13 @@ Scanned and skipped by:
 - `scripts/check_submodel_sync.py`
 - `tests/scenarios/test_calibration_targets.py`
 - the submodel-posterior aggregator that produces `submodel_priors.yaml`
+
+## C14 NK/XCL1/CXCL9/CXCR3 scope cut (2026-08-21)
+
+The NK-cell, XCL1-cDC1, and CXCL9/CXCR3 target extractions were moved here with
+the structural C14 cut. They remain useful provenance for a future extension
+aimed at later immune-recruitment time points, but they no longer constrain the
+paper model or its active prior.
 
 Wrong-quantity source — niche threshold is phenomenological (moved 2026-06-15):
 - `CXCL13_50_TLA_PDAC_deriv001.yaml` — Cosgrove 2020 measures B-cell *chemotaxis*
