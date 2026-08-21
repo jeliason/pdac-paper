@@ -44,7 +44,6 @@
 # 1. NO MAJORITY, so no claim. Left at their prior value, NOT at the plurality:
 #      q_Treg_T_in      lumped 2 / patient_trait 2 / default 1
 #      k_Cy_eff_decay   lumped 2 / default 2 / patient_trait 1
-#      CCL5_50_Treg     material_constant 2 / default 2 / lumped 1
 #      rho_Thexh_max    a four-way split; stays packing_limit
 #
 # 2. Emax_ArgI_Treg was given `logit` by hand AGAINST the elicitation and that was
@@ -176,7 +175,6 @@ f_epitope_spread_CD8,lumped,,,"This fold-broadening parameter collapses antigen 
 f_stroma_max,patient_trait,,,"CAF per cancer cell. Desmoplasia is the defining and most variable feature of PDAC histology, running from near-absent to stroma-dominant tumours in the same stage."
 k_C1_growth,patient_trait,,,"The cancer-cell net growth constant is anchored to clinical PDAC volume-doubling behaviour, which is a tumour-level trait observed to vary between patients."
 k_CAF_encounter,lumped,,,This encounter term represents unresolved tumour expansion through pancreatic tissue and resident PSC geometry rather than a direct cellular rate constant.
-k_CCR5_Treg_rec,lumped,,,"The CCR5-dependent recruitment coefficient collapses chemokine gradients, vascular adhesion, tissue access, and homing efficiency into one effective tumour-entry parameter."
 k_CD137_latch_off,structural,,,"The latch decay rate controls persistence of an artificial activation-memory state variable, so varying it widely would vary a model artifact rather than a measured patient property."
 k_CD137_latch_on,structural,,,"The latch was introduced to preserve a delayed urelumab activation state after washout, so this rate controls a modeling device rather than a directly physical patient-varying quantity."
 k_CXCL13_ff,lumped,,,The CD8-driven CXCL13 feed-forward term is an effective shortcut for unresolved TLA-maintenance organizer biology rather than a directly measured CD8 secretion trait.

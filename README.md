@@ -16,6 +16,9 @@ Split out of `qspio-pdac` on 2026-08-19, with history preserved.
 | `elicitation/` | the composite log-space prior: copula, loadings, omega roles |
 | `reduce/` | the two cluster rungs, which submit the simulator and reduce its output |
 | `scripts/` | the sync checks, the submodel-prior pipeline, the prediction-target schema |
+| `paper/model-cut-register.md` | the paper-model scope decisions and prespecified ablation contract |
+| `paper/c05-ablation.json` | the reproducible, posterior-independent C05 screening report |
+| `paper/c05-structural-audit.json` | the immutable-full versus structurally reduced C05 report |
 
 ## Running the fit
 
