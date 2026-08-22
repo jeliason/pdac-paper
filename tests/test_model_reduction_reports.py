@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "paper/c05-ablation.json"
 STRUCTURAL_REPORT = ROOT / "paper/c05-structural-audit.json"
 C14_REPORT = ROOT / "paper/c14-nominal-check.json"
+C12_REPORT = ROOT / "paper/c12-nominal-check.json"
 
 
 def _sha256(path: Path) -> str:
@@ -118,3 +119,31 @@ def test_c14_records_hidden_dependencies_as_refit_criteria():
     assert all(v["passes_5pct_p95"]
                for v in downstream["tumour_trajectory"].values())
     assert downstream["solver"]["passes_contract"]
+
+
+def test_c12_is_a_ten_simulation_nominal_merge_check():
+    report = json.loads(C12_REPORT.read_text())
+    assert report["schema"] == "pdac-model-cut-nominal-merge-v1"
+    assert report["cut_id"] == "C12"
+    assert report["posterior_used"] is False
+    assert report["design"]["accepted_count"] == 1
+    assert report["design"]["simulation_count"] == 10
+    assert report["merge"]["shared_parameter"] == "f_epitope_spread"
+    assert report["merge"]["shared_value"] == pytest.approx((4 * 6) ** 0.5)
+    assert set(report["merge"]["retired_parameters"]) == {
+        "f_epitope_spread_CD4", "f_epitope_spread_CD8",
+    }
+
+
+def test_c12_records_treatment_changes_as_refit_criteria():
+    comparison = json.loads(C12_REPORT.read_text())["comparison"]
+    assert not comparison["decision_contract"]["passes_all"]
+    assert comparison["tumour_trajectory"]["day_90"][
+        "max_abs_relative_change"] == 0
+    assert comparison["tumour_trajectory"]["day_365"][
+        "max_abs_relative_change"] == 0
+    assert not comparison["arm_contrasts"]["GVAX_minus_baseline"]["CD4"][
+        "passes_5pct"]
+    assert not comparison["arm_contrasts"]["GVAX_minus_baseline"]["Treg"][
+        "passes_5pct"]
+    assert comparison["solver"]["passes_contract"]

@@ -61,7 +61,7 @@ RETIRED_ALLOWLIST: set[str] = {
     # these from the XML (APC cDC1/cDC2 homeostatic-density re-parameterization,
     # averaged-polarization cytokine EC50s, Th activation/expansion-burst cleanup).
     # The promoted snapshot still carries them. Drop these once the fresh stage-2
-    # run (with the CD4 epitope-spreading split) is promoted against current training.
+    # run (with shared CD4/CD8 epitope spreading) is promoted against current training.
     "APC0_cDC1_T",
     "APC0_cDC2_T",
     "DAMP_50",

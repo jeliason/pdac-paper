@@ -7,7 +7,7 @@ has since changed and must be rerun. All posterior-derived evidence below is
 therefore explicitly **tentative**. This register decides the scope of the next
 paper-model refit. It does not use held-out clinical endpoints.
 
-## Implementation status (2026-08-21)
+## Implementation status (2026-08-22)
 
 C01–C04 were implemented in `qspio-pdac` commit `57ef59a` on the pushed
 `reduce/c01-c04` branch:
@@ -91,6 +91,26 @@ The updated-sampler refit now decides adequacy. Keep the reduced structure if it
 recovers the held-in treated CD4/Treg composition and other calibration targets.
 If it does not, add back the smallest supported recruitment layer implicated by
 the failure rather than restoring the full ancestral NK/XCL1/CXCL9/CXCR3 module.
+
+C12 has now been merged structurally for that same refit. The two independently
+sampled CD4 and CD8 GVAX epitope-spreading amplitudes were replaced by one
+shared `f_epitope_spread` parameter in both commitment reactions. Its initial
+median is the geometric mean of the retired medians, `sqrt(4*6) = 4.899`, which
+is the neutral midpoint on their common log scale; the lognormal width remains
+0.5. This preserves the vaccine-broadening mechanism while dropping an
+unidentified lineage-specific ratio.
+
+The ten-simulation prior-centre check in `paper/c12-nominal-check.json` found
+exactly zero change in untreated tumour burden and modest CD8 target movement,
+but CD4 and Treg arm contrasts changed by about 16–35%. The merge therefore did
+not pass the optional nominal-equivalence screen. Those shifts are expected to
+be absorbed, if the shared parameterization is adequate, by the updated-sampler
+refit; recovery of the held-in CD4/Treg and CD8 treatment targets is the
+prespecified acceptance criterion. Structurally, C12 removes one assembled and
+one natural sampled parameter, leaving 150 species, 288 reactions, and 479
+SimBiology parameters. The regenerated model passed the three fast repository
+tests, all seven evolve-to-diagnosis assertions, one baseline C++ smoke run,
+and all five MATLAB↔C++ parity cases.
 
 ## Inclusion rule
 
@@ -178,7 +198,7 @@ depend on that posterior.
 | C09 | Explicit CD8 checkpoint synapse microphysics | Nivolumab is in scope; PD-L1 and CTLA-4 therapies are not | CD8/exhaustion treatment targets observe downstream cell states, not the 62 complex species | The cancer and APC synapse compartments contribute 62 species and 56 reactions. Only six matching parameters are sampled; their center reach is 0.041–0.132, width reach 0.016–0.061, and widths remain essentially prior. | One effective tumor PD-1 inhibition/occupancy law plus basal APC costimulation; omit a separate nivolumab APC edge unless C08 fails. | Predictions for individual PD-L1/PD-L2/CD80/CD86/CTLA-4 complexes and unmodeled checkpoint drugs. | **Collapse after C01/C08.** This is a refactor followed by refit, not a literal zeroing. |
 | C10 | Macrophage CD47/SIRPα/macrophage-PD-1 synapse | No anti-CD47 intervention | None; macrophage targets observe M1/M2/TAM abundance, not phagocytic checkpoint complexes | Adds 17 species and 13 reactions. Its synapse-specific parameters are not among the 271 inferred population parameters. | One effective M1 phagocytosis coefficient, retaining IL-10 suppression if needed. | Anti-CD47 and macrophage-checkpoint occupancy predictions. | **Collapse, subject to tumor-growth and M1/M2 ablation.** |
 | C11 | Three independently fitted IL-6 sources | No source-selective intervention | One IL-6 target with two rows; neither row is covered by the archived 90% PPC (tentative) | Source-parameter center reach is 0.054–0.170. The archived posterior tentatively leaves their widths and centers near prior; this must not be treated as final sampler evidence. Three independently adjustable sources are still structurally unidentifiable from one bulk target. | One effective tumor/stromal IL-6 source or fixed literature weights with a single inferred scale. | Attribution of total IL-6 to cancer, iCAF, and TAM sources. | **Merge, then refit.** |
-| C12 | Separate CD4 and CD8 GVAX epitope-spreading amplitudes | GVAX is in scope | CD4 and CD8 treatment targets exist, but none uniquely identifies two independent spreading amplitudes | Center reach 0.030/0.045, width reach 0.028/0.025, center shifts 0.048/0.034 prior SD, width ratios 1.009/0.994. | One shared spreading amplitude, optionally with a fixed CD4:CD8 ratio. | Independent patient variation in CD4 versus CD8 epitope spreading. | **Merge, subject to CD4/CD8 treatment-output ablation.** |
+| C12 | Separate CD4 and CD8 GVAX epitope-spreading amplitudes | GVAX is in scope | CD4 and CD8 treatment targets exist, but none uniquely identifies two independent spreading amplitudes | Center reach 0.030/0.045 and width reach 0.028/0.025 support the redundancy concern. A ten-simulation prior-centre diagnostic left untreated tumour exactly unchanged and moved CD8 readouts modestly, but changed CD4/Treg treatment contrasts by about 16–35%; it therefore establishes a refit requirement, not nominal equivalence. | One shared spreading amplitude, initialized at the geometric mean of the retired medians. | Independent patient variation in CD4 versus CD8 epitope spreading. | **Structurally merged for the updated-sampler refit; final adequacy requires recovery of CD4/Treg and CD8 treatment targets.** |
 | C13 | Urelumab PK plus CXCL13/TLA/CD137 functional branch | Urelumab is dosed in one arm | Nine rows: CD137+ fraction within TLA for GVAX, GVAX+nivo, and +urelumab; six of nine are covered by the archived 90% PPC (tentative). No tumor-response or survival target is present. | At least 7 dedicated species, about 22 reactions, and 30+ named PK/PD quantities. Fifteen are sampled. Sensitivity reach is concentrated in a few activation/organizer quantities; the archived posterior movement is tentative. Most egress, killing, and Tpex quantities have no unique observable regardless of sampler. | If the arm must remain, one biomarker-only persistent CD137 activation state that does not change CD8 number or tumor killing. Otherwise no absorber is needed. | Reproduction of the Heumann within-TLA CD137 biomarker contrast; there is currently no supported functional antitumor claim to lose. | **Major scope decision. Recommend exclude the arm; fallback is a marker-only extension.** |
 | C14 | NK/XCL1 and CXCL9/CXCR3 recruitment branch | No NK- or chemokine-directed intervention | The sole direct NK target has been deferred with its primary-human provenance; no XCL1/CXCL9 target exists. | A ten-simulation prior-centre check exposed treated CD4/Treg dependencies (roughly 14–18%) while untreated tumour changed 0.34%/1.35% at days 90/365. This is a refit requirement, not equivalence evidence. Structural deletion removed 4 species, 14 reactions, and 29 assembled parameters; all smoke, diagnosis, and parity checks passed. | Retained baseline T-cell/APC recruitment and expansion; if refit fails, add the smallest supported recruitment layer rather than the ancestral branch. | NK-specific killing, IFNγ, XCL1→cDC1, and CXCR3 recruitment predictions; later-timepoint recruitment biology is deferred. | **Structurally removed for the updated-sampler refit; final adequacy depends on recovering held-in treated composition targets.** |
 
@@ -202,7 +222,7 @@ mechanism can be zeroed.
 For the nominal dependency check and, only when justified, a fixed
 provenance-recorded design-space sample, evaluate:
 
-- all 48 calibration targets at their registered readout times;
+- all 47 live calibration targets at their registered readout times;
 - untreated tumor doubling and the prespecified untreated long-horizon outputs;
 - GVAX versus baseline and GVAX+nivolumab versus GVAX day-21 contrasts for CD4,
   CD8, exhausted CD8, Treg, M1, and M2;

@@ -58,7 +58,7 @@ deleted without a refit.
 | 1 | CXCL13/TLA organizer | The current CD8-to-CD8_TLA sequestration is not clearly gated by TLA, CXCL13, or GVAX; the TLA-formation target is excluded from the current corpus. | Retain only if a prespecified TLA endpoint or mechanistic claim requires it. | First test removal; if TLA is retained, rewire it so the transition is causally gated and calibratable. |
 | 2 | Three separately fitted IL-6 sources | One bulk IL-6 target cannot identify separate iCAF, cancer-cell, and TAM source strengths. | One effective source or fixed source weights. | Collapse the source terms and refit IL-6 and stromal targets. |
 | 2 | CD137 activation latch kinetics | Urelumab/CD137 is a powered treatment contrast, but activation, deactivation, and latch kinetics may not be separately identifiable. | The powered CD137/urelumab treatment mechanism. | Pin or collapse nuisance kinetics, then refit the triple-combination contrast. |
-| 2 | Separate CD4 and CD8 GVAX epitope-spread intensities | The two intensities may not be independently constrained. | GVAX-driven expansion/epitope spreading itself. | Fit a shared intensity and compare GVAX immune-cell and tumor endpoints. |
+| 2 | Separate CD4 and CD8 GVAX epitope-spread intensities | Completed structurally: the targets do not identify an independent lineage ratio. The nominal merge changed treated CD4/Treg outputs enough to require refitting. | GVAX-driven expansion/epitope spreading itself, represented by one shared amplitude. | Refit with the updated sampler and require recovery of CD4/Treg and CD8 treatment targets before final acceptance. |
 
 Two tempting cuts are specifically not recommended at this stage:
 
