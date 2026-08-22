@@ -71,7 +71,7 @@ STATES = (
     "V_C.CD8", "V_C.nCD8", "V_T.C1", "V_T.CCL2", "V_T.CD8",
     "V_T.CD8_TLA", "V_T.CD8_TLA_act", "V_T.CD8_exh", "V_T.CD8_pex",
     "V_T.CD8_vic", "V_T.C_x", "V_T.IL10", "V_T.IL6", "V_T.MDSC",
-    "V_T.Mac_M1", "V_T.Mac_M2", "V_T.NK", "V_T.Th", "V_T.Th_exh",
+    "V_T.Mac_M1", "V_T.Mac_M2", "V_T.Th", "V_T.Th_exh",
     "V_T.Treg", "V_T.VEGF", "V_T.apCAF", "V_T.cDC1", "V_T.cDC2",
     "V_T.collagen", "V_T.iCAF", "V_T.mcDC1", "V_T.mcDC2",
     "V_T.myCAF", "V_T.qPSC",
@@ -283,8 +283,10 @@ def summarize(
     *, accepted: list[int], all_runs: list[RunResult], rows_path: Path,
     readouts_path: Path, cohorts_path: Path, observables_path: Path,
     contract_excluded_targets: set[str] | None = None,
+    evaluation_excluded_targets: set[str] | None = None,
 ) -> dict[str, Any]:
     contract_excluded_targets = contract_excluded_targets or set()
+    evaluation_excluded_targets = evaluation_excluded_targets or set()
     keyed = {(r.candidate, r.condition, r.arm): r for r in all_runs}
     rows = list(csv.DictReader(rows_path.open()))
     readouts = json.loads(readouts_path.read_text())["readouts"]
@@ -296,6 +298,8 @@ def summarize(
     relative: list[float] = []
     per_target: dict[str, Any] = {}
     for target, spec in sorted(readouts.items()):
+        if target in evaluation_excluded_targets:
+            continue
         arm = arm_of[target]
         abs_z: list[float] = []
         abs_rel: list[float] = []
@@ -409,6 +413,7 @@ def summarize(
             "targets_with_observation_sd": len(included_targets) - len(no_sd),
             "targets_without_observation_sd": sorted(no_sd),
             "contract_excluded_targets": sorted(contract_excluded_targets),
+            "evaluation_excluded_targets": sorted(evaluation_excluded_targets),
             "unstandardized_targets_pass_5pct_relative_p95": no_sd_pass,
             "passes_contract": bool(target_pass),
             "per_target": per_target,

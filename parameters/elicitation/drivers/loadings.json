@@ -1806,7 +1806,7 @@
     "contested": true
   },
   {
-    "name": "f_epitope_spread_CD8",
+    "name": "f_epitope_spread",
     "loadings": [
       {
         "axis": "antigenicity_priming",
@@ -1819,24 +1819,7 @@
     "votes": {
       "antigenicity_priming+": 5
     },
-    "reason": "This is a vaccine-induced broadening factor for the tumor-specific CD8 repertoire. Patients with a genuinely immunogenic, cDC1/NK-competent priming phenotype should have more available antigenic specificities and better cross-priming, so the fold-spreading capacity is higher. I would not make it primary because it is a lumped vaccine-response parameter, not a direct slide-measured tumour trait.",
-    "contested": false
-  },
-  {
-    "name": "f_epitope_spread_CD4",
-    "loadings": [
-      {
-        "axis": "antigenicity_priming",
-        "sign": "+",
-        "strength": "primary",
-        "support": "5/5"
-      }
-    ],
-    "n": 5,
-    "votes": {
-      "antigenicity_priming+": 5
-    },
-    "reason": "The same antigen-rich, priming-competent biology that gives broader CD8 spreading should also broaden CD4 helper specificity under whole-cell GVAX antigen, even though the MHC-II path is less cDC1-restricted. This is still a lumped treatment-response quantity, so secondary rather than primary.",
+    "reason": "This shared whole-cell-GVAX broadening factor represents the antigen-rich, priming-competent biology that expands both CD4 helper and CD8 tumor-specific repertoires. It is a lumped treatment-response quantity rather than a direct slide-measured tumour trait; the current targets do not identify separate lineage amplitudes.",
     "contested": false
   },
   {
