@@ -69,6 +69,11 @@ RETIRED_ALLOWLIST: set[str] = {
     "TGFb_50",
     "k_Th_act",
     "n_T_expansion_burst",
+    # C06 apCAF redesign (2026-08-22): separate antigen uptake and absolute
+    # apCAF-count saturation were collapsed into one fraction-gated strength.
+    "k_apCAF_Treg",
+    "k_P1_up_apCAF",
+    "K_apCAF_Treg",
 }
 
 

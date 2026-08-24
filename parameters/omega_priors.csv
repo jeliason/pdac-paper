@@ -147,7 +147,6 @@ IL6_50_iCAF,lumped,,,"This EC50 is explicitly using IL-6 as a surrogate for the 
 K_C2_recruit,structural,,,"The provenance explicitly describes this as a near-zero tumour-present switch and post-eradication drain threshold, not as a biological tumour-size half-saturation constant."
 K_C_exh,lumped,,,A cancer-cell-count threshold for exhaustion is a bulk surrogate for chronic antigenic stimulation and tumor spatial burden rather than a directly measurable molecular threshold.
 K_M1_phago,lumped,,,"This is an effective M1:cancer ratio for phagocytosis in a well-mixed tumor equation, so it absorbs unresolved encounter geometry and macrophage-cancer contact structure rather than a molecular association constant."
-K_apCAF_Treg,lumped,,,"A whole-tumour apCAF count for half-maximal tolerogenic conversion absorbs tumour size, CAF spatial mixing, and local contact structure into one effective threshold."
 K_initial,structural,,,"This appears to be an initial carrying-capacity seed with no direct active reactions, not an independently varying biological trait once initial tumour diameter is specified separately."
 K_stiff_niche,patient_trait,,,"A biological niche capacity, not a physical limit: it scales with the stromal compartment it describes, so it belongs with the fibrosis axis and not with the packing ceilings it superficially resembles."
 Q_nCD8_thym,patient_trait,,,"Naive CD8 thymic output varies markedly between people with age and thymic involution, making it a systemic patient trait rather than a local per-cell tumor kinetic rate."

@@ -2081,7 +2081,7 @@
     "contested": false
   },
   {
-    "name": "k_apCAF_Treg",
+    "name": "k_apCAF_iTreg",
     "loadings": [
       {
         "axis": "treg_apcaf_tolerance",
@@ -2094,24 +2094,7 @@
     "votes": {
       "treg_apcaf_tolerance+": 5
     },
-    "reason": "This parameter is the model’s direct maximum rate for apCAF tolerogenic antigen presentation converting Th cells into Tregs, which is explicitly part of the Treg/apCAF tolerance axis.",
-    "contested": false
-  },
-  {
-    "name": "k_P1_up_apCAF",
-    "loadings": [
-      {
-        "axis": "treg_apcaf_tolerance",
-        "sign": "+",
-        "strength": "secondary",
-        "support": "5/5"
-      }
-    ],
-    "n": 5,
-    "votes": {
-      "treg_apcaf_tolerance+": 5
-    },
-    "reason": "apCAF antigen uptake supports tolerogenic antigen presentation, so it can rise with an apCAF/Treg-tolerant phenotype. I keep this weak because per-cell antigen uptake by apCAFs is not something I would claim to recognize robustly across PDAC slides; apCAF abundance is the more visible trait.",
+    "reason": "This is the model’s single effective strength for antigen-specific apCAF induction of Tregs, multiplied by the observed apCAF fraction and a fixed local-antigen gate. It is the functional component of the Treg/apCAF tolerance axis.",
     "contested": false
   },
   {
@@ -2357,33 +2340,6 @@
     "votes": {},
     "reason": "",
     "contested": false
-  },
-  {
-    "name": "K_apCAF_Treg",
-    "loadings": [
-      {
-        "axis": "treg_apcaf_tolerance",
-        "sign": "-",
-        "strength": "weak",
-        "support": "4/5"
-      }
-    ],
-    "n": 5,
-    "votes": {
-      "treg_apcaf_tolerance-": 4
-    },
-    "reason": "This is a lumped half-saturation count for apCAF-driven Treg induction, not a biochemical affinity. If the unresolved biology is a tolerogenic apCAF contact/niche efficiency, high apCAF-tolerance tumours would need fewer apCAFs to reach the same Treg-conversion drive, so the effective K is lower. I keep this weak because true apCAF abundance should mostly vary as state variables, not through this gate.",
-    "contested": false
-  },
-  {
-    "name": "P1_50_apCAF",
-    "loadings": [],
-    "n": 5,
-    "votes": {
-      "treg_apcaf_tolerance-": 2
-    },
-    "reason": "A low antigen threshold for tolerogenic apCAF-driven Treg induction is a plausible contributor to an apCAF/Treg-tolerant tumour, but much of that axis should instead be carried by apCAF abundance, Tregs, and local expansion, so this is only a weak loading.",
-    "contested": true
   },
   {
     "name": "f_nTreg",

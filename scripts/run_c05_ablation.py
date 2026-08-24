@@ -127,6 +127,7 @@ def run_one(
     names: list[str], binary: Path, model_root: Path, timeout_s: float,
     filter_parameters: bool = False,
     overrides: dict[str, float] | None = None,
+    param_xml: Path | None = None,
 ) -> RunResult:
     params = dict(zip(names, theta.tolist()))
     if condition == "ablated":
@@ -136,7 +137,7 @@ def run_one(
     started = time.perf_counter()
     try:
         runner = CppRunner(
-            binary, model_root / "resources/cpp/param_all.xml",
+            binary, param_xml or model_root / "resources/cpp/param_all.xml",
             scenario_yaml=model_root / f"scenarios/{arm}.yaml",
             drug_metadata_yaml=model_root / "resources/cpp/drug_metadata.yaml",
             healthy_state_yaml=model_root / "resources/cpp/healthy_state.yaml",
