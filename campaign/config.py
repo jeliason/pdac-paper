@@ -62,7 +62,7 @@ SCHEMA = {
     "surrogate": ("min_r2", "reject_below", "reject_above", "max_epochs"),
     "gate": ("hidden", "max_epochs"),
     "corpus": ("precomposed",),
-    "mechanism": ("arms", "gate"),
+    "mechanism": ("arms", "gate", "population_target"),
     # `hold` is gone: it named the parameters the corpus may not infer, which is
     # what the `asserted` section below now says once, for the prior, the two
     # spans and the gate's axis together. Two lists of the same thing is a
@@ -126,16 +126,54 @@ class Config:
                 f"an interval on ONE axis; two would resolve by YAML order.")
         return named[0] if named else None
 
+    @property
+    def population_target(self) -> str:
+        """The population eq:pop parameterizes: source or diagnosed patients.
+
+        Legacy campaign files predate the declaration and therefore retain the
+        historical source-population interpretation.  New campaigns should say
+        which population they mean explicitly; the production YAML does.
+        """
+        target = str(self.mechanism.get("population_target", "source"))
+        if target not in ("source", "diagnosed"):
+            raise SystemExit(
+                f"mechanism.population_target is {target!r}; expected 'source' "
+                "or 'diagnosed'.")
+        return target
+
 
 def load_config(path: Path | str) -> Config:
     """Read and validate ``campaign.yaml``.
 
     ``root`` and ``out`` are resolved relative to the config FILE, so a campaign
     runs the same from anywhere and still names its checkout the same way.
+
+    A small campaign may ``extends: other.yaml`` and override whole scalar keys
+    or individual keys within a section.  This is used for short engineering
+    fits: the variant states only what differs, so a scientific setting cannot
+    quietly drift between two copied campaign files.
     """
     path = Path(path).resolve()
     raw = load_yaml(path)
-    validate_sections(path, raw, SCHEMA, free=("root", "out", "asserted"))
+    if "extends" in raw:
+        parent_path = (path.parent / str(raw["extends"])).resolve()
+        if parent_path == path:
+            raise SystemExit(f"{path}: a campaign cannot extend itself")
+        parent = load_yaml(parent_path)
+        if "extends" in parent:
+            raise SystemExit(
+                f"{path}: nested campaign inheritance is not supported; "
+                f"{parent_path} also declares extends")
+        merged = dict(parent)
+        for key, value in raw.items():
+            if (key in merged and isinstance(merged[key], dict)
+                    and isinstance(value, dict)):
+                merged[key] = {**merged[key], **value}
+            else:
+                merged[key] = value
+        raw = merged
+    validate_sections(
+        path, raw, SCHEMA, free=("root", "out", "asserted", "extends"))
     base = path.parent
     return Config(
         root=(base / raw.get("root", ".")).resolve(),

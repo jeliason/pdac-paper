@@ -70,6 +70,20 @@ N_DESIGN = 400
 MIN_POOL = 200
 
 
+def _screens(cfg: Config, specs_by_cohort):
+    """The cohort screens implied by the declared population target.
+
+    ``None`` asks vpop to use the surrogate's eligibility head.  That is right
+    only when eq:pop describes the source population.  When eq:pop directly
+    describes diagnosed patients, an explicit mapping to ``None`` for every
+    cohort replaces the surrogate gate with uniform weights.  The same object
+    is passed to V's bootstrap and retained on the Problem used by the fit.
+    """
+    if cfg.population_target == "source":
+        return None
+    return {cohort_id: None for cohort_id in specs_by_cohort}
+
+
 def _plug_in(prior, aux):
     """``(mu_0, omega_0, log_R_0)``: the no-discrepancy point eq:disc pivots on.
 
@@ -246,15 +260,16 @@ def build(cfg: Config):
     # the designs and Beta masses -- all of it eq:V's own bookkeeping, none of it
     # this project's, so it is vpop's.
     #
-    # screens=None leaves eq:elig on the surrogate's own gate for every cohort,
-    # which is what this corpus says: the status head screens theta before the
-    # arms split, and no study here declares enrolment criteria of its own. The
-    # argument matters because it reaches V and tau together -- V is the spread
-    # of the residual tau is standardised by, so a screen on one and not the
-    # other leaves them describing different populations with nothing to see.
+    # The population target decides the weights in one place. A source target
+    # uses the surrogate's eligibility head; a diagnosed target explicitly
+    # replaces it with no screen for every cohort. The argument reaches V and
+    # tau together -- V is the spread of the residual tau is standardised by,
+    # so a screen on one and not the other leaves them describing different
+    # populations with nothing to see.
+    screens = _screens(cfg, specs_by_cohort)
     problem, v_boot, observed = Problem.assemble(
         mech, specs_by_cohort, plans, mu_0=mu_0, omega_0=omega_0,
-        log_R_0=log_R_0, screens=None, n_cloud=N_CLOUD_V,
+        log_R_0=log_R_0, screens=screens, n_cloud=N_CLOUD_V,
         n_boot=int(cfg.fit["n_boot"]), n_design=N_DESIGN, seed=BOOT_SEED)
     refs = problem.refs
 
@@ -275,9 +290,8 @@ def build(cfg: Config):
                        float(cfg.prior["tau_eta"]))
     cov = assemble_V(plans, v_boot, E, eta=eta)
 
-    # eq:elig at the plug-in, for the report only: Problem.assemble already used
-    # it. The effective fraction is what says how many patients V was really
-    # estimated from, which a gated corpus needs and an ungated one does not.
+    # The eligibility model at the plug-in, for the report only. It is applied
+    # above for a source target and is diagnostic-only for a diagnosed target.
     import jax.numpy as jnp
 
     from vpop.model.predict import patient_cloud
@@ -377,7 +391,8 @@ def run(cfg: Config) -> Path:
                 "ratio_p90": float(np.percentile(ratio, 90)),
                 "ratio_max": float(ratio.max()),
                 "V_inflation_median": float(np.median(np.sqrt(1 + ratio ** 2)))},
-        "eligibility": {"mean": float(parts["p_ok"].mean()),
+        "eligibility": {"applied": cfg.population_target == "source",
+                        "mean": float(parts["p_ok"].mean()),
                         "effective_fraction":
                             float(parts["p_ok"].sum() ** 2
                                   / (len(parts["p_ok"])
@@ -392,6 +407,8 @@ def run(cfg: Config) -> Path:
     })
 
     print(f"problem        {k} rows over {len(plans)} covariance blocks")
+    print(f"  population   {cfg.population_target}; eligibility weights "
+          f"{'applied' if cfg.population_target == 'source' else 'not applied'}")
     for p, o in zip(plans, parts["observed"]):
         mark = "" if p.is_exact else f"  uncounted overlap {list(p.unhonoured)}"
         print(f"  {'+'.join(p.cohort_ids)[:52]:<52} {len(o):3d} rows{mark}")
@@ -468,5 +485,6 @@ def build_light(cfg: Config, refs):
         mech=mech, plans=plans, specs_by_cohort=by_cohort,
         refs=jnp.asarray(refs),
         designs=bootstrap_designs(specs, BOOT_SEED, n_boot=N_DESIGN),
-        mass_table=quantile_mass_table(by_cohort, mech.population.n_cloud))
+        mass_table=quantile_mass_table(by_cohort, mech.population.n_cloud),
+        screens=_screens(cfg, by_cohort))
     return problem, {**parts, "specs": specs, "plans": plans}

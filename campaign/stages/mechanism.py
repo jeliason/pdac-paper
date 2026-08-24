@@ -219,8 +219,9 @@ def build(cfg: Config):
         # beta = 0 identically: declare the whole shared-denominator set, or none.
         beta_species=())
 
-    mech = Mechanism(surrogate=surrogate, population=population,
-                     measurement=measurement)
+    mech = Mechanism(
+        surrogate=surrogate, population=population, measurement=measurement,
+        population_target=cfg.population_target)
     return mech, {"scenarios": scenarios, "arms": sorted(arms), "states": states,
                   "dim_a": measurement.Z_a.shape[1],
                   "dim_b": measurement.Z_b.shape[1],
@@ -267,8 +268,9 @@ def run(cfg: Config) -> Path:
         # artifact is the scenario set, the readout order and Z's columns
         # together, and two of those differ only late in their text.
         "fingerprint": hashlib.sha256(json.dumps(
-            [parts["scenarios"], list(mech.surrogate.readouts),
-             list(design.columns)], sort_keys=True).encode()).hexdigest()[:16],
+            [mech.population_target, parts["scenarios"],
+             list(mech.surrogate.readouts), list(design.columns)],
+            sort_keys=True).encode()).hexdigest()[:16],
         "reads": {"stage:prior": read_meta(cfg, "prior")["fingerprint"],
                   "stage:corpus": read_meta(cfg, "corpus")["fingerprint"],
                   "stage:train": read_meta(cfg, "train")["fingerprint"],
@@ -290,26 +292,32 @@ def run(cfg: Config) -> Path:
         "n_targets": mech.measurement.n_targets,
         "n_cloud": int(mech.population.n_cloud),
         "n_params": len(prior.names),
+        "population_target": mech.population_target,
         "auxiliary": parts["aux"],
         "Z": {"columns": list(design.columns),
               "reference": design.reference,
               "folded": list(design.dropped),
               "merged": [list(m) for m in design.merged],
               **parts["conditioning"]},
-        "p_ok_at_centre": {"mean": float(p_ok.mean()),
-                           "p10": float(np.percentile(p_ok, 10))},
+        "eligibility_model_at_centre": {
+            "used_in_likelihood": mech.population_target == "source",
+            "mean": float(p_ok.mean()),
+            "p10": float(np.percentile(p_ok, 10))},
     })
 
     print(f"mechanism      {len(mech.surrogate.readouts)} readouts, "
           f"{mech.measurement.n_targets} targets, {mech.population.n_cloud} "
-          f"patients, {len(prior.names)} parameters")
+          f"patients, {len(prior.names)} parameters, "
+          f"target {mech.population_target}")
     for i, (a, t) in enumerate(parts["scenarios"]):
         mark = f"  +{parts['extra'][i]}" if i in parts["extra"] else ""
         print(f"  scenario {i}   {a} @ {t:g} d{mark}")
     print(f"  Z_a          {design.Z.shape}  {list(design.columns)}")
     print(f"               reference {design.reference}"
           + (f", folded {list(design.dropped)}" if design.dropped else ""))
-    print(f"  eq:elig      P(eligible) at the prior centre: mean "
-          f"{p_ok.mean():.3f}, p10 {np.percentile(p_ok, 10):.3f}")
+    use = "used by the likelihood" if mech.population_target == "source" else \
+          "diagnostic only; not used by the likelihood"
+    print(f"  eligibility  head at the prior centre: mean {p_ok.mean():.3f}, "
+          f"p10 {np.percentile(p_ok, 10):.3f} ({use})")
     print(f"  -> {out}")
     return out

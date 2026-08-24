@@ -43,7 +43,8 @@ from pathlib import Path
 import numpy as np
 
 from campaign.config import Config
-from vpop.ladder import read_meta, sha256_config, stage_dir, write_meta
+from vpop.ladder import (read_meta, sha256_config, sha256_file, stage_dir,
+                         write_meta)
 from campaign.stages import train as train_stage
 
 __all__ = ["build", "load", "run", "sides"]
@@ -217,9 +218,7 @@ def run(cfg: Config) -> Path:
     # the window does not reduce to a score. Refusing to write an artifact
     # because a number came out low would also leave nothing to look at.
     write_meta(cfg, "gate", {
-        "fingerprint": json.dumps(
-            {k: comparison.get(k) for k in ("gate", "status_head")},
-            sort_keys=True, default=float)[:16],
+        "fingerprint": sha256_file(out / "gate.npz")[:16],
         "reads": {"stage:pool": read_meta(cfg, "pool")["fingerprint"],
                   "stage:reduce": read_meta(cfg, "reduce")["fingerprint"],
                   "stage:train": read_meta(cfg, "train")["fingerprint"],
