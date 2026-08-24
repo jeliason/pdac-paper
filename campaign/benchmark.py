@@ -102,6 +102,45 @@ def gradient(args) -> None:
     _write(Path(args.output), payload)
 
 
+def metric(args) -> None:
+    """Time the real Gauss--Newton build without replacing its fit artifact."""
+    from vpop.metric import laplace_inverse_mass
+    from vpop.model.fit import site_spec
+
+    cfg = load_config(args.config)
+    spec, problem, V_chol, observed, _labels, _parts = fit_stage.build(cfg)
+    rows = sum(len(y) for y in observed)
+    ndim = sum(max(int(np.size(value)), 1)
+               for _, value, _ in site_spec(spec))
+
+    t0 = time.perf_counter()
+    (dense,) = laplace_inverse_mass(spec, problem, V_chol).values()
+    dense = np.asarray(dense)
+    wall = time.perf_counter() - t0
+    eigenvalues = np.linalg.eigvalsh(dense)
+    payload = {
+        "kind": "metric",
+        **_context(cfg, args.config, ndim, rows),
+        "wall_seconds": wall,
+        "shape": list(dense.shape),
+        "condition": float(eigenvalues.max() / eigenvalues.min()),
+    }
+    if args.reference is not None:
+        with np.load(args.reference) as saved:
+            reference = np.asarray(saved["inv_metric"])
+        if reference.shape != dense.shape:
+            raise SystemExit(
+                f"--reference is {reference.shape}, candidate is {dense.shape}")
+        delta = dense - reference
+        payload.update({
+            "reference": str(args.reference.resolve()),
+            "reference_max_abs_error": float(np.abs(delta).max()),
+            "reference_relative_frobenius_error": float(
+                np.linalg.norm(delta) / np.linalg.norm(reference)),
+        })
+    _write(Path(args.output), payload)
+
+
 def sampler(args) -> None:
     import arviz as az
 
@@ -176,6 +215,12 @@ def main() -> None:
     g.add_argument("--repeats", type=int, default=10)
     g.add_argument("--output", type=Path, required=True)
     g.set_defaults(run=gradient)
+
+    m = sub.add_parser("metric", help="time the full metric without replacing it")
+    m.add_argument("--config", type=Path, required=True)
+    m.add_argument("--reference", type=Path)
+    m.add_argument("--output", type=Path, required=True)
+    m.set_defaults(run=metric)
 
     s = sub.add_parser("sampler", help="run a short matched sampler probe")
     s.add_argument("--config", type=Path, required=True)
