@@ -2,7 +2,7 @@
 """Species chunks -> one compact training table per arm. Runs on the cluster.
 
 A raw chunk stores every species as a trajectory, which is ~25 kB per row and
-about 3.7 GB across the campaign. The emulator needs 30 species at that arm's
+about 3.7 GB across the campaign. The emulator needs 26 species at that arm's
 readout times, so this is what makes the raw pool disposable: once it has run,
 ``prune_pools`` reaching those directories costs nothing.
 
@@ -29,16 +29,15 @@ import pandas as pd
 
 from qsp_hpc.cpp.batch_runner import STATUS_LABELS
 
-# Closure of the 54 live targets' 35 declared symbols over the SBML assignment
+# Closure of the 44 live targets' declared symbols over the SBML assignment
 # rules, including the aggregates from d35aaca. V_T and V_C are NOT here: the
 # first is itself an assignment rule over these, the second a fixed compartment.
 SPECIES = [
-    "V_C.CD8", "V_C.nCD8", "V_T.C1", "V_T.CCL2", "V_T.CD8", "V_T.CD8_TLA",
-    "V_T.CD8_TLA_act", "V_T.CD8_exh", "V_T.CD8_pex", "V_T.CD8_vic", "V_T.C_x",
-    "V_T.IL10", "V_T.IL6", "V_T.MDSC", "V_T.Mac_M1", "V_T.Mac_M2", "V_T.NK",
-    "V_T.Th", "V_T.Th_exh", "V_T.Treg", "V_T.VEGF", "V_T.apCAF", "V_T.cDC1",
-    "V_T.cDC2", "V_T.collagen", "V_T.iCAF", "V_T.mcDC1", "V_T.mcDC2",
-    "V_T.myCAF", "V_T.qPSC",
+    "V_C.CD8", "V_C.nCD8", "V_T.C1", "V_T.CCL2", "V_T.CD8", "V_T.CD8_exh",
+    "V_T.CD8_pex", "V_T.C_x", "V_T.IL10", "V_T.IL6", "V_T.MDSC",
+    "V_T.Mac_M1", "V_T.Mac_M2", "V_T.Th", "V_T.Th_exh", "V_T.Treg",
+    "V_T.VEGF", "V_T.apCAF", "V_T.cDC1", "V_T.cDC2", "V_T.collagen",
+    "V_T.iCAF", "V_T.mcDC1", "V_T.mcDC2", "V_T.myCAF", "V_T.qPSC",
 ]
 
 # One trajectory per arm serves all of that arm's readout times.
@@ -47,7 +46,6 @@ READOUT_TIMES = {
     "clinical_progression": [0.0],
     "gvax_neoadjuvant_zheng2022": [0.0, 21.0],
     "gvax_nivo_neoadjuvant_zheng2022": [0.0, 21.0],
-    "gvax_nivo_urelumab_neoadjuvant_heumann2023": [21.0],
 }
 TIME_TOL_DAYS = 0.51  # the saved grid is 12 h, so the nearest point is within half a day
 
