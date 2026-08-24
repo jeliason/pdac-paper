@@ -15,6 +15,7 @@ STRUCTURAL_REPORT = ROOT / "paper/c05-structural-audit.json"
 C14_REPORT = ROOT / "paper/c14-nominal-check.json"
 C12_REPORT = ROOT / "paper/c12-nominal-check.json"
 C06_REPORT = ROOT / "paper/c06-nominal-check.json"
+C08_REPORT = ROOT / "paper/c08-nominal-check.json"
 
 
 def _sha256(path: Path) -> str:
@@ -181,3 +182,39 @@ def test_c06_nominal_redesign_passes_but_still_requires_refit():
     assert all(v["passes_5pct"]
                for contrast in comparison["arm_contrasts"].values()
                for v in contrast.values())
+
+
+def test_c08_is_a_ten_simulation_basal_preserving_edge_check():
+    report = json.loads(C08_REPORT.read_text())
+    assert report["schema"] == "pdac-model-cut-nominal-check-v1"
+    assert report["cut_id"] == "C08"
+    assert report["posterior_used"] is False
+    assert report["design"]["accepted_count"] == 1
+    assert report["design"]["simulation_count"] == 10
+    assert report["intervention"]["alpha_PD1_costim"] == 0
+    assert report["intervention"]["N_div_costim"] == pytest.approx(1.5105)
+    assert "Fix basal costimulation" in report["intervention"]["rationale"]
+    assert report["structural_change"] == {
+        "retired_parameter": "alpha_PD1_costim",
+        "absorber": "N_div_costim",
+        "absorber_old_value": 3.0,
+        "absorber_new_value": 1.5105,
+        "simbiology_species": 0,
+        "simbiology_reactions": 0,
+        "simbiology_parameters": -1,
+        "natural_sampled_parameters": -1,
+    }
+
+
+def test_c08_records_nivolumab_contrasts_as_refit_criteria():
+    comparison = json.loads(C08_REPORT.read_text())["comparison"]
+    assert not comparison["decision_contract"]["passes_all"]
+    assert comparison["tumour_trajectory"]["day_90"][
+        "max_abs_relative_change"] < 0.01
+    assert comparison["tumour_trajectory"]["day_365"][
+        "max_abs_relative_change"] < 0.01
+    nivo = comparison["arm_contrasts"]["GVAX_nivo_minus_GVAX"]
+    assert nivo["CD4"]["sign_changed"]
+    assert nivo["CD8"]["relative_change"] > 0.60
+    assert nivo["Treg"]["relative_change"] > 0.99
+    assert comparison["solver"]["passes_contract"]

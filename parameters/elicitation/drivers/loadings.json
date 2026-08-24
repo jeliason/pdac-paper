@@ -1371,16 +1371,6 @@
     "contested": false
   },
   {
-    "name": "alpha_PD1_costim",
-    "loadings": [],
-    "n": 5,
-    "votes": {
-      "exhaustion_checkpoint+": 2
-    },
-    "reason": "A tumour in which PD-1 signalling is functionally more restraining could have stronger PD-1 attenuation of CD28 costimulation. I keep this weak because much of the checkpoint phenotype should be carried by PD-1/PD-L1 exposure and exhausted-cell reservoirs, not this bounded mechanistic coefficient.",
-    "contested": true
-  },
-  {
     "name": "CD137_50",
     "loadings": [],
     "n": 5,

@@ -74,6 +74,9 @@ RETIRED_ALLOWLIST: set[str] = {
     "k_apCAF_Treg",
     "k_P1_up_apCAF",
     "K_apCAF_Treg",
+    # C08 APC-priming reduction (2026-08-24): the independently fitted
+    # nivolumab-sensitive CD28 multiplier was absorbed into N_div_costim.
+    "alpha_PD1_costim",
 }
 
 
