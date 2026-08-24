@@ -42,6 +42,9 @@ Usage:
 """
 
 import argparse
+import atexit
+import csv
+import tempfile
 from pathlib import Path
 
 from qsp_submodel.submodel.aggregate import (
@@ -110,7 +113,38 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    config = SubmodelConfig(project_root=args.project_root)
+    submodel_dir = args.project_root / "corpus" / "submodel_targets"
+    priors_csv = args.project_root / "parameters" / "pdac_priors.csv"
+
+    # The canonical prior ledger also carries non-probabilistic ``asserted``
+    # rows.  qsp-submodel intentionally accepts only sampling distributions,
+    # so present it with a temporary probabilistic-only view of the ledger.
+    with priors_csv.open(newline="") as source:
+        reader = csv.DictReader(source)
+        probabilistic_rows = [
+            row
+            for row in reader
+            if row["distribution"].lower()
+            in {"lognormal", "normal", "uniform", "beta"}
+        ]
+        fieldnames = reader.fieldnames
+    tmp = tempfile.NamedTemporaryFile(
+        mode="w", newline="", suffix="-pdac-priors.csv", delete=False
+    )
+    with tmp:
+        writer = csv.DictWriter(tmp, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(probabilistic_rows)
+    inference_priors_csv = Path(tmp.name)
+    atexit.register(inference_priors_csv.unlink, missing_ok=True)
+
+    config = SubmodelConfig(
+        project_root=args.project_root,
+        priors_csv=inference_priors_csv,
+        submodel_dir=submodel_dir,
+        param_groups=submodel_dir / "submodel_config.yaml",
+        compare_cache=submodel_dir / ".compare_cache",
+    )
     output = args.output or args.project_root / "notes" / "calibration" / "submodel_priors.yaml"
 
     cache_empty = not config.compare_cache.exists() or not any(

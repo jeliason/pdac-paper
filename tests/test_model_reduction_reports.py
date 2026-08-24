@@ -16,6 +16,7 @@ C14_REPORT = ROOT / "paper/c14-nominal-check.json"
 C12_REPORT = ROOT / "paper/c12-nominal-check.json"
 C06_REPORT = ROOT / "paper/c06-nominal-check.json"
 C08_REPORT = ROOT / "paper/c08-nominal-check.json"
+C11_REPORT = ROOT / "paper/c11-nominal-check.json"
 
 
 def _sha256(path: Path) -> str:
@@ -218,3 +219,46 @@ def test_c08_records_nivolumab_contrasts_as_refit_criteria():
     assert nivo["CD8"]["relative_change"] > 0.60
     assert nivo["Treg"]["relative_change"] > 0.99
     assert comparison["solver"]["passes_contract"]
+
+
+def test_c11_is_a_ten_simulation_source_collapse_check():
+    report = json.loads(C11_REPORT.read_text())
+    assert report["schema"] == "pdac-model-cut-nominal-source-collapse-v1"
+    assert report["cut_id"] == "C11"
+    assert report["posterior_used"] is False
+    assert report["design"]["accepted_count"] == 1
+    assert report["design"]["simulation_count"] == 10
+    assert report["collapse"]["effective_rate"] == pytest.approx(
+        1.1036219418946422e-9
+    )
+    assert set(report["collapse"]["retired_parameters"]) == {
+        "k_IL6_sec_C", "k_IL6_sec_TAM",
+    }
+    assert report["collapse"]["structural_delta"] == {
+        "simbiology_species": 0,
+        "simbiology_reactions": -2,
+        "simbiology_parameters": -2,
+        "natural_sampled_parameters": -2,
+    }
+
+
+def test_c11_collapse_is_materially_neutral_despite_near_zero_contrast():
+    comparison = json.loads(C11_REPORT.read_text())["comparison"]
+    assert comparison["readout_effects"]["passes_contract"]
+    assert comparison["readout_effects"]["p95_abs_observation_sd"] < 0.01
+    assert all(v["passes_5pct_p95"]
+               for v in comparison["tumour_trajectory"].values())
+    assert comparison["solver"]["passes_contract"]
+
+    # The sole formal failure is a relative change on an almost-zero Treg
+    # contrast; direct Treg readouts and every other contrast remain stable.
+    treg = comparison["arm_contrasts"]["GVAX_nivo_minus_GVAX"]["Treg"]
+    assert treg["relative_change"] > 0.40
+    assert abs(treg["full"]) < 1e5
+    assert not treg["passes_5pct"]
+    assert all(
+        value["passes_5pct"]
+        for contrast_name, contrast in comparison["arm_contrasts"].items()
+        for readout, value in contrast.items()
+        if (contrast_name, readout) != ("GVAX_nivo_minus_GVAX", "Treg")
+    )

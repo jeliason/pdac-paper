@@ -237,16 +237,26 @@ calibration:
       k_IL6_sec_iCAF (activated/iCAF rate) and k_IL6_sec_basal (quiescent rate).
 
       '
-    submodel_rationale: 'Maps to the IL-6 secretion reaction in fibroblast_module_enhanced.m:
+    submodel_rationale: 'Maps to the single effective IL-6 secretion reaction in
 
-      null -> V_T.IL6 at rate k_IL6_sec_iCAF * V_T.iCAF. The QSP model uses
+      fibroblast_module_enhanced.m: null -> V_T.IL6 at rate k_IL6_sec_iCAF *
 
-      k_IL6_sec_iCAF for iCAF secretion; the TNF-alpha-activated LX-2 condition
+      V_T.iCAF. After C11, the full-model coordinate absorbs the retired cancer
 
-      is the proxy for this rate.
+      and TAM source flux. The TNF-alpha-activated LX-2 condition anchors its
+
+      underlying iCAF component, so the culture forward model divides the
+
+      full-model coordinate by the fixed C11 source-absorption factor
+
+      (3.676852212693499). This factor is a structural coordinate transform,
+
+      not an additional literature datum; paper/c11-nominal-check.json records
+
+      its derivation and nominal stability.
 
       '
-    code: "def compute(params, inputs):\n    k_sec_iCAF = params['k_IL6_sec_iCAF']\n    k_sec_basal = params['k_IL6_sec_basal']\n\
+    code: "def compute(params, inputs):\n    k_sec_iCAF = params['k_IL6_sec_iCAF'] / 3.676852212693499\n    k_sec_basal = params['k_IL6_sec_basal']\n\
       \    k_deg = params['k_IL6_deg']\n    v_mL = params['v_media_mL']\n    N = inputs['n_cells_e5'] * 1e5\n    MW_Da = inputs['IL6_MW_Da']\n\
       \n    # C_ss (nM) = k_sec * N / (k_deg * V_L)\n    # C_ss (pg/mL) = C_ss (nM) * MW_Da\n\
       \    # (1 nM * MW_Da g/mol * 1e-9 mol/nmol * 1e12 pg/g * 1e-3 L/mL = MW_Da pg/mL)\n\
