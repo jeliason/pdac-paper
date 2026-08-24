@@ -121,14 +121,17 @@ def _fit_command(cfg: Config, chains: int, absent: list[int]) -> str:
     if cfg.population_target == "diagnosed":
         return (
             f"{len(absent)} of {chains} chains have no draws yet: {absent}.\n\n"
-            f"  jid=$(sbatch --parsable --array=0-{chains - 1} \\\n"
+            "  m=$(sbatch --parsable campaign/sbatch/fit_metric.sbatch)\n"
+            f"  jid=$(sbatch --parsable --dependency=afterok:$m \\\n"
+            f"          --array=0-{chains - 1} \\\n"
             "          campaign/sbatch/fit_chains.sbatch)\n"
             "  STAGE=fit ... sbatch --dependency=afterok:$jid --mem=16G \\\n"
             "      campaign/sbatch/climb.sbatch\n\n"
             "The diagnosed-population likelihood is unweighted and uses "
-            "numpyro NUTS. Each task computes the same dense Laplace G^-1 from "
-            "the fit's truncation-augmented V; the short exploratory warmup "
-            "freezes it rather than estimating a replacement metric.")
+            "numpyro NUTS. The first job computes the dense Laplace G^-1 once "
+            "from the fit's truncation-augmented V; every chain reads that same "
+            "matrix, and the short exploratory warmup freezes it rather than "
+            "estimating a replacement metric.")
     return (
         f"{len(absent)} of {chains} chains have no draws yet: {absent}.\n\n"
         f"  m=$(sbatch --parsable --time=00:30:00 --mem=16G --wrap=\"...\\\n"
@@ -151,6 +154,47 @@ def _fit_command(cfg: Config, chains: int, absent: list[int]) -> str:
         "R-hat is computed HERE and never in a task: a chain cannot say whether\n"
         "it agrees with the others, which is the whole of what convergence is."
     )
+
+
+def _metric_provenance(cfg: Config, spec) -> dict:
+    """Inputs and coordinate layout that make a saved metric reusable."""
+    from vpop.model.fit import site_spec
+
+    return {
+        "version": 1,
+        "sites": [
+            {"name": name, "shape": list(np.shape(value))}
+            for name, value, _ in site_spec(spec)
+        ],
+        "reads": {
+            "stage:problem": read_meta(cfg, "problem")["fingerprint"],
+            "stage:basis": read_meta(cfg, "basis")["fingerprint"],
+            "config:prior": sha256_config(cfg, "prior"),
+        },
+    }
+
+
+def _load_metric(cfg: Config, spec, path: Path) -> np.ndarray:
+    """Load a shared metric only when it belongs to this exact fit."""
+    if not path.exists():
+        raise SystemExit(
+            f"no {path}. Split chains share one deterministic metric rather "
+            "than compiling its Jacobian independently. Build it first:\n\n"
+            "  sbatch campaign/sbatch/fit_metric.sbatch")
+    with np.load(path) as z:
+        inv = np.asarray(z["inv_metric"])
+        if "provenance" not in z:
+            raise SystemExit(
+                f"{path} predates metric provenance. Rebuild it before "
+                "sampling so its problem, basis, prior and site order can "
+                "be verified.")
+        actual = json.loads(str(z["provenance"].item()))
+    expected = _metric_provenance(cfg, spec)
+    if actual != expected:
+        raise SystemExit(
+            f"{path} was built for different fit inputs or coordinates. "
+            "Rebuild it before sampling.")
+    return inv
 
 
 def build_metric(cfg: Config) -> Path:
@@ -178,7 +222,9 @@ def build_metric(cfg: Config) -> Path:
     # informs, which is where mu_c's mixing was going.
     inv = np.asarray(dense)
     path = out / "metric.npz"
-    np.savez(path, inv_metric=inv)
+    provenance = _metric_provenance(cfg, spec)
+    np.savez(path, inv_metric=inv,
+             provenance=json.dumps(provenance, sort_keys=True))
     ev = np.linalg.eigvalsh(inv)
     print(f"metric         Gauss-Newton dense, {inv.shape[0]} coordinates, "
           f"condition {ev.max() / max(ev.min(), 1e-300):.3g}")
@@ -202,6 +248,8 @@ def fit_one(cfg: Config, chain: int) -> Path:
     out = stage_dir(cfg, "fit")
     _report_setup(cfg, parts, observed)
     diagnosed = cfg.population_target == "diagnosed"
+    metric = out / "metric.npz"
+    inv = _load_metric(cfg, spec, metric)
     if diagnosed:
         from vpop.metric import adaptation_window, should_fix_mass
         from vpop.model.fit import site_spec
@@ -215,14 +263,6 @@ def fit_one(cfg: Config, chain: int) -> Path:
               f"{adaptation_window(int(cfg.fit['warmup']))} for {dim} "
               f"coordinates ({'frozen' if fixed else 'warmup-adapted'})")
     else:
-        metric = out / "metric.npz"
-        if not metric.exists():
-            raise SystemExit(
-                f"no {metric}. Gated WALNUTS chains share one metric rather "
-                f"than each computing it, so build it first:\n\n"
-                f"  python -m campaign.stages.fit --metric")
-        with np.load(metric) as z:
-            inv = z["inv_metric"]
         # WHICH metric, not just that one was shared: a (n, n) array is applied
         # as a change of variables and a (n,) one is a diagonal metric.
         kind = "dense, as a change of variables" if inv.ndim == 2 else "diagonal"
@@ -238,6 +278,7 @@ def fit_one(cfg: Config, chain: int) -> Path:
         idata = nuts(
             spec, problem, V_chol, observed,
             max_tree_depth=int(cfg.fit["max_doublings"]),
+            inv_metric=inv,
             # eq:mucond uses V before truncation for the restored complement.
             V0_chol=parts["cov"].chol_untruncated, **common)
     else:
