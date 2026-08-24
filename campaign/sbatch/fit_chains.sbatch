@@ -43,7 +43,10 @@
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
-#SBATCH --mem=48G
+# One diagnosed-population chain peaks near 7G. Earlier failures with larger
+# requests were NFS failures from temporary/cache writes under $HOME, not OOMs;
+# keep >2x memory headroom and put all regenerable writes on node-local scratch.
+#SBATCH --mem=16G
 #SBATCH --time=24:00:00
 #SBATCH --output=%x-%A_%a.out
 
@@ -62,9 +65,11 @@ VPOP=${VPOP:?set VPOP to the vpop checkout}
 CONFIG=${CONFIG:-$REPO/campaign/campaign.yaml}
 CHAIN=${SLURM_ARRAY_TASK_ID:?this script is an array; pass --array=0-N}
 
-# One XLA cache per task. They compile the same thing, but a shared cache four
-# processes write at once is a race nobody wants to debug from a job log.
-export QSP_JAX_CACHE="${QSP_JAX_CACHE:-$REPO/artifacts/.jaxcache}/$CHAIN"
+# One XLA cache per task, ON NODE-LOCAL DISK. This is the same pattern used by
+# the Tier-1 SBC and checkpoint jobs after NFS cache writes caused node failures.
+: "${QSP_JAX_CACHE:=${TMPDIR:-/tmp}/jaxcache-${SLURM_JOB_ID:-$$}}"
+export QSP_JAX_CACHE="$QSP_JAX_CACHE/$CHAIN"
+mkdir -p "$QSP_JAX_CACHE"
 
 echo "host $(hostname)  cpus ${SLURM_CPUS_PER_TASK:-?}  chain $CHAIN"
 echo "pdac-build $(git -C "$REPO" rev-parse --short HEAD) $(git -C "$REPO" rev-parse --abbrev-ref HEAD)"
