@@ -864,35 +864,7 @@
     "votes": {
       "icaf_chemokine_exclusion+": 5
     },
-    "reason": "The iCAF exclusion axis is the IL-1/IL-6 inflammatory CAF program. Higher patients on that axis plausibly have iCAFs that are more IL-6-secretory, but I keep this secondary because the dominant observable variation is usually iCAF abundance and CXCL12/IL-6 milieu, not a separately measured per-cell secretion constant.",
-    "contested": false
-  },
-  {
-    "name": "k_IL6_sec_C",
-    "loadings": [],
-    "n": 5,
-    "votes": {
-      "suppressive_myeloid+": 1,
-      "icaf_chemokine_exclusion+": 1
-    },
-    "reason": "Cancer-cell IL-6 can help drive inflammatory CAF and myeloid-recruiting milieus, but it is not the canonical iCAF source and is only a minor axis-linked tendency.",
-    "contested": true
-  },
-  {
-    "name": "k_IL6_sec_TAM",
-    "loadings": [
-      {
-        "axis": "suppressive_myeloid",
-        "sign": "+",
-        "strength": "secondary",
-        "support": "3/5"
-      }
-    ],
-    "n": 5,
-    "votes": {
-      "suppressive_myeloid+": 3
-    },
-    "reason": "TAM-derived IL-6 is part of the myeloid inflammatory loop that supports MDSC recruitment and M2 skewing. In a suppressive_myeloid-high tumour, TAMs are not only more abundant but often more cytokine-active, so this per-cell secretion rate can reasonably move upward.",
+    "reason": "This is now the single effective iCAF-scaled IL-6 source coordinate after cancer and TAM source attribution was collapsed. It belongs secondarily to the iCAF inflammatory axis, while patient variation in producer abundance remains in the cell states themselves.",
     "contested": false
   },
   {

@@ -22,18 +22,24 @@ The production paper run should remain pinned to the commit above. Model reducti
 should proceed on a separate branch and must not use held-out endpoints to select
 mechanisms.
 
-## Current reduction-branch state (2026-08-21)
+## Current reduction-branch state (2026-08-24)
 
-C01–C05 and C14 are now structurally removed on the reduction branch. The C14
-scope cut removed the NK, XCL1→cDC1, and CXCL9/CXCR3 recruitment modules plus
-their direct NK observable, leaving 150 SimBiology species, 288 reactions, and
-480 assembled parameters. The literature extractions and the primary-human NK
-target were retained under excluded provenance for a future later-timepoint
-extension. The reduced model passed assembly, C++ smoke, seven diagnosis tests,
-and five MATLAB↔C++ parity cases. A single ten-simulation nominal check exposed
-treated CD4/Treg dependencies that must be recovered by the updated-sampler
-refit; no population-equivalence ensemble was used or needed for the scope
-decision.
+C01–C06, C08, C11–C12, and C14 are now structurally implemented on the
+reduction branch; C07 was explicitly retained. The current model has 150
+SimBiology species, 284 reactions, and 474 assembled parameters. C11 replaced
+three source-attribution reactions for the same bulk IL-6 state with one
+effective iCAF-scaled source. A five-arm trace found the diagnosis flux split
+to be 61.1% cancer, 27.2% iCAF, and 11.7% TAM, while the effective absorbing
+rate varied by only about 1% across arms and through day 365. A ten-simulation
+nominal check found negligible target and tumour movement; the direct
+activated-stellate-cell culture anchor remains attached through a fixed
+coordinate transform. Cancer- and TAM-derived IL-6 are acknowledged biology,
+but source attribution is outside the evidentiary scope of this paper model.
+
+All completed cuts remain provisional until the updated-sampler refit recovers
+the held-in calibration targets and treatment contrasts. Nominal checks are
+used only to expose hidden dependencies; no population-equivalence ensemble is
+required for a scope decision.
 
 ## Current model surface
 
@@ -56,7 +62,7 @@ deleted without a refit.
 | 1 | NK/XCL1 and CXCL9/CXCR3 recruitment branch | No in-scope intervention requires the branch; only one direct NK target existed, while the module carried many weakly anchored parameters and several causal claims. | Retained T-cell/APC recruitment and expansion; the excluded NK evidence remains available for a later-timepoint extension. | Structurally removed. The updated-sampler refit must recover treated CD4/Treg composition; if it fails, restore only the smallest supported recruitment layer. |
 | 1 | Macrophage CD47/SIRP-alpha and macrophage-PD-1 synapse detail | No anti-CD47 scenario or observable powers this detail. The current macrophage-cancer synapse contributes 17 species, 13 reactions, and roughly nine matching parameters. | An effective M1 phagocytosis mechanism. | Replace with an effective phagocytosis term and refit macrophage/tumor targets. |
 | 1 | CXCL13/TLA organizer | The current CD8-to-CD8_TLA sequestration is not clearly gated by TLA, CXCL13, or GVAX; the TLA-formation target is excluded from the current corpus. | Retain only if a prespecified TLA endpoint or mechanistic claim requires it. | First test removal; if TLA is retained, rewire it so the transition is causally gated and calibratable. |
-| 2 | Three separately fitted IL-6 sources | One bulk IL-6 target cannot identify separate iCAF, cancer-cell, and TAM source strengths. | One effective source or fixed source weights. | Collapse the source terms and refit IL-6 and stromal targets. |
+| 2 | Three separately fitted IL-6 sources | One bulk IL-6 target cannot identify separate iCAF, cancer-cell, and TAM source strengths. The traced source ratios were nearly invariant and the nominal collapse was materially neutral. | One effective iCAF-scaled source; retain the stellate-cell culture anchor through a fixed coordinate transform. | Completed structurally; refit IL-6 and stromal targets with the updated sampler. |
 | 2 | CD137 activation latch kinetics | Urelumab/CD137 is a powered treatment contrast, but activation, deactivation, and latch kinetics may not be separately identifiable. | The powered CD137/urelumab treatment mechanism. | Pin or collapse nuisance kinetics, then refit the triple-combination contrast. |
 | 2 | Separate CD4 and CD8 GVAX epitope-spread intensities | Completed structurally: the targets do not identify an independent lineage ratio. The nominal merge changed treated CD4/Treg outputs enough to require refitting. | GVAX-driven expansion/epitope spreading itself, represented by one shared amplitude. | Refit with the updated sampler and require recovery of CD4/Treg and CD8 treatment targets before final acceptance. |
 
@@ -100,8 +106,8 @@ and run the full calibration workflow before the next decision.
 5. Test the nivolumab APC-costimulation edge.
 6. Replace the macrophage checkpoint synapse with effective phagocytosis.
 7. Test TLA removal or a separately specified TLA rewire.
-8. Test IL-6 source collapse, CD137 nuisance-kinetic collapse, and shared GVAX
-   epitope spreading one at a time.
+8. IL-6 source collapse and shared GVAX epitope spreading are complete; test
+   the remaining CD137 nuisance-kinetic collapse separately.
 9. Select changes using calibration fit, identifiability, predictive stability, and
    parsimony. Only after the structure is frozen should held-out endpoints be
    evaluated.

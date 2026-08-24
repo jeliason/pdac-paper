@@ -77,6 +77,10 @@ RETIRED_ALLOWLIST: set[str] = {
     # C08 APC-priming reduction (2026-08-24): the independently fitted
     # nivolumab-sensitive CD28 multiplier was absorbed into N_div_costim.
     "alpha_PD1_costim",
+    # C11 IL-6 source collapse (2026-08-24): cancer and TAM source-specific
+    # rates were absorbed into one effective iCAF-scaled source.
+    "k_IL6_sec_C",
+    "k_IL6_sec_TAM",
 }
 
 

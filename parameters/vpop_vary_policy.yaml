@@ -38,7 +38,6 @@ metadata:
   n_vary: 48  # two C14 NK entries retired with the structural cut
   weakest_included: k_Treg_pro_tumor  # max|corr|=0.265
 vary:
-  - k_IL6_sec_C                 # max|corr|=0.681
   - k_vas_deg                   # max|corr|=0.661
   - f_act_base                  # max|corr|=0.659
   - k_M1_pol                    # max|corr|=0.654
@@ -51,7 +50,6 @@ vary:
   - f_iCAF_of_non_apCAF         # max|corr|=0.562
   - k_CCL2_sec                  # max|corr|=0.534
   - k_CCL2_deg                  # max|corr|=0.497
-  - k_IL6_sec_TAM               # max|corr|=0.478
   - k_Th_to_Treg                # max|corr|=0.466
   - k_nCD8_death                # max|corr|=0.461
   - TGFb_50_APC                 # max|corr|=0.453

@@ -1,0 +1,827 @@
+{
+  "collapse": {
+    "absorber_basis": "preserve total IL-6 source flux at diagnosis",
+    "effective_rate": 1.1036219418946422e-09,
+    "retained_coordinate_before_rename": "k_IL6_sec_iCAF",
+    "retired_parameters": [
+      "k_IL6_sec_C",
+      "k_IL6_sec_TAM"
+    ],
+    "structural_delta": {
+      "natural_sampled_parameters": -2,
+      "simbiology_parameters": -2,
+      "simbiology_reactions": -2,
+      "simbiology_species": 0
+    }
+  },
+  "comparison": {
+    "arm_contrasts": {
+      "GVAX_minus_baseline": {
+        "CD4": {
+          "ablated": 292967572.0236043,
+          "full": 293355938.05131555,
+          "passes_5pct": true,
+          "relative_change": 0.0013238730747742252,
+          "sign_changed": false
+        },
+        "CD8": {
+          "ablated": 126732048.31314579,
+          "full": 126967022.84880766,
+          "passes_5pct": true,
+          "relative_change": 0.0018506737449588298,
+          "sign_changed": false
+        },
+        "CD8_exhausted": {
+          "ablated": 20793622.449463278,
+          "full": 20832469.68995157,
+          "passes_5pct": true,
+          "relative_change": 0.0018647448462161232,
+          "sign_changed": false
+        },
+        "M1": {
+          "ablated": 10049509.118167922,
+          "full": 10066094.742694229,
+          "passes_5pct": true,
+          "relative_change": 0.0016476722055834515,
+          "sign_changed": false
+        },
+        "M2": {
+          "ablated": -4747815.87558341,
+          "full": -4761437.754113879,
+          "passes_5pct": true,
+          "relative_change": 0.002860875062096422,
+          "sign_changed": false
+        },
+        "Treg": {
+          "ablated": 9933861.907631792,
+          "full": 9931141.646317914,
+          "passes_5pct": true,
+          "relative_change": 0.0002739122460192246,
+          "sign_changed": false
+        }
+      },
+      "GVAX_nivo_minus_GVAX": {
+        "CD4": {
+          "ablated": -1779984.058987081,
+          "full": -1737102.743415594,
+          "passes_5pct": true,
+          "relative_change": 0.024685537878531682,
+          "sign_changed": false
+        },
+        "CD8": {
+          "ablated": 8330955.228993237,
+          "full": 8328846.263250172,
+          "passes_5pct": true,
+          "relative_change": 0.0002532122308908962,
+          "sign_changed": false
+        },
+        "CD8_exhausted": {
+          "ablated": -13175614.228163064,
+          "full": -13199611.286245614,
+          "passes_5pct": true,
+          "relative_change": 0.0018180124825006331,
+          "sign_changed": false
+        },
+        "M1": {
+          "ablated": 834457.9331677705,
+          "full": 834142.9418481886,
+          "passes_5pct": true,
+          "relative_change": 0.0003776227116229603,
+          "sign_changed": false
+        },
+        "M2": {
+          "ablated": -1452856.1326122656,
+          "full": -1454421.420680046,
+          "passes_5pct": true,
+          "relative_change": 0.0010762273200353107,
+          "sign_changed": false
+        },
+        "Treg": {
+          "ablated": 41828.51447455585,
+          "full": 78646.17587729543,
+          "passes_5pct": false,
+          "relative_change": 0.4681430596216512,
+          "sign_changed": false
+        }
+      }
+    },
+    "decision_contract": {
+      "arm_contrasts": "same sign and <= 5% central contrast change",
+      "passes_all": false,
+      "readouts": "median < 0.10 and p95 < 0.25 observation SD; targets without reported spread require p95 relative change <= 5%",
+      "solver": "no new failures",
+      "untreated_tumour": "p95 relative change <= 5% at day 90 and 365"
+    },
+    "readout_effects": {
+      "contract_excluded_targets": [],
+      "evaluation_excluded_targets": [
+        "nk_fraction_baseline"
+      ],
+      "median_abs_observation_sd": 0.00030734249757292275,
+      "median_abs_relative_change": 0.00015652186395436786,
+      "n_standardized_comparisons": 44,
+      "p95_abs_observation_sd": 0.002723945326775853,
+      "p95_abs_relative_change": 0.0004191709509770256,
+      "passes_contract": true,
+      "per_target": {
+        "PDAC_IL10_tumor_tissue_Herremans2023_mod": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 0.00012035375536322513,
+          "median_abs_relative_change": 0.00010000397888895279,
+          "n": 1,
+          "observation_sd_proxy": 0.2438450704225352,
+          "p95_abs_observation_sd": 0.00012035375536322513,
+          "p95_abs_relative_change": 0.00010000397888895279
+        },
+        "PDAC_IL10_tumor_tissue_Herremans2023_stim": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 0.00023318553393215187,
+          "median_abs_relative_change": 0.00010000397888895279,
+          "n": 1,
+          "observation_sd_proxy": 0.12585544848035582,
+          "p95_abs_observation_sd": 0.00023318553393215187,
+          "p95_abs_relative_change": 0.00010000397888895279
+        },
+        "PDAC_VT_IL6_tumor_tissue_diagnosis_GhassemZadeh2017": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 0.0007978700923721531,
+          "median_abs_relative_change": 9.017482136679338e-05,
+          "n": 1,
+          "observation_sd_proxy": 0.15699629355077835,
+          "p95_abs_observation_sd": 0.0007978700923721531,
+          "p95_abs_relative_change": 9.017482136679338e-05
+        },
+        "apc_maturation_ratio": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": null,
+          "median_abs_relative_change": 0.000357796234417726,
+          "n": 1,
+          "observation_sd_proxy": null,
+          "p95_abs_observation_sd": null,
+          "p95_abs_relative_change": 0.000357796234417726
+        },
+        "apcaf_fraction_of_caf": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": null,
+          "median_abs_relative_change": 9.330270732482028e-05,
+          "n": 1,
+          "observation_sd_proxy": null,
+          "p95_abs_observation_sd": null,
+          "p95_abs_relative_change": 9.330270732482028e-05
+        },
+        "cd4_helper_density": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 2.7009642555131676e-05,
+          "median_abs_relative_change": 3.821949256495875e-05,
+          "n": 1,
+          "observation_sd_proxy": 92.66123054114159,
+          "p95_abs_observation_sd": 2.7009642555131676e-05,
+          "p95_abs_relative_change": 3.821949256495875e-05
+        },
+        "cd4_pct_nonLA_gvax_d21": {
+          "arm": "gvax_neoadjuvant_zheng2022",
+          "median_abs_observation_sd": 0.004623291241955029,
+          "median_abs_relative_change": 0.0003057616081575592,
+          "n": 1,
+          "observation_sd_proxy": 0.01312083024462565,
+          "p95_abs_observation_sd": 0.004623291241955029,
+          "p95_abs_relative_change": 0.0003057616081575592
+        },
+        "cd4_pct_nonLA_gvax_nivo_d21": {
+          "arm": "gvax_nivo_neoadjuvant_zheng2022",
+          "median_abs_observation_sd": 0.001010907249080667,
+          "median_abs_relative_change": 0.00015652186395436786,
+          "n": 1,
+          "observation_sd_proxy": 0.030874722016308375,
+          "p95_abs_observation_sd": 0.001010907249080667,
+          "p95_abs_relative_change": 0.00015652186395436786
+        },
+        "cd8_density_baseline_golesworthy2022": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 0.0005473619448165867,
+          "median_abs_relative_change": 0.00023753097863460636,
+          "n": 1,
+          "observation_sd_proxy": 50.9,
+          "p95_abs_observation_sd": 0.0005473619448165867,
+          "p95_abs_relative_change": 0.00023753097863460636
+        },
+        "cd8_density_baseline_jansen2021_dog1neg": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 9.682270549515148e-05,
+          "median_abs_relative_change": 0.00023753097863460636,
+          "n": 1,
+          "observation_sd_proxy": 287.74989139876317,
+          "p95_abs_observation_sd": 9.682270549515148e-05,
+          "p95_abs_relative_change": 0.00023753097863460636
+        },
+        "cd8_density_baseline_jansen2021_dog1pos": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 9.684376077549064e-05,
+          "median_abs_relative_change": 0.00023753097863460636,
+          "n": 1,
+          "observation_sd_proxy": 287.6873302736845,
+          "p95_abs_observation_sd": 9.684376077549064e-05,
+          "p95_abs_relative_change": 0.00023753097863460636
+        },
+        "cd8_density_baseline_liu2015": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 0.001058707050181422,
+          "median_abs_relative_change": 0.00023753097863460636,
+          "n": 1,
+          "observation_sd_proxy": 26.3158,
+          "p95_abs_observation_sd": 0.001058707050181422,
+          "p95_abs_relative_change": 0.00023753097863460636
+        },
+        "cd8_exhausted_fraction_shen2017": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 0.00035009597401823643,
+          "median_abs_relative_change": 0.00018258334311976141,
+          "n": 1,
+          "observation_sd_proxy": 0.168,
+          "p95_abs_observation_sd": 0.00035009597401823643,
+          "p95_abs_relative_change": 0.00018258334311976141
+        },
+        "cd8_pct_baseline_li2022": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 0.0008831922055180367,
+          "median_abs_relative_change": 0.00010486961602728665,
+          "n": 1,
+          "observation_sd_proxy": 0.014833209785025945,
+          "p95_abs_observation_sd": 0.0008831922055180367,
+          "p95_abs_relative_change": 0.00010486961602728665
+        },
+        "cd8_pct_nonLA_gvax_d21": {
+          "arm": "gvax_neoadjuvant_zheng2022",
+          "median_abs_observation_sd": 4.805762077760943e-05,
+          "median_abs_relative_change": 1.841539805957151e-05,
+          "n": 1,
+          "observation_sd_proxy": 0.058561897702001486,
+          "p95_abs_observation_sd": 4.805762077760943e-05,
+          "p95_abs_relative_change": 1.841539805957151e-05
+        },
+        "cd8_pct_nonLA_gvax_nivo_d21": {
+          "arm": "gvax_nivo_neoadjuvant_zheng2022",
+          "median_abs_observation_sd": 0.00014501807020642112,
+          "median_abs_relative_change": 5.19612326638931e-05,
+          "n": 1,
+          "observation_sd_proxy": 0.05646775389177168,
+          "p95_abs_observation_sd": 0.00014501807020642112,
+          "p95_abs_relative_change": 5.19612326638931e-05
+        },
+        "cd8_treg_ratio_golesworthy2022": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 4.064361356471525e-05,
+          "median_abs_relative_change": 0.00016707569760443343,
+          "n": 1,
+          "observation_sd_proxy": 23.8,
+          "p95_abs_observation_sd": 4.064361356471525e-05,
+          "p95_abs_relative_change": 0.00016707569760443343
+        },
+        "cd8cd137_pct_inTLA_gvax_d21": {
+          "arm": "gvax_neoadjuvant_zheng2022",
+          "median_abs_observation_sd": 1.7568844554450386e-07,
+          "median_abs_relative_change": 5.122608004906397e-07,
+          "n": 1,
+          "observation_sd_proxy": 0.01390739065974796,
+          "p95_abs_observation_sd": 1.7568844554450386e-07,
+          "p95_abs_relative_change": 5.122608004906397e-07
+        },
+        "cd8cd137_pct_inTLA_gvax_nivo_d21": {
+          "arm": "gvax_nivo_neoadjuvant_zheng2022",
+          "median_abs_observation_sd": 6.513219291328968e-05,
+          "median_abs_relative_change": 6.200323158403165e-05,
+          "n": 1,
+          "observation_sd_proxy": 0.004483180133432171,
+          "p95_abs_observation_sd": 6.513219291328968e-05,
+          "p95_abs_relative_change": 6.200323158403165e-05
+        },
+        "cd8cd137_pct_inTLA_urelumab_d21": {
+          "arm": "gvax_nivo_urelumab_neoadjuvant_heumann2023",
+          "median_abs_observation_sd": 0.00017573215377611272,
+          "median_abs_relative_change": 3.35598910684658e-05,
+          "n": 1,
+          "observation_sd_proxy": 0.142173461823573,
+          "p95_abs_observation_sd": 0.00017573215377611272,
+          "p95_abs_relative_change": 3.35598910684658e-05
+        },
+        "cd8exh_pct_nonLA_gvax_d21": {
+          "arm": "gvax_neoadjuvant_zheng2022",
+          "median_abs_observation_sd": 0.0019840114130064046,
+          "median_abs_relative_change": 0.00017950659846254567,
+          "n": 1,
+          "observation_sd_proxy": 0.0037064492216456637,
+          "p95_abs_observation_sd": 0.0019840114130064046,
+          "p95_abs_relative_change": 0.00017950659846254567
+        },
+        "cd8exh_pct_nonLA_gvax_nivo_d21": {
+          "arm": "gvax_nivo_neoadjuvant_zheng2022",
+          "median_abs_observation_sd": 0.0009292133731596195,
+          "median_abs_relative_change": 0.00019702684787228426,
+          "n": 1,
+          "observation_sd_proxy": 0.007598220904373611,
+          "p95_abs_observation_sd": 0.0009292133731596195,
+          "p95_abs_relative_change": 0.00019702684787228426
+        },
+        "cdc1_density_baseline": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 8.456465982884308e-05,
+          "median_abs_relative_change": 0.00023586633640955637,
+          "n": 1,
+          "observation_sd_proxy": 7.33648417159064,
+          "p95_abs_observation_sd": 8.456465982884308e-05,
+          "p95_abs_relative_change": 0.00023586633640955637
+        },
+        "cdc2_density_baseline": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 6.084234990491063e-05,
+          "median_abs_relative_change": 0.00022628463566055446,
+          "n": 1,
+          "observation_sd_proxy": 3.775759526241045,
+          "p95_abs_observation_sd": 6.084234990491063e-05,
+          "p95_abs_relative_change": 0.00022628463566055446
+        },
+        "collagen1_protein_level": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 0.00285452189979399,
+          "median_abs_relative_change": 0.00013691177681771525,
+          "n": 1,
+          "observation_sd_proxy": 2.15311,
+          "p95_abs_observation_sd": 0.00285452189979399,
+          "p95_abs_relative_change": 0.00013691177681771525
+        },
+        "icaf_fraction_of_caf": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": null,
+          "median_abs_relative_change": 5.826843905546266e-06,
+          "n": 1,
+          "observation_sd_proxy": null,
+          "p95_abs_observation_sd": null,
+          "p95_abs_relative_change": 5.826843905546266e-06
+        },
+        "m1_m2_ratio": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 0.0003161529857322971,
+          "median_abs_relative_change": 0.00016773919049502644,
+          "n": 1,
+          "observation_sd_proxy": 0.931297370697231,
+          "p95_abs_observation_sd": 0.0003161529857322971,
+          "p95_abs_relative_change": 0.00016773919049502644
+        },
+        "m1_m2_ratio_gvax_nivo_d21": {
+          "arm": "gvax_nivo_neoadjuvant_zheng2022",
+          "median_abs_observation_sd": 0.000540461540201723,
+          "median_abs_relative_change": 0.00022287773083547912,
+          "n": 1,
+          "observation_sd_proxy": 1.0192735359525575,
+          "p95_abs_observation_sd": 0.000540461540201723,
+          "p95_abs_relative_change": 0.00022287773083547912
+        },
+        "m1tam_pct_nonLA_gvax_d21": {
+          "arm": "gvax_neoadjuvant_zheng2022",
+          "median_abs_observation_sd": 0.0007266898017491484,
+          "median_abs_relative_change": 0.0001458867621640782,
+          "n": 1,
+          "observation_sd_proxy": 0.006152705707931801,
+          "p95_abs_observation_sd": 0.0007266898017491484,
+          "p95_abs_relative_change": 0.0001458867621640782
+        },
+        "m1tam_pct_nonLA_gvax_nivo_d21": {
+          "arm": "gvax_nivo_neoadjuvant_zheng2022",
+          "median_abs_observation_sd": 0.0005192902626302068,
+          "median_abs_relative_change": 9.636849904229694e-05,
+          "n": 1,
+          "observation_sd_proxy": 0.005800593031875464,
+          "p95_abs_observation_sd": 0.0005192902626302068,
+          "p95_abs_relative_change": 9.636849904229694e-05
+        },
+        "m2tam_pct_nonLA_gvax_d21": {
+          "arm": "gvax_neoadjuvant_zheng2022",
+          "median_abs_observation_sd": 0.0008116821014931232,
+          "median_abs_relative_change": 0.00028853447858503197,
+          "n": 1,
+          "observation_sd_proxy": 0.004670126019273537,
+          "p95_abs_observation_sd": 0.0008116821014931232,
+          "p95_abs_relative_change": 0.00028853447858503197
+        },
+        "m2tam_pct_nonLA_gvax_nivo_d21": {
+          "arm": "gvax_nivo_neoadjuvant_zheng2022",
+          "median_abs_observation_sd": 0.0004018465675738766,
+          "median_abs_relative_change": 0.00031917509285725107,
+          "n": 1,
+          "observation_sd_proxy": 0.010044477390659747,
+          "p95_abs_observation_sd": 0.0004018465675738766,
+          "p95_abs_relative_change": 0.00031917509285725107
+        },
+        "mdsc_density": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 6.690289722073033e-05,
+          "median_abs_relative_change": 8.155031150197094e-05,
+          "n": 1,
+          "observation_sd_proxy": 97.85025945144552,
+          "p95_abs_observation_sd": 6.690289722073033e-05,
+          "p95_abs_relative_change": 8.155031150197094e-05
+        },
+        "pdac_peripheral_blood_total_cd8_preoperative_sierzega2016_nlrhigh": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 0.0018513044760470633,
+          "median_abs_relative_change": 0.00027818390337854557,
+          "n": 1,
+          "observation_sd_proxy": 119.34766493699037,
+          "p95_abs_observation_sd": 0.0018513044760470633,
+          "p95_abs_relative_change": 0.00027818390337854557
+        },
+        "pdac_peripheral_blood_total_cd8_preoperative_sierzega2016_nlrlow": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 0.0007130622503434862,
+          "median_abs_relative_change": 0.00027818390337854557,
+          "n": 1,
+          "observation_sd_proxy": 309.85915492957747,
+          "p95_abs_observation_sd": 0.0007130622503434862,
+          "p95_abs_relative_change": 0.00027818390337854557
+        },
+        "pdac_tumor_ccl2_mcp1_concentration_ghassemzadeh2017": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 0.00015737365371621995,
+          "median_abs_relative_change": 9.402347200629714e-05,
+          "n": 1,
+          "observation_sd_proxy": 1.8543439584877688,
+          "p95_abs_observation_sd": 0.00015737365371621995,
+          "p95_abs_relative_change": 9.402347200629714e-05
+        },
+        "stromal_fraction": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 0.00012854730480872623,
+          "median_abs_relative_change": 2.755596134552783e-05,
+          "n": 1,
+          "observation_sd_proxy": 0.18025,
+          "p95_abs_observation_sd": 0.00012854730480872623,
+          "p95_abs_relative_change": 2.755596134552783e-05
+        },
+        "tam_density": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 2.2719609563980774e-05,
+          "median_abs_relative_change": 2.2266590592335324e-05,
+          "n": 1,
+          "observation_sd_proxy": 103.78057820607857,
+          "p95_abs_observation_sd": 2.2719609563980774e-05,
+          "p95_abs_relative_change": 2.2266590592335324e-05
+        },
+        "th_exhausted_fraction": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 0.0002985320094135484,
+          "median_abs_relative_change": 6.356054635246729e-05,
+          "n": 1,
+          "observation_sd_proxy": 0.16583123951777,
+          "p95_abs_observation_sd": 0.0002985320094135484,
+          "p95_abs_relative_change": 6.356054635246729e-05
+        },
+        "total_til_density": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 0.0001668696133395413,
+          "median_abs_relative_change": 0.00015657650360927382,
+          "n": 1,
+          "observation_sd_proxy": 190.51148999258712,
+          "p95_abs_observation_sd": 0.0001668696133395413,
+          "p95_abs_relative_change": 0.00015657650360927382
+        },
+        "treg_density_baseline": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 9.167476160905066e-05,
+          "median_abs_relative_change": 7.044351163115018e-05,
+          "n": 1,
+          "observation_sd_proxy": 15.567086730911786,
+          "p95_abs_observation_sd": 9.167476160905066e-05,
+          "p95_abs_relative_change": 7.044351163115018e-05
+        },
+        "treg_fraction_cd4_hiraoka2006": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 5.334452711439242e-05,
+          "median_abs_relative_change": 2.4609115673415085e-05,
+          "n": 1,
+          "observation_sd_proxy": 0.109,
+          "p95_abs_observation_sd": 5.334452711439242e-05,
+          "p95_abs_relative_change": 2.4609115673415085e-05
+        },
+        "treg_fraction_gvax_nivo_d21": {
+          "arm": "gvax_nivo_neoadjuvant_zheng2022",
+          "median_abs_observation_sd": 0.000582965849183284,
+          "median_abs_relative_change": 0.00048780951867401565,
+          "n": 1,
+          "observation_sd_proxy": 0.04,
+          "p95_abs_observation_sd": 0.000582965849183284,
+          "p95_abs_relative_change": 0.00048780951867401565
+        },
+        "treg_pct_nonLA_gvax_d21": {
+          "arm": "gvax_neoadjuvant_zheng2022",
+          "median_abs_observation_sd": 0.000855275614358331,
+          "median_abs_relative_change": 0.0002364064390864898,
+          "n": 1,
+          "observation_sd_proxy": 0.005930318754633062,
+          "p95_abs_observation_sd": 0.000855275614358331,
+          "p95_abs_relative_change": 0.0002364064390864898
+        },
+        "treg_pct_nonLA_gvax_nivo_d21": {
+          "arm": "gvax_nivo_neoadjuvant_zheng2022",
+          "median_abs_observation_sd": 0.0008553911570827409,
+          "median_abs_relative_change": 0.0004454744009310117,
+          "n": 1,
+          "observation_sd_proxy": 0.011286137879911047,
+          "p95_abs_observation_sd": 0.0008553911570827409,
+          "p95_abs_relative_change": 0.0004454744009310117
+        },
+        "tumor_doubling_time": {
+          "arm": "clinical_progression",
+          "median_abs_observation_sd": 0.00753790654432676,
+          "median_abs_relative_change": 0.0022401723559108606,
+          "n": 1,
+          "observation_sd_proxy": 132.1,
+          "p95_abs_observation_sd": 0.00753790654432676,
+          "p95_abs_relative_change": 0.0022401723559108606
+        },
+        "vegf_tissue_concentration": {
+          "arm": "baseline_no_treatment",
+          "median_abs_observation_sd": 7.342804853099058e-06,
+          "median_abs_relative_change": 1.3967395568977261e-05,
+          "n": 1,
+          "observation_sd_proxy": 354.0,
+          "p95_abs_observation_sd": 7.342804853099058e-06,
+          "p95_abs_relative_change": 1.3967395568977261e-05
+        }
+      },
+      "targets_with_observation_sd": 44,
+      "targets_without_observation_sd": [
+        "apc_maturation_ratio",
+        "apcaf_fraction_of_caf",
+        "icaf_fraction_of_caf"
+      ],
+      "unstandardized_targets_pass_5pct_relative_p95": true
+    },
+    "runtime": {
+      "ablated": {
+        "median_seconds_per_arm": 0.495799082913436,
+        "total_seconds": 2.549599748919718
+      },
+      "full": {
+        "median_seconds_per_arm": 0.50214987504296,
+        "total_seconds": 2.5434381229570135
+      }
+    },
+    "solver": {
+      "ablated_failures": [],
+      "passes_contract": true
+    },
+    "tumour_trajectory": {
+      "day_365": {
+        "max_abs_relative_change": 0.000770081266872593,
+        "median_abs_relative_change": 0.000770081266872593,
+        "p95_abs_relative_change": 0.000770081266872593,
+        "passes_5pct_p95": true
+      },
+      "day_90": {
+        "max_abs_relative_change": 0.0016892913945833654,
+        "median_abs_relative_change": 0.0016892913945833654,
+        "p95_abs_relative_change": 0.0016892913945833654,
+        "passes_5pct_p95": true
+      }
+    }
+  },
+  "cut_id": "C11",
+  "design": {
+    "accepted_count": 1,
+    "arms": [
+      "baseline_no_treatment",
+      "clinical_progression",
+      "gvax_neoadjuvant_zheng2022",
+      "gvax_nivo_neoadjuvant_zheng2022",
+      "gvax_nivo_urelumab_neoadjuvant_heumann2023"
+    ],
+    "kind": "one patient at the archived prior centre across five arms",
+    "prior_path": "artifacts/rockfish-mirror-2026-08/prior/prior.npz",
+    "prior_sha256": "63d8e43deb243ed04aeed67234e494ae947ddb5d3ed409162c4dfb4ed3d6632b",
+    "simulation_count": 10
+  },
+  "inputs": {
+    "cohorts_sha256": "39bf5d00573d6d52d20eaac65ad3c14a3b34fda3642b8ec528204bddf54e1d58",
+    "observables_sha256": "c8ded1c3ede9218e5db4010b64677c3b7bc4fdc3b265dd493551cc895ae76118",
+    "readouts_sha256": "7f8eaef1a5d8cf40a4ee214224e007c272cffd4cffde7a98ee8191c629b0f917",
+    "rows_sha256": "f27b98a96a0ef1f80572945fdb6281da6883b457eb83752a5e26177e5021576e"
+  },
+  "interpretation": "Prior-centre source-flux and hidden-dependency diagnostic only. The updated-sampler refit determines calibration adequacy.",
+  "mechanism": "iCAF, cancer, and TAM IL-6 source attribution",
+  "model": {
+    "binary": "/private/tmp/qspio-c06-build.kemyRD/qsp_sim",
+    "binary_sha256": "382d5cd5e6788068941380165cf677da56b80043a8a220ce2c39079791d17922",
+    "git_commit": "2b4f2e6f2b5af30dd1646c6fa4c1de032043a17b",
+    "param_xml_sha256": "0a9b7915b51885ba03ceacd24a1f806e1ba8617fbcf5fdad106c1b11e37255d8",
+    "root": "/Users/joeleliason/Projects/qspio-pdac"
+  },
+  "posterior_used": false,
+  "schema": "pdac-model-cut-nominal-source-collapse-v1",
+  "source_rates": {
+    "k_IL6_sec_C": 2.5571684999591885e-10,
+    "k_IL6_sec_TAM": 2.547784604645254e-10,
+    "k_IL6_sec_iCAF": 3.0015401165285826e-10
+  },
+  "source_trace": {
+    "baseline_no_treatment": {
+      "diagnosis": {
+        "day": 0.0,
+        "fluxes": {
+          "TAM": 0.025736859037714884,
+          "cancer": 0.13403420871944946,
+          "iCAF": 0.05968617430560341
+        },
+        "fractions": {
+          "TAM": 0.1172750500088477,
+          "cancer": 0.61075318116462,
+          "iCAF": 0.2719717688265323
+        },
+        "iCAF_absorbing_rate": 1.1036219418946422e-09,
+        "populations": {
+          "TAM": 101016620.44267832,
+          "cancer": 524150867.34248686,
+          "iCAF": 198851829.35563487
+        }
+      },
+      "endpoint": {
+        "day": 1.0,
+        "fluxes": {
+          "TAM": 0.025803925511099963,
+          "cancer": 0.13436091484873783,
+          "iCAF": 0.05983226069374496
+        },
+        "fractions": {
+          "TAM": 0.11729211606663457,
+          "cancer": 0.6107394788625543,
+          "iCAF": 0.2719684050708111
+        },
+        "iCAF_absorbing_rate": 1.103635591695692e-09,
+        "populations": {
+          "TAM": 101279854.91415915,
+          "cancer": 525428476.2653779,
+          "iCAF": 199338534.12208825
+        }
+      }
+    },
+    "clinical_progression": {
+      "diagnosis": {
+        "day": 0.0,
+        "fluxes": {
+          "TAM": 0.025736859037714884,
+          "cancer": 0.13403420871944946,
+          "iCAF": 0.05968617430560341
+        },
+        "fractions": {
+          "TAM": 0.1172750500088477,
+          "cancer": 0.61075318116462,
+          "iCAF": 0.2719717688265323
+        },
+        "iCAF_absorbing_rate": 1.1036219418946422e-09,
+        "populations": {
+          "TAM": 101016620.44267832,
+          "cancer": 524150867.34248686,
+          "iCAF": 198851829.35563487
+        }
+      },
+      "endpoint": {
+        "day": 365.0,
+        "fluxes": {
+          "TAM": 0.04845938319280598,
+          "cancer": 0.2368129407366881,
+          "iCAF": 0.10575348692660064
+        },
+        "fractions": {
+          "TAM": 0.12392886056987168,
+          "cancer": 0.6056197165558465,
+          "iCAF": 0.27045142287428187
+        },
+        "iCAF_absorbing_rate": 1.1098259660197222e-09,
+        "populations": {
+          "TAM": 190202041.0377404,
+          "cancer": 926074839.184307,
+          "iCAF": 352330746.28670746
+        }
+      }
+    },
+    "gvax_neoadjuvant_zheng2022": {
+      "diagnosis": {
+        "day": 0.0,
+        "fluxes": {
+          "TAM": 0.025736859037714884,
+          "cancer": 0.13403420871944946,
+          "iCAF": 0.05968617430560341
+        },
+        "fractions": {
+          "TAM": 0.1172750500088477,
+          "cancer": 0.61075318116462,
+          "iCAF": 0.2719717688265323
+        },
+        "iCAF_absorbing_rate": 1.1036219418946422e-09,
+        "populations": {
+          "TAM": 101016620.44267832,
+          "cancer": 524150867.34248686,
+          "iCAF": 198851829.35563487
+        }
+      },
+      "endpoint": {
+        "day": 21.0,
+        "fluxes": {
+          "TAM": 0.027088371378557772,
+          "cancer": 0.1348576888934334,
+          "iCAF": 0.06059657521849826
+        },
+        "fractions": {
+          "TAM": 0.12172216491844064,
+          "cancer": 0.6059858534352474,
+          "iCAF": 0.2722919816463121
+        },
+        "iCAF_absorbing_rate": 1.102324092828914e-09,
+        "populations": {
+          "TAM": 106321277.43125866,
+          "cancer": 527371148.57931995,
+          "iCAF": 201884941.94967133
+        }
+      }
+    },
+    "gvax_nivo_neoadjuvant_zheng2022": {
+      "diagnosis": {
+        "day": 0.0,
+        "fluxes": {
+          "TAM": 0.025736859037714884,
+          "cancer": 0.13403420871944946,
+          "iCAF": 0.05968617430560341
+        },
+        "fractions": {
+          "TAM": 0.1172750500088477,
+          "cancer": 0.61075318116462,
+          "iCAF": 0.2719717688265323
+        },
+        "iCAF_absorbing_rate": 1.1036219418946422e-09,
+        "populations": {
+          "TAM": 101016620.44267832,
+          "cancer": 524150867.34248686,
+          "iCAF": 198851829.35563487
+        }
+      },
+      "endpoint": {
+        "day": 30.0,
+        "fluxes": {
+          "TAM": 0.027065629376673516,
+          "cancer": 0.12534172854858194,
+          "iCAF": 0.056505133950758804
+        },
+        "fractions": {
+          "TAM": 0.1295548635394023,
+          "cancer": 0.599972397165077,
+          "iCAF": 0.27047273929552074
+        },
+        "iCAF_absorbing_rate": 1.1097384987287296e-09,
+        "populations": {
+          "TAM": 106232015.56099385,
+          "cancer": 490158269.00175864,
+          "iCAF": 188253802.2383974
+        }
+      }
+    },
+    "gvax_nivo_urelumab_neoadjuvant_heumann2023": {
+      "diagnosis": {
+        "day": 0.0,
+        "fluxes": {
+          "TAM": 0.025736859037714884,
+          "cancer": 0.13403420871944946,
+          "iCAF": 0.05968617430560341
+        },
+        "fractions": {
+          "TAM": 0.1172750500088477,
+          "cancer": 0.61075318116462,
+          "iCAF": 0.2719717688265323
+        },
+        "iCAF_absorbing_rate": 1.1036219418946422e-09,
+        "populations": {
+          "TAM": 101016620.44267832,
+          "cancer": 524150867.34248686,
+          "iCAF": 198851829.35563487
+        }
+      },
+      "endpoint": {
+        "day": 30.0,
+        "fluxes": {
+          "TAM": 0.02631660040385401,
+          "cancer": 0.10927650256587443,
+          "iCAF": 0.05033374776389616
+        },
+        "fractions": {
+          "TAM": 0.1415427642646275,
+          "cancer": 0.587739221821348,
+          "iCAF": 0.2707180139140246
+        },
+        "iCAF_absorbing_rate": 1.1087330588506091e-09,
+        "populations": {
+          "TAM": 103292092.88678567,
+          "cancer": 427333992.92075765,
+          "iCAF": 167693070.2565769
+        }
+      }
+    }
+  }
+}
