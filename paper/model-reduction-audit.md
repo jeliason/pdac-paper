@@ -24,9 +24,9 @@ mechanisms.
 
 ## Current reduction-branch state (2026-08-24)
 
-C01–C06, C08, C11–C12, and C14 are now structurally implemented on the
-reduction branch; C07 was explicitly retained. The current model has 150
-SimBiology species, 284 reactions, and 474 assembled parameters. C11 replaced
+C01–C06, C08, C11–C14 are now structurally implemented on the reduction
+branch; C07 was explicitly retained. The current model has 143 SimBiology
+species, 267 reactions, and 437 assembled parameters. C11 replaced
 three source-attribution reactions for the same bulk IL-6 state with one
 effective iCAF-scaled source. A five-arm trace found the diagnosis flux split
 to be 61.1% cancer, 27.2% iCAF, and 11.7% TAM, while the effective absorbing
@@ -35,6 +35,15 @@ nominal check found negligible target and tumour movement; the direct
 activated-stellate-cell culture anchor remains attached through a fixed
 coordinate transform. Cancer- and TAM-derived IL-6 are acknowledged biology,
 but source attribution is outside the evidentiary scope of this paper model.
+
+C13 removed the urelumab scenario and the dedicated CXCL13–TLA–CD137 branch.
+The 23 patient-level marker values and related submodel anchors are preserved
+under the excluded corpus for a possible later-timepoint extension. The
+GVAX-gated bulk CD8 proliferation term remains in `gvax_module`; it does not
+require explicit TLA states. A frozen-binary, eight-simulation retained-arm
+check found ≤2.09% endpoint movement in the two treated arms and a 4.99%
+maximum over untreated 365-day progression. This is a refit criterion, not an
+equivalence or posterior claim.
 
 All completed cuts remain provisional until the updated-sampler refit recovers
 the held-in calibration targets and treatment contrasts. Nominal checks are
@@ -61,9 +70,8 @@ deleted without a refit.
 | 1 | apCAF antigen sink and apCAF-specific Th-to-Treg conversion | apCAF abundance is observed, but these two functional effects are not separately constrained. | The apCAF population and its observed fraction. | Remove the two functional reactions while retaining apCAF state dynamics, then refit. |
 | 1 | NK/XCL1 and CXCL9/CXCR3 recruitment branch | No in-scope intervention requires the branch; only one direct NK target existed, while the module carried many weakly anchored parameters and several causal claims. | Retained T-cell/APC recruitment and expansion; the excluded NK evidence remains available for a later-timepoint extension. | Structurally removed. The updated-sampler refit must recover treated CD4/Treg composition; if it fails, restore only the smallest supported recruitment layer. |
 | 1 | Macrophage CD47/SIRP-alpha and macrophage-PD-1 synapse detail | No anti-CD47 scenario or observable powers this detail. The current macrophage-cancer synapse contributes 17 species, 13 reactions, and roughly nine matching parameters. | An effective M1 phagocytosis mechanism. | Replace with an effective phagocytosis term and refit macrophage/tumor targets. |
-| 1 | CXCL13/TLA organizer | The current CD8-to-CD8_TLA sequestration is not clearly gated by TLA, CXCL13, or GVAX; the TLA-formation target is excluded from the current corpus. | Retain only if a prespecified TLA endpoint or mechanistic claim requires it. | First test removal; if TLA is retained, rewire it so the transition is causally gated and calibratable. |
+| 1 | CXCL13/TLA organizer and urelumab branch | The CD8 sequestration was not gated by the modeled organizer, and the available evidence was marker-only with no retained tumour/outcome endpoint. | GVAX-gated bulk CD8 proliferation remains without explicit TLA states. | Completed structurally; full evidence preserved as an excluded later-timepoint extension. |
 | 2 | Three separately fitted IL-6 sources | One bulk IL-6 target cannot identify separate iCAF, cancer-cell, and TAM source strengths. The traced source ratios were nearly invariant and the nominal collapse was materially neutral. | One effective iCAF-scaled source; retain the stellate-cell culture anchor through a fixed coordinate transform. | Completed structurally; refit IL-6 and stromal targets with the updated sampler. |
-| 2 | CD137 activation latch kinetics | Urelumab/CD137 is a powered treatment contrast, but activation, deactivation, and latch kinetics may not be separately identifiable. | The powered CD137/urelumab treatment mechanism. | Pin or collapse nuisance kinetics, then refit the triple-combination contrast. |
 | 2 | Separate CD4 and CD8 GVAX epitope-spread intensities | Completed structurally: the targets do not identify an independent lineage ratio. The nominal merge changed treated CD4/Treg outputs enough to require refitting. | GVAX-driven expansion/epitope spreading itself, represented by one shared amplitude. | Refit with the updated sampler and require recovery of CD4/Treg and CD8 treatment targets before final acceptance. |
 
 Two tempting cuts are specifically not recommended at this stage:
@@ -71,9 +79,9 @@ Two tempting cuts are specifically not recommended at this stage:
 - Do not remove GVAX-driven CD8 expansion wholesale. In the earlier audit, the
   median prediction undershot the then-current CD8 fold-change targets even though
   uncertainty intervals covered them.
-- Do not remove the core urelumab/CD137 or tumor-synapse PD-1 mechanisms; they encode
-  powered treatment contrasts. Treat `k_reinvig` cautiously because it is externally
-  anchored and may be important to long-term behavior.
+- Do not remove the core tumor-synapse PD-1 mechanism. Treat `k_reinvig`
+  cautiously because it is externally anchored and may be important to
+  long-term behavior. Urelumab/CD137 was removed as a separate scope decision.
 
 ## Code that is outside the assembled model
 
@@ -105,7 +113,7 @@ and run the full calibration workflow before the next decision.
 4. Test the apCAF functional cut independently; CCL5/CCR5 is complete.
 5. Test the nivolumab APC-costimulation edge.
 6. Replace the macrophage checkpoint synapse with effective phagocytosis.
-7. Test TLA removal or a separately specified TLA rewire.
+7. TLA/urelumab removal is complete; preserve it only as a future extension.
 8. IL-6 source collapse and shared GVAX epitope spreading are complete; test
    the remaining CD137 nuisance-kinetic collapse separately.
 9. Select changes using calibration fit, identifiability, predictive stability, and

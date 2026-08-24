@@ -9,11 +9,8 @@ STATES = (
     'V_T.C1',
     'V_T.CCL2',
     'V_T.CD8',
-    'V_T.CD8_TLA',
-    'V_T.CD8_TLA_act',
     'V_T.CD8_exh',
     'V_T.CD8_pex',
-    'V_T.CD8_vic',
     'V_T.C_x',
     'V_T.IL10',
     'V_T.IL6',
@@ -61,11 +58,8 @@ SI_FACTOR = {
     'V_T.C1': 1.66053872801495e-24,
     'V_T.CCL2': 1e-12,
     'V_T.CD8': 1.66053872801495e-24,
-    'V_T.CD8_TLA': 1.66053872801495e-24,
-    'V_T.CD8_TLA_act': 1.66053872801495e-24,
     'V_T.CD8_exh': 1.66053872801495e-24,
     'V_T.CD8_pex': 1.66053872801495e-24,
-    'V_T.CD8_vic': 1.66053872801495e-24,
     'V_T.C_x': 1.66053872801495e-24,
     'V_T.IL10': 1e-12,
     'V_T.IL6': 1e-12,
@@ -111,8 +105,6 @@ SI_FACTOR = {
     'V_T': 1e-06,
     'V_T.C1': 1.66053872801495e-24,
     'V_T.CCL2': 1e-12,
-    'V_T.CD8_TLA': 1.66053872801495e-24,
-    'V_T.CD8_TLA_act': 1.66053872801495e-24,
     'V_T.IL10': 1e-12,
     'V_T.IL6': 1e-12,
     'V_T.MDSC': 1.66053872801495e-24,
@@ -146,8 +138,6 @@ OBSERVABLES = (
     'V_T',
     'V_T.C1',
     'V_T.CCL2',
-    'V_T.CD8_TLA',
-    'V_T.CD8_TLA_act',
     'V_T.IL10',
     'V_T.IL6',
     'V_T.MDSC',
@@ -178,11 +168,8 @@ def observables(states, constants=CONSTANTS):
     V_T_C1 = states['V_T.C1'] * 1.66053872801495e-24
     V_T_CCL2 = states['V_T.CCL2'] * 1e-12
     V_T_CD8 = states['V_T.CD8'] * 1.66053872801495e-24
-    V_T_CD8_TLA = states['V_T.CD8_TLA'] * 1.66053872801495e-24
-    V_T_CD8_TLA_act = states['V_T.CD8_TLA_act'] * 1.66053872801495e-24
     V_T_CD8_exh = states['V_T.CD8_exh'] * 1.66053872801495e-24
     V_T_CD8_pex = states['V_T.CD8_pex'] * 1.66053872801495e-24
-    V_T_CD8_vic = states['V_T.CD8_vic'] * 1.66053872801495e-24
     V_T_C_x = states['V_T.C_x'] * 1.66053872801495e-24
     V_T_IL10 = states['V_T.IL10'] * 1e-12
     V_T_IL6 = states['V_T.IL6'] * 1e-12
@@ -221,7 +208,7 @@ def observables(states, constants=CONSTANTS):
     CD4_total_T = Th_total_T + V_T_Treg
     CD8_exh_total_T = V_T_CD8_exh + V_T_CD8_pex
     CD8_total_C = V_C_nCD8 * div_CD8 + V_C_CD8
-    CD8_total_T = V_T_CD8 + V_T_CD8_exh + V_T_CD8_pex + V_T_CD8_vic
+    CD8_total_T = V_T_CD8 + V_T_CD8_exh + V_T_CD8_pex
     DC_total_T = V_T_cDC1 + V_T_cDC2 + V_T_mcDC1 + V_T_mcDC2
     Mac_total_T = V_T_Mac_M1 + V_T_Mac_M2
     Tcell_total_T = CD8_total_T + CD4_total_T
@@ -250,8 +237,6 @@ def observables(states, constants=CONSTANTS):
         'V_T': V_T / 1e-06,
         'V_T.C1': V_T_C1 / 1.66053872801495e-24,
         'V_T.CCL2': V_T_CCL2 / 1e-12,
-        'V_T.CD8_TLA': V_T_CD8_TLA / 1.66053872801495e-24,
-        'V_T.CD8_TLA_act': V_T_CD8_TLA_act / 1.66053872801495e-24,
         'V_T.IL10': V_T_IL10 / 1e-12,
         'V_T.IL6': V_T_IL6 / 1e-12,
         'V_T.MDSC': V_T_MDSC / 1.66053872801495e-24,

@@ -10,6 +10,7 @@ Usage: .venv/bin/python scripts/check_priors_sync.py
 from __future__ import annotations
 
 import csv
+import json
 import re
 import sys
 from pathlib import Path
@@ -23,6 +24,7 @@ PARAMS_M = MODEL_ROOT / "parameters" / "parameters_PDAC.m"
 PRIORS_CSV = REPO / "parameters" / "pdac_priors.csv"
 MODULES_DIR = MODEL_ROOT / "core" / "modules"
 MAIN_MODEL = MODEL_ROOT / "scripts" / "immune_oncology_model_PDAC.m"
+MODEL_STRUCTURE = MODEL_ROOT / "model_structure.json"
 
 # `params.<name>.Value = ...` in parameters_PDAC.m
 PARAM_RE = re.compile(r"^\s*params\.([A-Za-z_][A-Za-z0-9_]*)\.Value\s*=", re.M)
@@ -65,8 +67,14 @@ def main() -> int:
     m_params = params_from_matlab(PARAMS_M)
     active = active_modules(MAIN_MODEL)
     mod_params = params_from_active_modules(MODULES_DIR, active)
-    live = m_params | mod_params  # "live" = declared in parameters_PDAC.m OR
-                                  # addparameter'd by an actively-called module
+    # The generated structure is authoritative and also captures parameters
+    # created through dynamic names (antigen IDs and checkpoint cell types),
+    # which a literal-source regex cannot see.
+    structure_params: set[str] = set()
+    if MODEL_STRUCTURE.exists():
+        structure = json.loads(MODEL_STRUCTURE.read_text())
+        structure_params = {p["name"] for p in structure["parameters"]}
+    live = m_params | mod_params | structure_params
     csv_names = params_from_priors(PRIORS_CSV)
     csv_params = set(csv_names)
 

@@ -168,7 +168,6 @@ mechanism:
     clinical_progression: clinical_progression
     gvax_neoadjuvant: gvax_neoadjuvant_zheng2022
     gvax_nivo_neoadjuvant: gvax_nivo_neoadjuvant_zheng2022
-    gvax_nivo_urelumab_neoadjuvant: gvax_nivo_urelumab_neoadjuvant_heumann2023
 
 # ------------------------------------------------- stage 6b, the eligibility gate
 gate:

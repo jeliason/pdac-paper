@@ -24,7 +24,6 @@ ARMS = [
     "clinical_progression",
     "gvax_neoadjuvant",
     "gvax_nivo_neoadjuvant",
-    "gvax_nivo_urelumab_neoadjuvant",
 ]
 
 
