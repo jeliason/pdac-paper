@@ -14,6 +14,7 @@ REPORT = ROOT / "paper/c05-ablation.json"
 STRUCTURAL_REPORT = ROOT / "paper/c05-structural-audit.json"
 C14_REPORT = ROOT / "paper/c14-nominal-check.json"
 C12_REPORT = ROOT / "paper/c12-nominal-check.json"
+C06_REPORT = ROOT / "paper/c06-nominal-check.json"
 
 
 def _sha256(path: Path) -> str:
@@ -147,3 +148,36 @@ def test_c12_records_treatment_changes_as_refit_criteria():
     assert not comparison["arm_contrasts"]["GVAX_minus_baseline"]["Treg"][
         "passes_5pct"]
     assert comparison["solver"]["passes_contract"]
+
+
+def test_c06_is_a_ten_simulation_nominal_redesign_check():
+    report = json.loads(C06_REPORT.read_text())
+    assert report["schema"] == "pdac-model-cut-nominal-redesign-v1"
+    assert report["cut_id"] == "C06"
+    assert report["posterior_used"] is False
+    assert report["design"]["accepted_count"] == 1
+    assert report["design"]["simulation_count"] == 10
+    assert report["redesign"]["shared_parameter"] == "k_apCAF_iTreg"
+    assert set(report["redesign"]["retired_parameters"]) == {
+        "k_apCAF_Treg", "k_P1_up_apCAF", "K_apCAF_Treg",
+    }
+    assert report["redesign"]["structural_delta"] == {
+        "simbiology_species": 0,
+        "simbiology_reactions": -2,
+        "simbiology_parameters": -2,
+        "natural_sampled_parameters": -3,
+    }
+
+
+def test_c06_nominal_redesign_passes_but_still_requires_refit():
+    report = json.loads(C06_REPORT.read_text())
+    comparison = report["comparison"]
+    assert "updated-sampler refit" in report["interpretation"]
+    assert comparison["decision_contract"]["passes_all"]
+    assert comparison["solver"]["passes_contract"]
+    assert comparison["readout_effects"]["p95_abs_observation_sd"] < 0.25
+    assert all(v["passes_5pct_p95"]
+               for v in comparison["tumour_trajectory"].values())
+    assert all(v["passes_5pct"]
+               for contrast in comparison["arm_contrasts"].values()
+               for v in contrast.values())
