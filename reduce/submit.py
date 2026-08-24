@@ -2,14 +2,9 @@
 """Submit the campaign as ONE fused array. Runs locally, control traffic only.
 
 ``submit_cpp_fused_jobs`` evolves each theta once and runs every arm from that
-state, instead of one array per arm each redoing the burn-in. The smoke run says
-what that is worth here: failure is a property of theta, not of the arm (248 of
-251 failures were identical across all five arms), so the burn-in is where both
-the time and the failures live.
-
-    per draw, in units of one unfused solve
-      one array per arm   5.00
-      fused               1.25   at the measured 51.4% survival
+state, instead of one array per arm each redoing the burn-in. Failures in the
+campaign smoke test were overwhelmingly properties of theta rather than the
+arm, so both the computational cost and failures are concentrated in burn-in.
 
 ``t_end_days`` is one value for the whole fused set, so every arm runs to the
 longest horizon. That is free: in the smoke run a t_end=1 arm and a t_end=30 arm
@@ -23,14 +18,13 @@ from pathlib import Path
 
 from qsp_hpc.batch.hpc_job_manager import HPCJobManager
 
-# The five simulated arms. One trajectory per arm serves every readout time that
-# arm carries, so the campaign is five arms per draw, not one per (cohort, time).
+# The four simulated arms. One trajectory per arm serves every readout time that
+# arm carries, so the campaign is four arms per draw, not one per (cohort, time).
 ARMS = [
     "baseline_no_treatment",
     "clinical_progression",
     "gvax_neoadjuvant_zheng2022",
     "gvax_nivo_neoadjuvant_zheng2022",
-    "gvax_nivo_urelumab_neoadjuvant_heumann2023",
 ]
 T_END_DAYS = 30.0  # the longest arm; the short ones ride along for free
 CADENCE_HOURS = 12.0
