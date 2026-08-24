@@ -1,9 +1,10 @@
 # The PDAC virtual population, end to end
 
-Fits a Bayesian virtual population to 122 numbers published about 28 PDAC
-cohorts, and emits an ensemble of populations: `S` posterior draws × `N`
-patients × 271 parameters, one population per draw and never pooled. Eleven
-rungs, from the submodel elicitation to that file.
+Fits a Bayesian virtual population to the PDAC summary corpus and emits an
+ensemble of populations: `S` posterior draws × `N` patients × `P` parameters,
+one population per draw and never pooled. The current reduced corpus resolves to
+47 targets and 120 rows; the prior artifact records `P`. Eleven rungs run from
+the submodel elicitation to that file.
 
 The model is specified in `docs/model-draft.tex`. Every docstring here cites its
 `eq:` labels (`eq:pop`, `eq:crn`, `eq:elig`, `eq:disc`, `eq:V`, `eq:Vsplit`,
@@ -42,24 +43,24 @@ on a different parameter vector. Those are the design, not breakage.
 | # | rung | owner | what it does |
 |---|---|---|---|
 | 0 | `prior` | pdac | the submodel elicitation, reduced to eq:pop's five arrays |
-| 1 | `corpus` | pdac | 48 extraction records → a `vpop.corpus.Corpus`, 122 rows |
+| 1 | `corpus` | pdac | 47 extraction records → a `vpop.corpus.Corpus`, 120 rows |
 | 2 | `pool` | vpop | the mixture design the simulator runs |
 | 3 | `simulate` | pdac | the C++ model over the pool **[cluster barrier]** |
 | 4 | `reduce` | pdac | chunks → one training table per arm **[cluster barrier]** |
 | 5 | `train` | vpop | the surrogate, one arm per array task **[cluster]**, gated on held-out R² |
-| 6 | `gate` | pdac | eq:elig as a window on the gated axis, scored against the status head |
+| 6 | `gate` | pdac | simulator-initialization diagnostic, scored against the status head |
 | 7 | `mechanism` | pdac | eq:crn through eq:readout, assembled and checked |
 | 8 | `problem` | vpop | rows, blocks, `V^boot` and `E_B` |
-| 9 | `basis` | vpop | the directions 122 rows can determine, of 271 |
-| 10 | `fit` | vpop | the posterior, one chain per array task **[cluster]** (WALNUTS) |
+| 9 | `basis` | vpop | the population directions the current rows can determine |
+| 10 | `fit` | vpop | the posterior, one chain per array task **[cluster]** |
 | 11 | `emit` | vpop | virtual populations, eq:vpop |
 
 `gate` sits after `train` because it is *scored against* the status head, not
-because it needs one — what it fits is the reduce's status column. Which of the
-two eq:elig reads is `mechanism.gate`, and the rung prints the evidence rather
-than deciding: they answer the same question, and the structural argument for the
-window (the gated parameter is not an input, so the weight has no gradient in the
-coordinate both spans hold out) does not reduce to a score.
+because it needs one — what it fits is the reduce's status column. The paper
+campaign directly parameterizes diagnosed patients, so neither object weights
+`V` or the likelihood; both remain diagnostics of where the simulator can
+initialize a patient. A legacy source-population campaign may still use one as
+eq:elig by declaring `mechanism.population_target: source`.
 
 `corpus` sits before the cluster deliberately: it reads no artifact of the
 simulation chain, and putting it downstream would mean a corpus typo could not be
@@ -79,8 +80,8 @@ off when the output appears. The paths it fills in are the paths of the run that
 printed them, so climb on the cluster (see below) — `simulate`'s command is then
 correct as printed, though `submit.py` itself runs from your laptop against it.
 
-Everything else is configured in [`campaign.yaml`](campaign.yaml) — 31 keys in 9
-sections, each carrying the reason it holds that value. The driver this folder
+Everything else is configured in [`campaign.yaml`](campaign.yaml), each key
+carrying the reason it holds that value. The driver this folder
 replaces had 35 command-line flags; nineteen were settled experiments, and those
 now sit in code with the measurement that settled them written beside them.
 
@@ -109,6 +110,31 @@ default pointing at one person's home directory is what makes a job file
 unrunnable by anyone else — and both commits are printed into the log, since an
 artifact's fingerprint says an input moved without saying what read it.
 
+The short reduced-model checkpoint uses
+[`exploratory-diagnosed.yaml`](exploratory-diagnosed.yaml). It inherits every
+scientific setting from `campaign.yaml`, but has its own artifact root and
+simulation tag and runs two 300+300 chains. Always pass the same `CONFIG` through
+the whole ladder:
+
+```bash
+C=$R/campaign/exploratory-diagnosed.yaml
+STAGE=pool CONFIG=$C REPO=$R VENV=$V VPOP=$P \
+  sbatch --time=00:20:00 --mem=8G campaign/sbatch/climb.sbatch
+
+# After simulate, reduce, train, problem and basis have completed:
+jid=$(CONFIG=$C REPO=$R VENV=$V VPOP=$P \
+  sbatch --parsable --array=0-1 campaign/sbatch/fit_chains.sbatch)
+STAGE=fit CONFIG=$C REPO=$R VENV=$V VPOP=$P \
+  sbatch --dependency=afterok:$jid --mem=16G campaign/sbatch/climb.sbatch
+```
+
+This diagnosed fit uses standard numpyro NUTS. Each chain builds dense Laplace
+`G^-1` from the truncation-augmented fit covariance, in unconstrained sorted-site
+coordinates. The short warmup freezes it; the chain log prints the metric
+dimension and adaptation-window decision. A source-population fit remains on
+WALNUTS and uses the separate shared-metric job documented in
+`fit_chains.sbatch`.
+
 Asking for a rung above one of the three that run elsewhere prints the command
 and exits 2, which in a batch job is the right failure: the log holds the next
 command rather than a traceback.
@@ -129,7 +155,7 @@ The gate is applied by the climb and never by a task: `min_r2` is a statement
 about the campaign rather than about an arm, and a task that refused its own
 would leave the other four running and the decision half made.
 
-Costs on 8 cores, measured over the 2026-08 campaign at 271 parameters and a
+Costs on 8 cores, measured over the archived 2026-08 campaign at 271 parameters and a
 139,264-row pool: `prior`/`corpus`/`pool` 32 s at 0.9 G peak, `reduce` 4 min at
 0.8 G, `train` 8–12 min across the five arms at 2.0 G. `simulate` is the cluster
 array, about 30 min for 74k draws over five fused arms at ~160 concurrent tasks.
@@ -147,8 +173,8 @@ Everything lands under `out:` from `campaign.yaml`, one directory per rung, each
 with a `meta.json` carrying its own fingerprint and the fingerprints it read.
 Four are worth opening directly.
 
-**`corpus/corpus.yaml`** — the distilled corpus in vpop's schema, 48 targets and
-122 rows. This is the corpus table of the paper.
+**`corpus/corpus.yaml`** — the distilled corpus in vpop's schema. Its metadata
+is the source for the paper's target and row counts.
 
 **`problem/rows.csv`** — every fitted row with its cohort, statistic, scale and
 printed value, in the order `V` is blocked in.

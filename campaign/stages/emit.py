@@ -34,7 +34,8 @@ import numpy as np
 from campaign.config import Config
 from campaign.stages import fit as fit_stage
 from campaign.stages import mechanism as mechanism_stage
-from vpop.ladder import read_meta, sha256_config, stage_dir, write_meta
+from vpop.ladder import (read_meta, sha256_config, sha256_file, stage_dir,
+                         write_meta)
 
 __all__ = ["build", "load", "run"]
 
@@ -102,7 +103,7 @@ def run(cfg: Config) -> Path:
 
     (out / "summary.json").write_text(json.dumps(summary, indent=2))
     write_meta(cfg, "emit", {
-        "fingerprint": f"{S}x{N}",
+        "fingerprint": sha256_file(out / "populations.npz")[:16],
         "reads": {"stage:fit": read_meta(cfg, "fit")["fingerprint"],
                   "config:emit": sha256_config(cfg, "emit")},
         **summary,

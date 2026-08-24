@@ -43,6 +43,7 @@ corpus:
   precomposed: {{}}
 mechanism:
   gate: false
+  population_target: source
   arms:
     only_arm: only_arm
 fit:
@@ -115,6 +116,88 @@ def campaign(tmp_path, monkeypatch):
     from campaign.stages import prior as prior_stage
     monkeypatch.setattr(prior_stage, "load", lambda _c: _tiny_prior())
     return cfg
+
+
+def test_the_population_target_decides_the_problem_screens(tmp_path):
+    """Diagnosed patients are parameterized directly, not selected twice.
+
+    An explicit all-None mapping replaces the surrogate's gate. Bare None has
+    the opposite meaning in vpop: use that gate. Keeping this distinction at
+    the campaign boundary prevents V and the reloaded likelihood from drifting
+    onto different populations.
+    """
+    from dataclasses import replace
+    from campaign.stages.problem import _screens
+
+    source = load_config(_write_config(tmp_path))
+    cohorts = {"study_a": (), "study_b": ()}
+    assert source.population_target == "source"
+    assert _screens(source, cohorts) is None
+
+    diagnosed = replace(
+        source,
+        mechanism={**source.mechanism, "population_target": "diagnosed"})
+    assert diagnosed.population_target == "diagnosed"
+    assert _screens(diagnosed, cohorts) == {"study_a": None, "study_b": None}
+
+
+def test_the_paper_campaign_targets_diagnosed_patients_directly():
+    cfg = load_config(Path("campaign/campaign.yaml"))
+    assert cfg.population_target == "diagnosed"
+    assert cfg.emit["gate"] == "none"
+
+
+def test_the_exploratory_campaign_only_overrides_its_short_run():
+    full = load_config(Path("campaign/campaign.yaml"))
+    short = load_config(Path("campaign/exploratory-diagnosed.yaml"))
+
+    assert short.population_target == "diagnosed"
+    assert short.fit["basis_rank"] == full.fit["basis_rank"]
+    assert short.fit["u_basis_rank"] == full.fit["u_basis_rank"]
+    assert short.fit["chains"] == 2
+    assert short.fit["warmup"] == short.fit["samples"] == 300
+    assert short.simulate["tag"] != full.simulate["tag"]
+    assert short.out != full.out
+
+
+def test_diagnosed_fit_submission_does_not_request_the_walnuts_metric(tmp_path):
+    from dataclasses import replace
+    from campaign.stages.fit import _fit_command
+
+    source = load_config(_write_config(tmp_path))
+    diagnosed = replace(
+        source,
+        mechanism={**source.mechanism, "population_target": "diagnosed"})
+
+    assert "--metric" in _fit_command(source, 2, [0, 1])
+    command = _fit_command(diagnosed, 2, [0, 1])
+    assert "--metric" not in command
+    assert "dense Laplace G^-1" in command
+
+
+def test_diagnosed_fit_refuses_a_reloaded_gated_problem(tmp_path):
+    from dataclasses import replace
+    from types import SimpleNamespace
+    from campaign.stages.fit import _validate_population_target
+
+    source = load_config(_write_config(tmp_path))
+    diagnosed = replace(
+        source,
+        mechanism={**source.mechanism, "population_target": "diagnosed"})
+    cohorts = {"study_a": (), "study_b": ()}
+
+    _validate_population_target(
+        diagnosed,
+        SimpleNamespace(specs_by_cohort=cohorts,
+                        screens={"study_a": None, "study_b": None}))
+    with pytest.raises(SystemExit, match="Refusing to select numpyro"):
+        _validate_population_target(
+            diagnosed, SimpleNamespace(specs_by_cohort=cohorts, screens=None))
+    with pytest.raises(SystemExit, match="Refusing to select numpyro"):
+        _validate_population_target(
+            diagnosed,
+            SimpleNamespace(specs_by_cohort=cohorts,
+                            screens={"study_a": None, "study_b": lambda x: x}))
 
 
 # ----------------------------------------------------------------- stage 1

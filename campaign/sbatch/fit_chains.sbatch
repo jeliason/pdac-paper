@@ -18,11 +18,14 @@
 # declares; the task refuses an index outside it rather than sampling a chain
 # the combine will not look for.
 #
-# The chains SHARE one metric rather than each building it. G = prior precision
-# + J' V^-1 J is a deterministic function of the plug-in, so four tasks
-# computing it get four identical answers and pay four Jacobians for one -- and
-# a Jacobian over this corpus is a couple of minutes. Build it first, then the
-# chains, then the combine; slurm chains all three:
+# For a diagnosed-population campaign, submit the array directly. Standard
+# numpyro NUTS computes dense G^-1 in its unconstrained, sorted-site coordinates;
+# the short exploratory warmup freezes that matrix because its adaptation window
+# is too small to estimate a replacement. The chain log prints that decision.
+#
+# For a historical source-population campaign, eligibility weighting requires
+# WALNUTS. Those chains SHARE one metric rather than each building it. Build it
+# first, then the chains, then the combine; slurm chains all three:
 #
 #   m=$(sbatch --parsable --time=00:30:00 --mem=16G \
 #         --wrap="cd $REPO && PYTHONPATH=$REPO:$VPOP/src $VENV/bin/python -u \

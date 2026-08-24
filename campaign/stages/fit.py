@@ -10,21 +10,20 @@ addends and ``T-hat``, :mod:`campaign.stages.basis` holds the span, and
 complement at ``mu_0``. That complement was not learned, it was declared
 unmeasured, so its prior variance belongs in ``V`` -- otherwise the rows pull as
 though those directions were known exactly, and the fit reports the intervals of
-a model that measured 271 parameters with 122 rows. Stage 7 kept ``V^boot``,
+a model that measured every population coordinate from a sparse summary corpus.
+Stage 7 kept ``V^boot``,
 ``E_B`` and ``eta`` as separate addends precisely so this could be added without
 re-bootstrapping, and re-ridging an already-ridged ``V`` is not the same
 operation.
 
-**The sampler is WALNUTS and that is not a preference.** This fit is gated --
-the surrogate carries a status head and eq:elig weights every row by it -- and
-numpyro cannot sample a gated posterior: the step size collapses about 5000x
-against its own ungated control, pinned at the depth cap, so the trajectories
-are truncated and the chain is not sampling the posterior however long it runs.
-:mod:`vpop.samplers` carries the measurement and the reason. The cost is about
-2.6x wall clock, a third to a half of the effective sample size, and no
-divergence count -- WALNUTS reports nothing per draw, so this fit carries ``lp``
-and a per-chain step size and nothing else. R-hat, ESS, ``summary``, LOO and the
-predictive checks are all functions of the draws and still work.
+**The population target decides the sampler.** A source-population fit applies
+the surrogate's eligibility weights and therefore uses WALNUTS: on that gated
+geometry numpyro's step size collapsed about 5000x and its trajectories pinned
+at the depth cap. A diagnosed-population fit explicitly replaces those weights
+with uniform cohort weights and uses standard numpyro NUTS, which is faster and
+also supplies divergences and energy diagnostics. Both use the dense Laplace
+covariance ``G^-1`` computed from this fit's own truncation-augmented ``V``;
+numpyro receives it in its unconstrained coordinates and sorted site order.
 
 **Nothing here gates on convergence.** The run prints R-hat and ESS because a
 twelve-hour job should say what happened, and stops there: whether a fit is good
@@ -43,9 +42,23 @@ from campaign.config import Config
 from campaign.stages import basis as basis_stage
 from campaign.stages import problem as problem_stage
 from vpop.ladder import (Barrier, config_dep, read_meta, sha256_config, stage_dir,
-                         write_meta)
+                         sha256_file, write_meta)
 
 __all__ = ["build", "load", "run", "fit_one", "build_metric"]
+
+
+def _validate_population_target(cfg: Config, problem) -> None:
+    """Refuse a diagnosed sampler over a problem that restored screening."""
+    if cfg.population_target != "diagnosed":
+        return
+    screens = problem.screens
+    expected = set(problem.specs_by_cohort)
+    if (screens is None or set(screens) != expected
+            or any(value is not None for value in screens.values())):
+        raise SystemExit(
+            "the campaign declares a diagnosed population but the reloaded "
+            "Problem does not explicitly disable screening for every cohort. "
+            "Refusing to select numpyro for a gated likelihood.")
 
 
 def build(cfg: Config):
@@ -61,6 +74,7 @@ def build(cfg: Config):
     from vpop.model.blocks import assemble_V
 
     problem, _cov, observed, parts = problem_stage.load(cfg)
+    _validate_population_target(cfg, problem)
     centre_basis, width_basis, held = basis_stage.load(cfg)
     B, B_u = centre_basis.B, width_basis.B
     sizes = [len(o) for o in observed]
@@ -104,6 +118,17 @@ def build(cfg: Config):
 
 def _fit_command(cfg: Config, chains: int, absent: list[int]) -> str:
     """What to submit, with this campaign's own numbers filled in."""
+    if cfg.population_target == "diagnosed":
+        return (
+            f"{len(absent)} of {chains} chains have no draws yet: {absent}.\n\n"
+            f"  jid=$(sbatch --parsable --array=0-{chains - 1} \\\n"
+            "          campaign/sbatch/fit_chains.sbatch)\n"
+            "  STAGE=fit ... sbatch --dependency=afterok:$jid --mem=16G \\\n"
+            "      campaign/sbatch/climb.sbatch\n\n"
+            "The diagnosed-population likelihood is unweighted and uses "
+            "numpyro NUTS. Each task computes the same dense Laplace G^-1 from "
+            "the fit's truncation-augmented V; the short exploratory warmup "
+            "freezes it rather than estimating a replacement metric.")
     return (
         f"{len(absent)} of {chains} chains have no draws yet: {absent}.\n\n"
         f"  m=$(sbatch --parsable --time=00:30:00 --mem=16G --wrap=\"...\\\n"
@@ -168,48 +193,59 @@ def build_metric(cfg: Config) -> Path:
 def fit_one(cfg: Config, chain: int) -> Path:
     """Sample ONE chain and write its draws. The unit of work and of a task.
 
-    Its seed is the config's plus the chain index, so the four start from
-    different jittered points around ``flat.initial`` exactly as the four-chain
-    call did -- and so a chain re-run alone reproduces itself rather than the
-    whole set.
+    Its seed is the config's plus the chain index, so a chain re-run alone
+    reproduces itself rather than the whole set.
     """
-    from vpop.samplers import walnuts
+    from vpop.samplers import nuts, walnuts
 
     spec, problem, V_chol, observed, labels, parts = build(cfg)
     out = stage_dir(cfg, "fit")
-    metric = out / "metric.npz"
-    if not metric.exists():
-        raise SystemExit(
-            f"no {metric}. The chains share one metric rather than each "
-            f"computing it, so it is built first:\n\n"
-            f"  python -m campaign.stages.fit --metric\n\n"
-            f"campaign/sbatch/fit_chains.sbatch chains the two for you.")
-    with np.load(metric) as z:
-        inv = z["inv_metric"]
     _report_setup(cfg, parts, observed)
-    # WHICH metric, not just that one was shared: a (n, n) array is applied as a
-    # change of variables and a (n,) one goes to walnutpie as a diagonal, and
-    # those are different samplers. A run log that says only "shared metric"
-    # cannot tell you which of the two produced its step size.
-    kind = "dense, as a change of variables" if inv.ndim == 2 else "diagonal"
-    print(f"  chain {chain}      seed {int(cfg.fit['seed']) + chain}, "
-          f"jitter {cfg.fit['jitter']}, shared metric ({kind})")
+    diagnosed = cfg.population_target == "diagnosed"
+    if diagnosed:
+        from vpop.metric import adaptation_window, should_fix_mass
+        from vpop.model.fit import site_spec
+
+        dim = sum(max(int(np.size(value)), 1)
+                  for _, value, _ in site_spec(spec))
+        fixed = should_fix_mass(dim, int(cfg.fit["warmup"]))
+        print(f"  chain {chain}      seed {int(cfg.fit['seed']) + chain}, "
+              f"numpyro NUTS, dense Laplace G^-1 in unconstrained sorted-site "
+              f"coordinates; adaptation window "
+              f"{adaptation_window(int(cfg.fit['warmup']))} for {dim} "
+              f"coordinates ({'frozen' if fixed else 'warmup-adapted'})")
+    else:
+        metric = out / "metric.npz"
+        if not metric.exists():
+            raise SystemExit(
+                f"no {metric}. Gated WALNUTS chains share one metric rather "
+                f"than each computing it, so build it first:\n\n"
+                f"  python -m campaign.stages.fit --metric")
+        with np.load(metric) as z:
+            inv = z["inv_metric"]
+        # WHICH metric, not just that one was shared: a (n, n) array is applied
+        # as a change of variables and a (n,) one is a diagonal metric.
+        kind = "dense, as a change of variables" if inv.ndim == 2 else "diagonal"
+        print(f"  chain {chain}      seed {int(cfg.fit['seed']) + chain}, "
+              f"jitter {cfg.fit['jitter']}, WALNUTS shared metric ({kind})")
 
     t0 = time.time()
-    idata = walnuts(spec, problem, V_chol, observed, chains=1,
-                    warmup=int(cfg.fit["warmup"]),
-                    samples=int(cfg.fit["samples"]),
-                    seed=int(cfg.fit["seed"]) + chain,
-                    max_doublings=int(cfg.fit["max_doublings"]),
-                    jitter=float(cfg.fit["jitter"]),
-                    inv_metric=inv, labels=labels,
-                    # eq:mucond. V BEFORE the truncation term is the covariance
-                    # the observation noise is drawn against, and assemble_V is
-                    # the only place the two halves still exist apart. Without it
-                    # mu_pop and omega_pop carry PRIOR complements, which is
-                    # right only where the dropped directions move no row -- and
-                    # the truncation term above is the statement that they do.
-                    V0_chol=parts["cov"].chol_untruncated)
+    common = dict(
+        chains=1, warmup=int(cfg.fit["warmup"]),
+        samples=int(cfg.fit["samples"]), seed=int(cfg.fit["seed"]) + chain,
+        labels=labels)
+    if diagnosed:
+        idata = nuts(
+            spec, problem, V_chol, observed,
+            max_tree_depth=int(cfg.fit["max_doublings"]),
+            # eq:mucond uses V before truncation for the restored complement.
+            V0_chol=parts["cov"].chol_untruncated, **common)
+    else:
+        idata = walnuts(
+            spec, problem, V_chol, observed,
+            max_doublings=int(cfg.fit["max_doublings"]),
+            jitter=float(cfg.fit["jitter"]), inv_metric=inv,
+            V0_chol=parts["cov"].chol_untruncated, **common)
     wall = time.time() - t0
     path = out / f"chain_{chain}.nc"
     idata.to_netcdf(path)
@@ -242,7 +278,8 @@ def _report_setup(cfg: Config, parts, observed) -> float:
           f"{np.median(inflate):.3f}, p90 {np.percentile(inflate, 90):.3f}"
           f"  ({share[0] / max(sum(share), 1e-300):.0%} centre, "
           f"{share[1] / max(sum(share), 1e-300):.0%} width)")
-    print(f"  sampler      WALNUTS, {cfg.fit['chains']} chains, "
+    sampler = "numpyro NUTS" if cfg.population_target == "diagnosed" else "WALNUTS"
+    print(f"  sampler      {sampler}, {cfg.fit['chains']} chains, "
           f"{cfg.fit['warmup']} warmup + {cfg.fit['samples']} draws")
     return float(np.median(inflate))
 
@@ -253,7 +290,6 @@ def run(cfg: Config) -> Path:
 
     from vpop.model.fit import site_spec
     from vpop.sample import concat_chains
-    from vpop.samplers import walnuts
 
     out = stage_dir(cfg, "fit")
     chains = int(cfg.fit["chains"])
@@ -311,8 +347,7 @@ def run(cfg: Config) -> Path:
     worst = r_hat.idxmax()
 
     write_meta(cfg, "fit", {
-        "fingerprint": f"{int(idata.posterior.sizes['draw'])}"
-                       f"x{int(idata.posterior.sizes['chain'])}",
+        "fingerprint": sha256_file(out / "posterior.nc")[:16],
         "reads": {"stage:problem": read_meta(cfg, "problem")["fingerprint"],
                   "stage:basis": read_meta(cfg, "basis")["fingerprint"],
                   # The sampler half, which is all this rung adds over basis.
@@ -322,7 +357,9 @@ def run(cfg: Config) -> Path:
                   "config:prior": sha256_config(cfg, "prior")},
         # The chains ran as separate jobs, so their wall clocks are in their
         # own logs; this is the combine.
-        "sampler": "walnuts", "combine_seconds": round(wall, 1),
+        "sampler": ("nuts" if cfg.population_target == "diagnosed"
+                    else "walnuts"),
+        "combine_seconds": round(wall, 1),
         "chains": int(idata.posterior.sizes["chain"]),
         "draws": int(idata.posterior.sizes["draw"]),
         "basis_rank": k, "n_rows": rows,
@@ -334,11 +371,17 @@ def run(cfg: Config) -> Path:
                       np.asarray(idata.sample_stats["step_size"])[:, 0]],
         "hold": [parts["names"][j] for j in parts["held"]],
         "movement": moved,
+        **({"divergences": int(np.asarray(
+                idata.sample_stats["diverging"]).sum())}
+           if "diverging" in idata.sample_stats else {}),
     })
 
     print(f"  R-hat        max {r_hat.max():.4f} ({worst}), "
           f"{int((r_hat > 1.01).sum())} of {len(r_hat)} above 1.01")
     print(f"  ESS bulk     min {ess.min():.0f} ({ess.idxmin()})")
+    if "diverging" in idata.sample_stats:
+        print(f"  divergences  "
+              f"{int(np.asarray(idata.sample_stats['diverging']).sum())}")
     print("  step size    " + ", ".join(
         f"{s:.3g}" for s in np.asarray(idata.sample_stats["step_size"])[:, 0]))
     print("  movement     " + ", ".join(
