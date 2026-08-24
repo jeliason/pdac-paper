@@ -122,17 +122,22 @@ STAGE=pool CONFIG=$C REPO=$R VENV=$V VPOP=$P \
   sbatch --time=00:20:00 --mem=8G campaign/sbatch/climb.sbatch
 
 # After simulate, reduce, train, problem and basis have completed:
+m=$(CONFIG=$C REPO=$R VENV=$V VPOP=$P \
+  sbatch --parsable campaign/sbatch/fit_metric.sbatch)
 jid=$(CONFIG=$C REPO=$R VENV=$V VPOP=$P \
-  sbatch --parsable --array=0-1 campaign/sbatch/fit_chains.sbatch)
+  sbatch --parsable --dependency=afterok:$m --array=0-1 \
+  campaign/sbatch/fit_chains.sbatch)
 STAGE=fit CONFIG=$C REPO=$R VENV=$V VPOP=$P \
   sbatch --dependency=afterok:$jid --mem=16G campaign/sbatch/climb.sbatch
 ```
 
-This diagnosed fit uses standard numpyro NUTS. Each chain builds dense Laplace
-`G^-1` from the truncation-augmented fit covariance, in unconstrained sorted-site
-coordinates. The short warmup freezes it; the chain log prints the metric
-dimension and adaptation-window decision. A source-population fit remains on
-WALNUTS and uses the separate shared-metric job documented in
+This diagnosed fit uses standard numpyro NUTS. The first CPU job builds dense
+Laplace `G^-1` once from the truncation-augmented fit covariance, in
+unconstrained sorted-site coordinates; both chain jobs read that same artifact.
+It records and checks the problem, basis, prior, and site layout, so a stale
+same-sized matrix is refused. The short warmup freezes it; the chain log prints
+the metric dimension and adaptation-window decision. A source-population fit
+remains on WALNUTS and uses the same shared-metric workflow documented in
 `fit_chains.sbatch`.
 
 Asking for a rung above one of the three that run elsewhere prints the command

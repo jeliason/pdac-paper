@@ -160,7 +160,7 @@ def test_the_exploratory_campaign_only_overrides_its_short_run():
     assert short.out != full.out
 
 
-def test_diagnosed_fit_submission_does_not_request_the_walnuts_metric(tmp_path):
+def test_diagnosed_fit_submission_builds_one_shared_metric_first(tmp_path):
     from dataclasses import replace
     from campaign.stages.fit import _fit_command
 
@@ -171,8 +171,31 @@ def test_diagnosed_fit_submission_does_not_request_the_walnuts_metric(tmp_path):
 
     assert "--metric" in _fit_command(source, 2, [0, 1])
     command = _fit_command(diagnosed, 2, [0, 1])
-    assert "--metric" not in command
+    assert "fit_metric.sbatch" in command
+    assert "--dependency=afterok:$m" in command
     assert "dense Laplace G^-1" in command
+    assert "every chain reads that same matrix" in command
+
+
+def test_a_shared_metric_is_accepted_only_for_its_recorded_fit(tmp_path,
+                                                               monkeypatch):
+    from campaign.stages import fit as fit_stage
+
+    expected = {"version": 1, "sites": [{"name": "mu_c", "shape": [2]}]}
+    monkeypatch.setattr(
+        fit_stage, "_metric_provenance", lambda _cfg, _spec: expected)
+    path = tmp_path / "metric.npz"
+    matrix = np.eye(2)
+    np.savez(path, inv_metric=matrix,
+             provenance=json.dumps(expected, sort_keys=True))
+    np.testing.assert_array_equal(
+        fit_stage._load_metric(object(), object(), path), matrix)
+
+    stale = {**expected, "sites": [{"name": "mu_c", "shape": [3]}]}
+    np.savez(path, inv_metric=matrix,
+             provenance=json.dumps(stale, sort_keys=True))
+    with pytest.raises(SystemExit, match="different fit inputs"):
+        fit_stage._load_metric(object(), object(), path)
 
 
 def test_diagnosed_fit_refuses_a_reloaded_gated_problem(tmp_path):

@@ -18,14 +18,19 @@
 # declares; the task refuses an index outside it rather than sampling a chain
 # the combine will not look for.
 #
-# For a diagnosed-population campaign, submit the array directly. Standard
-# numpyro NUTS computes dense G^-1 in its unconstrained, sorted-site coordinates;
-# the short exploratory warmup freezes that matrix because its adaptation window
-# is too small to estimate a replacement. The chain log prints that decision.
+# For a diagnosed-population campaign, build the deterministic dense metric once
+# and make the array depend on it. Standard numpyro NUTS reads G^-1 in its
+# unconstrained, sorted-site coordinates; the short exploratory warmup freezes
+# that matrix because its adaptation window is too small to estimate a
+# replacement. The chain refuses a missing metric and logs that decision.
+#
+#   m=$(sbatch --parsable campaign/sbatch/fit_metric.sbatch)
+#   sbatch --dependency=afterok:$m --array=0-3 \
+#       campaign/sbatch/fit_chains.sbatch
 #
 # For a historical source-population campaign, eligibility weighting requires
-# WALNUTS. Those chains SHARE one metric rather than each building it. Build it
-# first, then the chains, then the combine; slurm chains all three:
+# WALNUTS. It reads the same shared metric artifact. Build it first, then the
+# chains, then the combine; slurm chains all three:
 #
 #   m=$(sbatch --parsable --time=00:30:00 --mem=16G \
 #         --wrap="cd $REPO && PYTHONPATH=$REPO:$VPOP/src $VENV/bin/python -u \
