@@ -74,6 +74,7 @@ CHAIN=${SLURM_ARRAY_TASK_ID:?this script is an array; pass --array=0-N}
 # the Tier-1 SBC and checkpoint jobs after NFS cache writes caused node failures.
 : "${QSP_JAX_CACHE:=${TMPDIR:-/tmp}/jaxcache-${SLURM_JOB_ID:-$$}}"
 export QSP_JAX_CACHE="$QSP_JAX_CACHE/$CHAIN"
+export JAX_COMPILATION_CACHE_DIR="$QSP_JAX_CACHE"
 mkdir -p "$QSP_JAX_CACHE"
 
 echo "host $(hostname)  cpus ${SLURM_CPUS_PER_TASK:-?}  chain $CHAIN"
