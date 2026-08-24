@@ -101,7 +101,7 @@
 # nothing it does not also cost in machinery. These eleven are bounded on (0,1)
 # and are deliberately left on a log margin for that reason:
 #
-#   Ve_T, f_CD137_func, f_act_base, f_active_TGFb, f_apCAF_of_total, f_col_basal,
+#   Ve_T, f_active_TGFb, f_apCAF_of_total, f_col_basal,
 #   f_help_indep, f_iCAF_of_non_apCAF, f_nTreg, phi_col_ref, phi_cross_50
 #
 # Eight of them then held no deviation at all and left this file, which records
@@ -132,9 +132,7 @@
 name,role,omega,scale,rationale
 APC_PDL1_base,patient_trait,,,Baseline APC PD-L1 expression is the kind of immune-tissue biomarker that varies substantially between PDAC patients in clinicopathologic specimens.
 ArgI_50_Teff,lumped,,,"Arginase-mediated T-cell suppression depends on enzyme activity, arginine availability, extracellular volume, and assay context, so this EC50 is an effective lumped threshold rather than a clean molecular constant."
-CD137_50,lumped,,,"The tumour urelumab half-effect concentration for TLA-local activation combines receptor engagement, intratumoural distribution, Fc/agonism requirements, and local TLA context into one effective threshold."
 CXCL12_50_Texcl,lumped,,,"Although anchored to CXCL12-CXCR4 affinity, its model use is a bulk EC50 for tissue T cell exclusion and therefore absorbs chemokine gradients, receptor expression, and spatial barrier structure."
-CXCL13_50_TLA,structural,,,"This is explicitly a model-internal phenomenological threshold on an artificial CXCL13 signal, not a biochemical CXCL13 EC50 measured in tissue."
 Cy_50_Treg,lumped,,,"The cyclophosphamide Treg-depletion EC50 is a coarse exposure-response parameter in mg units that absorbs active-metabolite formation, tumour exposure, and Treg susceptibility rather than a single mechanistic affinity."
 EC50_P1_mature,lumped,,,"This antigen-dependent APC maturation EC50 is an effective bulk threshold for antigen sensing and processing at the vaccine site, not a patient tissue trait I have seen measured directly."
 E_50_Texh,lumped,,,"The half-maximal bulk stiffness for T-cell exhaustion absorbs cell-scale mechanosensing, PD-L1 induction, and spatial stiffness heterogeneity not resolved by the model."
@@ -169,9 +167,6 @@ f_epitope_spread,lumped,,,"This shared fold-broadening parameter collapses vacci
 f_stroma_max,patient_trait,,,"CAF per cancer cell. Desmoplasia is the defining and most variable feature of PDAC histology, running from near-absent to stroma-dominant tumours in the same stage."
 k_C1_growth,patient_trait,,,"The cancer-cell net growth constant is anchored to clinical PDAC volume-doubling behaviour, which is a tumour-level trait observed to vary between patients."
 k_CAF_encounter,lumped,,,This encounter term represents unresolved tumour expansion through pancreatic tissue and resident PSC geometry rather than a direct cellular rate constant.
-k_CD137_latch_off,structural,,,"The latch decay rate controls persistence of an artificial activation-memory state variable, so varying it widely would vary a model artifact rather than a measured patient property."
-k_CD137_latch_on,structural,,,"The latch was introduced to preserve a delayed urelumab activation state after washout, so this rate controls a modeling device rather than a directly physical patient-varying quantity."
-k_CXCL13_ff,lumped,,,The CD8-driven CXCL13 feed-forward term is an effective shortcut for unresolved TLA-maintenance organizer biology rather than a directly measured CD8 secretion trait.
 k_Cy_clear,patient_trait,,,"Cyclophosphamide clearance is a patient pharmacokinetic trait that varies clinically with body size, hepatic activation, renal function, and performance status."
 k_GMCSF_prod,material_constant,,,GM-CSF production per GVAX cell is an attribute of the administered engineered-cell product rather than something varying on PDAC tumour sections from one patient to the next.
 k_GVAX_present,lumped,,,"The vaccine-antigen presentation uptake rate maps depot antigen directly into a shared endosomal pMHC pool, so it absorbs unresolved antigen capture, trafficking, and APC-site geometry."
@@ -180,9 +175,6 @@ k_IL10_deg,lumped,,,"The note describes this as an effective tumour-tissue clear
 k_MDSC_rec,patient_trait,,,"Tumour myeloid infiltration is one of the PDAC features that varies conspicuously from patient to patient, and this recruitment rate is the model handle for that phenotype."
 k_MMP_M2,lumped,,,"The per-M2 collagen degradation rate collapses enzyme production, matrix accessibility, and in vivo-versus-assay degradation context into one effective coefficient."
 k_Mac_rec,patient_trait,,,"Macrophage-rich versus macrophage-poor PDAC is readily seen on IHC across resections, and this recruitment rate sets that between-patient myeloid burden."
-k_TLA_egress,lumped,,,The egress rate maps an unresolved spatial transition from within-TLA cells to a neoplastic-vicinity effector pool into one effective parameter.
-k_TLA_form,lumped,,,"A single logistic TLA formation rate collapses lymphoid neogenesis, spatial assembly, and missing B/Tfh/FDC-like organizer dynamics into one effective parameter."
-k_TLA_seq,lumped,,,"The note says only the product k_TLA_seq*a_TLA is identifiable from a spatial density ratio, so this parameter carries unresolved area-partition structure."
 k_Th_seed,lumped,,,This cancer-gated Th floor absorbs unresolved baseline recruitment and model bistability rather than representing a directly measured per-patient kinetic constant.
 k_Treg_CD8_exh,lumped,,,"This bulk Treg-to-CD8 exhaustion transition compresses contact suppression, cytokine context, and exhaustion-state biology into one effective rate rather than a directly observed patient trait."
 k_cDC1_Ag_transfer,lumped,,,The bimolecular antigen-transfer constant represents unresolved lymph-node contact geometry and migratory-to-resident DC handoff biology in one effective rate.
@@ -206,7 +198,6 @@ phi_col_50_Kmax,lumped,,,This is an effective collagen-volume-fraction threshold
 phi_col_max,packing_limit,,logit,"Maximum collagen volume fraction -- a physical packing ceiling, not a patient trait. Bounded by 1 as a fraction and well below it in fact, so it takes a logit margin; the role was never the problem, the margin was (2.4% of patients above 1.0 on a lognormal)."
 phi_col_ref,patient_trait,,,"As the histologic collagen-fraction anchor for the ECM module, this is where the visibly large between-case variation in pancreatic fibrosis/desmoplasia is being carried rather than in rho_collagen. Bounded on (0,1) and left on a log margin: at this median logit and log are within a few percent of each other, so the transform would buy nothing it does not also cost in machinery."
 phi_cross_50,lumped,,,"This effective collagen-fraction threshold stands in for unresolved LOX crosslinking, collagen age, and spatial maturation structure, and it is a volume fraction bounded between 0 and 1. Bounded on (0,1) and left on a log margin: at this median logit and log are within a few percent of each other, so the transform would buy nothing it does not also cost in machinery."
-phi_vic_kill,lumped,,,"A relative killing-quality multiplier absorbs unmodelled cytotoxic programming, localization, and survival-target linkage rather than representing a directly measured per-patient trait."
 rho_CD8_max,packing_limit,,,"Max CD8 density per mL: set by cell diameter (packing geometry). Its pdac_priors sigma of 1.5 is scale-degeneracy slack from the flat SBI fit, NOT ~180% between-patient diversity."
 rho_Mac_max,packing_limit,,,Max macrophage density per mL -- cell-packing limit set by cell size.
 rho_Th_max,packing_limit,,,"Max Th density per mL -- cell-packing limit, as rho_CD8_max."

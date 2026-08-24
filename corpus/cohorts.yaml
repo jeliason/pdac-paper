@@ -262,30 +262,6 @@ cohorts:
       All 10 have a research baseline biopsy, so this arm sits entirely inside
       li2022_baseline.
 
-  - cohort_id: heumann2023_arm_a
-    description: >
-      Arm A of the Heumann trial (Cy/GVAX), day-21 resection specimens with
-      evaluable intratumoral lymphoid aggregates.
-    scenarios: [gvax_neoadjuvant]
-    n_c: 7
-    source_tag: Heumann2023_NatCommun_PDAC_GVAX_Nivo_Urelumab
-
-  - cohort_id: heumann2023_arm_b
-    description: >
-      Arm B of the Heumann trial (Cy/GVAX + nivolumab), day-21 resection
-      specimens with evaluable intratumoral lymphoid aggregates.
-    scenarios: [gvax_nivo_neoadjuvant]
-    n_c: 8
-    source_tag: Heumann2023_NatCommun_PDAC_GVAX_Nivo_Urelumab
-
-  - cohort_id: heumann2023_arm_c
-    description: >
-      Arm C of the Heumann trial (Cy/GVAX + nivolumab + urelumab), day-21
-      resection specimens with evaluable intratumoral lymphoid aggregates.
-    scenarios: [gvax_nivo_urelumab_neoadjuvant]
-    n_c: 8
-    source_tag: Heumann2023_NatCommun_PDAC_GVAX_Nivo_Urelumab
-
 blocks:
 
   - block_id: li2022

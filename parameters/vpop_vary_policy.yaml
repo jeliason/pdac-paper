@@ -34,14 +34,12 @@
 metadata:
   source: live-cloud sensitivity  max|corr(log theta, log obs)|
   seeded_by: draft_vary_list_v2
-  n_params_total: 271
-  n_vary: 48  # two C14 NK entries retired with the structural cut
+  n_params_total: 219  # active prior rows after the C13 TLA/urelumab cut
+  n_vary: 45  # C13 also retires three entries from the old sensitivity list
   weakest_included: k_Treg_pro_tumor  # max|corr|=0.265
 vary:
   - k_vas_deg                   # max|corr|=0.661
-  - f_act_base                  # max|corr|=0.659
   - k_M1_pol                    # max|corr|=0.654
-  - k_CD137_act                 # max|corr|=0.645
   - rho_Mac_max                 # max|corr|=0.623
   - cDC2_recruit_target_T       # max|corr|=0.590
   - k_MDSC_rec                  # max|corr|=0.587
@@ -67,7 +65,6 @@ vary:
   - k_iCAF_to_myCAF             # max|corr|=0.399
   - rho_Treg_max                # max|corr|=0.390
   - k_IL10_deg                  # max|corr|=0.384
-  - k_CD137_latch_on            # max|corr|=0.381
   - k_CD8_T_pro                 # max|corr|=0.377
   - k_IL6_sec_iCAF              # max|corr|=0.332
   - k_C1_growth                 # max|corr|=0.323

@@ -6,9 +6,6 @@ gvax_nivo_neoadjuvant_zheng2022,cd8_fc_nonLA_gvax_nivo_d21,real,lognormal,10,0.0
 baseline_no_treatment,cd8_pct_baseline_li2022,real,beta,16,0.0,,-85.37568699272624,1.3274700480394341,56.08765837294776,0.0,1.0,
 gvax_neoadjuvant_zheng2022,cd8_pct_nonLA_gvax_d21,real,beta,9,0.0,,-26.98587386095948,1.8016484285272283,22.83935872363661,0.0,1.0,
 gvax_nivo_neoadjuvant_zheng2022,cd8_pct_nonLA_gvax_nivo_d21,real,beta,9,0.0,,-26.49575366622929,3.913476369696344,35.08947582858104,0.0,1.0,
-gvax_neoadjuvant_zheng2022,cd8cd137_pct_inTLA_gvax_d21,real,beta,7,0.0,,-21.231087454223392,0.3125577779037022,2.3477643994396122,0.0,1.0,
-gvax_nivo_neoadjuvant_zheng2022,cd8cd137_pct_inTLA_gvax_nivo_d21,real,beta,8,0.0,,-61.22133647355031,1.2083354050626278,190.19697969736185,0.0,1.0,
-gvax_nivo_urelumab_neoadjuvant_heumann2023,cd8cd137_pct_inTLA_urelumab_d21,real,beta,8,0.0,,-6.0319646568496275,5.9886375146389135,1.8220532905131281,0.0,1.0,
 gvax_neoadjuvant_zheng2022,cd8exh_pct_nonLA_gvax_d21,real,beta,9,0.0,,-63.69237358991032,1.2174384448384077,139.27932414042513,0.0,1.0,
 gvax_nivo_neoadjuvant_zheng2022,cd8exh_pct_nonLA_gvax_nivo_d21,real,beta,10,0.0,,-65.71771653815986,1.6645731734966065,136.11129428778568,0.0,1.0,
 gvax_neoadjuvant_zheng2022,cd8gzmb_fc_nonLA_gvax_d21,real,lognormal,6,0.0,,27.946995097856757,,,0.0,3.009572785229081,0.59146442677687

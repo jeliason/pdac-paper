@@ -136,6 +136,28 @@ parameters, leaving 150 SimBiology species, 284 reactions, and 474 parameters.
 Cancer- and TAM-derived IL-6 remain acknowledged biology, but the paper model
 does not claim source attribution from a single bulk IL-6 observable.
 
+C13 has now been removed structurally as a paper-scope decision. The urelumab
+scenario, four-compartment drug PK, and dedicated CXCL13–TLA–CD137 branch were
+retired together. The live evidence consisted of 23 patient measurements
+forming three within-TLA CD137-fraction targets plus one cross-arm TLA-count
+comparison; it did not constrain a retained bulk-tumour or outcome endpoint.
+The Arm-C readout had also influenced construction of the durable activation
+latch, so it was not an untouched model-selection holdout. Its evidence and
+submodel targets remain under `corpus/excluded/c13_urelumab` as provenance for
+a possible later-timepoint extension.
+
+The cut removes seven species, seventeen reactions, thirty-seven assembled
+parameters, and nineteen natural sampled parameters, leaving 143 species, 267
+reactions, and 437 assembled parameters. The GVAX-gated bulk CD8 proliferation
+term `k_CD8_T_vac_pro` remains, relocated from `tla_module.m` to
+`gvax_module.m`; it no longer requires or implies explicit TLA states. The
+eight-simulation structural check in `paper/c13-structural-check.json` compared
+the frozen pre-C13 and regenerated binaries for one archived-prior-centre
+patient in the four retained arms. All solves succeeded. Median endpoint
+movement among nine focus states was 0.882%; maxima were 2.09% for GVAX, 2.00%
+for GVAX+nivolumab, and 4.99% over untreated 365-day progression. This is a
+hidden-dependency/refit diagnostic, not posterior or equivalence evidence.
+
 ## Inclusion rule
 
 A mechanism belongs in the assembled paper model only if at least one of these
@@ -223,7 +245,7 @@ depend on that posterior.
 | C10 | Macrophage CD47/SIRPα/macrophage-PD-1 synapse | No anti-CD47 intervention | None; macrophage targets observe M1/M2/TAM abundance, not phagocytic checkpoint complexes | Adds 17 species and 13 reactions. Its synapse-specific parameters are not among the 271 inferred population parameters. | One effective M1 phagocytosis coefficient, retaining IL-10 suppression if needed. | Anti-CD47 and macrophage-checkpoint occupancy predictions. | **Collapse, subject to tumor-growth and M1/M2 ablation.** |
 | C11 | Three independently fitted IL-6 sources | No source-selective intervention | One bulk tumor IL-6 target; no source-resolved observable | A five-arm source trace attributed 61.1%/27.2%/11.7% of diagnosis flux to cancer/iCAF/TAM and found the required effective absorber stable to about 1% across arms and through day 365. The ten-simulation functional collapse moved targets by only 0.00031/0.00272 median/p95 observational SD and untreated tumour by 0.169%/0.077% at days 90/365; the sole formal contrast failure used a nearly zero Treg denominator. | One effective iCAF-scaled source initialized to preserve total diagnosis flux; the direct stellate-cell culture anchor is retained by a fixed coordinate transform. | Source attribution of total IL-6 to cancer, iCAF, and TAM; all downstream bulk IL-6 biology remains. | **Structurally merged for the updated-sampler refit; source-specific IL-6 biology is acknowledged but not claimed.** |
 | C12 | Separate CD4 and CD8 GVAX epitope-spreading amplitudes | GVAX is in scope | CD4 and CD8 treatment targets exist, but none uniquely identifies two independent spreading amplitudes | Center reach 0.030/0.045 and width reach 0.028/0.025 support the redundancy concern. A ten-simulation prior-centre diagnostic left untreated tumour exactly unchanged and moved CD8 readouts modestly, but changed CD4/Treg treatment contrasts by about 16–35%; it therefore establishes a refit requirement, not nominal equivalence. | One shared spreading amplitude, initialized at the geometric mean of the retired medians. | Independent patient variation in CD4 versus CD8 epitope spreading. | **Structurally merged for the updated-sampler refit; final adequacy requires recovery of CD4/Treg and CD8 treatment targets.** |
-| C13 | Urelumab PK plus CXCL13/TLA/CD137 functional branch | Urelumab is dosed in one arm | Nine rows: CD137+ fraction within TLA for GVAX, GVAX+nivo, and +urelumab; six of nine are covered by the archived 90% PPC (tentative). No tumor-response or survival target is present. | At least 7 dedicated species, about 22 reactions, and 30+ named PK/PD quantities. Fifteen are sampled. Sensitivity reach is concentrated in a few activation/organizer quantities; the archived posterior movement is tentative. Most egress, killing, and Tpex quantities have no unique observable regardless of sampler. | If the arm must remain, one biomarker-only persistent CD137 activation state that does not change CD8 number or tumor killing. Otherwise no absorber is needed. | Reproduction of the Heumann within-TLA CD137 biomarker contrast; there is currently no supported functional antitumor claim to lose. | **Major scope decision. Recommend exclude the arm; fallback is a marker-only extension.** |
+| C13 | Urelumab PK plus CXCL13/TLA/CD137 functional branch | No after the scope cut | Three within-TLA CD137-fraction targets (23 patient values) plus one cross-arm TLA-count comparison; no retained tumour-response or survival target. The Arm-C marker had already influenced latch design and was not an untouched holdout. | Structural deletion removed 7 species, 17 reactions, 37 assembled parameters, and 19 sampled parameters. The eight-simulation retained-arm check had median focus-state movement 0.882%, treated maxima ≤2.09%, and a 4.99% maximum at untreated day 365; all solves succeeded. | No absorber for the retired arm. The independently supported GVAX-gated bulk CD8 proliferation term remains in `gvax_module`. | Urelumab and within-TLA CD137 biomarker predictions; later-timepoint TLA biology remains acknowledged outside the live model. | **Structurally removed for the updated-sampler refit; full evidence preserved under `corpus/excluded/c13_urelumab`.** |
 | C14 | NK/XCL1 and CXCL9/CXCR3 recruitment branch | No NK- or chemokine-directed intervention | The sole direct NK target has been deferred with its primary-human provenance; no XCL1/CXCL9 target exists. | A ten-simulation prior-centre check exposed treated CD4/Treg dependencies (roughly 14–18%) while untreated tumour changed 0.34%/1.35% at days 90/365. This is a refit requirement, not equivalence evidence. Structural deletion removed 4 species, 14 reactions, and 29 assembled parameters; all smoke, diagnosis, and parity checks passed. | Retained baseline T-cell/APC recruitment and expansion; if refit fails, add the smallest supported recruitment layer rather than the ancestral branch. | NK-specific killing, IFNγ, XCL1→cDC1, and CXCR3 recruitment predictions; later-timepoint recruitment biology is deferred. | **Structurally removed for the updated-sampler refit; final adequacy depends on recovering held-in treated composition targets.** |
 
 Counts in overlapping mechanisms are not additive. For example, drug-bound
@@ -290,10 +312,11 @@ The first reduction branch should contain only the least controversial changes:
 1. C01–C04: complete — unused drugs/modules and unsupported scenarios removed;
 2. C06: complete — collapse apCAF functional duplication into one fraction-gated antigen-specific Treg contribution (C05 is complete);
 3. C08: complete — absorb nominal basal costimulation and remove the extra nivolumab APC-costimulation edge;
-4. C11–C12: merge IL-6 sources and GVAX spreading amplitudes.
+4. C11–C12: complete — IL-6 sources and GVAX spreading amplitudes merged;
+5. C13: complete — urelumab/TLA extension removed, with bulk GVAX CD8 expansion retained.
 
-C09, C10, C13, and C14 should remain separate commits because they change a
-large mechanistic story. C07 is retained/deferred: apCAF abundance is directly
+C09 and C10 should remain separate commits because they change a large
+mechanistic story. C07 is retained/deferred: apCAF abundance is directly
 observed, the population is biologically non-negligible, and C06 now gives it a
 minimal coherent function without changing myCAF/iCAF or CAF population dynamics.
 

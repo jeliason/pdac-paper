@@ -17,6 +17,7 @@ C12_REPORT = ROOT / "paper/c12-nominal-check.json"
 C06_REPORT = ROOT / "paper/c06-nominal-check.json"
 C08_REPORT = ROOT / "paper/c08-nominal-check.json"
 C11_REPORT = ROOT / "paper/c11-nominal-check.json"
+C13_REPORT = ROOT / "paper/c13-structural-check.json"
 
 
 def _sha256(path: Path) -> str:
@@ -43,7 +44,6 @@ def test_c05_report_input_provenance_is_intact():
         "rows_sha256": ROOT / "artifacts/rockfish-mirror-2026-08/problem/rows.csv",
         "readouts_sha256":
             ROOT / "artifacts/rockfish-mirror-2026-08/corpus/readouts.json",
-        "cohorts_sha256": ROOT / "corpus/cohorts.yaml",
     }
     if not prior.exists() or any(not path.exists() for path in expected.values()):
         pytest.skip("the gitignored Rockfish artifact mirror is not installed")
@@ -51,8 +51,11 @@ def test_c05_report_input_provenance_is_intact():
     for key, path in expected.items():
         assert report["inputs"][key] == _sha256(path)
     # The observable closure intentionally changed after C14. The C05 report
-    # retains the hash of the historical closure it actually used.
+    # retains the hash of the historical closure it actually used. C13 also
+    # removed the three Heumann cohorts, so its cohort-registry hash is
+    # historical for the same reason.
     assert len(report["inputs"]["observables_sha256"]) == 64
+    assert len(report["inputs"]["cohorts_sha256"]) == 64
 
 
 def test_c05_passes_prespecified_materiality_contract():
@@ -122,6 +125,28 @@ def test_c14_records_hidden_dependencies_as_refit_criteria():
     assert all(v["passes_5pct_p95"]
                for v in downstream["tumour_trajectory"].values())
     assert downstream["solver"]["passes_contract"]
+
+
+def test_c13_is_an_eight_simulation_structural_check():
+    report = json.loads(C13_REPORT.read_text())
+    assert report["schema"] == "pdac-c13-structural-check-v1"
+    assert report["cut_id"] == "C13"
+    assert report["posterior_used"] is False
+    assert report["design"]["patients"] == 1
+    assert report["design"]["simulation_count"] == 8
+    assert len(report["design"]["arms"]) == 4
+    assert report["structural_delta"]["simbiology_species"] == -7
+    assert report["structural_delta"]["simbiology_reactions"] == -17
+    assert report["structural_delta"]["simbiology_parameters"] == -37
+    assert report["structural_delta"]["natural_sampled_parameters"] == -19
+
+
+def test_c13_records_small_retained_arm_dependencies_for_refit():
+    report = json.loads(C13_REPORT.read_text())
+    assert "updated-sampler refit" in report["interpretation"]
+    assert report["summary"]["median_focus_endpoint_relative_change"] < 0.01
+    assert report["summary"]["max_focus_endpoint_relative_change"] < 0.05
+    assert set(report["comparisons"]) == set(report["design"]["arms"])
 
 
 def test_c12_is_a_ten_simulation_nominal_merge_check():

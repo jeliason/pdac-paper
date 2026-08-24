@@ -1,6 +1,6 @@
 metadata:
   generated_by: qsp_submodel.submodel.aggregate
-  n_parameters: 166
+  n_parameters: 152
   n_samples: 8000
   freshness:
     comp_013b8ec18ae4c921:
@@ -122,16 +122,6 @@ metadata:
           k_IL2_deg: 15ce15b590623820d3f74af43035a175826b6f7d21e64b9ec71073d5fadbb0b9
         submodel_config_slice: empty
         reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
-    comp_1095438be5bcaa4a:
-      content_hash: 80ab5c367300b2307def59d9edbf6adedd46d807563ccff1fd962f67db57bbf5
-      inputs:
-        qsp_inference_version: 0.1.0
-        target_yamls:
-          k_CXCL13_sec_PDAC_deriv001.yaml: abc5c89bdb1eb42791146a14bffd1d6c8f1bb8dd87b59699f3e1108703b21639
-        prior_rows:
-          k_CXCL13_sec: f99318652acb6fa95497d52ef89477609a35a5cf7fa9747bff4744d6734a04f7
-        submodel_config_slice: empty
-        reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
     comp_112e4c20cc44fe10:
       content_hash: 21957bb4e8a28915f4a4dd7fcd827ad90c60db03d26d84025c056a26a4026b24
       inputs:
@@ -163,6 +153,18 @@ metadata:
         prior_rows:
           IL2_50: 8ee15900810e9e4cda4e5fe612ea4a9ac8fd80528fd3af7e933d9f1c460ba9c6
           k_IL2_cons: c60e45561d6f7ee3671aec1fb91e6bad7eb5bcb60b29f443eaf1105cfeef0560
+        submodel_config_slice: empty
+        reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
+    comp_183d8ed05a412e69:
+      content_hash: 7c11e8aef49f7d281c6c518f8bff30c5d1ecaee8048bc803aa7e4a36fdd2a063
+      inputs:
+        qsp_inference_version: 0.1.0
+        target_yamls:
+          k_CD8_basal_exh_PDAC_deriv001.yaml: fbecb22c0859ae1f6738f20a50f4dfdddc7c81321adc48fa6924b936dbafad02
+          k_CD8_death_PDAC_deriv001.yaml: e1261d75fe978e74f03d7b05be8a3383fdfa72e34ec8e182d7cae72da23f9633
+        prior_rows:
+          k_CD8_basal_exh: 5e0199639a776793319f71f61a847daf40d5ff504fd41dc930447b0fad1e05af
+          k_CD8_death: 621888a7d687f8cecb381e1531245c1ffd17f83ff370f3158e27f80994e45791
         submodel_config_slice: empty
         reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
     comp_1a583fd9c50e479f:
@@ -315,16 +317,6 @@ metadata:
           n_CD4_clones: 8830cf1508532b426afd10a5f05b3aa2593d22a4f2338d14ccb6c630b0b97966
         submodel_config_slice: empty
         reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
-    comp_470005dc1985e360:
-      content_hash: e8c7b29785edb48e0ef4cf0603d1a7090276b9de3c245c6adf3996eb52cc34a9
-      inputs:
-        qsp_inference_version: 0.1.0
-        target_yamls:
-          k_CXCL13_deg_PDAC_deriv001.yaml: ad99a6fbd46b8ee6ff21fa194016845fd1b013f09e73ab279dcdf7b338bee34f
-        prior_rows:
-          k_CXCL13_deg: 155168b3a90ef839a3d6f1cae89f5f9acfa4b7efca5bd064c1faa1477d4a442e
-        submodel_config_slice: empty
-        reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
     comp_476426d2f461f0fe:
       content_hash: ab37076c559f0da26493ae48856644ce657623a2c577b1ba03c7796408b9c728
       inputs:
@@ -393,23 +385,6 @@ metadata:
           IFNg_50_ind_PDAC_deriv001.yaml: c28717c76d72808d3699312716dd008f6f5f0bff53530d9b261c0f8273a4f318
         prior_rows:
           IFNg_50_ind: 75b7d708c33b5d4561d8ea9edf0874090eabc8977f6dad9bc1acabee211b1979
-        submodel_config_slice: empty
-        reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
-    comp_6295326ba389c80a:
-      content_hash: 21a8e96ac8fddaab39beec01eae4359be346ed8ffa063dfbd233a7b9997f00e6
-      inputs:
-        qsp_inference_version: 0.1.0
-        target_yamls:
-          k_CD8_basal_exh_PDAC_deriv001.yaml: fbecb22c0859ae1f6738f20a50f4dfdddc7c81321adc48fa6924b936dbafad02
-          k_CD8_death_PDAC_deriv001.yaml: e1261d75fe978e74f03d7b05be8a3383fdfa72e34ec8e182d7cae72da23f9633
-          k_TLA_egress_PDAC_deriv001.yaml: 8d453126f003c8e2dc75594e506dd90735d4825f7170ecd17709743767c35ad8
-          tla_seq_release_partition_PDAC_deriv001.yaml: 3cc27603361b5170e751f52c9177094f62c9d07a079dd5279cd6d506613a9093
-        prior_rows:
-          k_CD8_basal_exh: 5e0199639a776793319f71f61a847daf40d5ff504fd41dc930447b0fad1e05af
-          k_CD8_death: 621888a7d687f8cecb381e1531245c1ffd17f83ff370f3158e27f80994e45791
-          k_TLA_egress: 4deead0ac16839e937c118821d6b7b0bccbe7669b3c0fd739311c4543c7e65cb
-          k_TLA_release: 8a9e11aa1f1e69c78d7713a4b4b0aa7b923bc5faae26a241d02a99938980f412
-          k_TLA_seq: 0d1e21402bbab0dfc8d0a21f055a0a3ef7c58de35b29a5bf8af89fabbb5706e8
         submodel_config_slice: empty
         reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
     comp_631cf56c2356cafa:
@@ -591,16 +566,6 @@ metadata:
           k_pex_diff: 7e00de9a713edb6c65ec417f9ba25d3531120e90029420be895c75cdbbe58f27
         submodel_config_slice: empty
         reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
-    comp_84e60228e70c451e:
-      content_hash: 3933025f889ca5893a32dc2f688965bd9a060668a7788399b2b0b73c4e532dce
-      inputs:
-        qsp_inference_version: 0.1.0
-        target_yamls:
-          phi_vic_kill_PDAC_deriv001.yaml: 4c6fc99a0b4878d8ff99730ed4f77dd4bd8178737c2da316a6d3d55905f36775
-        prior_rows:
-          phi_vic_kill: cc8a839088b8dbf0db9863bd03a0c696d8d70965efbb60dc0ba5587c74d4209a
-        submodel_config_slice: empty
-        reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
     comp_87a539f953d497c6:
       content_hash: 381ae82ba05241ca07d8901f192416718b01dd2e0369a2663162168a8e4f6060
       inputs:
@@ -609,18 +574,6 @@ metadata:
           k_T_activation_per_APC_PDAC_deriv001.yaml: 1ec0ad43811505c9df3db4e08e39786f70a060aa52137f059b39ed91645f1378
         prior_rows:
           k_T_activation_per_APC: 09e93a938cf3110f3c07a546cf9c06ade71df01d431e2d06107048ccb7565ecc
-        submodel_config_slice: empty
-        reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
-    comp_888bb507321e5f41:
-      content_hash: 4136f5c2248e66c3685e3283a2ca2beeb612429457a6ebc0c165769275685c6a
-      inputs:
-        qsp_inference_version: 0.1.0
-        target_yamls:
-          cd137_tpex_dynamics_PDAC_deriv001.yaml: 4a9430832499a08476173635f20291d4248e1ffecc578b251758a604258b0c3e
-        prior_rows:
-          f_CD137_func: df5301903801214ede38f33348e5068bcea742aab8600243c928f8f3e6196d6a
-          k_CD137_prolif: da654dc32bc54bf08ad12511605a1e0c7cd1853a9b1fa29a01ed926959704e89
-          k_CD137_reinvig: 3d7b58c02d6d33fc22800e767cd4aa775d7ab26526a6033d751ec09b3df72343
         submodel_config_slice: empty
         reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
     comp_88d22b0165be22ff:
@@ -675,18 +628,6 @@ metadata:
           k_APC_mig_ID_LN: e444d88a5dc13e5f4ffec4dffbaf7fdb781ec09439dc2614e9f900baeadd4e0d
         submodel_config_slice: empty
         reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
-    comp_9c3a61344124adfd:
-      content_hash: 88e9134892170ab164a05aa276f919fdd16b00886a48b9ea7d7c196ebd1334e8
-      inputs:
-        qsp_inference_version: 0.1.0
-        target_yamls:
-          k_TLA_decay_PDAC_deriv001.yaml: c8b7d68f2dc4f6e5f24e26172673b7b37e4ae1ce09b1869707bd78d06ac23604
-          k_TLA_form_PDAC_deriv001.yaml: fc4ae08ae262e4f11a4cd437710508b84cfa2d71e0ae8a1a853794c0872cc3df
-        prior_rows:
-          k_TLA_decay: f08cbab94b485f0d927e65aae5ceedf43bf10feffb68af4546fe0a8f6d6bb48c
-          k_TLA_form: 3a352aaaf310a9ad251d593d8405aa180580e40b1bcc82bfc465a32e46a0d845
-        submodel_config_slice: empty
-        reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
     comp_9cc0c210716a9ddf:
       content_hash: bc22cbdae8f70d264db033a228927590b5b1a3f389f70687c4d05b505f096ecd
       inputs:
@@ -705,16 +646,6 @@ metadata:
           k_CD8_exh_death_PDAC_deriv001.yaml: e7ffd45c7b212a03c9ad09ef099175734c766ca501aa142113fc584e004023de
         prior_rows:
           k_CD8_exh_death: 27eae0efa8c273f18a4baf88c5f785699e01a03841deef6ec35363cfd43ed1ca
-        submodel_config_slice: empty
-        reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
-    comp_9e89db285a6a0bb1:
-      content_hash: acefa226622b3880e483c3b0efcf8b4e436afd3efb8e62a21df7dd164fda2b07
-      inputs:
-        qsp_inference_version: 0.1.0
-        target_yamls:
-          k_CD137_act_PDAC_deriv001.yaml: a6d676eb647984c1418d52937bba2eb31b13561668bd3a4b9e7414ba74ebfa9c
-        prior_rows:
-          k_CD137_act: 6da22617fd07da5c37c57b953ca13b957434eae9db371f0be5823d9cf2b38d2e
         submodel_config_slice: empty
         reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
     comp_9eaf7c8e841d6ddf:
@@ -903,16 +834,6 @@ metadata:
           k_CXCL12_sec_cancer: 8b67fbbd537aa831c38e162ac5221d2c87bc453a575f868ad399f5912c906400
           k_CXCL12_sec_iCAF: 3a71d54aaf056f6271a08a9d3d4b99af69d005b0eb187c4e9d5cb330b0344339
         submodel_config_slice: 0928834dc382b4c61a001dcf2e01db4c0a8f3c8ac34158ea16f01770ec9f923b
-        reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
-    comp_bb32d509f1345742:
-      content_hash: 8cb03c3a11532a85f09eafd6f4bacd98baccbfe824c6381ce4f14124c527dcc0
-      inputs:
-        qsp_inference_version: 0.1.0
-        target_yamls:
-          k_CXCL13_ff_PDAC_deriv001.yaml: 17510451e8be4c17097cd4373ecc6c45d20a139f97ccf77fe52ae3cdee59fcfe
-        prior_rows:
-          k_CXCL13_ff: 432bd8bd79f5b39ba2f6fe02ad3fc82e369b6f32232f41453547b8a2d6474286
-        submodel_config_slice: empty
         reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
     comp_bd1f835cab0190b4:
       content_hash: 02cd71e63ad7d17f53d3bfbf85ab7b96aa6169e1a875c439709880abb8f7d637
@@ -1155,16 +1076,6 @@ metadata:
           k_mAPC_death: 49680ace14bca6996dd7372842c66d942d26f32b59dac83d40943168ba5ab755
         submodel_config_slice: empty
         reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
-    comp_ebeb51f5de75542e:
-      content_hash: 4eb75c183c0b39f0b48762e56afacdca45031a196ad204692523fb4798f77c30
-      inputs:
-        qsp_inference_version: 0.1.0
-        target_yamls:
-          CD137_50_PDAC_deriv001.yaml: ea9c247784b673ddd011d7bb4781e1388765672461b5b549996ee66501cecd93
-        prior_rows:
-          CD137_50: 87d4909c0575eb5bbdee5d7d516fc432870d078e16eaea6e9087bf097fc34381
-        submodel_config_slice: empty
-        reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
     comp_ee4f3df5c12381a2:
       content_hash: 5fd319494713eb9023473e420b517acc20995301b4a5dde98d6a86a2a3f61e0f
       inputs:
@@ -1268,8 +1179,8 @@ metadata:
         reference_values: eb20506fbd0c5ffe92f389e064e1aa90000e46edc700d9c058d69ba325f8640a
   grid_sidecar:
     file: submodel_priors.npz
-    sha256: d44bfe185cad134dbdc9ccf55604a98eb06a4871b5ee849fe01032933b6d1e1c
-    n_parameters: 166
+    sha256: 831577bd34caf624cafc9848bc79f6e10ef17d50d51ee04c9781cb30d5d961ce
+    n_parameters: 152
     n_grid: 199
 parameters:
 - name: ArgI_50_Treg
@@ -1290,22 +1201,13 @@ parameters:
     index: 1
   source_targets:
   - CCL2_50_paavola1998
-- name: CD137_50
-  marginal:
-    distribution: empirical_log
-    median: 0.530662
-    cv: 0.602227
-    grid: submodel_priors.npz
-    index: 2
-  source_targets:
-  - CD137_50
 - name: CD28_CD8X_50
   marginal:
     distribution: empirical_log
     median: 160.816
     cv: 0.796468
     grid: submodel_priors.npz
-    index: 3
+    index: 2
   source_targets:
   - CD28_CD8X_50
 - name: CXCL12_50_Texcl
@@ -1314,7 +1216,7 @@ parameters:
     median: 9.17943
     cv: 0.69105
     grid: submodel_priors.npz
-    index: 4
+    index: 3
   source_targets:
   - CXCL12_50_Texcl_PDAC_deriv001
 - name: EC50_GMCSF
@@ -1323,7 +1225,7 @@ parameters:
     median: 0.00299596
     cv: 0.630892
     grid: submodel_priors.npz
-    index: 5
+    index: 4
   source_targets:
   - EC50_GMCSF_guthridge2006
 - name: E_50_Texh
@@ -1332,7 +1234,7 @@ parameters:
     median: 4.97554
     cv: 0.654078
     grid: submodel_priors.npz
-    index: 6
+    index: 5
   source_targets:
   - E_50_Texh_IFNg_saitakis2017
   - E_50_Texh_TNFa_saitakis2017
@@ -1343,7 +1245,7 @@ parameters:
     median: 4.75101
     cv: 0.684821
     grid: submodel_priors.npz
-    index: 7
+    index: 6
   source_targets:
   - E_50_fib_YAP_chang2025
 - name: E_ref
@@ -1352,7 +1254,7 @@ parameters:
     median: 0.686006
     cv: 0.233499
     grid: submodel_priors.npz
-    index: 8
+    index: 7
   source_targets:
   - E_ref_normal_pancreas_rubiano2018
   - stiffness_collagen_power_law_rubiano2018
@@ -1362,7 +1264,7 @@ parameters:
     median: 0.714562
     cv: 0.952761
     grid: submodel_priors.npz
-    index: 9
+    index: 8
   source_targets:
   - emax_argI_treg_vandevelde2021
 - name: Emax_Cy_Treg
@@ -1371,7 +1273,7 @@ parameters:
     median: 0.7873
     cv: 0.167541
     grid: submodel_priors.npz
-    index: 10
+    index: 9
   source_targets:
   - cy_treg_recovery
 - name: IFNg_50_ind
@@ -1380,7 +1282,7 @@ parameters:
     median: 257.451
     cv: 1.17335
     grid: submodel_priors.npz
-    index: 11
+    index: 10
   source_targets:
   - IFNg_50_ind_lin2020
 - name: IL10_50_APC
@@ -1389,7 +1291,7 @@ parameters:
     median: 310.553
     cv: 0.922635
     grid: submodel_priors.npz
-    index: 12
+    index: 11
   source_targets:
   - IL10_50_APC_dcmaturation
 - name: IL10_50_M2
@@ -1398,7 +1300,7 @@ parameters:
     median: 7.23798
     cv: 0.583091
     grid: submodel_priors.npz
-    index: 13
+    index: 12
   source_targets:
   - IL10_50_M2
 - name: IL10_50_Treg
@@ -1407,7 +1309,7 @@ parameters:
     median: 256.646
     cv: 0.852115
     grid: submodel_priors.npz
-    index: 14
+    index: 13
   source_targets:
   - IL10_50_Treg_gorby2020
 - name: IL12_50
@@ -1416,7 +1318,7 @@ parameters:
     median: 14.6347
     cv: 0.768363
     grid: submodel_priors.npz
-    index: 15
+    index: 14
   source_targets:
   - IL12_50
 - name: IL1_50
@@ -1425,7 +1327,7 @@ parameters:
     median: 0.00766755
     cv: 0.849183
     grid: submodel_priors.npz
-    index: 16
+    index: 15
   source_targets:
   - IL1_50_CXCL8_ciminieri2023
   - IL1_50_IL6_ciminieri2023
@@ -1437,7 +1339,7 @@ parameters:
     median: 0.317348
     cv: 0.316119
     grid: submodel_priors.npz
-    index: 17
+    index: 16
   source_targets:
   - il2_50_dejong1998
   - k_IL2_cons
@@ -1447,7 +1349,7 @@ parameters:
     median: 0.0175803
     cv: 0.861666
     grid: submodel_priors.npz
-    index: 18
+    index: 17
   source_targets:
   - IL6_50_M2_fernando2014
   group: IL6_EC50s
@@ -1457,7 +1359,7 @@ parameters:
     median: 0.0169281
     cv: 0.921082
     grid: submodel_priors.npz
-    index: 19
+    index: 18
   source_targets:
   - IL6_50_MDSC
   group: IL6_EC50s
@@ -1467,7 +1369,7 @@ parameters:
     median: 0.0327881
     cv: 3.79087
     grid: submodel_priors.npz
-    index: 20
+    index: 19
   source_targets:
   - IL6_50_iCAF_donahue2024
 - name: K_APC_mig
@@ -1476,7 +1378,7 @@ parameters:
     median: 63721.8
     cv: 1.79814
     grid: submodel_priors.npz
-    index: 21
+    index: 20
   source_targets:
   - k_APC_mig_ID_LN
 - name: K_M1_phago
@@ -1485,7 +1387,7 @@ parameters:
     median: 1.60341
     cv: 0.85811
     grid: submodel_priors.npz
-    index: 22
+    index: 21
   source_targets:
   - K_M1_phago
 - name: N_IL2_CD4
@@ -1494,7 +1396,7 @@ parameters:
     median: 8.12337
     cv: 0.428215
     grid: submodel_priors.npz
-    index: 23
+    index: 22
   source_targets:
   - division_destiny_summation
 - name: N_IL2_CD8
@@ -1503,7 +1405,7 @@ parameters:
     median: 5.92054
     cv: 0.159086
     grid: submodel_priors.npz
-    index: 24
+    index: 23
   source_targets:
   - N_IL2_CD8_Castro2012_IL2IC_OT1_fold
 - name: N_div_base
@@ -1512,7 +1414,7 @@ parameters:
     median: 1.89724
     cv: 0.334771
     grid: submodel_priors.npz
-    index: 25
+    index: 24
   source_targets:
   - division_destiny_summation
 - name: N_div_costim
@@ -1521,7 +1423,7 @@ parameters:
     median: 1.58883
     cv: 0.499375
     grid: submodel_priors.npz
-    index: 26
+    index: 25
   source_targets:
   - division_destiny_summation
 - name: PD1_50
@@ -1530,7 +1432,7 @@ parameters:
     median: 20.2349
     cv: 2.70786
     grid: submodel_priors.npz
-    index: 27
+    index: 26
   source_targets:
   - PD1_50_takehara2021
 - name: TGFb_50_APC
@@ -1539,7 +1441,7 @@ parameters:
     median: 0.0250637
     cv: 0.868874
     grid: submodel_priors.npz
-    index: 28
+    index: 27
   source_targets:
   - TGFb_50_APC_PDAC_deriv001
   group: TGFb_EC50_immune
@@ -1549,7 +1451,7 @@ parameters:
     median: 0.0231551
     cv: 0.688201
     grid: submodel_priors.npz
-    index: 29
+    index: 28
   source_targets:
   - TGFb_50_CAF_act_bachem1992
   - caf_interconversion_biffi2019
@@ -1561,7 +1463,7 @@ parameters:
     median: 0.0602789
     cv: 1.00449
     grid: submodel_priors.npz
-    index: 30
+    index: 29
   source_targets:
   - caf_interconversion_biffi2019
 - name: TGFb_50_M2pol
@@ -1570,7 +1472,7 @@ parameters:
     median: 0.0758368
     cv: 0.767729
     grid: submodel_priors.npz
-    index: 31
+    index: 30
   source_targets:
   - TGFb_50_M2pol_Cheng2020_CD163_dose_response
 - name: TGFb_50_Teff
@@ -1579,7 +1481,7 @@ parameters:
     median: 0.065955
     cv: 0.806935
     grid: submodel_priors.npz
-    index: 32
+    index: 31
   source_targets:
   - TGFb_50_Teff
   group: TGFb_EC50_immune
@@ -1589,7 +1491,7 @@ parameters:
     median: 0.101298
     cv: 0.885917
     grid: submodel_priors.npz
-    index: 33
+    index: 32
   source_targets:
   - TGFb_50_Th2Treg
 - name: TGFb_50_Th_exh
@@ -1598,7 +1500,7 @@ parameters:
     median: 0.15803
     cv: 1.23339
     grid: submodel_priors.npz
-    index: 34
+    index: 33
   source_targets:
   - k_TGFb_Th_exh+TGFb_50_Th_exh
 - name: TGFb_50_col_sec
@@ -1607,7 +1509,7 @@ parameters:
     median: 0.0703577
     cv: 0.801015
     grid: submodel_priors.npz
-    index: 35
+    index: 34
   source_targets:
   - TGFb_50_col_sec
 - name: VEGF_50
@@ -1616,7 +1518,7 @@ parameters:
     median: 2016.59
     cv: 0.494094
     grid: submodel_priors.npz
-    index: 36
+    index: 35
   source_targets:
   - VEGF_50
 - name: V_niche
@@ -1625,7 +1527,7 @@ parameters:
     median: 4.13246e-06
     cv: 0.766434
     grid: submodel_priors.npz
-    index: 37
+    index: 36
   source_targets:
   - V_niche_oyleryaniv2017
 - name: Ve_T
@@ -1634,7 +1536,7 @@ parameters:
     median: 0.363316
     cv: 0.306421
     grid: submodel_priors.npz
-    index: 38
+    index: 37
   source_targets:
   - Ve_T_PDAC_wang2023_deriv001
 - name: d_crit_APC
@@ -1643,7 +1545,7 @@ parameters:
     median: 2.21805
     cv: 0.277587
     grid: submodel_priors.npz
-    index: 39
+    index: 38
   source_targets:
   - d_crit_APC
 - name: d_crit_T
@@ -1652,7 +1554,7 @@ parameters:
     median: 4.51022
     cv: 0.228055
     grid: submodel_priors.npz
-    index: 40
+    index: 39
   source_targets:
   - d_crit_T_n_pore_PDAC_deriv001
 - name: d_pore_ref
@@ -1661,25 +1563,16 @@ parameters:
     median: 6.11998
     cv: 0.330504
     grid: submodel_priors.npz
-    index: 41
+    index: 40
   source_targets:
   - d_pore_ref_phi_col_ref_PDAC_deriv001
-- name: f_CD137_func
-  marginal:
-    distribution: empirical_log
-    median: 0.238646
-    cv: 0.458573
-    grid: submodel_priors.npz
-    index: 42
-  source_targets:
-  - cd137_tpex_dynamics
 - name: f_IL6_iCAF
   marginal:
     distribution: empirical_log
     median: 1.59696
     cv: 0.599459
     grid: submodel_priors.npz
-    index: 43
+    index: 41
   source_targets:
   - f_IL6_iCAF
 - name: f_col_basal
@@ -1688,7 +1581,7 @@ parameters:
     median: 0.250384
     cv: 0.392684
     grid: submodel_priors.npz
-    index: 44
+    index: 42
   source_targets:
   - f_col_basal_tgfb_fold_illsley2000
   - k_col_myCAF_sec_illsley2000
@@ -1698,7 +1591,7 @@ parameters:
     median: 0.205962
     cv: 0.420804
     grid: submodel_priors.npz
-    index: 45
+    index: 43
   source_targets:
   - f_help_indep_lei2023
 - name: f_stroma_max
@@ -1707,7 +1600,7 @@ parameters:
     median: 1.3659
     cv: 0.883817
     grid: submodel_priors.npz
-    index: 46
+    index: 44
   source_targets:
   - f_stroma_max_ogawa2021_PDAC_deriv001
 - name: k_APC_death
@@ -1716,7 +1609,7 @@ parameters:
     median: 0.162369
     cv: 0.281186
     grid: submodel_priors.npz
-    index: 47
+    index: 45
   source_targets:
   - k_APC_death
 - name: k_APC_mat_cDC1
@@ -1725,7 +1618,7 @@ parameters:
     median: 3.2539
     cv: 0.534942
     grid: submodel_priors.npz
-    index: 48
+    index: 46
   source_targets:
   - k_APC_mat_cDC1
 - name: k_APC_mature_ID
@@ -1734,7 +1627,7 @@ parameters:
     median: 2.79202
     cv: 0.819771
     grid: submodel_priors.npz
-    index: 49
+    index: 47
   source_targets:
   - k_APC_mature_ID_dc_maturation_kinetics
 - name: k_APC_mig
@@ -1743,7 +1636,7 @@ parameters:
     median: 2.21302
     cv: 0.641774
     grid: submodel_priors.npz
-    index: 50
+    index: 48
   source_targets:
   - k_APC_mig
 - name: k_APC_mig_ID_LN
@@ -1752,7 +1645,7 @@ parameters:
     median: 3.12081
     cv: 1.2736
     grid: submodel_priors.npz
-    index: 51
+    index: 49
   source_targets:
   - k_APC_mig_ID_LN
 - name: k_APC_recruit0
@@ -1761,7 +1654,7 @@ parameters:
     median: 88.6158
     cv: 0.647256
     grid: submodel_priors.npz
-    index: 52
+    index: 50
   source_targets:
   - k_APC_recruit0_Tomura2014_skin_dLN_flux_scaled
 - name: k_APC_recruit_ID
@@ -1770,7 +1663,7 @@ parameters:
     median: 142091.0
     cv: 1.2451
     grid: submodel_priors.npz
-    index: 53
+    index: 51
   source_targets:
   - k_APC_recruit_ID
 - name: k_C1_death
@@ -1779,7 +1672,7 @@ parameters:
     median: 0.0051629
     cv: 0.591245
     grid: submodel_priors.npz
-    index: 54
+    index: 52
   source_targets:
   - k_C1_death
 - name: k_C1_growth
@@ -1788,7 +1681,7 @@ parameters:
     median: 0.00712562
     cv: 0.583793
     grid: submodel_priors.npz
-    index: 55
+    index: 53
   source_targets:
   - k_C1_growth_pdac_tumor_doubling_jang2015
 - name: k_CAF_const
@@ -1797,7 +1690,7 @@ parameters:
     median: 274204.0
     cv: 0.471346
     grid: submodel_priors.npz
-    index: 56
+    index: 54
   source_targets:
   - k_CAF_encounter
 - name: k_CAF_encounter
@@ -1806,7 +1699,7 @@ parameters:
     median: 995370.0
     cv: 1.38644
     grid: submodel_priors.npz
-    index: 57
+    index: 55
   source_targets:
   - k_CAF_encounter
 - name: k_CCL2_sec
@@ -1815,73 +1708,44 @@ parameters:
     median: 1.4692e-10
     cv: 0.568738
     grid: submodel_priors.npz
-    index: 58
+    index: 56
   source_targets:
   - k_CCL2_sec
-- name: k_CD137_act
-  marginal:
-    distribution: empirical_log
-    median: 0.96001
-    cv: 0.539211
-    grid: submodel_priors.npz
-    index: 59
-  source_targets:
-  - k_CD137_act
-- name: k_CD137_prolif
-  marginal:
-    distribution: empirical_log
-    median: 1.13991
-    cv: 0.652047
-    grid: submodel_priors.npz
-    index: 60
-  source_targets:
-  - cd137_tpex_dynamics
-- name: k_CD137_reinvig
-  marginal:
-    distribution: empirical_log
-    median: 0.964294
-    cv: 0.669329
-    grid: submodel_priors.npz
-    index: 61
-  source_targets:
-  - cd137_tpex_dynamics
 - name: k_CD8_T_pro
   marginal:
     distribution: empirical_log
     median: 0.119594
     cv: 0.5765
     grid: submodel_priors.npz
-    index: 62
+    index: 57
   source_targets:
   - k_CD8_T_pro
 - name: k_CD8_basal_exh
   marginal:
     distribution: empirical_log
-    median: 0.0500732
-    cv: 1.27352
+    median: 0.0499086
+    cv: 1.27569
     grid: submodel_priors.npz
-    index: 63
+    index: 58
   source_targets:
   - k_CD8_basal_exh
 - name: k_CD8_death
   marginal:
     distribution: empirical_log
-    median: 0.0203522
-    cv: 0.509784
+    median: 0.0206385
+    cv: 0.497208
     grid: submodel_priors.npz
-    index: 64
+    index: 59
   source_targets:
   - k_CD8_basal_exh
   - k_CD8_death
-  - k_TLA_egress
-  - tla_seq_release_partition
 - name: k_CD8_exh_death
   marginal:
     distribution: empirical_log
     median: 0.162645
     cv: 1.32316
     grid: submodel_priors.npz
-    index: 65
+    index: 60
   source_targets:
   - k_CD8_exh_death
 - name: k_CD8_pro
@@ -1890,7 +1754,7 @@ parameters:
     median: 1.12527
     cv: 0.439478
     grid: submodel_priors.npz
-    index: 66
+    index: 61
   source_targets:
   - k_CD8_pro_Butz1998
 - name: k_CXCL12_deg
@@ -1899,7 +1763,7 @@ parameters:
     median: 1.7087
     cv: 0.505242
     grid: submodel_priors.npz
-    index: 67
+    index: 62
   source_targets:
   - k_CXCL12_sec_cancer
   - k_CXCL12_sec_iCAF_PDAC_deriv001
@@ -1910,7 +1774,7 @@ parameters:
     median: 8.58914e-11
     cv: 0.616967
     grid: submodel_priors.npz
-    index: 68
+    index: 63
   source_targets:
   - k_CXCL12_sec_cancer
   group: CXCL12_secretion_rates
@@ -1920,45 +1784,18 @@ parameters:
     median: 2.54222e-10
     cv: 0.627603
     grid: submodel_priors.npz
-    index: 69
+    index: 64
   source_targets:
   - k_CXCL12_sec_iCAF_PDAC_deriv001
   - k_CXCL12_sec_iCAF_PDAC_deriv002
   group: CXCL12_secretion_rates
-- name: k_CXCL13_deg
-  marginal:
-    distribution: empirical_log
-    median: 15.3208
-    cv: 0.433804
-    grid: submodel_priors.npz
-    index: 70
-  source_targets:
-  - k_CXCL13_deg
-- name: k_CXCL13_ff
-  marginal:
-    distribution: empirical_log
-    median: 1.01047e-11
-    cv: 1.01022
-    grid: submodel_priors.npz
-    index: 71
-  source_targets:
-  - k_CXCL13_ff
-- name: k_CXCL13_sec
-  marginal:
-    distribution: empirical_log
-    median: 1.45116e-10
-    cv: 0.755253
-    grid: submodel_priors.npz
-    index: 72
-  source_targets:
-  - k_CXCL13_sec
 - name: k_C_CD8_exh
   marginal:
     distribution: empirical_log
     median: 0.0274734
     cv: 0.445326
     grid: submodel_priors.npz
-    index: 73
+    index: 65
   source_targets:
   - k_C_CD8_exh
 - name: k_Cy_clear
@@ -1967,7 +1804,7 @@ parameters:
     median: 2.0698
     cv: 0.396025
     grid: submodel_priors.npz
-    index: 74
+    index: 66
   source_targets:
   - k_Cy_clear
 - name: k_Cy_eff_decay
@@ -1976,7 +1813,7 @@ parameters:
     median: 0.0637145
     cv: 0.599877
     grid: submodel_priors.npz
-    index: 75
+    index: 67
   source_targets:
   - cy_treg_recovery
 - name: k_GMCSF_deg
@@ -1985,7 +1822,7 @@ parameters:
     median: 5.32449
     cv: 0.38439
     grid: submodel_priors.npz
-    index: 76
+    index: 68
   source_targets:
   - k_GMCSF_deg
 - name: k_GMCSF_prod
@@ -1994,7 +1831,7 @@ parameters:
     median: 1.04723e-08
     cv: 0.643839
     grid: submodel_priors.npz
-    index: 77
+    index: 69
   source_targets:
   - k_GMCSF_prod
 - name: k_GVAX_clearance
@@ -2003,7 +1840,7 @@ parameters:
     median: 0.306373
     cv: 0.145109
     grid: submodel_priors.npz
-    index: 78
+    index: 70
   source_targets:
   - k_GVAX_clearance
 - name: k_GVAX_present
@@ -2012,7 +1849,7 @@ parameters:
     median: 7.74232
     cv: 1.11858
     grid: submodel_priors.npz
-    index: 79
+    index: 71
   source_targets:
   - k_GVAX_present_ma2018_ova_mp_pmhc
 - name: k_IFNg_Tsec
@@ -2021,7 +1858,7 @@ parameters:
     median: 1.52618e-12
     cv: 0.427685
     grid: submodel_priors.npz
-    index: 80
+    index: 72
   source_targets:
   - k_ifng_tsec_biller2001
 - name: k_IL10_deg
@@ -2030,7 +1867,7 @@ parameters:
     median: 2.58542
     cv: 0.820854
     grid: submodel_priors.npz
-    index: 81
+    index: 73
   source_targets:
   - k_IL10_deg_evlp_tissue_yeung2025
 - name: k_IL10_sec
@@ -2039,7 +1876,7 @@ parameters:
     median: 7.17884e-12
     cv: 0.954907
     grid: submodel_priors.npz
-    index: 82
+    index: 74
   source_targets:
   - k_IL10_sec_m2_secretion_oishi2016
   group: IL10_secretion_rates
@@ -2049,7 +1886,7 @@ parameters:
     median: 6.65198e-12
     cv: 1.76896
     grid: submodel_priors.npz
-    index: 83
+    index: 75
   group: IL10_secretion_rates
 - name: k_IL10_sec_Treg
   marginal:
@@ -2057,7 +1894,7 @@ parameters:
     median: 6.61979e-12
     cv: 1.71553
     grid: submodel_priors.npz
-    index: 84
+    index: 76
   group: IL10_secretion_rates
 - name: k_IL12_sec
   marginal:
@@ -2065,7 +1902,7 @@ parameters:
     median: 7.36627e-11
     cv: 0.502703
     grid: submodel_priors.npz
-    index: 85
+    index: 77
   source_targets:
   - k_IL12_sec
 - name: k_IL1_deg
@@ -2074,7 +1911,7 @@ parameters:
     median: 5.03662
     cv: 0.505557
     grid: submodel_priors.npz
-    index: 86
+    index: 78
   source_targets:
   - k_IL1_sec_PDAC_deriv001
 - name: k_IL1_sec
@@ -2083,7 +1920,7 @@ parameters:
     median: 1.32644e-10
     cv: 0.690915
     grid: submodel_priors.npz
-    index: 87
+    index: 79
   source_targets:
   - k_IL1_sec_PDAC_deriv001
 - name: k_IL2_cons
@@ -2092,7 +1929,7 @@ parameters:
     median: 2.87852e-11
     cv: 0.66029
     grid: submodel_priors.npz
-    index: 88
+    index: 80
   source_targets:
   - k_IL2_cons
 - name: k_IL2_deg
@@ -2101,7 +1938,7 @@ parameters:
     median: 0.091162
     cv: 0.653126
     grid: submodel_priors.npz
-    index: 89
+    index: 81
   source_targets:
   - k_IL2_deg_human_pk_lotze1985
 - name: k_IL2_sec
@@ -2110,7 +1947,7 @@ parameters:
     median: 2.24929e-11
     cv: 0.756436
     grid: submodel_priors.npz
-    index: 90
+    index: 82
   source_targets:
   - k_IL2_sec
 - name: k_IL6_deg
@@ -2119,7 +1956,7 @@ parameters:
     median: 9.86552
     cv: 0.450918
     grid: submodel_priors.npz
-    index: 91
+    index: 83
   source_targets:
   - k_IL6_sec_iCAF_saga2018
 - name: k_IL6_sec_iCAF
@@ -2128,7 +1965,7 @@ parameters:
     median: 1.44501e-09
     cv: 0.605871
     grid: submodel_priors.npz
-    index: 92
+    index: 84
   source_targets:
   - k_IL6_sec_iCAF_saga2018
 - name: k_M1_phago
@@ -2137,7 +1974,7 @@ parameters:
     median: 0.473586
     cv: 0.494072
     grid: submodel_priors.npz
-    index: 93
+    index: 85
   source_targets:
   - K_M1_phago
 - name: k_M1_pol
@@ -2146,7 +1983,7 @@ parameters:
     median: 1.48452
     cv: 0.633563
     grid: submodel_priors.npz
-    index: 94
+    index: 86
   source_targets:
   - k_M1_pol_liu2020
   - k_Mac_rec_Chen2015_CD68_PDAC_IHC
@@ -2156,7 +1993,7 @@ parameters:
     median: 0.498744
     cv: 0.288177
     grid: submodel_priors.npz
-    index: 95
+    index: 87
   source_targets:
   - k_M2_pol
   - k_Mac_rec_Chen2015_CD68_PDAC_IHC
@@ -2166,7 +2003,7 @@ parameters:
     median: 0.0245157
     cv: 0.679509
     grid: submodel_priors.npz
-    index: 96
+    index: 88
   source_targets:
   - k_MDSC_rec_Hong2015_B16_MDSC_fraction
 - name: k_MDSC_rec
@@ -2175,7 +2012,7 @@ parameters:
     median: 98645.3
     cv: 0.664534
     grid: submodel_priors.npz
-    index: 97
+    index: 89
   source_targets:
   - k_MDSC_rec_Hong2015_B16_MDSC_fraction
 - name: k_MMP_M2
@@ -2184,7 +2021,7 @@ parameters:
     median: 1.09082e-08
     cv: 1.39727
     grid: submodel_priors.npz
-    index: 98
+    index: 90
   source_targets:
   - k_MMP_M2
 - name: k_Mac_death
@@ -2193,7 +2030,7 @@ parameters:
     median: 0.0529841
     cv: 0.357855
     grid: submodel_priors.npz
-    index: 99
+    index: 91
   source_targets:
   - k_Mac_death
   - k_Mac_rec_Chen2015_CD68_PDAC_IHC
@@ -2203,7 +2040,7 @@ parameters:
     median: 852013.0
     cv: 0.533597
     grid: submodel_priors.npz
-    index: 100
+    index: 92
   source_targets:
   - k_Mac_rec_Chen2015_CD68_PDAC_IHC
 - name: k_P1_deg
@@ -2212,7 +2049,7 @@ parameters:
     median: 17.2715
     cv: 0.529264
     grid: submodel_priors.npz
-    index: 101
+    index: 93
   source_targets:
   - k_GVAX_present_ma2018_ova_mp_pmhc
 - name: k_P1_deg_ID
@@ -2221,7 +2058,7 @@ parameters:
     median: 11.1497
     cv: 0.71304
     grid: submodel_priors.npz
-    index: 102
+    index: 94
   source_targets:
   - k_P1_deg_ID
 - name: k_PSC_to_apCAF
@@ -2230,7 +2067,7 @@ parameters:
     median: 0.161111
     cv: 0.308102
     grid: submodel_priors.npz
-    index: 103
+    index: 95
   source_targets:
   - k_PSC_to_apCAF
 - name: k_PSC_to_iCAF
@@ -2239,7 +2076,7 @@ parameters:
     median: 0.132478
     cv: 0.271241
     grid: submodel_priors.npz
-    index: 104
+    index: 96
   source_targets:
   - k_PSC_to_apCAF
 - name: k_PSC_to_myCAF
@@ -2248,7 +2085,7 @@ parameters:
     median: 0.188301
     cv: 0.187855
     grid: submodel_priors.npz
-    index: 105
+    index: 97
   source_targets:
   - TGFb_50_CAF_act_bachem1992
   - k_PSC_to_apCAF
@@ -2260,7 +2097,7 @@ parameters:
     median: 0.139209
     cv: 1.04221
     grid: submodel_priors.npz
-    index: 106
+    index: 98
   source_targets:
   - k_TGFb_Th_exh+TGFb_50_Th_exh
 - name: k_TGFb_Tsec
@@ -2269,7 +2106,7 @@ parameters:
     median: 2.71198e-12
     cv: 0.650371
     grid: submodel_priors.npz
-    index: 107
+    index: 99
   source_targets:
   - k_TGFb_Tsec
 - name: k_TGFb_sec_myCAF
@@ -2278,62 +2115,16 @@ parameters:
     median: 2.32092e-08
     cv: 1.16727
     grid: submodel_priors.npz
-    index: 108
+    index: 100
   source_targets:
   - k_TGFb_sec_myCAF_bachem1992
-- name: k_TLA_decay
-  marginal:
-    distribution: empirical_log
-    median: 0.0622072
-    cv: 0.46705
-    grid: submodel_priors.npz
-    index: 109
-  source_targets:
-  - k_TLA_decay
-  - k_TLA_form
-- name: k_TLA_egress
-  marginal:
-    distribution: empirical_log
-    median: 0.0561193
-    cv: 0.415415
-    grid: submodel_priors.npz
-    index: 110
-  source_targets:
-  - k_TLA_egress
-- name: k_TLA_form
-  marginal:
-    distribution: empirical_log
-    median: 0.498841
-    cv: 0.520814
-    grid: submodel_priors.npz
-    index: 111
-  source_targets:
-  - k_TLA_form
-- name: k_TLA_release
-  marginal:
-    distribution: empirical_log
-    median: 0.166243
-    cv: 0.374094
-    grid: submodel_priors.npz
-    index: 112
-  source_targets:
-  - tla_seq_release_partition
-- name: k_TLA_seq
-  marginal:
-    distribution: empirical_log
-    median: 0.60803
-    cv: 0.358868
-    grid: submodel_priors.npz
-    index: 113
-  source_targets:
-  - tla_seq_release_partition
 - name: k_T_activation_per_APC
   marginal:
     distribution: empirical_log
     median: 0.000316924
     cv: 0.899902
     grid: submodel_priors.npz
-    index: 114
+    index: 101
   source_targets:
   - k_T_activation_per_APC
 - name: k_Th_basal_exh
@@ -2342,7 +2133,7 @@ parameters:
     median: 0.449395
     cv: 0.128944
     grid: submodel_priors.npz
-    index: 115
+    index: 102
   source_targets:
   - k_Th_basal_exh
 - name: k_Th_pro_tumor
@@ -2351,7 +2142,7 @@ parameters:
     median: 0.17086
     cv: 0.605731
     grid: submodel_priors.npz
-    index: 116
+    index: 103
   source_targets:
   - k_Th_pro_tumor
 - name: k_Th_to_Treg
@@ -2360,7 +2151,7 @@ parameters:
     median: 0.0254287
     cv: 0.838495
     grid: submodel_priors.npz
-    index: 117
+    index: 104
   source_targets:
   - k_Th_to_Treg
 - name: k_Treg_CD8_exh
@@ -2369,7 +2160,7 @@ parameters:
     median: 0.0882914
     cv: 1.3026
     grid: submodel_priors.npz
-    index: 118
+    index: 105
   source_targets:
   - k_Treg_CD8_exh
 - name: k_Treg_death
@@ -2378,7 +2169,7 @@ parameters:
     median: 0.074321
     cv: 0.322601
     grid: submodel_priors.npz
-    index: 119
+    index: 106
   source_targets:
   - k_Treg_death
   - k_nCD8_death
@@ -2388,7 +2179,7 @@ parameters:
     median: 0.134817
     cv: 0.525631
     grid: submodel_priors.npz
-    index: 120
+    index: 107
   source_targets:
   - k_Treg_pro_tumor
 - name: k_apCAF_death
@@ -2397,7 +2188,7 @@ parameters:
     median: 0.0238418
     cv: 1.99365
     grid: submodel_priors.npz
-    index: 121
+    index: 108
   group: CAF_death_rates
 - name: k_apCAF_prolif
   marginal:
@@ -2405,7 +2196,7 @@ parameters:
     median: 0.0484846
     cv: 1.74561
     grid: submodel_priors.npz
-    index: 122
+    index: 109
   source_targets:
   - k_apCAF_prolif
 - name: k_cDC1_Ag_transfer
@@ -2414,7 +2205,7 @@ parameters:
     median: 4.73982e-07
     cv: 1.03205
     grid: submodel_priors.npz
-    index: 123
+    index: 110
   source_targets:
   - k_cDC1_Ag_transfer
 - name: k_cell_clear
@@ -2423,7 +2214,7 @@ parameters:
     median: 0.103019
     cv: 1.40033
     grid: submodel_priors.npz
-    index: 124
+    index: 111
   source_targets:
   - k_cell_clear
 - name: k_col_deg
@@ -2432,7 +2223,7 @@ parameters:
     median: 0.00416318
     cv: 0.49872
     grid: submodel_priors.npz
-    index: 125
+    index: 112
   source_targets:
   - k_MMP_M2
   - k_col_deg_hepatic_fsr_decaris2015
@@ -2442,7 +2233,7 @@ parameters:
     median: 4.04237e-08
     cv: 0.667802
     grid: submodel_priors.npz
-    index: 126
+    index: 113
   source_targets:
   - k_col_myCAF_sec_illsley2000
 - name: k_iCAF_death
@@ -2451,7 +2242,7 @@ parameters:
     median: 0.0237649
     cv: 2.18272
     grid: submodel_priors.npz
-    index: 127
+    index: 114
   group: CAF_death_rates
 - name: k_iCAF_prolif
   marginal:
@@ -2459,7 +2250,7 @@ parameters:
     median: 0.241525
     cv: 0.4633
     grid: submodel_priors.npz
-    index: 128
+    index: 115
   source_targets:
   - caf_interconversion_biffi2019
   - caf_prolif_rates_biffi2019
@@ -2469,7 +2260,7 @@ parameters:
     median: 0.0992953
     cv: 1.27601
     grid: submodel_priors.npz
-    index: 129
+    index: 116
   source_targets:
   - caf_interconversion_biffi2019
   - k_myCAF_to_iCAF
@@ -2479,7 +2270,7 @@ parameters:
     median: 0.646587
     cv: 0.343555
     grid: submodel_priors.npz
-    index: 130
+    index: 117
   source_targets:
   - k_APC_mig
   - k_cDC1_Ag_transfer
@@ -2490,7 +2281,7 @@ parameters:
     median: 0.0272212
     cv: 0.945642
     grid: submodel_priors.npz
-    index: 131
+    index: 118
   source_targets:
   - k_myCAF_death_kisseleva2012
   group: CAF_death_rates
@@ -2500,7 +2291,7 @@ parameters:
     median: 0.769585
     cv: 0.237808
     grid: submodel_priors.npz
-    index: 132
+    index: 119
   source_targets:
   - caf_interconversion_biffi2019
   - caf_prolif_rates_biffi2019
@@ -2513,7 +2304,7 @@ parameters:
     median: 0.04901
     cv: 0.71997
     grid: submodel_priors.npz
-    index: 133
+    index: 120
   source_targets:
   - caf_interconversion_biffi2019
   - k_myCAF_to_iCAF
@@ -2523,7 +2314,7 @@ parameters:
     median: 0.00107555
     cv: 0.747647
     grid: submodel_priors.npz
-    index: 134
+    index: 121
   source_targets:
   - k_nCD8_death
   group: naive_T_death_rates
@@ -2533,7 +2324,7 @@ parameters:
     median: 0.00117837
     cv: 0.757191
     grid: submodel_priors.npz
-    index: 135
+    index: 122
   source_targets:
   - k_nTreg_death
   group: naive_T_death_rates
@@ -2543,7 +2334,7 @@ parameters:
     median: 0.0976258
     cv: 0.622422
     grid: submodel_priors.npz
-    index: 136
+    index: 123
   source_targets:
   - k_pex_diff
 - name: k_qpsc_death
@@ -2552,7 +2343,7 @@ parameters:
     median: 0.0142723
     cv: 0.951719
     grid: submodel_priors.npz
-    index: 137
+    index: 124
   group: CAF_death_rates
 - name: k_reinvig
   marginal:
@@ -2560,7 +2351,7 @@ parameters:
     median: 0.0643069
     cv: 0.569912
     grid: submodel_priors.npz
-    index: 138
+    index: 125
   source_targets:
   - k_reinvig
 - name: k_stiff_CD8_exh
@@ -2569,7 +2360,7 @@ parameters:
     median: 0.0548086
     cv: 0.483168
     grid: submodel_priors.npz
-    index: 139
+    index: 126
   source_targets:
   - k_stiff_CD8_exh
 - name: k_stroma_support
@@ -2578,7 +2369,7 @@ parameters:
     median: 1.04801
     cv: 0.783832
     grid: submodel_priors.npz
-    index: 140
+    index: 127
   source_targets:
   - k_stroma_support
   - k_stroma_support_hwang2008_PDAC_deriv001
@@ -2588,7 +2379,7 @@ parameters:
     median: 0.00210634
     cv: 0.450379
     grid: submodel_priors.npz
-    index: 141
+    index: 128
   source_targets:
   - k_vas_Csec
 - name: k_vas_decay
@@ -2597,7 +2388,7 @@ parameters:
     median: 9.29435e-05
     cv: 0.974182
     grid: submodel_priors.npz
-    index: 142
+    index: 129
   source_targets:
   - k_vas_decay
 - name: k_vas_growth
@@ -2606,7 +2397,7 @@ parameters:
     median: 0.129031
     cv: 0.790944
     grid: submodel_priors.npz
-    index: 143
+    index: 130
   source_targets:
   - k_vas_growth
 - name: k_vas_myCAF_sec
@@ -2615,7 +2406,7 @@ parameters:
     median: 0.00509567
     cv: 0.526339
     grid: submodel_priors.npz
-    index: 144
+    index: 131
   source_targets:
   - k_vas_myCAF_sec_erkan2009
 - name: n_CD4_clones
@@ -2624,7 +2415,7 @@ parameters:
     median: 76.0764
     cv: 0.797572
     grid: submodel_priors.npz
-    index: 145
+    index: 132
   source_targets:
   - n_CD4_clones
 - name: n_CD8_clones
@@ -2633,7 +2424,7 @@ parameters:
     median: 11.048
     cv: 0.266853
     grid: submodel_priors.npz
-    index: 146
+    index: 133
   source_targets:
   - n_CD8_clones_Meng2023_PDAC
 - name: n_IL1
@@ -2642,7 +2433,7 @@ parameters:
     median: 1.09253
     cv: 0.341926
     grid: submodel_priors.npz
-    index: 147
+    index: 134
   source_targets:
   - IL1_50_CXCL8_ciminieri2023
   - IL1_50_IL6_ciminieri2023
@@ -2652,7 +2443,7 @@ parameters:
     median: 1.37829
     cv: 0.644807
     grid: submodel_priors.npz
-    index: 148
+    index: 135
   source_targets:
   - PD1_50_takehara2021
 - name: n_Texh
@@ -2661,7 +2452,7 @@ parameters:
     median: 0.858137
     cv: 0.324579
     grid: submodel_priors.npz
-    index: 149
+    index: 136
   source_targets:
   - E_50_Texh_IFNg_saitakis2017
   - E_50_Texh_TNFa_saitakis2017
@@ -2672,7 +2463,7 @@ parameters:
     median: 0.830731
     cv: 0.490263
     grid: submodel_priors.npz
-    index: 150
+    index: 137
   source_targets:
   - E_50_fib_YAP_chang2025
 - name: n_pore
@@ -2681,7 +2472,7 @@ parameters:
     median: 3.60143
     cv: 0.201117
     grid: submodel_priors.npz
-    index: 151
+    index: 138
   source_targets:
   - d_crit_APC
   - d_crit_T_n_pore_PDAC_deriv001
@@ -2691,7 +2482,7 @@ parameters:
     median: 0.605185
     cv: 0.326587
     grid: submodel_priors.npz
-    index: 152
+    index: 139
   source_targets:
   - stiffness_collagen_power_law_rubiano2018
 - name: phi_col_50_Kmax
@@ -2700,7 +2491,7 @@ parameters:
     median: 1.55996
     cv: 0.414551
     grid: submodel_priors.npz
-    index: 153
+    index: 140
   source_targets:
   - phi_col_50_Kmax
 - name: phi_col_max
@@ -2709,7 +2500,7 @@ parameters:
     median: 0.738239
     cv: 0.298516
     grid: submodel_priors.npz
-    index: 154
+    index: 141
   source_targets:
   - phi_col_max_erstad2020
 - name: phi_col_ref
@@ -2718,28 +2509,19 @@ parameters:
     median: 0.0350432
     cv: 0.224244
     grid: submodel_priors.npz
-    index: 155
+    index: 142
   source_targets:
   - d_pore_ref_phi_col_ref_PDAC_deriv001
   - phi_col_ref_grizzi2019_PDAC_deriv001
   - rho_collagen_valderrama1991_PDAC_deriv001
   - stiffness_collagen_power_law_rubiano2018
-- name: phi_vic_kill
-  marginal:
-    distribution: empirical_log
-    median: 2.06129
-    cv: 0.591227
-    grid: submodel_priors.npz
-    index: 156
-  source_targets:
-  - phi_vic_kill
 - name: q_CD8_P_in
   marginal:
     distribution: empirical_log
     median: 0.276766
     cv: 0.418979
     grid: submodel_priors.npz
-    index: 157
+    index: 143
   source_targets:
   - q_CD8_P_in
 - name: q_Treg_P_in
@@ -2748,7 +2530,7 @@ parameters:
     median: 0.276442
     cv: 0.424571
     grid: submodel_priors.npz
-    index: 158
+    index: 144
   source_targets:
   - q_Treg_P_in
 - name: q_Treg_T_in
@@ -2757,7 +2539,7 @@ parameters:
     median: 8.52315e-05
     cv: 0.578564
     grid: submodel_priors.npz
-    index: 159
+    index: 145
   source_targets:
   - q_Treg_T_in
 - name: q_nCD8_LN_in
@@ -2766,7 +2548,7 @@ parameters:
     median: 0.0730011
     cv: 0.496756
     grid: submodel_priors.npz
-    index: 160
+    index: 146
   source_targets:
   - q_nCD8_LN_in
 - name: q_nCD8_P_out
@@ -2775,7 +2557,7 @@ parameters:
     median: 7.34659
     cv: 0.36827
     grid: submodel_priors.npz
-    index: 161
+    index: 147
   source_targets:
   - q_nCD8_P_out
 - name: rho_CD8_max
@@ -2784,7 +2566,7 @@ parameters:
     median: 14674900.0
     cv: 0.541914
     grid: submodel_priors.npz
-    index: 162
+    index: 148
   source_targets:
   - rho_CD8_max
 - name: rho_Th_max
@@ -2793,7 +2575,7 @@ parameters:
     median: 8503200.0
     cv: 0.693046
     grid: submodel_priors.npz
-    index: 163
+    index: 149
   source_targets:
   - rho_Th_max_ihc_karakhanova2015
 - name: rho_collagen
@@ -2802,7 +2584,7 @@ parameters:
     median: 0.213388
     cv: 0.488169
     grid: submodel_priors.npz
-    index: 164
+    index: 150
   source_targets:
   - rho_collagen_valderrama1991_PDAC_deriv001
 - name: y_Ag_per_cell
@@ -2811,7 +2593,7 @@ parameters:
     median: 5.03538e-10
     cv: 0.434111
     grid: submodel_priors.npz
-    index: 165
+    index: 151
   source_targets:
   - y_Ag_per_cell
 copula:
@@ -2837,9 +2619,6 @@ copula:
   - d_pore_ref
   - f_col_basal
   - k_APC_mig_ID_LN
-  - k_CD137_prolif
-  - k_CD137_reinvig
-  - k_CD8_death
   - k_CXCL12_deg
   - k_CXCL12_sec_cancer
   - k_CXCL12_sec_iCAF
@@ -2861,8 +2640,6 @@ copula:
   - k_PSC_to_iCAF
   - k_PSC_to_myCAF
   - k_TGFb_Th_exh
-  - k_TLA_release
-  - k_TLA_seq
   - k_apCAF_death
   - k_col_myCAF_sec
   - k_iCAF_death
@@ -2880,11 +2657,6 @@ copula:
   - rho_collagen
   correlation:
   - - 1.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -2991,11 +2763,6 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - -0.1097
     - 0.0
     - 0.0
@@ -3004,11 +2771,6 @@ copula:
   - - 0.0
     - 0.0
     - 1.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -3085,12 +2847,7 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.11
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -3128,9 +2885,6 @@ copula:
     - 0.0
     - 0.0
     - 1.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -3182,8 +2936,6 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
   - - 0.0
     - 0.0
     - 0.0
@@ -3240,11 +2992,6 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
   - - 0.0
     - 0.0
     - 0.0
@@ -3252,11 +2999,6 @@ copula:
     - 0.0
     - 0.7237
     - 1.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -3362,11 +3104,6 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
   - - 0.0
     - 0.0
     - 0.0
@@ -3376,9 +3113,6 @@ copula:
     - 0.0
     - 0.0
     - 1.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -3426,8 +3160,6 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
   - - 0.0
     - 0.0
     - 0.0
@@ -3439,11 +3171,6 @@ copula:
     - 0.0
     - 1.0
     - -0.1273
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -3545,11 +3272,6 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
   - - 0.0
     - 0.0
     - 0.0
@@ -3562,11 +3284,6 @@ copula:
     - 0.0
     - 0.0
     - 1.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -3667,11 +3384,6 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
   - - 0.0
     - 0.0
     - 0.0
@@ -3728,11 +3440,6 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
   - - 0.0
     - 0.0
     - 0.0
@@ -3748,9 +3455,6 @@ copula:
     - 0.0
     - 0.0
     - 1.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -3792,8 +3496,6 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
   - - 0.0
     - 0.0
     - 0.0
@@ -3811,11 +3513,6 @@ copula:
     - 0.0
     - 1.0
     - 0.2506
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -3872,11 +3569,6 @@ copula:
     - 0.0
     - 0.2506
     - 1.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -3969,11 +3661,6 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - -0.0794
     - -0.2253
     - 0.0
@@ -3996,11 +3683,6 @@ copula:
     - 0.0
     - 0.0
     - 1.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -4094,198 +3776,7 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
   - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 1.0
-    - 0.8534
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-  - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.8534
-    - 1.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-  - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 1.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - -0.053
-    - 0.0895
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-  - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -4341,12 +3832,7 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
   - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -4402,12 +3888,7 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
   - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -4430,8 +3911,6 @@ copula:
     - 0.7061
     - 0.6892
     - 1.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -4488,9 +3967,6 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 1.0
     - 0.0
     - 0.0
@@ -4524,12 +4000,7 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
   - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -4585,12 +4056,7 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
   - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -4646,12 +4112,7 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
   - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -4707,12 +4168,7 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
   - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -4768,12 +4224,7 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
   - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -4802,8 +4253,6 @@ copula:
     - 0.0
     - 0.7316
     - 1.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -4860,12 +4309,7 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 1.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -4922,13 +4366,8 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 1.0
     - 0.293
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -4983,13 +4422,8 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.293
     - 1.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -5046,9 +4480,6 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 1.0
     - 0.0
     - 0.0
@@ -5073,12 +4504,7 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
   - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -5134,12 +4560,7 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
   - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -5195,12 +4616,7 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
   - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -5256,12 +4672,7 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
   - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -5317,12 +4728,7 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
   - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -5378,12 +4784,7 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
   - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -5439,12 +4840,7 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
   - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -5484,8 +4880,6 @@ copula:
     - 0.6939
     - 0.7075
     - 1.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -5542,133 +4936,6 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 1.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-  - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - -0.053
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 1.0
-    - 0.6607
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-  - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0895
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.6607
     - 1.0
     - 0.0
     - 0.0
@@ -5686,11 +4953,6 @@ copula:
     - 0.0
     - 0.0
   - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -5788,11 +5050,6 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 1.0
     - 0.0
     - 0.0
@@ -5808,11 +5065,6 @@ copula:
     - 0.0
     - 0.0
   - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -5869,11 +5121,6 @@ copula:
     - 0.0
     - 0.0
   - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -5974,11 +5221,6 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 1.0
     - 0.9146
     - 0.0
@@ -6035,11 +5277,6 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.9146
     - 1.0
     - 0.0
@@ -6052,11 +5289,6 @@ copula:
     - 0.0
     - 0.0
   - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -6160,11 +5392,6 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 1.0
     - 0.0
     - -0.1218
@@ -6222,11 +5449,6 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 1.0
     - 0.0
     - 0.0
@@ -6235,11 +5457,6 @@ copula:
     - 0.0
     - 0.0
   - - -0.2279
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -6346,11 +5563,6 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 1.0
     - 0.0
     - 0.0
@@ -6373,11 +5585,6 @@ copula:
     - 0.0
     - -0.3986
     - -0.6316
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0
@@ -6470,11 +5677,6 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 1.0
     - 0.3684
     - -0.0982
@@ -6531,20 +5733,10 @@ copula:
     - 0.0
     - 0.0
     - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.3684
     - 1.0
     - -0.2855
   - - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
-    - 0.0
     - 0.0
     - 0.0
     - 0.0

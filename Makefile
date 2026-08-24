@@ -6,12 +6,11 @@
 # Python side reads the same variable through scripts/model_root.py, so the
 # Makefile and a bare `python scripts/...` agree about which checkout they mean.
 #
-# The default is ../pdac-build, and not ../qspio-pdac, because the DIRECTORY is
-# still called that on both machines that matter -- Rockfish's
-# .qsp-hpc/credentials.yaml pins cpp.repo_path to ~/qsp-projects/pdac-build.
+# The local model checkout is qspio-pdac. Rockfish may override MODEL_ROOT when
+# its checkout lives under a historical directory name.
 
 SHELL      := /bin/bash
-MODEL_ROOT ?= ../pdac-build
+MODEL_ROOT ?= ../qspio-pdac
 export MODEL_ROOT
 
 # The interpreter. The default is the model checkout's venv, which is where it
@@ -24,7 +23,7 @@ PYTEST     ?= $(PY) -m pytest
 
 OBSERVABLES := campaign/generated/observables.py
 LIVE_ARMS   := baseline_no_treatment clinical_progression gvax_neoadjuvant \
-               gvax_nivo_neoadjuvant gvax_nivo_urelumab_neoadjuvant
+               gvax_nivo_neoadjuvant
 LIVE_TARGETS := $(shell find $(addprefix corpus/,$(LIVE_ARMS)) -name '*.yaml' 2>/dev/null)
 
 .PHONY: help check-model-root check-priors-sync check-submodel-sync \

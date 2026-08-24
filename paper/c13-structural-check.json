@@ -1,0 +1,605 @@
+{
+  "comparisons": {
+    "baseline_no_treatment": {
+      "endpoint_day": 1.0,
+      "max_all_state_relative_change": 0.017195012761801503,
+      "max_focus_relative_change": 0.017195012761801503,
+      "states": {
+        "V_C.CD8": {
+          "cut": 1073402.0159967889,
+          "reference": 1069879.7061963603,
+          "symmetric_relative_change": 0.003281445113700167
+        },
+        "V_C.nCD8": {
+          "cut": 3608.6064453792865,
+          "reference": 3597.683231884587,
+          "symmetric_relative_change": 0.003026989409910997
+        },
+        "V_T.C1": {
+          "cut": 528519651.37198025,
+          "reference": 526837959.8952877,
+          "symmetric_relative_change": 0.003181890157399194
+        },
+        "V_T.CCL2": {
+          "cut": 3.1252658724018856,
+          "reference": 3.1155911298155594,
+          "symmetric_relative_change": 0.0030956542519343356
+        },
+        "V_T.CD8": {
+          "cut": 184643700.34538218,
+          "reference": 181468749.56155708,
+          "symmetric_relative_change": 0.017195012761801503
+        },
+        "V_T.CD8_exh": {
+          "cut": 31669397.47772851,
+          "reference": 31359316.171119817,
+          "symmetric_relative_change": 0.009791196906311727
+        },
+        "V_T.CD8_pex": {
+          "cut": 53783415.66925771,
+          "reference": 53218975.272219166,
+          "symmetric_relative_change": 0.01049469227669697
+        },
+        "V_T.C_x": {
+          "cut": 71179009.48963518,
+          "reference": 71754288.22396462,
+          "symmetric_relative_change": 0.008017342915225236
+        },
+        "V_T.IL10": {
+          "cut": 0.03302661642459402,
+          "reference": 0.03317294921250941,
+          "symmetric_relative_change": 0.004411208270267693
+        },
+        "V_T.IL6": {
+          "cut": 0.3752124078434568,
+          "reference": 0.3740945787154431,
+          "symmetric_relative_change": 0.0029791901990619723
+        },
+        "V_T.MDSC": {
+          "cut": 110826884.79160377,
+          "reference": 111249600.70520186,
+          "symmetric_relative_change": 0.0037997072431588948
+        },
+        "V_T.Mac_M1": {
+          "cut": 65961026.54861145,
+          "reference": 65767657.641759045,
+          "symmetric_relative_change": 0.0029315630300249234
+        },
+        "V_T.Mac_M2": {
+          "cut": 34741041.613118276,
+          "reference": 35010503.95616706,
+          "symmetric_relative_change": 0.007696614232864126
+        },
+        "V_T.Th": {
+          "cut": 80090324.233913,
+          "reference": 80295909.83033831,
+          "symmetric_relative_change": 0.002560349547812622
+        },
+        "V_T.Th_exh": {
+          "cut": 209874776.17025068,
+          "reference": 210277707.71553764,
+          "symmetric_relative_change": 0.0019161876437802752
+        },
+        "V_T.Treg": {
+          "cut": 73326009.83794954,
+          "reference": 73583372.09462135,
+          "symmetric_relative_change": 0.0034975599696743633
+        },
+        "V_T.VEGF": {
+          "cut": 18393.320464604934,
+          "reference": 18403.397771405438,
+          "symmetric_relative_change": 0.0005475786007386903
+        },
+        "V_T.apCAF": {
+          "cut": 42600044.1354741,
+          "reference": 42602428.42294722,
+          "symmetric_relative_change": 5.59659991550043e-05
+        },
+        "V_T.cDC1": {
+          "cut": 3602490.3192051924,
+          "reference": 3586788.128934728,
+          "symmetric_relative_change": 0.004358704362577921
+        },
+        "V_T.cDC2": {
+          "cut": 1396431.3440242677,
+          "reference": 1390574.6016329394,
+          "symmetric_relative_change": 0.004194078295643403
+        },
+        "V_T.collagen": {
+          "cut": 1146.4759484747476,
+          "reference": 1151.8037093422429,
+          "symmetric_relative_change": 0.00462558057790748
+        },
+        "V_T.iCAF": {
+          "cut": 197698528.10439786,
+          "reference": 197106242.4774853,
+          "symmetric_relative_change": 0.0029959030681290565
+        },
+        "V_T.mcDC1": {
+          "cut": 36021.186199486336,
+          "reference": 36088.38610402106,
+          "symmetric_relative_change": 0.0018620922626195816
+        },
+        "V_T.mcDC2": {
+          "cut": 6436.608354548983,
+          "reference": 6449.682941705584,
+          "symmetric_relative_change": 0.0020271674243174356
+        },
+        "V_T.myCAF": {
+          "cut": 472529193.34426093,
+          "reference": 471134398.55810076,
+          "symmetric_relative_change": 0.0029517642630473287
+        },
+        "V_T.qPSC": {
+          "cut": 3976126.069114085,
+          "reference": 3976299.522714194,
+          "symmetric_relative_change": 4.362186478112468e-05
+        }
+      }
+    },
+    "clinical_progression": {
+      "endpoint_day": 365.0,
+      "max_all_state_relative_change": 0.04992891113355247,
+      "max_focus_relative_change": 0.04992891113355247,
+      "states": {
+        "V_C.CD8": {
+          "cut": 563717.6368919407,
+          "reference": 576387.8982285026,
+          "symmetric_relative_change": 0.021982177931742227
+        },
+        "V_C.nCD8": {
+          "cut": 3189.4672628409703,
+          "reference": 3190.843733260099,
+          "symmetric_relative_change": 0.0004313813317715071
+        },
+        "V_T.C1": {
+          "cut": 1069177133.3963474,
+          "reference": 1027120882.6239718,
+          "symmetric_relative_change": 0.039335157345518346
+        },
+        "V_T.CCL2": {
+          "cut": 2.951741101520621,
+          "reference": 2.9410391818096393,
+          "symmetric_relative_change": 0.0036256295328436694
+        },
+        "V_T.CD8": {
+          "cut": 361021020.7246765,
+          "reference": 342995634.2635697,
+          "symmetric_relative_change": 0.04992891113355247
+        },
+        "V_T.CD8_exh": {
+          "cut": 67696775.01172397,
+          "reference": 64641555.65903869,
+          "symmetric_relative_change": 0.04513094386189238
+        },
+        "V_T.CD8_pex": {
+          "cut": 113618006.3750622,
+          "reference": 108435847.17746225,
+          "symmetric_relative_change": 0.04561036901574582
+        },
+        "V_T.C_x": {
+          "cut": 137436365.11309996,
+          "reference": 134679742.08147728,
+          "symmetric_relative_change": 0.020057450074106524
+        },
+        "V_T.IL10": {
+          "cut": 0.03239233974345272,
+          "reference": 0.03260167150552982,
+          "symmetric_relative_change": 0.006420890476170512
+        },
+        "V_T.IL6": {
+          "cut": 0.35499978813854316,
+          "reference": 0.35372869671963136,
+          "symmetric_relative_change": 0.003580541345043667
+        },
+        "V_T.MDSC": {
+          "cut": 254695352.98799264,
+          "reference": 246310737.8546923,
+          "symmetric_relative_change": 0.032920173198824
+        },
+        "V_T.Mac_M1": {
+          "cut": 140511007.56851193,
+          "reference": 135123367.12986478,
+          "symmetric_relative_change": 0.038343191269340125
+        },
+        "V_T.Mac_M2": {
+          "cut": 78287166.19918266,
+          "reference": 75954669.51166044,
+          "symmetric_relative_change": 0.029794113144774547
+        },
+        "V_T.Th": {
+          "cut": 115001340.4979842,
+          "reference": 113295486.58642432,
+          "symmetric_relative_change": 0.01483333936955092
+        },
+        "V_T.Th_exh": {
+          "cut": 368427000.79110676,
+          "reference": 359798869.51073223,
+          "symmetric_relative_change": 0.0234188353781013
+        },
+        "V_T.Treg": {
+          "cut": 126573300.68560548,
+          "reference": 123701457.30002081,
+          "symmetric_relative_change": 0.02268917196619545
+        },
+        "V_T.VEGF": {
+          "cut": 18034.452983947936,
+          "reference": 18032.783954309805,
+          "symmetric_relative_change": 9.254672928625804e-05
+        },
+        "V_T.apCAF": {
+          "cut": 91079658.65770109,
+          "reference": 87726462.22890396,
+          "symmetric_relative_change": 0.03681608471326437
+        },
+        "V_T.cDC1": {
+          "cut": 6923821.974365986,
+          "reference": 6648776.997922763,
+          "symmetric_relative_change": 0.039724443733752786
+        },
+        "V_T.cDC2": {
+          "cut": 2697619.23660861,
+          "reference": 2590734.508478443,
+          "symmetric_relative_change": 0.03962187349484507
+        },
+        "V_T.collagen": {
+          "cut": 2730.55946296779,
+          "reference": 2643.2465100963072,
+          "symmetric_relative_change": 0.03197621368647431
+        },
+        "V_T.iCAF": {
+          "cut": 401100723.8575995,
+          "reference": 385359386.9640772,
+          "symmetric_relative_change": 0.03924534651079532
+        },
+        "V_T.mcDC1": {
+          "cut": 82232.46658833325,
+          "reference": 79321.56373250736,
+          "symmetric_relative_change": 0.035398462147539084
+        },
+        "V_T.mcDC2": {
+          "cut": 14769.37205744152,
+          "reference": 14248.081808561326,
+          "symmetric_relative_change": 0.035295356285478814
+        },
+        "V_T.myCAF": {
+          "cut": 959646326.1999348,
+          "reference": 922069826.6598277,
+          "symmetric_relative_change": 0.039156612716796206
+        },
+        "V_T.qPSC": {
+          "cut": 8535332.11269794,
+          "reference": 8230271.087761095,
+          "symmetric_relative_change": 0.035740967183105724
+        }
+      }
+    },
+    "gvax_neoadjuvant_zheng2022": {
+      "endpoint_day": 21.0,
+      "max_all_state_relative_change": 0.02088157357948656,
+      "max_focus_relative_change": 0.02088157357948656,
+      "states": {
+        "V_C.CD8": {
+          "cut": 4943715.010595465,
+          "reference": 4930344.814346926,
+          "symmetric_relative_change": 0.0027044836160424967
+        },
+        "V_C.nCD8": {
+          "cut": 3574.0627969323828,
+          "reference": 3563.7472849169358,
+          "symmetric_relative_change": 0.0028862145411381094
+        },
+        "V_T.C1": {
+          "cut": 538948436.0914258,
+          "reference": 536689915.0353852,
+          "symmetric_relative_change": 0.004190606938986378
+        },
+        "V_T.CCL2": {
+          "cut": 2.983542005248967,
+          "reference": 2.9763203342839026,
+          "symmetric_relative_change": 0.002420502527653099
+        },
+        "V_T.CD8": {
+          "cut": 310846435.64044815,
+          "reference": 304355472.922701,
+          "symmetric_relative_change": 0.02088157357948656
+        },
+        "V_T.CD8_exh": {
+          "cut": 38036755.50185643,
+          "reference": 37567320.29833831,
+          "symmetric_relative_change": 0.012341620554234998
+        },
+        "V_T.CD8_pex": {
+          "cut": 71125517.45758492,
+          "reference": 70212831.30200343,
+          "symmetric_relative_change": 0.012832049427629987
+        },
+        "V_T.C_x": {
+          "cut": 87030339.62441553,
+          "reference": 87024104.33053452,
+          "symmetric_relative_change": 7.164505973345342e-05
+        },
+        "V_T.IL10": {
+          "cut": 0.037160555778155906,
+          "reference": 0.03729729350227985,
+          "symmetric_relative_change": 0.0036661567444723005
+        },
+        "V_T.IL6": {
+          "cut": 0.35992945783810104,
+          "reference": 0.3590309253790401,
+          "symmetric_relative_change": 0.0024964126705770496
+        },
+        "V_T.MDSC": {
+          "cut": 118364467.00313504,
+          "reference": 118553020.30135727,
+          "symmetric_relative_change": 0.0015904554581817787
+        },
+        "V_T.Mac_M1": {
+          "cut": 77477254.30328251,
+          "reference": 77097776.17708851,
+          "symmetric_relative_change": 0.004897929458219361
+        },
+        "V_T.Mac_M2": {
+          "cut": 29931903.463314313,
+          "reference": 30168622.48272684,
+          "symmetric_relative_change": 0.007846530598076176
+        },
+        "V_T.Th": {
+          "cut": 509121840.9338292,
+          "reference": 508736751.8315103,
+          "symmetric_relative_change": 0.0007563790655937174
+        },
+        "V_T.Th_exh": {
+          "cut": 413199541.0066175,
+          "reference": 412590610.03606147,
+          "symmetric_relative_change": 0.0014736971127135606
+        },
+        "V_T.Treg": {
+          "cut": 121086574.36488914,
+          "reference": 121133350.78440632,
+          "symmetric_relative_change": 0.00038615640708583425
+        },
+        "V_T.VEGF": {
+          "cut": 16674.682168644817,
+          "reference": 16693.936187396932,
+          "symmetric_relative_change": 0.0011533540404120612
+        },
+        "V_T.apCAF": {
+          "cut": 45039741.565232225,
+          "reference": 44946353.42379555,
+          "symmetric_relative_change": 0.0020734608634780296
+        },
+        "V_T.cDC1": {
+          "cut": 3821139.9971674173,
+          "reference": 3797533.30238113,
+          "symmetric_relative_change": 0.0061779193653691954
+        },
+        "V_T.cDC2": {
+          "cut": 1483769.0263085128,
+          "reference": 1474764.7270823095,
+          "symmetric_relative_change": 0.006068531601987367
+        },
+        "V_T.collagen": {
+          "cut": 1227.4077780524035,
+          "reference": 1230.4405457676125,
+          "symmetric_relative_change": 0.002464782004820111
+        },
+        "V_T.iCAF": {
+          "cut": 203011979.25573397,
+          "reference": 202143878.12790176,
+          "symmetric_relative_change": 0.0042761078977445865
+        },
+        "V_T.mcDC1": {
+          "cut": 40229.332344053226,
+          "reference": 40163.75281893816,
+          "symmetric_relative_change": 0.0016301420206084303
+        },
+        "V_T.mcDC2": {
+          "cut": 7200.812477243187,
+          "reference": 7189.888521771995,
+          "symmetric_relative_change": 0.0015170448481632215
+        },
+        "V_T.myCAF": {
+          "cut": 484916545.1585029,
+          "reference": 482892331.0388731,
+          "symmetric_relative_change": 0.00417435564911103
+        },
+        "V_T.qPSC": {
+          "cut": 4258486.439292189,
+          "reference": 4250997.335289931,
+          "symmetric_relative_change": 0.001758630468599681
+        }
+      }
+    },
+    "gvax_nivo_neoadjuvant_zheng2022": {
+      "endpoint_day": 30.0,
+      "max_all_state_relative_change": 0.019998280161822438,
+      "max_focus_relative_change": 0.019998280161822438,
+      "states": {
+        "V_C.CD8": {
+          "cut": 6978135.177015948,
+          "reference": 6961051.527712488,
+          "symmetric_relative_change": 0.0024481682956972975
+        },
+        "V_C.nCD8": {
+          "cut": 3557.9292896446063,
+          "reference": 3547.896049816867,
+          "symmetric_relative_change": 0.002819966056363469
+        },
+        "V_T.C1": {
+          "cut": 514683449.2429194,
+          "reference": 512551061.5696674,
+          "symmetric_relative_change": 0.004143105196774155
+        },
+        "V_T.CCL2": {
+          "cut": 2.809594078438329,
+          "reference": 2.803670328627886,
+          "symmetric_relative_change": 0.0021084005892179894
+        },
+        "V_T.CD8": {
+          "cut": 399012770.5352565,
+          "reference": 391033201.3619475,
+          "symmetric_relative_change": 0.019998280161822438
+        },
+        "V_T.CD8_exh": {
+          "cut": 39896576.26585432,
+          "reference": 39376423.915214285,
+          "symmetric_relative_change": 0.013037518487149262
+        },
+        "V_T.CD8_pex": {
+          "cut": 74294515.30018653,
+          "reference": 73360132.28757827,
+          "symmetric_relative_change": 0.012576742829977302
+        },
+        "V_T.C_x": {
+          "cut": 95739639.53978391,
+          "reference": 95624406.21643387,
+          "symmetric_relative_change": 0.0012036114184674545
+        },
+        "V_T.IL10": {
+          "cut": 0.06028211530947359,
+          "reference": 0.060419761165185826,
+          "symmetric_relative_change": 0.0022781595467733853
+        },
+        "V_T.IL6": {
+          "cut": 0.3386760667935722,
+          "reference": 0.3379658805077577,
+          "symmetric_relative_change": 0.002096948545960743
+        },
+        "V_T.MDSC": {
+          "cut": 121287299.5995585,
+          "reference": 121384834.83867267,
+          "symmetric_relative_change": 0.0008035207960186722
+        },
+        "V_T.Mac_M1": {
+          "cut": 82959606.4830253,
+          "reference": 82571853.94754125,
+          "symmetric_relative_change": 0.004673991981427556
+        },
+        "V_T.Mac_M2": {
+          "cut": 26447970.552010998,
+          "reference": 26645030.502685156,
+          "symmetric_relative_change": 0.007395748736496993
+        },
+        "V_T.Th": {
+          "cut": 1075538662.1911945,
+          "reference": 1074210331.1191518,
+          "symmetric_relative_change": 0.0012350379570144835
+        },
+        "V_T.Th_exh": {
+          "cut": 498910901.251944,
+          "reference": 497950620.15524393,
+          "symmetric_relative_change": 0.0019247546892448876
+        },
+        "V_T.Treg": {
+          "cut": 298927396.0767997,
+          "reference": 298722915.30108875,
+          "symmetric_relative_change": 0.0006840482953205322
+        },
+        "V_T.VEGF": {
+          "cut": 15366.652721471042,
+          "reference": 15384.016746868869,
+          "symmetric_relative_change": 0.001128705570433067
+        },
+        "V_T.apCAF": {
+          "cut": 45022246.477284834,
+          "reference": 44906109.03309525,
+          "symmetric_relative_change": 0.0025795568474838502
+        },
+        "V_T.cDC1": {
+          "cut": 3851577.6394078364,
+          "reference": 3828351.0347932456,
+          "symmetric_relative_change": 0.006030413194049427
+        },
+        "V_T.cDC2": {
+          "cut": 1497181.4564745992,
+          "reference": 1488267.830956137,
+          "symmetric_relative_change": 0.005953604006992576
+        },
+        "V_T.collagen": {
+          "cut": 1259.8965812871447,
+          "reference": 1262.0587198652047,
+          "symmetric_relative_change": 0.0017131838194429621
+        },
+        "V_T.iCAF": {
+          "cut": 193677813.93498078,
+          "reference": 192885741.53938,
+          "symmetric_relative_change": 0.004089639280349742
+        },
+        "V_T.mcDC1": {
+          "cut": 40708.32898044123,
+          "reference": 40631.70333984093,
+          "symmetric_relative_change": 0.0018823086704715794
+        },
+        "V_T.mcDC2": {
+          "cut": 7295.266695203923,
+          "reference": 7282.103121974273,
+          "symmetric_relative_change": 0.0018043991782101666
+        },
+        "V_T.myCAF": {
+          "cut": 463575906.7569056,
+          "reference": 461710052.1026681,
+          "symmetric_relative_change": 0.004024917229393338
+        },
+        "V_T.qPSC": {
+          "cut": 4321045.895495273,
+          "reference": 4312551.356605532,
+          "symmetric_relative_change": 0.0019658525031167
+        }
+      }
+    }
+  },
+  "cut": {
+    "base_git_commit": "8dd1093c31c6f1773748878c86b845ecf77e54bf",
+    "binary": "/private/tmp/qspio-c06-build.kemyRD/qsp_sim",
+    "binary_sha256": "0268f6775fbf9bd4e44a6db3a82793664b34b57e6c89373826b82ae5c7eb252a",
+    "model_root": "/Users/joeleliason/Projects/qspio-pdac",
+    "param_xml_sha256": "d6a1b8caa2d974f818f9b317afc9ad754589946063cf0c24178fece10d247f8b"
+  },
+  "cut_id": "C13",
+  "design": {
+    "arms": [
+      "baseline_no_treatment",
+      "clinical_progression",
+      "gvax_neoadjuvant_zheng2022",
+      "gvax_nivo_neoadjuvant_zheng2022"
+    ],
+    "patients": 1,
+    "prior": "artifacts/rockfish-mirror-2026-08/prior/prior.npz",
+    "prior_sha256": "63d8e43deb243ed04aeed67234e494ae947ddb5d3ed409162c4dfb4ed3d6632b",
+    "simulation_count": 8
+  },
+  "interpretation": "One archived-prior-centre hidden-dependency check only. The updated-sampler refit determines calibration adequacy.",
+  "mechanism": "urelumab PK/dosing and CXCL13-TLA-CD137 state model",
+  "posterior_used": false,
+  "reference": {
+    "binary": "/private/tmp/qspio-c13-reference/qsp_sim",
+    "binary_sha256": "da2da638771df142ff41f2882f8ada47e4ae497e6b02876a8fed83e9de602263",
+    "param_xml": "/private/tmp/qspio-c13-reference/param_all.xml",
+    "param_xml_sha256": "6e6e4037e40cede79b6f08f5c9beaa3070d59639b7f68d11e81094197e26a230"
+  },
+  "schema": "pdac-c13-structural-check-v1",
+  "structural_delta": {
+    "natural_sampled_parameters": -19,
+    "retained_relocated_mechanism": "k_CD8_T_vac_pro bulk GVAX CD8 proliferation",
+    "simbiology_parameters": -37,
+    "simbiology_reactions": -17,
+    "simbiology_species": -7
+  },
+  "summary": {
+    "focus_states": [
+      "V_T.C1",
+      "V_T.CD8",
+      "V_T.CD8_exh",
+      "V_T.CD8_pex",
+      "V_T.Th",
+      "V_T.Treg",
+      "V_T.Mac_M1",
+      "V_T.Mac_M2",
+      "V_T.apCAF"
+    ],
+    "max_all_endpoint_state_relative_change": 0.04992891113355247,
+    "max_focus_endpoint_relative_change": 0.04992891113355247,
+    "median_focus_endpoint_relative_change": 0.008818863752193953
+  }
+}
