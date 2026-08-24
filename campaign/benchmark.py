@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import platform
 import subprocess
 import time
@@ -47,9 +48,15 @@ def _context(cfg, config_path: Path, ndim: int, rows: int) -> dict:
         "problem_fingerprint": read_meta(cfg, "problem")["fingerprint"],
         "basis_fingerprint": read_meta(cfg, "basis")["fingerprint"],
         "python": platform.python_version(),
+        "hostname": platform.node(),
         "jax": jax.__version__,
         "backend": jax.default_backend(),
         "devices": [str(d) for d in jax.devices()],
+        "jax_enable_x64": bool(jax.config.read("jax_enable_x64")),
+        "cpu_count": os.cpu_count(),
+        "slurm": {key: os.environ.get(key) for key in (
+            "SLURM_JOB_ID", "SLURM_JOB_PARTITION", "SLURM_JOB_ACCOUNT",
+            "SLURM_CPUS_PER_TASK", "SLURM_JOB_GPUS")},
         "n_cloud": int(cfg.fit["n_cloud"]),
         "ndim": int(ndim),
         "rows": int(rows),
