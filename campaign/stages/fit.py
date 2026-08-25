@@ -252,11 +252,13 @@ def _combine_context(cfg: Config, spec, observed, parts) -> dict:
     }
 
 
-def _load_combine_context(cfg: Config, path: Path) -> dict | None:
-    """Load the light post-processing view; old metric files fall back safely."""
+def _load_combine_context(cfg: Config, path: Path) -> dict:
+    """Load and validate the light post-processing view."""
     with np.load(path) as saved:
         if "combine_context" not in saved:
-            return None
+            raise SystemExit(
+                f"{path} predates the post-processing context. Rebuild the "
+                "shared metric before combining its chains.")
         metadata = json.loads(str(saved["combine_context"].item()))
         arrays = {name: np.asarray(saved[name]) for name in (
             "combine_mu_0", "combine_L_sigma_1", "combine_omega_0",
@@ -426,29 +428,14 @@ def run(cfg: Config) -> Path:
         raise Barrier(_fit_command(cfg, chains, absent))
 
     context = _load_combine_context(cfg, out / "metric.npz")
-    if context is None:
-        # Metrics built before the post-processing view was added remain valid;
-        # they simply pay the old full reconstruction once when combined.
-        from vpop.model.fit import site_spec
-
-        spec, _problem, _V_chol, observed, _labels, parts = build(cfg)
-        truncation_median = _report_setup(cfg, parts, observed)
-        k = int(np.asarray(parts["B"]).shape[1])
-        rows = sum(len(o) for o in observed)
-        sites = [n for n, _, _ in site_spec(spec)]
-        movement_prior = spec
-        centre_directions, width_directions = parts["B"], parts["B_u"]
-        names = parts["names"]
-        held = parts["held"]
-    else:
-        _report_setup_statistics(cfg, context)
-        truncation_median = float(context["truncation_median"])
-        k, rows = int(context["basis_rank"]), int(context["rows"])
-        sites = context["sites"]
-        movement_prior = context["prior"]
-        centre_directions, width_directions = context["B"], context["B_u"]
-        names = context["names"]
-        held = context["mu_held"]
+    _report_setup_statistics(cfg, context)
+    truncation_median = float(context["truncation_median"])
+    k, rows = int(context["basis_rank"]), int(context["rows"])
+    sites = context["sites"]
+    movement_prior = context["prior"]
+    centre_directions, width_directions = context["B"], context["B_u"]
+    names = context["names"]
+    held = context["mu_held"]
 
     # Concatenated along `chain`, which is what makes the R-hat below a
     # comparison BETWEEN chains rather than a statement about one.
