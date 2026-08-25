@@ -139,6 +139,18 @@ same-sized matrix is refused. The artifact also carries the small prior, basis,
 label, and site view needed to combine completed chains. Consequently the
 combine does not rebuild the mechanistic problem merely to calculate movement,
 R-hat, and ESS; a metric predating that view is refused and must be rebuilt.
+
+On NCSA Delta, keep the packed shared metric on CPU and give each independent
+chain one A100. The tracked wrapper preserves the account/partition overrides
+and the dependency chain rather than leaving them in shell history:
+
+```bash
+REPO=/projects/bgre/$USER/qsp-projects/pdac-paper \
+VENV=/projects/bgre/$USER/qsp-projects/.venv \
+VPOP=/projects/bgre/$USER/qsp-projects/vpop \
+CONFIG=$REPO/campaign/exploratory-diagnosed.yaml \
+CHAINS=2 campaign/sbatch/submit_delta_gpu.sh
+```
 The short warmup freezes the metric; the chain log prints its dimension and the
 adaptation-window decision. A source-population fit remains on WALNUTS and uses
 the same shared-metric workflow documented in `fit_chains.sbatch`.
