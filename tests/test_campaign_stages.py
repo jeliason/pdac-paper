@@ -247,6 +247,15 @@ def test_metric_carries_the_provenance_checked_combine_view(tmp_path,
         fit_stage._load_combine_context(object(), path)
 
 
+def test_combine_refuses_a_metric_without_its_saved_view(tmp_path):
+    from campaign.stages.fit import _load_combine_context
+
+    path = tmp_path / "metric.npz"
+    np.savez(path, inv_metric=np.eye(2), provenance="old")
+    with pytest.raises(SystemExit, match="predates the post-processing context"):
+        _load_combine_context(object(), path)
+
+
 def test_diagnosed_fit_refuses_a_reloaded_gated_problem(tmp_path):
     from dataclasses import replace
     from types import SimpleNamespace
