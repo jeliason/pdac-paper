@@ -35,12 +35,11 @@ from __future__ import annotations
 import json
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 
 from campaign.config import Config
-from campaign.stages import basis as basis_stage
-from campaign.stages import problem as problem_stage
 from vpop.ladder import (Barrier, config_dep, read_meta, sha256_config, stage_dir,
                          sha256_file, write_meta)
 
@@ -69,6 +68,8 @@ def build(cfg: Config):
     """
     import jax.numpy as jnp
 
+    from campaign.stages import basis as basis_stage
+    from campaign.stages import problem as problem_stage
     from vpop.emit import Labels
     from vpop.model.basis import truncation_blocks
     from vpop.model.blocks import assemble_V
@@ -197,6 +198,99 @@ def _load_metric(cfg: Config, spec, path: Path) -> np.ndarray:
     return inv
 
 
+def _setup_statistics(parts, observed) -> dict:
+    """Small fit facts needed both when sampling and when combining."""
+    inflate = np.concatenate([
+        np.sqrt(np.diag(np.asarray(t))
+                / np.maximum(np.diag(np.asarray(v)), 1e-300))
+        for t, v in zip(parts["trunc"], parts["cov"].V)])
+    share = [sum(float(np.diag(np.asarray(block)).sum()) for block in term)
+             for term in (parts["trunc_mu"], parts["trunc_u"])]
+    return {
+        "rows": sum(len(o) for o in observed),
+        "basis_rank": int(np.asarray(parts["B"]).shape[1]),
+        "u_basis_rank": int(np.asarray(parts["B_u"]).shape[1]),
+        "n_params": len(parts["names"]),
+        "truncation_median": float(np.median(inflate)),
+        "truncation_p90": float(np.percentile(inflate, 90)),
+        "truncation_centre_share": float(
+            share[0] / max(sum(share), 1e-300)),
+    }
+
+
+def _combine_context(cfg: Config, spec, observed, parts) -> dict:
+    """Serializable post-processing inputs saved with the shared metric."""
+    from vpop.model.fit import site_spec
+
+    setup = _setup_statistics(parts, observed)
+    metadata = {
+        "version": 1,
+        "reads": _metric_provenance(cfg, spec)["reads"],
+        "fit_config": sha256_config(cfg, "fit"),
+        "sites": [name for name, _, _ in site_spec(spec)],
+        "names": [str(name) for name in parts["names"]],
+        "fix_omega": [int(j) for j in spec.fix_omega],
+        "mu_held": [int(j) for j in spec.mu_held],
+        "u_held": [int(j) for j in spec.u_held],
+        "tau_s": float(spec.tau_s),
+        "tau_u": float(spec.tau_u),
+        "has_mu_basis": spec.mu_basis is not None,
+        "has_u_basis": spec.u_basis is not None,
+        **setup,
+    }
+    return {
+        "combine_context": json.dumps(metadata, sort_keys=True),
+        "combine_mu_0": np.asarray(spec.mu_0),
+        "combine_L_sigma_1": np.asarray(spec.L_sigma_1),
+        "combine_omega_0": np.asarray(spec.omega_0),
+        "combine_mu_basis": (np.asarray(spec.mu_basis)
+                             if spec.mu_basis is not None
+                             else np.empty((spec.n_params, 0))),
+        "combine_u_basis": (np.asarray(spec.u_basis)
+                            if spec.u_basis is not None
+                            else np.empty((spec.n_params, 0))),
+    }
+
+
+def _load_combine_context(cfg: Config, path: Path) -> dict | None:
+    """Load the light post-processing view; old metric files fall back safely."""
+    with np.load(path) as saved:
+        if "combine_context" not in saved:
+            return None
+        metadata = json.loads(str(saved["combine_context"].item()))
+        arrays = {name: np.asarray(saved[name]) for name in (
+            "combine_mu_0", "combine_L_sigma_1", "combine_omega_0",
+            "combine_mu_basis", "combine_u_basis")}
+    expected_reads = {
+        "stage:problem": read_meta(cfg, "problem")["fingerprint"],
+        "stage:basis": read_meta(cfg, "basis")["fingerprint"],
+        "config:prior": sha256_config(cfg, "prior"),
+    }
+    if (metadata.get("version") != 1
+            or metadata.get("reads") != expected_reads
+            or metadata.get("fit_config") != sha256_config(cfg, "fit")):
+        raise SystemExit(
+            f"{path} carries post-processing inputs for a different fit. "
+            "Rebuild the shared metric before combining its chains.")
+    prior = SimpleNamespace(
+        n_params=int(metadata["n_params"]),
+        mu_0=arrays["combine_mu_0"],
+        L_sigma_1=arrays["combine_L_sigma_1"],
+        omega_0=arrays["combine_omega_0"],
+        tau_s=float(metadata["tau_s"]), tau_u=float(metadata["tau_u"]),
+        fix_omega=tuple(metadata["fix_omega"]),
+        mu_held=tuple(metadata["mu_held"]),
+        u_held=tuple(metadata["u_held"]),
+        mu_basis=(arrays["combine_mu_basis"]
+                  if metadata["has_mu_basis"] else None),
+        u_basis=(arrays["combine_u_basis"]
+                 if metadata["has_u_basis"] else None),
+    )
+    return {**metadata, "prior": prior,
+            "B": arrays["combine_mu_basis"],
+            "B_u": arrays["combine_u_basis"]}
+
+
 def build_metric(cfg: Config) -> Path:
     """The Gauss-Newton metric, ONCE, for every chain to share.
 
@@ -213,7 +307,7 @@ def build_metric(cfg: Config) -> Path:
     """
     from vpop.metric import laplace_inverse_mass
 
-    spec, problem, V_chol, observed, _labels, _parts = build(cfg)
+    spec, problem, V_chol, observed, _labels, parts = build(cfg)
     out = stage_dir(cfg, "fit")
     (dense,) = laplace_inverse_mass(spec, problem, V_chol).values()
     # DENSE, not its diagonal. walnutpie takes only a diagonal metric, so vpop
@@ -224,7 +318,8 @@ def build_metric(cfg: Config) -> Path:
     path = out / "metric.npz"
     provenance = _metric_provenance(cfg, spec)
     np.savez(path, inv_metric=inv,
-             provenance=json.dumps(provenance, sort_keys=True))
+             provenance=json.dumps(provenance, sort_keys=True),
+             **_combine_context(cfg, spec, observed, parts))
     ev = np.linalg.eigvalsh(inv)
     print(f"metric         Gauss-Newton dense, {inv.shape[0]} coordinates, "
           f"condition {ev.max() / max(ev.min(), 1e-300):.3g}")
@@ -297,40 +392,32 @@ def fit_one(cfg: Config, chain: int) -> Path:
 def _report_setup(cfg: Config, parts, observed) -> float:
     """What the fit is sampling and what the reduction costs. Returns the
     median ``sqrt(trunc/V)``, which is that cost as one number."""
-    k = int(np.asarray(parts["B"]).shape[1])
-    rows = sum(len(o) for o in observed)
-    # How much of V the truncation term is. Printed because it is the price of
-    # the reduction, and a reader comparing a rank-16 fit to a full one should
-    # see it rather than infer it.
-    inflate = np.concatenate([
-        np.sqrt(np.diag(np.asarray(t)) / np.maximum(np.diag(np.asarray(v)), 1e-300))
-        for t, v in zip(parts["trunc"], parts["cov"].V)])
-    # Both spans, and the split of the truncation between them. The width basis
-    # is a change to WHAT IS BEING FITTED, so a log that named only the centre's
-    # rank left a reader unable to tell which model produced the draws.
-    k_u = int(np.asarray(parts["B_u"]).shape[1])
-    print(f"fit            {rows} rows, {k} centre and {k_u} width directions "
-          f"of {len(parts['names'])} parameters")
-    # Each is a LIST of per-block matrices, one per plan, so the trace is summed
-    # across blocks rather than taken of the list.
-    share = [sum(float(np.diag(np.asarray(block)).sum()) for block in term)
-             for term in (parts["trunc_mu"], parts["trunc_u"])]
+    stats = _setup_statistics(parts, observed)
+    _report_setup_statistics(cfg, stats)
+    return stats["truncation_median"]
+
+
+def _report_setup_statistics(cfg: Config, stats: dict) -> None:
+    """Print the same setup report from either a full build or its saved view."""
+    print(f"fit            {stats['rows']} rows, {stats['basis_rank']} centre and "
+          f"{stats['u_basis_rank']} width directions of {stats['n_params']} "
+          "parameters")
     print(f"  truncation   sqrt(trunc/V) per row: median "
-          f"{np.median(inflate):.3f}, p90 {np.percentile(inflate, 90):.3f}"
-          f"  ({share[0] / max(sum(share), 1e-300):.0%} centre, "
-          f"{share[1] / max(sum(share), 1e-300):.0%} width)")
+          f"{stats['truncation_median']:.3f}, p90 "
+          f"{stats['truncation_p90']:.3f}  "
+          f"({stats['truncation_centre_share']:.0%} centre, "
+          f"{1.0 - stats['truncation_centre_share']:.0%} width)")
     sampler = "numpyro NUTS" if cfg.population_target == "diagnosed" else "WALNUTS"
     print(f"  sampler      {sampler}, {cfg.fit['chains']} chains, "
           f"{cfg.fit['warmup']} warmup + {cfg.fit['samples']} draws")
-    return float(np.median(inflate))
 
 
 def run(cfg: Config) -> Path:
     """Combine the chains, read convergence across them, and write the posterior."""
+    combine_started = time.time()
     import arviz as az
 
-    from vpop.model.fit import site_spec
-    from vpop.sample import concat_chains
+    from vpop.inference import concat_chains
 
     out = stage_dir(cfg, "fit")
     chains = int(cfg.fit["chains"])
@@ -338,16 +425,36 @@ def run(cfg: Config) -> Path:
     if absent:
         raise Barrier(_fit_command(cfg, chains, absent))
 
-    spec, problem, V_chol, observed, labels, parts = build(cfg)
-    truncation_median = _report_setup(cfg, parts, observed)
-    k = int(np.asarray(parts["B"]).shape[1])
-    rows = sum(len(o) for o in observed)
+    context = _load_combine_context(cfg, out / "metric.npz")
+    if context is None:
+        # Metrics built before the post-processing view was added remain valid;
+        # they simply pay the old full reconstruction once when combined.
+        from vpop.model.fit import site_spec
+
+        spec, _problem, _V_chol, observed, _labels, parts = build(cfg)
+        truncation_median = _report_setup(cfg, parts, observed)
+        k = int(np.asarray(parts["B"]).shape[1])
+        rows = sum(len(o) for o in observed)
+        sites = [n for n, _, _ in site_spec(spec)]
+        movement_prior = spec
+        centre_directions, width_directions = parts["B"], parts["B_u"]
+        names = parts["names"]
+        held = parts["held"]
+    else:
+        _report_setup_statistics(cfg, context)
+        truncation_median = float(context["truncation_median"])
+        k, rows = int(context["basis_rank"]), int(context["rows"])
+        sites = context["sites"]
+        movement_prior = context["prior"]
+        centre_directions, width_directions = context["B"], context["B_u"]
+        names = context["names"]
+        held = context["mu_held"]
 
     # Concatenated along `chain`, which is what makes the R-hat below a
     # comparison BETWEEN chains rather than a statement about one.
     t0 = time.time()
     idata = concat_chains([out / f"chain_{c}.nc" for c in range(chains)])
-    wall = time.time() - t0
+    concat_seconds = time.time() - t0
     idata.to_netcdf(out / "posterior.nc")
 
     # eq:moved.  Eigenvector movement lives in the standardized latent
@@ -358,8 +465,8 @@ def run(cfg: Config) -> Path:
     from vpop.checks import posterior_movement
 
     movement = posterior_movement(
-        spec, idata, centre_directions=parts["B"],
-        width_directions=parts["B_u"], labels=parts["names"],
+        movement_prior, idata, centre_directions=centre_directions,
+        width_directions=width_directions, labels=names,
         seed=int(cfg.fit["seed"]))
     (out / "movement.json").write_text(json.dumps(movement, indent=2))
 
@@ -382,7 +489,7 @@ def run(cfg: Config) -> Path:
     # sample, so its between-chain variance is mostly that draw and it would
     # report near-perfect mixing whatever the chains did. Convergence is a
     # property of the sampler's own coordinates.
-    sites = [n for n, _, _ in site_spec(spec) if n in idata.posterior]
+    sites = [name for name in sites if name in idata.posterior]
     summary = az.summary(idata, var_names=sites)
     r_hat, ess = summary["r_hat"], summary["ess_bulk"]
     worst = r_hat.idxmax()
@@ -400,7 +507,8 @@ def run(cfg: Config) -> Path:
         # own logs; this is the combine.
         "sampler": ("nuts" if cfg.population_target == "diagnosed"
                     else "walnuts"),
-        "combine_seconds": round(wall, 1),
+        "combine_seconds": round(time.time() - combine_started, 1),
+        "concat_seconds": round(concat_seconds, 1),
         "chains": int(idata.posterior.sizes["chain"]),
         "draws": int(idata.posterior.sizes["draw"]),
         "basis_rank": k, "n_rows": rows,
@@ -410,7 +518,7 @@ def run(cfg: Config) -> Path:
         "truncation_median": truncation_median,
         "step_size": [float(s) for s in
                       np.asarray(idata.sample_stats["step_size"])[:, 0]],
-        "hold": [parts["names"][j] for j in parts["held"]],
+        "hold": [names[j] for j in held],
         "movement": moved,
         **({"divergences": int(np.asarray(
                 idata.sample_stats["diverging"]).sum())}

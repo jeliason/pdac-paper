@@ -148,8 +148,8 @@ def combine(args) -> None:
     import arviz as az
 
     from vpop.checks import posterior_movement
+    from vpop.inference import concat_chains
     from vpop.model.fit import site_spec
-    from vpop.sample import concat_chains
     timings["imports_seconds"] = time.perf_counter() - t0
 
     cfg = load_config(args.config)
