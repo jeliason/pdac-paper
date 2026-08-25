@@ -2,32 +2,37 @@ study_interpretation: |
   Liu et al. (2015, Cancer Immunol Immunother) quantified CD8+ T-cell infiltration in
   resected PDAC after pancreatectomy using IHC on whole-section specimens, counting cells
   in at least five independent 400x high-power fields (HPFs) per case. The authors found
-  intratumoral CD8 density (mean 16.07 cells/HPF, SD 6.25, median 10.23, range 0-95;
+  intratumoral CD8 density (mean 16.07 cells/HPF, reported SE 6.25, median 10.23,
+  range 0-95;
   n=92) was significantly lower than peritumoral CD8 density (36.68 cells/HPF), and that
   high peritumoral CD8 was associated with longer survival. This serves as an independent
   multi-source anchor for cd8_density_baseline alongside Jansen 2021 (TMA, 0.6-mm cores)
   and Golesworthy 2022 (TMA, 1.5-mm cores). Liu's whole-section methodology samples a
   larger and more representative tumor area but reports counts per HPF rather than per
   mm^2, requiring a microscope-field-area conversion to interface with the model.
+exclusion_rationale: |
+  Table 2 labels 6.25 as the standard error for an intratumoral CD8 mean of
+  16.07 cells/HPF in n=92, with a reported range of 0-95. Those four numbers
+  cannot describe one conventional patient-level sample: the range and mean
+  bound the SE below 3.74, while the observed maximum requires an SD above 8.31.
+  The corpus previously overrode the table and treated 6.25 as an SD. Until the
+  level and meaning of that dispersion are resolved, this documented target is
+  excluded from calibration under the corpus's existing excluded/ convention.
 key_assumptions:
 - |
   CD8 IHC detects all CD8+ T cells (effector and exhausted) equivalently; in the QSP
   model this is represented by summing V_T.CD8 and V_T.CD8_exh before converting to
   surface density.
 - |
-  The +/- value reported (16.07 +/- 6.25 cells/HPF) is treated as a standard deviation,
-  not a standard error. Rationale: SD/mean = 6.25/16.07 = 0.39 is biologically plausible
-  for HPF counts (typical CV 30-60% for immune cell density at this magnification);
-  treating as SEM would imply SD = 6.25*sqrt(92) = 60, giving CV = 3.7, which is
-  implausibly high and inconsistent with the reported median (10.23) being only 36%
-  below the mean. The paper does not explicitly distinguish SD vs SEM.
+  The source labels 6.25 as SE, but the reported n, mean, and range are internally
+  incompatible with either a conventional patient-level SE or SD. No dispersion
+  interpretation is asserted for calibration; the target is excluded.
 - |
   A standard 400x HPF area of 0.2375 mm^2 (Nikon/Olympus field number 22 eyepiece,
   most common modern microscope configuration) is used to convert cells/HPF to cells/mm^2.
   The paper does not specify the field number, introducing a systematic uncertainty of
   approximately +/- 20% in the conversion factor (range 0.196-0.237 mm^2 across common
-  field numbers). This conversion uncertainty is small relative to the case-level
-  dispersion captured by the SD.
+  field numbers). This uncertainty is retained in interpreting the source evidence.
 - |
   The intratumoral compartment as defined by Liu 2015 corresponds to the model's V_T;
   the peritumoral compartment (much higher CD8 density) is excluded from this target
@@ -42,9 +47,9 @@ key_study_limitations:
   Counts averaged over "at least five HPFs per case" may under-sample tumor
   heterogeneity compared to whole-section quantification.
 - |
-  Only group-wise summary statistics (mean, SD, median, range) are reported; the
-  patient-level distribution is reconstructed via lognormal Monte Carlo from the mean
-  and SD, with the reported median (10.23) used as a sanity check.
+  The group-wise mean, reported SE, median, and range are internally inconsistent
+  as summaries of one patient-level distribution. No parametric population
+  distribution is reconstructed from them.
 - |
   CD8+ T-cell density is measured in 2D histologic sections (cells/mm^2 after
   conversion), whereas the model represents a 3D tumor compartment; Abercrombie
@@ -159,16 +164,14 @@ scenario:
       tissue is analyzed by IHC.
 empirical_data:
   median:
-  - 62.914
-  ci95:
-  - - 30.261
-    - 131.875
+  - 43.0737
   units: cell / millimeter**2
   observed_distribution:
+    # Source values only: direct unit conversions of the reported mean and median.
+    # This file lives under excluded/, so neither row enters the likelihood.
     statistics:
     - {stat: quantile, p: 0.5, value: 43.0737}
     - {stat: mean, value: 67.6632}
-    - {stat: sd, value: 26.3158}
     spread_source: across_patient
   inputs:
   - name: mean_cd8_per_hpf
@@ -192,13 +195,13 @@ empirical_data:
     extraction_notes: |
       Intratumoral value is the second number in each pair; peritumoral (first number) is
       excluded as it does not correspond to V_T in the model.
-  - name: sd_cd8_per_hpf
+  - name: reported_se_cd8_per_hpf
     value: 6.25
     units: cell
     description: |
-      Standard deviation of intratumoral CD8+ T-cell count per 400x HPF across n=92 cases.
-      Treated as SD (not SEM) because the SD/mean ratio of 0.39 is consistent with typical
-      HPF-count CVs (30-60%); SEM interpretation would imply CV = 3.7, implausibly high.
+      Value printed in the source's SE column for intratumoral CD8+ T-cell count.
+      It is retained verbatim but is not used as a patient-level SE or SD because
+      it is incompatible with the reported n, mean, and range.
     source_ref: Liu2015_PDAC_TIL
     value_location: |
       Same sentence as mean.
@@ -210,20 +213,16 @@ empirical_data:
     figure_id: null
     extraction_method: manual
     extraction_notes: null
-    dispersion_type: sd
+    dispersion_type: se
     dispersion_type_rationale: |
-      Treated as SD because (a) SD/mean = 0.39 is in the expected range for HPF-count CVs
-      in immune cell IHC (30-60% typical), and (b) treating as SEM would imply
-      SD = 6.25*sqrt(92) ~ 60 cells/HPF, giving CV = 3.7, which is inconsistent with the
-      reported median (10.23, only 36% below the mean — a tight median-mean relationship
-      indicates moderate not extreme skew).
+      The table and footnote explicitly call this SE. That label is recorded as
+      source provenance, not endorsed as a coherent conventional standard error.
   - name: median_cd8_per_hpf
     value: 10.23
     units: cell
     description: |
-      Reported case-level median intratumoral CD8 count per HPF; used as a sanity check
-      for the lognormal moment-matching reconstruction (target derived median should be
-      within ~20% of reported median after HPF->mm^2 conversion).
+      Reported case-level median intratumoral CD8 count per HPF, retained as a
+      source center after HPF-to-area conversion.
     source_ref: Liu2015_PDAC_TIL
     value_location: |
       Table 2.
@@ -234,8 +233,7 @@ empirical_data:
     source_type: table
     figure_id: null
     extraction_method: manual
-    extraction_notes: |
-      Used as a sanity-check input only; not directly used in distribution_code.
+    extraction_notes: null
   - name: hpf_area_mm2
     value: 0.2375
     units: dimensionless
@@ -256,8 +254,8 @@ empirical_data:
     extraction_method: manual
     extraction_notes: |
       Field number not reported by Liu 2015; 0.2375 mm^2 (FN22) used as canonical 400x HPF
-      area. Range across plausible field numbers is 0.196-0.237 mm^2, introducing ~+/-10%
-      conversion uncertainty (small vs intrinsic SD of measurement).
+      area. Range across plausible field numbers is 0.196-0.237 mm^2, introducing
+      systematic conversion uncertainty.
   - name: n_cases
     value: 92.0
     units: dimensionless
@@ -274,47 +272,7 @@ empirical_data:
     figure_id: null
     extraction_method: manual
     extraction_notes: null
-  assumptions:
-  - name: n_mc_samples
-    value: 100000.0
-    units: dimensionless
-    description: |
-      Number of Monte Carlo samples used to derive the patient-level distribution.
-    rationale: |
-      100,000 samples provide stable estimates of the median and 95% CI while remaining
-      computationally inexpensive.
-  distribution_code: |
-    def derive_distribution(inputs, ureg):
-        import numpy as np
-
-        rng = np.random.default_rng(44)
-
-        mean_hpf = inputs['mean_cd8_per_hpf'].magnitude  # cells/HPF
-        sd_hpf = inputs['sd_cd8_per_hpf'].magnitude      # cells/HPF (SD, not SEM)
-        hpf_area = inputs['hpf_area_mm2'].magnitude      # mm^2 per HPF
-        out_units = ureg('cell / millimeter**2')
-        n_mc = 100000
-
-        # Lognormal moment matching for cells/HPF
-        mu2 = mean_hpf**2
-        s2 = sd_hpf**2
-        mu_log = np.log(mu2 / np.sqrt(mu2 + s2))
-        sigma_log = np.sqrt(np.log(1 + s2 / mu2))
-
-        samples_hpf = rng.lognormal(mu_log, sigma_log, n_mc)
-
-        # Convert cells/HPF -> cells/mm^2 (linear scaling preserves lognormal shape)
-        samples = (samples_hpf / hpf_area) * out_units
-
-        median_obs = np.median(samples)
-        ci95_lower = np.percentile(samples, 2.5)
-        ci95_upper = np.percentile(samples, 97.5)
-
-        return {
-            'median_obs': median_obs,
-            'ci95_lower': ci95_lower,
-            'ci95_upper': ci95_upper,
-        }
+  assumptions: []
 cohort_id: liu2015_til
 primary_data_source:
   source_tag: Liu2015_PDAC_TIL

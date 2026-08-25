@@ -137,16 +137,13 @@ scenario:
       Pancreatic resection with curative intent at the time of diagnosis (pancreatoduodenectomy or distal pancreatectomy as appropriate); the primary PDAC tumor and surrounding stroma were excised, formalin-fixed, paraffin-embedded, and sampled into tissue microarrays for digital quantification of tumor stroma percentage.
 empirical_data:
   median:
-  - 0.668
-  ci95:
-  - - 0.424
-    - 0.863
+  - 0.661
   units: dimensionless
   observed_distribution:
+    # The fit sees only the directly reported centre. The reported 27.8--99.9%
+    # sample range remains below as source metadata but is not a likelihood row.
     statistics:
     - {stat: quantile, p: 0.5, value: 0.661}
-    - {stat: min, value: 0.278}
-    - {stat: max, value: 0.999}
     spread_source: across_patient
   inputs:
   - name: tsp_median_percent
@@ -200,38 +197,7 @@ empirical_data:
     extraction_notes: null
     dispersion_type: null
     dispersion_type_rationale: null
-  assumptions:
-  - name: n_mc_samples
-    value: 100000.0
-    units: dimensionless
-    description: |
-      Number of Monte Carlo samples for stable beta distribution quantile estimates.
-    rationale: |
-      100,000 samples provide <1% Monte Carlo error on median and 95% CI for a beta distribution.
-  - name: n_patients
-    value: 142.0
-    units: dimensionless
-    description: |
-      Sample size used to interpret the reported range as approximate extreme-order-statistic quantiles.
-    rationale: |
-      For n=142, the expected min and max correspond to approximately the 0.7th and 99.3rd percentiles.
-  distribution_code: |
-    def derive_distribution(inputs, ureg):
-        import numpy as np
-        from maple.core.calibration import population as pop
-        rng = np.random.default_rng(42)
-        n_mc = int(inputs['n_mc_samples'].magnitude)
-        n_pat = int(inputs['n_patients'].magnitude)
-        median_frac = inputs['tsp_median_percent'].to('dimensionless')
-        min_frac = inputs['tsp_min_percent'].to('dimensionless').magnitude
-        max_frac = inputs['tsp_max_percent'].to('dimensionless').magnitude
-        # SD estimated from the observed range via the expected range of order
-        # statistics: range ~ 2 * d_n * SD, d_n ~ sqrt(2 ln n) for moderate n.
-        d_n = np.sqrt(2.0 * np.log(n_pat))
-        sd_est = (max_frac - min_frac) / (2.0 * d_n)
-        # Bounded stromal fraction: method-of-moments Beta on [0,1] (mean ~ median).
-        marg = pop.Beta.from_mean_sd(median_frac, sd_est * ureg.dimensionless)
-        return pop.summarize(marg.sample(rng, n_mc))
+  assumptions: []
 cohort_id: bengtsson2026_tsp
 primary_data_source:
   source_tag: Bengtsson2026_TSP

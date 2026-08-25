@@ -3,7 +3,7 @@
 Fits a Bayesian virtual population to the PDAC summary corpus and emits an
 ensemble of populations: `S` posterior draws × `N` patients × `P` parameters,
 one population per draw and never pooled. The current reduced corpus resolves to
-47 targets and 120 rows; the prior artifact records `P`. Eleven rungs run from
+39 targets and 93 rows; the prior artifact records `P`. Eleven rungs run from
 the submodel elicitation to that file.
 
 The model is specified in `docs/model-draft.tex`. Every docstring here cites its
@@ -43,7 +43,7 @@ on a different parameter vector. Those are the design, not breakage.
 | # | rung | owner | what it does |
 |---|---|---|---|
 | 0 | `prior` | pdac | the submodel elicitation, reduced to eq:pop's five arrays |
-| 1 | `corpus` | pdac | 47 extraction records → a `vpop.corpus.Corpus`, 120 rows |
+| 1 | `corpus` | pdac | 39 extraction records → a `vpop.corpus.Corpus`, 93 rows |
 | 2 | `pool` | vpop | the mixture design the simulator runs |
 | 3 | `simulate` | pdac | the C++ model over the pool **[cluster barrier]** |
 | 4 | `reduce` | pdac | chunks → one training table per arm **[cluster barrier]** |

@@ -7,8 +7,8 @@ study_interpretation: |
   arise from dividing aggregate CD8 density (40.5 cells/mm²) by aggregate Treg
   density (13.6 cells/mm²). The high CV (243%) reflects both biological heterogeneity
   and the mathematical amplification of variance when dividing two right-skewed
-  quantities. This provides an independent constraint from a different cohort and
-  assay platform than the existing deriv001 target (Liudahl/Sivagnanam 2021, n=113).
+  quantities. Unlike the study's spatially gated absolute CD8 density, the ratio
+  uses total CD8+ and FOXP3+ counts in each core, so the shared sampled area cancels.
 key_assumptions:
 - |
   CD8+ T cells from mIHC include both effector and exhausted phenotypes,
@@ -17,23 +17,24 @@ key_assumptions:
   FOXP3+ cells identified by IHC correspond to V_T.Treg. Transient FOXP3
   expression in activated conventional CD4+ T cells may cause mild overestimation.
 - |
-  The directly reported per-patient ratio (mean 9.8 ± SD 23.8) is modeled as
-  lognormal, which is appropriate for a strictly positive, highly right-skewed
-  ratio variable (CV = 2.43).
-- |
   Only the HR/MMR-intact subgroup (n=166) is used; the HR-deficient subgroup
   (n=25, higher ratio of 23.9 ± 52.7) is excluded as atypical of PDAC.
 key_study_limitations:
 - |
-  Single-center cohort from a Canadian institution; may not generalize to
-  other populations.
+  The target pools two Canadian case series (QPCS and PanCuRx) and may not
+  generalize to other populations.
 - |
-  Very high inter-patient variability (CV 243%) means the lognormal
-  parameterization is sensitive to the assumed distribution shape. The true
-  distribution may have heavier tails or be multimodal.
+  Very high inter-patient variability (CV 243%) means the reported mean and SD
+  do not determine the distribution shape; the underlying ratio may be
+  heavy-tailed or multimodal.
 - |
   TMA cores may not fully capture intra-tumoral heterogeneity in immune cell
   distributions, though averaging across replicates mitigates this.
+- |
+  The HR/MMR-intact group is not wholly treatment-naive: 139/166 were untreated
+  primary resections, 26/166 were treated primary specimens, and one was an
+  untreated metastatic biopsy. The paper does not report the ratio separately
+  for these treatment subsets.
 observable:
   code: |
     def compute_observable(time, species_dict, constants):
@@ -75,36 +76,34 @@ experimental_context:
   treatment:
     history:
     - treatment_naive
+    - prior_chemotherapy
     status: off_treatment
     specifier: |
-      166 HR/MMR-intact resected PDAC patients. Neoadjuvant therapy status not
-      detailed; cohort treated as representative of resectable PDAC baseline.
+      Mixed HR/MMR-intact cohort: 139/166 treatment-naive primary specimens,
+      26/166 treated primary specimens, and one treatment-naive metastatic biopsy.
   stage:
     extent: resectable
     burden: moderate
   cell_lines: null
   culture_conditions: null
   tissue_source: |
-    Formalin-fixed, paraffin-embedded primary PDAC tumor tissue from surgical
-    resection specimens at a single Canadian institution. Tissue microarray (TMA)
-    with replicate cores per patient.
+    Formalin-fixed, paraffin-embedded PDAC tissue from the QPCS and PanCuRx
+    Canadian case series, represented by replicate 1.5-mm TMA cores.
   assay_type: |
-    Multiplex immunohistochemistry with digital image analysis for CD8+ and
-    FOXP3+ cell quantification in intra-tumoral regions of TMA cores.
+    Multiplex chromogenic immunohistochemistry with HALO digital image analysis.
+    The ratio uses total CD8+ and FOXP3+ counts in each core and is averaged
+    across replicate cores for each case.
 scenario:
   description: |
-    Baseline immune state in primary PDAC tumors at surgical resection.
-    Per-patient CD8+:FOXP3+ ratio computed to characterize the effector-to-suppressor
-    balance in the TME.
+    Predominantly treatment-naive, early-stage PDAC tissue at acquisition.
+    Per-patient CD8+:FOXP3+ ratio characterizes the effector-to-suppressor balance;
+    the published HR/MMR-intact summary also includes 26 treated primary specimens
+    and one treatment-naive metastatic biopsy.
   interventions:
   - intervention_description: |
-      No specific intervention; observational measurement on resected tumor tissue.
+      No study intervention. This observational summary pools specimens with the
+      treatment histories documented above.
 empirical_data:
-  median:
-  - 3.685
-  ci95:
-  - - 0.2422
-    - 57.6188
   units: dimensionless
   observed_distribution:
     statistics:
@@ -151,25 +150,7 @@ empirical_data:
     dispersion_type: sd
     dispersion_type_rationale: |
       Explicitly reported as SD.
-  assumptions:
-  - name: n_mc_samples
-    value: 100000.0
-    units: dimensionless
-    description: Number of Monte Carlo samples for uncertainty propagation.
-    rationale: 100,000 samples provide stable median and 95% CI estimates.
-  distribution_code: |
-    def derive_distribution(inputs, ureg):
-        import numpy as np
-        from maple.core.calibration import population as pop
-        rng = np.random.default_rng(42)
-
-        marginal = pop.LogNormal.from_mean_sd(
-            inputs['cd8_foxp3_ratio_mean'],
-            inputs['cd8_foxp3_ratio_sd'],
-        )
-        n = int(inputs['n_mc_samples'].magnitude)
-        samples = marginal.sample(rng, n)
-        return pop.summarize(samples)
+  assumptions: []
 cohort_id: golesworthy2022_hrd
 primary_data_source:
   source_tag: Golesworthy2022_HRD_PDAC
@@ -186,14 +167,14 @@ primary_data_source:
     species_target: human
     source_quality: primary_human_clinical
     perturbation_type: physiological_baseline
-    perturbation_relevance: Observational measurement of treatment-naive PDAC specimens; no experimental perturbation applied.
+    perturbation_relevance: Observational measurement of a predominantly treatment-naive but mixed-treatment PDAC cohort; no study perturbation applied.
     tme_compatibility: high
     tme_compatibility_notes: Resected PDAC specimens with characteristic desmoplastic, immune-excluded TME matching model
       assumptions.
-    validation_warnings: []
+    validation_warnings:
+    - The HR/MMR-intact summary includes 26 treated primary specimens and one metastatic biopsy.
 secondary_data_sources: []
 calibration_target_id: cd8_treg_ratio_golesworthy2022
 cancer_type: PDAC
 tags:
 - manual
-- from-qualitative-bound
