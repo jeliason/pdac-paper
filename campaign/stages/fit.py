@@ -488,7 +488,7 @@ def run(cfg: Config) -> Path:
                   # The sampler half, which is all this rung adds over basis.
                   **config_dep(cfg, "fit", ("chains", "warmup", "samples",
                                             "seed", "max_doublings",
-                                            "jitter")),
+                                            "jitter", "pin_discrepancy")),
                   "config:prior": sha256_config(cfg, "prior")},
         # The chains ran as separate jobs, so their wall clocks are in their
         # own logs; this is the combine.

@@ -70,7 +70,8 @@ SCHEMA = {
     # an axis the fit is free to move puts back exactly the gradient it exists
     # to remove, with every number still plausible.
     "fit": ("n_cloud", "n_boot", "n_diff", "basis_rank", "u_basis_rank",
-            "chains", "warmup", "samples", "seed", "max_doublings", "jitter"),
+            "chains", "warmup", "samples", "seed", "max_doublings", "jitter",
+            "pin_discrepancy"),
     "prior": ("tau_s", "tau_u", "sigma_a", "sigma_b", "tau_beta", "tau_eta"),
     "emit": ("n_patients", "draws", "gate", "seed", "show"),
 }

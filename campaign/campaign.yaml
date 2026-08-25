@@ -238,6 +238,10 @@ fit:
   # Trajectory cap: WALNUTS doublings for a weighted source-population fit, or
   # numpyro tree depth for this unweighted diagnosed-population fit.
   max_doublings: 9
+  # The reported model estimates eq:disc. Diagnostic variants may pin both its
+  # intercept and slope to the identity to expose mismatch otherwise absorbed
+  # by assay terms; see exploratory-pinned-discrepancy.yaml.
+  pin_discrepancy: false
 
 # ------------------------------------------------- asserted marginals, stage 0
 #

@@ -1,0 +1,25 @@
+# Diagnostic refit of the audited 39-target PDAC corpus with the complete
+# measurement-discrepancy layer pinned to its identity (gamma = 0, kappa = 1).
+#
+# This inherits the scientific campaign rather than copying it. It deliberately
+# keeps the same simulator tag, surrogate, corpus, covariance problem, and
+# population bases as the unpinned exploratory fit: pinning a and b changes only
+# the fitted coordinate set and requires no new QSP simulations.
+extends: campaign.yaml
+
+# Separate from both the unpinned fit and the downloaded read-only diagnostics.
+# Paths are relative to this file.
+out: ../artifacts/campaign_exploratory_pinned_discrepancy_2026-08
+
+simulate:
+  tag: vpop_reduced_diagnosed_2026_08a
+
+fit:
+  chains: 2
+  warmup: 300
+  samples: 300
+  pin_discrepancy: true
+
+emit:
+  draws: 50
+  n_patients: 500

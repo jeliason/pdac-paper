@@ -155,6 +155,13 @@ The short warmup freezes the metric; the chain log prints its dimension and the
 adaptation-window decision. A source-population fit remains on WALNUTS and uses
 the same shared-metric workflow documented in `fit_chains.sbatch`.
 
+To diagnose what the measurement-discrepancy layer is absorbing, use
+[`exploratory-pinned-discrepancy.yaml`](exploratory-pinned-discrepancy.yaml).
+It keeps the audited corpus and upstream surrogate fixed while setting
+`gamma = 0` and `kappa = 1`; copy or link the current campaign artifacts through
+`basis/` into its separate output root, then submit it with the same Delta
+wrapper. No simulator or surrogate stage is rerun.
+
 Asking for a rung above one of the three that run elsewhere prints the command
 and exits 2, which in a batch job is the right failure: the log holds the next
 command rather than a traceback.
