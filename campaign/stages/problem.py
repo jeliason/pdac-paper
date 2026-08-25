@@ -129,10 +129,12 @@ def fit_spec(cfg: Config, parts, *, mu_basis=None, u_basis=None, held=()):
         dim_a=int(parts["dim_a"]), dim_b=int(parts["dim_b"]),
         log_R_0=np.asarray(parts["log_R_0"], dtype=float),
         sigma_R=np.asarray(parts["sigma_R"], dtype=float),
-        # eq:disc on. Pinned it is the falsifiable baseline, which diagnoses and
-        # does not ship: with the layer off a mismatch has nowhere to hide, and
-        # real assay bias then lands on mu.
-        pin_discrepancy=False,
+        # The paper campaign leaves eq:disc on. A named diagnostic campaign may
+        # pin it to the identity: with the layer off, mismatch has nowhere to
+        # hide and must surface in the population or posterior predictive. This
+        # is a fit-level switch rather than a second mechanism because it does
+        # not change a readout, row, surrogate, or simulated patient.
+        pin_discrepancy=bool(cfg.fit.get("pin_discrepancy", False)),
         pin_aux=False,
         # R_total_to_free_IL10 is a total:free ratio, so it is at least 1 and
         # log R at least 0. Its prior N(ln 10, 1.2) puts 2.75% of its mass below

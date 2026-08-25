@@ -58,6 +58,7 @@ fit:
   samples: 2
   seed: 0
   max_doublings: 3
+  pin_discrepancy: false
 gate:
   hidden: [8]
   max_epochs: 5
@@ -158,6 +159,21 @@ def test_the_exploratory_campaign_only_overrides_its_short_run():
     assert short.fit["warmup"] == short.fit["samples"] == 300
     assert short.simulate["tag"] != full.simulate["tag"]
     assert short.out != full.out
+
+
+def test_the_pinned_discrepancy_campaign_only_changes_the_fit_layer():
+    full = load_config(Path("campaign/campaign.yaml"))
+    pinned = load_config(
+        Path("campaign/exploratory-pinned-discrepancy.yaml"))
+
+    assert full.fit["pin_discrepancy"] is False
+    assert pinned.fit["pin_discrepancy"] is True
+    assert pinned.fit["chains"] == 2
+    assert pinned.fit["warmup"] == pinned.fit["samples"] == 300
+    assert pinned.simulate == full.simulate | {
+        "tag": "vpop_reduced_diagnosed_2026_08a"
+    }
+    assert pinned.out != full.out
 
 
 def test_diagnosed_fit_submission_builds_one_shared_metric_first(tmp_path):
