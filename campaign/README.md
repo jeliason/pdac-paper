@@ -135,10 +135,13 @@ This diagnosed fit uses standard numpyro NUTS. The first CPU job builds dense
 Laplace `G^-1` once from the truncation-augmented fit covariance, in
 unconstrained sorted-site coordinates; both chain jobs read that same artifact.
 It records and checks the problem, basis, prior, and site layout, so a stale
-same-sized matrix is refused. The short warmup freezes it; the chain log prints
-the metric dimension and adaptation-window decision. A source-population fit
-remains on WALNUTS and uses the same shared-metric workflow documented in
-`fit_chains.sbatch`.
+same-sized matrix is refused. The artifact also carries the small prior, basis,
+label, and site view needed to combine completed chains. Consequently the
+combine does not rebuild the mechanistic problem merely to calculate movement,
+R-hat, and ESS; a metric predating that view is refused and must be rebuilt.
+The short warmup freezes the metric; the chain log prints its dimension and the
+adaptation-window decision. A source-population fit remains on WALNUTS and uses
+the same shared-metric workflow documented in `fit_chains.sbatch`.
 
 Asking for a rung above one of the three that run elsewhere prints the command
 and exits 2, which in a batch job is the right failure: the log holds the next
