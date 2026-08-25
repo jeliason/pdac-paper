@@ -198,6 +198,55 @@ def test_a_shared_metric_is_accepted_only_for_its_recorded_fit(tmp_path,
         fit_stage._load_metric(object(), object(), path)
 
 
+def test_metric_carries_the_provenance_checked_combine_view(tmp_path,
+                                                            monkeypatch):
+    """Combining chains must not need to reconstruct the mechanism problem."""
+    from types import SimpleNamespace
+    from campaign.stages import fit as fit_stage
+
+    prior = _tiny_prior()
+    centred = np.eye(P) - np.ones((P, P)) / P
+    B = np.linalg.qr(centred[:, :2])[0][:, :2]
+    spec = prior.for_fit(
+        tau_s=0.3, tau_u=0.2, sigma_a=0.1, sigma_b=0.1,
+        tau_beta=0.1, n_beta=0, dim_a=0, dim_b=0,
+        log_R_0=np.zeros(0), sigma_R=np.zeros(0),
+        pin_discrepancy=False, pin_aux=False, log_R_low=None,
+        mu_basis=B, u_basis=B)
+    parts = {
+        "B": B, "B_u": B, "names": prior.names,
+        "trunc": [np.eye(2)],
+        "trunc_mu": [np.eye(2) * 0.6],
+        "trunc_u": [np.eye(2) * 0.4],
+        "cov": SimpleNamespace(V=[np.eye(2) * 4.0]),
+    }
+    fingerprints = {"problem": "problem-fp", "basis": "basis-fp"}
+    hashes = {"prior": "prior-fp", "fit": "fit-fp"}
+    monkeypatch.setattr(
+        fit_stage, "read_meta",
+        lambda _cfg, stage: {"fingerprint": fingerprints[stage]})
+    monkeypatch.setattr(
+        fit_stage, "sha256_config", lambda _cfg, section: hashes[section])
+
+    path = tmp_path / "metric.npz"
+    np.savez(path, inv_metric=np.eye(5), provenance="unused",
+             **fit_stage._combine_context(
+                 object(), spec, [np.zeros(2)], parts))
+    got = fit_stage._load_combine_context(object(), path)
+
+    assert got["sites"] == ["mu_c", "s", "u_c"]
+    assert got["names"] == list(prior.names)
+    assert got["rows"] == 2
+    assert got["basis_rank"] == got["u_basis_rank"] == 2
+    np.testing.assert_allclose(got["prior"].L_sigma_1, prior.L_sigma_1)
+    np.testing.assert_allclose(got["B"], B)
+    np.testing.assert_allclose(got["B_u"], B)
+
+    hashes["fit"] = "another-fit"
+    with pytest.raises(SystemExit, match="different fit"):
+        fit_stage._load_combine_context(object(), path)
+
+
 def test_diagnosed_fit_refuses_a_reloaded_gated_problem(tmp_path):
     from dataclasses import replace
     from types import SimpleNamespace
