@@ -1,3 +1,10 @@
+exclusion_rationale: |
+  This machine-learned inflammatory-phenotype stratum is conditional on the same
+  multiplex-protein biology that includes IL-10, while the QSP population is
+  unconditioned. Pooling could remove that conditioning but would not repair the
+  conversion from total tumor-homogenate IL-10 per mg extracted protein to the
+  model's free interstitial IL-10 concentration. The stratum is retained here as
+  source evidence and does not enter calibration.
 calibration_target_id: PDAC_IL10_tumor_tissue_Herremans2023_stim
 cancer_type: PDAC
 tags:

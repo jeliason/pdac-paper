@@ -1,3 +1,9 @@
+exclusion_rationale: |
+  NLR selection is biologically and mathematically related to lymphocyte abundance,
+  so this conditional CD8 distribution is not a separate draw from the model's
+  unconditioned PDAC population. It is retained as direct source provenance. Its
+  reported quartiles and n are incorporated once, together with the exhaustive
+  high-NLR stratum, in the live explicitly synthesized pooled target.
 empirical_data:
   median:
   - 419.081

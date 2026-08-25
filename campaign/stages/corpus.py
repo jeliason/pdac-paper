@@ -24,9 +24,9 @@ with no ``cohort_id`` is skipped in silence: this corpus holds 22 mechanistic
 checks and 36 predictions that are deliberately not evidence, and they say so by
 naming no patients. A target that names a cohort the registry does not have is
 REFUSED, because that is a misspelling or a registry edit, and skipping it would
-drop a published row and reweight the fit with nothing to see. 48 targets pass
-today and every target outside the five fit directories names no cohort, so the
-rule needs no directory list -- which is what retires the arm-to-directory table
+drop a published row and reweight the fit with nothing to see. Every target
+outside the five fit directories names no cohort, so the rule needs no directory
+list -- which is what retires the arm-to-directory table
 the driver this replaces carried.
 
 **A readout is not a target.** vpop lets two cohorts reporting one quantity read

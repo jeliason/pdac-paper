@@ -1,21 +1,29 @@
 study_interpretation: |
-  Jansen et al. (2021, PeerJ) analyzed 599 pancreatic cancers (predominantly pancreatic ductal adenocarcinomas) on a tissue microarray to study DOG1 expression and its relationship to clinicopathologic parameters. CD8+ cytotoxic T-lymphocyte density (cells/mm^2) in the tumor area was quantified by immunohistochemistry and digital image analysis, and reported for ductal adenocarcinomas stratified by DOG1 expression in tumor cells and in stromal cells. Because DOG1 status did not significantly affect CD8 density, the group-wise means and dispersions for DOG1-negative and DOG1-positive stromal PDAC cases (n=368 and n=76, respectively) were combined via Monte Carlo sampling to obtain an overall patient-level distribution for intratumoral CD8+ T-cell surface density in resected human PDAC. This distribution is mapped to the QSP model by computing total CD8+ T cells (effector plus exhausted) per tumor cross-sectional area at the time of surgical resection.
+  Jansen et al. (2021) report a mean CD8+ T-cell density of 220.1 cells/mm^2
+  for the DOG1-positive stromal stratum of resected ductal adenocarcinomas
+  (n=76). The companion CD8 analysis counted cells across each complete 0.6-mm
+  TMA tissue spot and normalized by the measured spot area. This non-overlapping
+  stratum and the DOG1-negative stratum both contribute their directly reported
+  means to the same unconditioned model population; no DOG1 mechanism or pooled
+  statistic is introduced.
 key_assumptions:
 - |
   CD8 immunohistochemistry detects all CD8+ T cells (effector and exhausted) equivalently; in the QSP model this is represented by summing V_T.CD8 and V_T.CD8_exh to obtain total intratumoral CD8+ T-cell number before converting to a surface density.
 - |
-  The +/- values reported for CD8 density in Table 4 of Jansen et al. 2021 are standard errors of the mean (SEM), not standard deviations. Evidence: (1) the paper does not explicitly state SD vs SEM, but (2) the sqrt(n) test is definitive — SEM_neg=15.0 with n=368 gives SD=15.0*sqrt(368)=287.7, and SEM_pos=33.0 with n=76 gives SD=33.0*sqrt(76)=287.7; both subgroups yield identical SDs, as expected for the same measurement in similar tumors; (3) if treated as SD, implied CV would be 6.6% (implausibly low for immune cell density data; typical CV is 50-200%). The distribution_code converts SEM to SD before sampling.
-- |
-  DOG1 expression in stromal cells is not strongly associated with CD8+ T-cell density, as indicated by similar means and a non-significant p value (0.8326); therefore, combining DOG1-negative and DOG1-positive stromal PDAC cases into a single mixture distribution is an appropriate way to approximate the overall intratumoral CD8 density distribution in resected PDAC.
-- |
-  The reference values for PDAC cancer cell cross-sectional area and PDAC cellularity fraction from the curated database are applicable to the Jansen et al. cohort, allowing conversion from model cancer cell counts to tumor cross-sectional area that is comparable to the histologic sections used for CD8 density quantification.
+  The printed +/-33.0 is a standard error of the mean (SEM). Although Table 4
+  omits an explicit dispersion legend, every within-partition row has an
+  essentially constant `reported width * sqrt(n)`; for the two stromal strata,
+  33.0*sqrt(76) and 15.0*sqrt(368) both equal approximately 287.7 cells/mm^2.
+  The SEM is recorded as source metadata but is not fitted as patient spread.
 key_study_limitations:
 - |
   The CD8+ T-cell densities are derived from 0.6-mm tissue microarray cores rather than whole-slide sections, so spatial heterogeneity of T-cell infiltration within individual tumors may not be fully captured.
 - |
   The patient cohort consists of surgically resected PDACs with mixed pathologic stages (pT1 to pT4, pN0 and pN+), and the original paper does not explicitly report neoadjuvant therapy status; using this cohort as a proxy for treatment-naive, resectable PDAC introduces some uncertainty in matching the exact model context.
 - |
-  Only group-wise summary statistics (mean +/- SEM and sample size per DOG1 stromal category) are available; the overall PDAC CD8+ T-cell density distribution is therefore reconstructed via a mixture-of-lognormals Monte Carlo approach (with SEM→SD conversion) rather than from individual-patient raw data.
+  Only a group mean and its SEM are available; individual-level CD8 observations
+  are not provided in the Jansen supplement. The SEM therefore does not supply a
+  directly reported patient-level dispersion target.
 - |
   CD8+ T-cell density is measured in two-dimensional histologic sections (cells/mm^2), whereas the model represents a three-dimensional tumor compartment; conversion using cross-sectional area and cellularity assumes approximate spherical cells and homogeneous cellular packing, which may not hold in all regions of the desmoplastic PDAC microenvironment.
 observable:
@@ -68,28 +76,20 @@ observable:
     in Jansen 2021 and the submodel target forward models.
   readout:
     quantity_kind: density
-    assay_modality: digital_histopathology
+    assay_modality: mihc
     numerator_species:
     - CD8_total_T
     denominator_species:
     - V_T
-    experimental_denominator: 'mm^2 of tumor tissue section (cancer cells + stroma, from 0.6-mm TMA cores)'
+    experimental_denominator: 'measured area of the complete 0.6-mm TMA tissue spot (cancer cells + stroma)'
     reference: null
   aggregation: null
   duplicate_mapping_justification: |
-    REPLICATE: four cohorts measure intratumoral CD8 density in their own patients,
-    so all four reduce to total CD8 over V_T: golesworthy2022_hrd (n=166),
-    liu2015_til (n=92), and the two DOG1 strata of Jansen Table 4,
-    jansen2021_dog1_neg (n=368) and jansen2021_dog1_pos (n=76). They replace a
-    single pooled target that averaged three studies into one row, and a Jansen
-    target that pooled its own two strata at n=444; neither pooled number was
-    printed. The model has no DOG1 and cannot tell the strata apart, whose means
-    agree closely (227.7 vs 220.1 cells/mm^2), so that pooling was benign in the
-    center and wrong only in n. Across studies the values must still be mutually
-    compatible: the reported centers span 25-228 cells/mm^2 and the denominators
-    differ (Golesworthy scores tumour clusters within TMA cores, the others whole
-    intratumoral section area), which is a denominator difference to adjudicate
-    rather than average.
+    REPLICATE SOURCE STRATUM: these 76 patients do not overlap the 368-patient
+    DOG1-negative stratum. Both directly reported means therefore add evidence
+    about the common unconditioned population centre even though the model has
+    no DOG1 state. DOG1 is retained as source-level stratification, not modeled
+    biology; no pooled centre or patient-level width is synthesized.
 experimental_context:
   species: human
   system: clinical.resection
@@ -109,7 +109,8 @@ experimental_context:
   tissue_source: |
     Primary pancreatic ductal adenocarcinoma resections (pancreatectomy specimens) processed into a large multi-patient tissue microarray.
   assay_type: |
-    Immunohistochemistry with digital image analysis (CD8 density quantified as cells/mm^2).
+    Multiplex fluorescence immunohistochemistry with HALO digital image analysis;
+    CD8+ cells were divided by the measured area of each complete TMA tissue spot.
 scenario:
   description: |
     Baseline primary PDAC tumors resected by pancreatectomy without modeled prior systemic or radiation therapy; tumor samples were fixed, embedded, and arrayed on a tissue microarray for DOG1 and CD8 immunohistochemistry.
@@ -117,16 +118,11 @@ scenario:
   - intervention_description: |
       No experimental therapeutic intervention is modeled prior to surgical resection; tumors progress under natural disease course until pancreatectomy (e.g., pancreaticoduodenectomy, distal pancreatectomy, or total pancreatectomy) performed for clinically indicated PDAC, after which resected tumor tissue is analyzed by immunohistochemistry.
 empirical_data:
-  median:
-  - 220.1
-  ci95:
-  - - 155.42
-    - 284.78
   units: cell / millimeter**2
   observed_distribution:
+    # The SEM is documented below, but only the reported group mean is fit.
     statistics:
     - {stat: mean, value: 220.1}
-    - {stat: se, value: 33.0}
     spread_source: across_patient
   inputs:
   - name: mean_cd8_stroma_pos
@@ -149,7 +145,9 @@ empirical_data:
     value: 33.0
     units: cell / millimeter**2
     description: |
-      Standard error of the mean for CD8+ T-cell density in DOG1-positive stromal PDAC cases, reported as 220.1 +/- 33.0 cells/mm^2. Identified as SEM via the sqrt(n) test: SD = 33.0 * sqrt(76) = 287.7, matching the SD from the DOG1-negative group.
+      Standard error of the mean (SEM) printed as +/-33.0 beside the
+      DOG1-positive mean. It is retained as source metadata and is not used as
+      a patient-level dispersion likelihood statistic.
     source_ref: Jansen2021_DOG1_PDAC
     value_location: |
       Table 4 (DOG1 immunostaining and CD8 positivity), ductal adenocarcinomas, DOG1 in stroma cells: positive
@@ -163,7 +161,10 @@ empirical_data:
     extraction_notes: null
     dispersion_type: se
     dispersion_type_rationale: |
-      Same determination as sem_cd8_stroma_neg: sqrt(n) test gives SD=287.7 for both subgroups, confirming SEM. CV if SD would be 15% (implausibly low).
+      Table 4 omits an explicit dispersion legend, but the SEM interpretation is
+      identified by the complete table: within every DOG1 partition, multiplying
+      each printed +/- value by sqrt(n) gives the same implied patient SD. For
+      the stromal strata, 33.0*sqrt(76) and 15.0*sqrt(368) both give about 287.7.
   - name: n_stroma_pos
     value: 76.0
     units: dimensionless
@@ -180,28 +181,7 @@ empirical_data:
     figure_id: null
     extraction_method: null
     extraction_notes: null
-  assumptions:
-  - name: n_mc_samples
-    value: 100000.0
-    units: dimensionless
-    description: |
-      Number of Monte Carlo samples used to approximate the distribution of intratumoral CD8+ T-cell density from groupwise mean and dispersion values in Table 4.
-    rationale: |
-      100,000 samples provide stable estimates of the median and 95% confidence interval while remaining computationally inexpensive.
-  distribution_code: |
-    def derive_distribution(inputs, ureg):
-        # The source printed a mean and its standard error. An SE is the spread of
-        # the estimator, not of the patients, so it sets the center's interval here.
-        # The population width it implies is recovered downstream from the cohort's
-        # n_c, rather than baked in as sem * sqrt(n).
-        mean = inputs['mean_cd8_stroma_pos']
-        se = inputs['sem_cd8_stroma_pos']
-
-        return {
-            'median_obs': mean,
-            'ci95_lower': mean - 1.96 * se,
-            'ci95_upper': mean + 1.96 * se,
-        }
+  assumptions: []
 cohort_id: jansen2021_dog1_pos
 primary_data_source:
   source_tag: Jansen2021_DOG1_PDAC
@@ -217,11 +197,13 @@ primary_data_source:
     species_target: human
     source_quality: primary_human_clinical
     perturbation_type: physiological_baseline
-    perturbation_relevance: Observational measurement of treatment-naive PDAC specimens; no experimental perturbation applied.
+    perturbation_relevance: Observational measurement of resected PDAC specimens; prior therapy was not reported.
     tme_compatibility: high
     tme_compatibility_notes: Resected PDAC specimens with characteristic desmoplastic, immune-excluded TME matching model
       assumptions.
-    validation_warnings: []
+    validation_warnings:
+    - Prior treatment status was not reported by the source.
+    - DOG1 is a source-level partition only; the model does not condition on it.
 secondary_data_sources:
 - source_tag: RefDB_PDAC_Geometry
   title: |

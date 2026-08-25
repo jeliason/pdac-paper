@@ -107,7 +107,7 @@ empirical_data:
       Figure 3B, rightmost panel (M1 TAM/M2 TAM), GVAX+Nivo columns (OS<2y and OS>2y pooled)
     value_snippet: |
       Figure 3B shows M1 TAM/M2 TAM ratios in non-LA tumor areas. GVAX+Nivo OS<2y: 3 data points at approximately 0.1, 0.2, 0.3. GVAX+Nivo OS>2y: 7 data points at approximately 0.1, 0.2, 0.3, 0.3, 2.0, 2.1, 4.0. Pooled median = 0.3.
-    input_type: inferred_estimate
+    input_type: derived_arithmetic
     conversion_formula: null
     source_type: figure
     figure_id: Figure 3B
@@ -125,7 +125,7 @@ empirical_data:
     value_location: Derived from individual data points in Figure 3B
     value_snippet: |
       Computed from digitized values: sorted data [0.1, 0.1, 0.2, 0.2, 0.3, 0.3, 0.3, 2.0, 2.1, 4.0], Q1 = 0.2.
-    input_type: inferred_estimate
+    input_type: derived_arithmetic
     conversion_formula: null
     source_type: figure
     figure_id: Figure 3B
@@ -142,7 +142,7 @@ empirical_data:
     value_location: Derived from individual data points in Figure 3B
     value_snippet: |
       Computed from digitized values: sorted data [0.1, 0.1, 0.2, 0.2, 0.3, 0.3, 0.3, 2.0, 2.1, 4.0], Q3 = 1.575.
-    input_type: inferred_estimate
+    input_type: derived_arithmetic
     conversion_formula: null
     source_type: figure
     figure_id: Figure 3B

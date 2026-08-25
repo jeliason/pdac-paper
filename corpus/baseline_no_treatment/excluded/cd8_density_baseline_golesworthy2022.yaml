@@ -1,47 +1,47 @@
 study_interpretation: |
-  Golesworthy et al. (2022, Front Oncol) compared CD8+ T-cell intratumoral density between
-  homologous-recombination-deficient (HR-d) and HR/MMR-intact pancreatic ductal adenocarcinomas
-  using multiplex immunofluorescence on tissue microarrays. The HR/MMR-intact cohort (n=166)
-  represents the standard PDAC immune phenotype (HR-d cases comprise ~5-15% of PDAC and have
-  distinct, higher CD8 infiltration; they are excluded here). Each case was represented by
-  multiple 1.5-mm tumor cores (QPCS series: three cores; PanCuRx series: at least two cores),
-  with immune cells normalized to total area of tumor clusters (cells/mm^2). This serves as
-  an independent multi-source anchor for cd8_density_baseline alongside Jansen 2021 (which
-  uses smaller 0.6-mm TMA cores) and Liu 2015 (HPF-based whole-section counting).
+  Golesworthy et al. (2022) used multiplex chromogenic IHC and HALO image
+  analysis to measure spatially gated CD8+ T-cell density in PDAC TMAs. Cells
+  were called intra-tumoral only when located within 10 micrometres of a
+  PanCK-defined tumour-cluster edge, while their counts were normalized to the
+  total area of tumour clusters. The HR/MMR-intact group (n=166) had a directly
+  reported mean +/- SD of 40.5 +/- 50.9 cells/mm^2.
+exclusion_rationale: |
+  The QSP observable is total tumour CD8 divided by V_T and has no spatial state
+  corresponding to Golesworthy's within-10-micrometre tumour-cluster gate. A
+  one-study discrepancy factor could absorb the approximately 5.6-fold scale
+  difference from the whole-tissue Jansen measurement, but would be identified
+  almost entirely by the target it corrects and would add little biological
+  information. The absolute-density target is therefore excluded. The study's
+  directly reported CD8:FOXP3 ratio remains fitted because its shared per-core
+  sampling area cancels.
 key_assumptions:
 - |
-  CD8 multiplex IF detects all CD8+ T cells (effector and exhausted) equivalently; in the
+  CD8 IHC detects all CD8+ T cells (effector and exhausted) equivalently; in the
   QSP model this is represented by summing V_T.CD8 and V_T.CD8_exh before converting to
   surface density.
 - |
-  The +/- value reported (40.5 +/- 50.9 cells/mm^2) is treated as a standard deviation,
-  consistent with how the paper reports between-case dispersion. SD/mean = 50.9/40.5 = 1.26,
-  matching the high-CV pattern of immune cell densities in PDAC (CV ~50-200% typical).
+  The source explicitly states that continuous variables are reported as mean
+  +/- SD, so 50.9 cells/mm^2 is a patient-level standard deviation.
 - |
   HR/MMR-intact cases (n=166) represent standard PDAC and are the appropriate cohort for
   the baseline_no_treatment scenario; the HR-deficient subset (n=25) is a rare biology with
   enhanced CD8 infiltration and is excluded from this target.
-- |
-  1.5-mm cores capture more tumor heterogeneity than 0.6-mm cores (Jansen 2021), reducing
-  hot-region bias; results from this cohort are expected to track the true tumor-wide
-  central tendency more faithfully.
 key_study_limitations:
 - |
   CD8+ T-cell densities are derived from 1.5-mm tissue microarray cores rather than
   whole-slide sections; spatial heterogeneity within individual tumors may not be fully
   captured even at this larger core size.
 - |
-  Only group-wise summary statistics (mean +/- SD and sample size) are available; the
-  patient-level distribution is reconstructed via lognormal Monte Carlo from these
-  summary statistics rather than from individual-patient raw data.
+  Only group-wise mean, SD, and sample size are available; individual-patient
+  measurements are not provided. No parametric distribution is reconstructed here.
 - |
   CD8+ T-cell density is measured in 2D histologic sections (cells/mm^2), whereas the
   model represents a 3D tumor compartment; conversion using cross-sectional area and
   cellularity assumes approximate spherical cells and homogeneous packing.
 - |
-  Cohort details (treatment status, neoadjuvant exposure, stage distribution) are not
-  fully reported for the HR/MMR-intact subset; assumed treatment-naive surgical resections
-  consistent with PDAC clinical norms in the QPCS/PanCuRx programs.
+  The HR/MMR-intact subset contains 139 treatment-naive primary specimens,
+  26 treated primary specimens, and one treatment-naive metastatic biopsy.
+  Its absolute-density summary is not reported separately by treatment status.
 observable:
   code: |
     def compute_observable(time, species_dict, constants):
@@ -87,7 +87,7 @@ observable:
     source_tag: null
   support: positive
   mapping_rationale: |
-    CD8 multiplex IF detects all CD8+ T cells regardless of functional or exhaustion state.
+    CD8 chromogenic IHC detects all CD8+ T cells regardless of functional or exhaustion state.
     The observable sums (V_T.CD8 + V_T.CD8_exh) and uses V_T-based projection
     (cells / V_T * (thickness + cell_diameter)) to match the cells/mm^2 of section
     convention used in Golesworthy 2022 and the existing Jansen 2021 target.
@@ -102,19 +102,10 @@ observable:
     reference: null
   aggregation: null
   duplicate_mapping_justification: |
-    REPLICATE: four cohorts measure intratumoral CD8 density in their own patients,
-    so all four reduce to total CD8 over V_T: golesworthy2022_hrd (n=166),
-    liu2015_til (n=92), and the two DOG1 strata of Jansen Table 4,
-    jansen2021_dog1_neg (n=368) and jansen2021_dog1_pos (n=76). They replace a
-    single pooled target that averaged three studies into one row, and a Jansen
-    target that pooled its own two strata at n=444; neither pooled number was
-    printed. The model has no DOG1 and cannot tell the strata apart, whose means
-    agree closely (227.7 vs 220.1 cells/mm^2), so that pooling was benign in the
-    center and wrong only in n. Across studies the values must still be mutually
-    compatible: the reported centers span 25-228 cells/mm^2 and the denominators
-    differ (Golesworthy scores tumour clusters within TMA cores, the others whole
-    intratumoral section area), which is a denominator difference to adjudicate
-    rather than average.
+    EXCLUDED NON-EQUIVALENT READOUT: the source's within-10-micrometre spatial
+    numerator is not total CD8 over V_T. Jansen's whole-tissue DOG1-negative mean
+    is retained as the absolute CD8 centre anchor. Golesworthy's per-core
+    CD8:FOXP3 ratio remains fitted because its shared area cancels.
 experimental_context:
   species: human
   system: clinical.resection
@@ -123,10 +114,11 @@ experimental_context:
   treatment:
     history:
     - treatment_naive
+    - prior_chemotherapy
     status: off_treatment
     specifier: |
-      QPCS and PanCuRx programs sample resected primary PDAC; assumed treatment-naive
-      consistent with surgical-first programs at the contributing institutions.
+      Mixed HR/MMR-intact cohort: 139/166 treatment-naive primary specimens,
+      26/166 treated primary specimens, and one treatment-naive metastatic biopsy.
   stage:
     extent: resectable
     burden: moderate
@@ -136,24 +128,20 @@ experimental_context:
     Primary pancreatic ductal adenocarcinoma resections processed into tissue microarrays
     (QPCS and PanCuRx series).
   assay_type: |
-    Multiplex immunofluorescence on TMAs with image analysis; CD8+ cells counted and
-    normalized to total tumor cluster area (cells/mm^2).
+    Multiplex chromogenic IHC on TMAs with HALO image analysis. CD8+ cells within
+    10 micrometres of tumour-cluster edges were normalized to tumour-cluster area.
 scenario:
   description: |
     Baseline primary PDAC tumors resected by pancreatectomy without modeled prior systemic
     or radiation therapy; tissue collected from QPCS/PanCuRx programs and processed into
-    tissue microarrays for multiplex immunofluorescence.
+    tissue microarrays for multiplex chromogenic IHC. The published HR/MMR-intact
+    summary includes the mixed treatment histories documented above.
   interventions:
   - intervention_description: |
       No experimental therapeutic intervention modeled prior to surgical resection; tumors
       progress under natural disease course until pancreatectomy, after which resected tumor
-      tissue is analyzed by multiplex immunofluorescence.
+      tissue is analyzed by multiplex chromogenic IHC.
 empirical_data:
-  median:
-  - 25.231
-  ci95:
-  - - 3.770
-    - 167.889
   units: cell / millimeter**2
   observed_distribution:
     statistics:
@@ -186,8 +174,6 @@ empirical_data:
     units: cell / millimeter**2
     description: |
       Standard deviation of intratumoral CD8+ T-cell density in HR/MMR-intact PDAC cases.
-      Treated as SD (not SEM) because the SD/mean ratio of 1.26 is characteristic of
-      between-case heterogeneity in immune infiltrate measurements (typical CV 50-200%).
     source_ref: Golesworthy2022_HRD_PDAC
     value_location: |
       Results section, same sentence as mean.
@@ -202,11 +188,8 @@ empirical_data:
     extraction_notes: null
     dispersion_type: sd
     dispersion_type_rationale: |
-      Treated as SD because (a) reported as case-level dispersion in HR-d vs HR-intact comparison
-      where between-case spread is the natural metric, and (b) SD/mean = 1.26 is consistent with
-      typical CV (50-200%) for immune cell density measurements in heterogeneous tumor cohorts;
-      treating it as SEM would imply CV = SEM*sqrt(n)/mean = 50.9*sqrt(166)/40.5 ≈ 16, which is
-      implausibly high and would invert the comparison with the HR-d group's dispersion pattern.
+      The paper's Statistical Analyses section explicitly states that continuous
+      variables are expressed as mean +/- standard deviation.
   - name: n_cases
     value: 166.0
     units: dimensionless
@@ -223,45 +206,7 @@ empirical_data:
     figure_id: null
     extraction_method: manual
     extraction_notes: null
-  assumptions:
-  - name: n_mc_samples
-    value: 100000.0
-    units: dimensionless
-    description: |
-      Number of Monte Carlo samples used to derive the patient-level distribution from the
-      reported mean and SD via lognormal moment matching.
-    rationale: |
-      100,000 samples provide stable estimates of the median and 95% CI while remaining
-      computationally inexpensive.
-  distribution_code: |
-    def derive_distribution(inputs, ureg):
-        import numpy as np
-
-        rng = np.random.default_rng(43)
-
-        mean_val = inputs['mean_cd8_intratumoral']  # Quantity, cell/mm^2
-        sd_val = inputs['sd_cd8_intratumoral']      # Quantity, cell/mm^2 (SD, not SEM)
-
-        units = mean_val.units
-        n_mc = 100000
-
-        # Lognormal moment matching for strictly positive, right-skewed cell density
-        mu2 = mean_val.magnitude**2
-        s2 = sd_val.magnitude**2
-        mu_log = np.log(mu2 / np.sqrt(mu2 + s2))
-        sigma_log = np.sqrt(np.log(1 + s2 / mu2))
-
-        samples = rng.lognormal(mu_log, sigma_log, n_mc) * units
-
-        median_obs = np.median(samples)
-        ci95_lower = np.percentile(samples, 2.5)
-        ci95_upper = np.percentile(samples, 97.5)
-
-        return {
-            'median_obs': median_obs,
-            'ci95_lower': ci95_lower,
-            'ci95_upper': ci95_upper,
-        }
+  assumptions: []
 cohort_id: golesworthy2022_hrd
 primary_data_source:
   source_tag: Golesworthy2022_HRD_PDAC
@@ -278,12 +223,14 @@ primary_data_source:
     species_target: human
     source_quality: primary_human_clinical
     perturbation_type: physiological_baseline
-    perturbation_relevance: Observational measurement of treatment-naive PDAC specimens; no perturbation.
+    perturbation_relevance: Observational measurement of a mixed-treatment PDAC cohort; no study perturbation.
     tme_compatibility: high
     tme_compatibility_notes: Resected PDAC specimens with characteristic desmoplastic, immune-excluded TME
       matching model assumptions; HR/MMR-intact subset represents the standard PDAC phenotype (HR-d
       excluded as biologically distinct rare subset).
-    validation_warnings: []
+    validation_warnings:
+    - The spatially gated numerator is not represented by the whole-tumour QSP observable.
+    - The HR/MMR-intact summary includes 26 treated primary specimens and one metastatic biopsy.
 secondary_data_sources: []
 calibration_target_id: cd8_density_baseline_golesworthy2022
 cancer_type: PDAC

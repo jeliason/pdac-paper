@@ -82,7 +82,8 @@ twenty-nine assembled parameters, leaving 150 species, 288 reactions, and 480
 parameters. The direct NK target moved to the excluded corpus; its primary-human
 evidence and nine C14 submodel targets remain as provenance for a later-timepoint
 immune-recruitment extension. Twenty-one natural prior rows and their active
-population-variation hooks were removed. The live corpus now has 47 targets.
+population-variation hooks were removed. After the subsequent target audit, the
+live corpus has 39 targets and 93 fitted rows.
 The reduced model passed the three fast repository tests, all seven
 evolve-to-diagnosis assertions, one baseline C++ smoke run, and all five
 MATLAB↔C++ parity cases.
