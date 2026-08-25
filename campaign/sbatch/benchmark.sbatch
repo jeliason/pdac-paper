@@ -3,7 +3,7 @@
 # Partition, account and --gres belong to the cluster and are supplied to sbatch.
 #
 # Required: REPO, VENV, VPOP, CONFIG, OUTPUT
-# Optional: MODE=gradient|metric|sampler, REFERENCE, REPEATS, SAMPLER, CHAINS,
+# Optional: MODE=gradient|metric|combine|sampler, REFERENCE, REPEATS, SAMPLER, CHAINS,
 #           WARMUP, SAMPLES
 #
 # This writes benchmark JSON (and short sampler draws), never a campaign rung.
@@ -54,6 +54,11 @@ if [ "$MODE" = metric ]; then
         -m campaign.benchmark metric --config "$CONFIG" \
         "${reference[@]}" --output "$OUTPUT"
 fi
+if [ "$MODE" = combine ]; then
+    exec env PYTHONPATH="$REPO:$VPOP/src" "$VENV/bin/python" -u \
+        -m campaign.benchmark combine --config "$CONFIG" \
+        --output "$OUTPUT"
+fi
 if [ "$MODE" = sampler ]; then
     : "${SAMPLER:?set SAMPLER to nuts or walnuts}"
     exec env PYTHONPATH="$REPO:$VPOP/src" "$VENV/bin/python" -u \
@@ -62,5 +67,5 @@ if [ "$MODE" = sampler ]; then
         --warmup "${WARMUP:-50}" --samples "${SAMPLES:-50}" \
         --output "$OUTPUT"
 fi
-echo "MODE must be gradient, metric or sampler, got $MODE" >&2
+echo "MODE must be gradient, metric, combine or sampler, got $MODE" >&2
 exit 2

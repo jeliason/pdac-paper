@@ -141,6 +141,70 @@ def metric(args) -> None:
     _write(Path(args.output), payload)
 
 
+def combine(args) -> None:
+    """Replay the combine phases without replacing the campaign posterior."""
+    timings = {}
+    t0 = time.perf_counter()
+    import arviz as az
+
+    from vpop.checks import posterior_movement
+    from vpop.model.fit import site_spec
+    from vpop.sample import concat_chains
+    timings["imports_seconds"] = time.perf_counter() - t0
+
+    cfg = load_config(args.config)
+    t0 = time.perf_counter()
+    spec, _problem, _V_chol, observed, _labels, parts = fit_stage.build(cfg)
+    timings["build_seconds"] = time.perf_counter() - t0
+
+    chains = int(cfg.fit["chains"])
+    paths = [cfg.out / "fit" / f"chain_{chain}.nc"
+             for chain in range(chains)]
+    absent = [str(path) for path in paths if not path.exists()]
+    if absent:
+        raise SystemExit(f"combine benchmark lacks chains: {absent}")
+    t0 = time.perf_counter()
+    idata = concat_chains(paths)
+    timings["concat_seconds"] = time.perf_counter() - t0
+
+    output = Path(args.output)
+    draws_path = output.with_suffix(".nc")
+    draws_path.parent.mkdir(parents=True, exist_ok=True)
+    t0 = time.perf_counter()
+    idata.to_netcdf(draws_path)
+    timings["write_seconds"] = time.perf_counter() - t0
+
+    t0 = time.perf_counter()
+    movement = posterior_movement(
+        spec, idata, centre_directions=parts["B"],
+        width_directions=parts["B_u"], labels=parts["names"],
+        seed=int(cfg.fit["seed"]))
+    timings["movement_seconds"] = time.perf_counter() - t0
+
+    sites = [name for name, _, _ in site_spec(spec)
+             if name in idata.posterior]
+    t0 = time.perf_counter()
+    summary = az.summary(idata, var_names=sites)
+    timings["summary_seconds"] = time.perf_counter() - t0
+    payload = {
+        "kind": "combine",
+        **_context(cfg, args.config,
+                   sum(max(int(np.size(value)), 1)
+                       for _, value, _ in site_spec(spec)),
+                   sum(len(y) for y in observed)),
+        "chains": chains,
+        "draws": int(idata.posterior.sizes["draw"]),
+        "timings": timings,
+        "timed_seconds": float(sum(timings.values())),
+        "r_hat_max": float(summary["r_hat"].max()),
+        "ess_bulk_min": float(summary["ess_bulk"].min()),
+        "movement_groups": {name: len(values) for name, values in movement.items()
+                            if isinstance(values, dict)},
+        "replay_draws": str(draws_path),
+    }
+    _write(output, payload)
+
+
 def sampler(args) -> None:
     import arviz as az
 
@@ -221,6 +285,11 @@ def main() -> None:
     m.add_argument("--reference", type=Path)
     m.add_argument("--output", type=Path, required=True)
     m.set_defaults(run=metric)
+
+    c = sub.add_parser("combine", help="time a non-destructive combine replay")
+    c.add_argument("--config", type=Path, required=True)
+    c.add_argument("--output", type=Path, required=True)
+    c.set_defaults(run=combine)
 
     s = sub.add_parser("sampler", help="run a short matched sampler probe")
     s.add_argument("--config", type=Path, required=True)
