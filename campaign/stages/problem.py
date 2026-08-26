@@ -283,11 +283,10 @@ def build(cfg: Config):
         mech, specs_by_cohort, plans, mu_0=mu_0, omega_0=omega_0,
         log_R_0=log_R_0, screens=screens, n_cloud=N_CLOUD_V,
         n_boot=int(cfg.fit["n_boot"]), n_design=N_DESIGN, seed=BOOT_SEED)
-    refs = problem.refs
 
     rng = np.random.default_rng(BOOT_SEED + 1)
     x_emu, x_sim, n_pool = _pool_readouts(cfg, mech, parts)
-    diffs = statistic_diffs(x_emu, x_sim, plans, specs_by_cohort, refs, mech,
+    diffs = statistic_diffs(x_emu, x_sim, plans, specs_by_cohort, mech,
                             n_cloud=mech.population.n_cloud,
                             n_draw=int(cfg.fit["n_diff"]), rng=rng,
                             designs=problem.designs,
@@ -316,7 +315,7 @@ def build(cfg: Config):
         jnp.zeros(len(np.asarray(mech.measurement.beta_species))), mech,
         jnp.asarray(log_R_0))
     eta = study_effect(
-        x_eta, plans, specs_by_cohort, refs, mech, study_of,
+        x_eta, plans, specs_by_cohort, mech, study_of,
         float(cfg.prior["tau_eta"]), designs=problem.designs,
         mass_table=problem.mass_table, w=w_eta)
     cov = assemble_V(plans, v_boot, E, eta=eta)
@@ -328,7 +327,7 @@ def build(cfg: Config):
 
     return problem, {**parts, "cov": cov, "observed": observed,
                      "specs": corpus.rows,
-                     "plans": plans, "refs": np.asarray(refs),
+                     "plans": plans,
                      # The addends travel separately so stage 8 can re-assemble
                      # with truncation_V without paying bootstrap_V and
                      # statistic_diffs again. Re-ridging an assembled V is not
@@ -349,7 +348,7 @@ def run(cfg: Config) -> Path:
 
     save_block_parts(out / "problem.npz", v_boot=v_boot, E=E,
                      E_mean=parts["E_means"], eta=parts["eta"],
-                     observed=parts["observed"], refs=parts["refs"])
+                     observed=parts["observed"])
     (out / "rows.csv").write_text(
         "block,cohort_id,target_id,stat,p,n,scale,value\n" + "".join(
             f"{'+'.join(p.cohort_ids)},{s.cohort_id},{s.target_id},"
@@ -450,7 +449,7 @@ def run(cfg: Config) -> Path:
         worst = int(np.argmax(np.abs(width["z"])))
         print(f"               worst {width['labels'][worst]} "
               f"{width['shortfall'][worst]:+.3f} (z {width['z'][worst]:+.2f})")
-    print(f"  eq:absorb    {captured:.3f} of the offset is in col(a, b); "
+    print(f"  eq:absorb    {captured:.3f} of the offset is in col(X_gamma); "
           f"{np.sqrt(max(1 - captured ** 2, 0)):.3f} lands on mu")
     print(f"  |bias|/sd_V  median {np.median(bias_ratio):.3f}, "
           f"p90 {np.percentile(bias_ratio, 90):.3f}, "
@@ -474,27 +473,25 @@ def load(cfg: Config):
 
     read_meta(cfg, "problem")
     z = read_block_parts(cfg.out / "problem" / "problem.npz")
-    problem, parts = build_light(cfg, z["refs"])
+    problem, parts = build_light(cfg)
     v_boot, E, eta, observed = z["v_boot"], z["E"], z["eta"], z["observed"]
     if len(v_boot) != len(problem.plans):
         raise SystemExit(
             f"problem.npz holds {len(v_boot)} blocks and the rebuilt corpus "
             f"has {len(problem.plans)}. The corpus moved under the artifact; "
             f"rerun `problem --force`.")
-    parts.update(v_boot=v_boot, E=E, eta=eta, refs=z["refs"])
+    parts.update(v_boot=v_boot, E=E, eta=eta)
     return (problem, assemble_V(problem.plans, v_boot, E, eta=eta), observed,
             parts)
 
 
-def build_light(cfg: Config, refs):
+def build_light(cfg: Config):
     """The Problem without ``V``: the mechanism, the rows, the plans, the designs.
 
     Everything that is a deterministic function of the earlier artifacts and is
     cheap enough to redo. Split from :func:`build` so :func:`load` can pair it
     with a stored ``V`` instead of re-bootstrapping one.
     """
-    import jax.numpy as jnp
-
     from vpop.model.blocks import block_draw_plan, restrict_plans
     from vpop.model.fit import Problem
     from vpop.model.predict import quantile_mass_table
@@ -511,7 +508,6 @@ def build_light(cfg: Config, refs):
     # reads it.
     problem = Problem(
         mech=mech, plans=plans, specs_by_cohort=by_cohort,
-        refs=jnp.asarray(refs),
         designs=bootstrap_designs(specs, BOOT_SEED, n_boot=N_DESIGN),
         mass_table=quantile_mass_table(by_cohort, mech.population.n_cloud),
         screens=_screens(cfg, by_cohort))
