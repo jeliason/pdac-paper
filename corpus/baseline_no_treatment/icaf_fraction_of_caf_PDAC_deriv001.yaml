@@ -49,6 +49,16 @@ observable:
   readout:
     quantity_kind: fraction
     assay_modality: mif
+    measurement_context:
+      acquisition_method: resection
+      specimen_compartment: primary_tumor
+      specimen_material: tissue_section
+      preservation: ffpe
+      sampling_unit: whole_section
+      sampling_region: tumor_stroma
+      detection_basis: marker_defined_cells
+      analyte_pool: cellular
+      normalization_mode: fibroblast_area_fraction_of_classified_fibroblast_area
     numerator_species:
     - V_T.iCAF
     denominator_species:

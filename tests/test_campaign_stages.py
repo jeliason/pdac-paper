@@ -44,6 +44,12 @@ corpus:
 mechanism:
   gate: false
   population_target: source
+  measurement:
+    active_fields: [assay_modality]
+    references:
+      assay_modality: mihc
+    weights:
+      assay_modality: 1.0
   arms:
     only_arm: only_arm
 fit:
@@ -146,6 +152,35 @@ def test_the_paper_campaign_targets_diagnosed_patients_directly():
     cfg = load_config(Path("campaign/campaign.yaml"))
     assert cfg.population_target == "diagnosed"
     assert cfg.emit["gate"] == "none"
+
+
+def test_the_paper_measurement_design_is_declared_and_audited():
+    """Context migration changes a visible design, never a silent fit input."""
+    from vpop.corpus import (GammaSpec, audit_gamma_design,
+                             build_gamma_design)
+    from campaign.stages import corpus as corpus_stage
+
+    cfg = load_config(Path("campaign/campaign.yaml"))
+    corpus, _readouts, _aux = corpus_stage.build(cfg)
+    declared = cfg.mechanism["measurement"]
+    spec = GammaSpec(
+        active_fields=tuple(declared["active_fields"]),
+        references=dict(declared["references"]),
+        weights=dict(declared["weights"]),
+    )
+    audit = audit_gamma_design(build_gamma_design(corpus.targets, spec))
+
+    assert len(corpus.targets) == 39
+    assert len(corpus.rows) == 95
+    assert audit["n_columns"] == 14
+    assert audit["rank"] == 10
+    assert audit["reference_support"] == {
+        "assay_modality": 26,
+        "specimen_material": 32,
+        "preservation": 31,
+    }
+    assert all(not targets for targets in audit["unknown_targets"].values())
+    assert not audit["has_constant_direction"]
 
 
 def test_the_exploratory_campaign_only_overrides_its_short_run():

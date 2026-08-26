@@ -50,6 +50,16 @@ observable:
   readout:
     quantity_kind: fraction
     assay_modality: mihc
+    measurement_context:
+      acquisition_method: needle_biopsy
+      specimen_compartment: primary_tumor
+      specimen_material: tissue_section
+      preservation: ffpe
+      sampling_unit: region_of_interest
+      sampling_region: non_lymphoid_tumor
+      detection_basis: marker_defined_cells
+      analyte_pool: cellular
+      normalization_mode: cell_fraction_of_all_nucleated_cells
     numerator_species:
     - CD8_total_T
     denominator_species:

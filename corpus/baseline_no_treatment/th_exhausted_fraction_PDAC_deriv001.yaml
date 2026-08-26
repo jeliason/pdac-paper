@@ -44,6 +44,16 @@ observable:
   readout:
     quantity_kind: fraction
     assay_modality: flow_cytometry
+    measurement_context:
+      acquisition_method: resection
+      specimen_compartment: primary_tumor
+      specimen_material: dissociated_cells
+      preservation: fresh
+      sampling_unit: bulk_tissue_sample
+      sampling_region: selected_tumor_region
+      detection_basis: marker_defined_cells
+      analyte_pool: cellular
+      normalization_mode: cell_fraction_of_cd4_t_cells
     numerator_species:
     - V_T.Th_exh
     denominator_species:

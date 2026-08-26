@@ -62,7 +62,7 @@ SCHEMA = {
     "surrogate": ("min_r2", "reject_below", "reject_above", "max_epochs"),
     "gate": ("hidden", "max_epochs"),
     "corpus": ("precomposed",),
-    "mechanism": ("arms", "gate", "population_target"),
+    "mechanism": ("arms", "gate", "population_target", "measurement"),
     # `hold` is gone: it named the parameters the corpus may not infer, which is
     # what the `asserted` section below now says once, for the prior, the two
     # spans and the gate's axis together. Two lists of the same thing is a

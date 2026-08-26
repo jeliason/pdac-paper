@@ -79,6 +79,16 @@ observable:
   readout:
     quantity_kind: density
     assay_modality: mihc
+    measurement_context:
+      acquisition_method: resection
+      specimen_compartment: primary_tumor
+      specimen_material: tissue_section
+      preservation: ffpe
+      sampling_unit: tissue_microarray_core
+      sampling_region: selected_tumor_region
+      detection_basis: marker_defined_cells
+      analyte_pool: cellular
+      normalization_mode: cell_count_per_tissue_area
     numerator_species:
     - CD8_total_T
     denominator_species:

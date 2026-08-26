@@ -144,10 +144,12 @@ def build(cfg: Config):
             readout=readout,
             quantity_kind=spec.get("quantity_kind"),
             units=ed["units"],
-            # eq:disc is indexed by assay, so rows sharing one share a
-            # coefficient. None where the extraction did not say, which build_Z
-            # reads as its own level rather than as the reference.
-            assay=spec.get("assay_modality"),
+            # Factual measurement metadata. The fit, not the extraction record,
+            # predeclares which fields create shared correction columns. Indexing
+            # is deliberate: every live empirical target must carry the complete
+            # closed-category context, while mechanistic records were skipped above.
+            assay_modality=spec["assay_modality"],
+            measurement_context=dict(spec["measurement_context"]),
             # Patients behind THESE statistics where a study says so; V^boot
             # reads it directly. No live target declares one, so all 48 fall
             # through to their cohort's n_c.

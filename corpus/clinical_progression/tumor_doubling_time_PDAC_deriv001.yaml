@@ -53,6 +53,16 @@ observable:
   readout:
     quantity_kind: time
     assay_modality: imaging
+    measurement_context:
+      acquisition_method: in_situ_imaging
+      specimen_compartment: primary_tumor
+      specimen_material: in_situ_tumor
+      preservation: not_applicable
+      sampling_unit: imaged_lesion
+      sampling_region: whole_tumor
+      detection_basis: anatomic_imaging
+      analyte_pool: anatomic_lesion
+      normalization_mode: elapsed_time_between_serial_images
     numerator_species:
     - V_T.C1
     denominator_species: []
