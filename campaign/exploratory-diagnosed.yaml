@@ -6,9 +6,10 @@
 # required before posterior quantities are interpreted or quoted.
 extends: campaign.yaml
 
-# Never overwrite the archived source-population campaign or the eventual full
-# diagnosed fit. Paths are relative to this file, just as in campaign.yaml.
-out: ../../pdac-build/artifacts/campaign_exploratory_diagnosed_2026-08
+# Never overwrite either the retired-discrepancy checkpoint at
+# campaign_exploratory_diagnosed_2026-08 or the eventual full diagnosed fit.
+# Paths are relative to this file, just as in campaign.yaml.
+out: ../../pdac-build/artifacts/campaign_exploratory_direct_discrepancy_2026-08
 
 simulate:
   # The reduced model has a different parameter vector and C++ structure. A new

@@ -116,6 +116,22 @@ scientific setting from `campaign.yaml`, but has its own artifact root and
 simulation tag and runs two 300+300 chains. Always pass the same `CONFIG` through
 the whole ladder:
 
+The retired-discrepancy checkpoint remains read-only at
+`campaign_exploratory_diagnosed_2026-08`. The current config writes to
+`campaign_exploratory_direct_discrepancy_2026-08`. Reuse the reduced-model
+simulation and surrogate without relabeling them as new work: link the exact
+upstream stages from the retired checkpoint, then let the ladder rebuild the
+changed corpus, measurement design, covariance problem and bases.
+
+```bash
+OLD=~/qsp-projects/pdac-build/artifacts/campaign_exploratory_diagnosed_2026-08
+NEW=~/qsp-projects/pdac-build/artifacts/campaign_exploratory_direct_discrepancy_2026-08
+mkdir -p "$NEW"
+for stage in prior pool simulate reduce reduced train gate; do
+  ln -s "$OLD/$stage" "$NEW/$stage"
+done
+```
+
 ```bash
 C=$R/campaign/exploratory-diagnosed.yaml
 STAGE=pool CONFIG=$C REPO=$R VENV=$V VPOP=$P \
@@ -158,9 +174,20 @@ the same shared-metric workflow documented in `fit_chains.sbatch`.
 To diagnose what the measurement-discrepancy layer is absorbing, use
 [`exploratory-pinned-discrepancy.yaml`](exploratory-pinned-discrepancy.yaml).
 It keeps the audited corpus and upstream surrogate fixed while setting
-`gamma = 0`; the primary model has no `kappa`. Copy or link the current campaign
-artifacts through `basis/` into its separate output root, then submit it with the
-same Delta wrapper. No simulator or surrogate stage is rerun.
+`gamma = 0`; the primary model has no `kappa`. After the new unpinned run has
+finished `basis`, link its stages through `basis/` into
+`campaign_exploratory_pinned_direct_discrepancy_2026-08`, then submit the pinned
+config with the same Delta wrapper. No simulator, surrogate, covariance problem,
+or population basis is rerun; only the metric and posterior differ.
+
+```bash
+FREE=~/qsp-projects/pdac-build/artifacts/campaign_exploratory_direct_discrepancy_2026-08
+PINNED=~/qsp-projects/pdac-build/artifacts/campaign_exploratory_pinned_direct_discrepancy_2026-08
+mkdir -p "$PINNED"
+for stage in prior corpus pool simulate reduce reduced train gate mechanism problem basis; do
+  ln -s "$FREE/$stage" "$PINNED/$stage"
+done
+```
 
 Asking for a rung above one of the three that run elsewhere prints the command
 and exits 2, which in a batch job is the right failure: the log holds the next

@@ -8,9 +8,10 @@
 # only the fitted coordinate set and requires no new QSP simulations.
 extends: campaign.yaml
 
-# Separate from both the unpinned fit and the downloaded read-only diagnostics.
-# Paths are relative to this file.
-out: ../artifacts/campaign_exploratory_pinned_discrepancy_2026-08
+# Separate from the new unpinned fit and from the retired-discrepancy checkpoint
+# at campaign_exploratory_pinned_discrepancy_2026-08. Paths are relative to this
+# file, just as in campaign.yaml.
+out: ../../pdac-build/artifacts/campaign_exploratory_pinned_direct_discrepancy_2026-08
 
 simulate:
   tag: vpop_reduced_diagnosed_2026_08a
