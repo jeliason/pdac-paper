@@ -114,8 +114,8 @@ model specification, not a choice to revisit after examining fit.
 | `assay_modality` | active $\gamma$ effect | `mihc` | Measurement technology can change recovery, calibration and thresholding for an otherwise matched quantity. |
 | `specimen_material` | active $\gamma$ effect | `tissue_section` | Sectioning, homogenization, dissociation and in-situ measurement impose different recovery processes. |
 | `preservation` | active $\gamma$ effect | `ffpe` | Fresh, frozen and FFPE preparation can systematically alter recovery or detection. |
-| `specimen_compartment` | compatibility gate only | none | Prevents effects from being transferred between, for example, tumour and blood. |
-| `analyte_pool` | compatibility gate only | none | Prevents effects from being transferred between cellular, soluble, structural and imaging quantities. |
+| `specimen_compartment` | recorded; inactive in primary | none | Factual biological sampling context; it does not partition or interact with primary measurement effects. |
+| `analyte_pool` | recorded; inactive in primary | none | Factual description of what was measured; it does not partition or interact with primary measurement effects. |
 | `detection_basis` | recorded; inactive in primary | none | Potentially defensible, but largely redundant with assay and may change the operational definition; reserve for predeclared sensitivity analysis. |
 | `sampling_unit` | recorded; inactive in primary | none | Primarily a spatial-sampling and uncertainty issue; reserve a mean-shift use for sensitivity analysis. |
 | `quantity_kind` | readout definition; inactive | none | Defines the mathematical quantity and link rather than how it was measured. |
@@ -220,11 +220,13 @@ The existing Maple spellings `foldchange`, `scrnaseq` and `mihc` are retained
 to avoid an unrelated compatibility migration.
 
 `unknown` means that the protocol was reviewed and did not report the fact; it
-is not a substitute for an unreviewed missing value.  `not_applicable` means
+is not a substitute for an unreviewed missing value. `not_applicable` means
 the field genuinely has no referent, such as preservation for an in-situ image
-or a tumour sampling region for peripheral blood.  Neither sentinel receives
-a shared-effect column, neither can be a reference, and two targets carrying a
-sentinel do not share discrepancy through that field.  A missing field is a
+or a tumour sampling region for peripheral blood. Neither sentinel can be a
+reference. In an active field, either sentinel contributes no model column: it
+creates neither a shared effect nor a target-private correction. An `unknown`
+active-field value is flagged in the pre-fit audit because this lean choice
+adds no extra uncertainty for the unreported feature. A missing field is a
 schema error.
 
 The normalization describes the **source measurement before any observable
@@ -233,14 +235,13 @@ Zadeh IL-6 and CCL2 targets use
 `analyte_amount_per_total_protein_mass`, even though their empirical values
 have already been converted from pg/mg protein to nM.
 
-`specimen_compartment` and `analyte_pool` jointly define the compatibility
-class within which field-level sharing is allowed.  They do not add variance
-components themselves and therefore have no reference levels.  Treatment,
-timepoint, stage, response group and study identity do not belong in this
-class.  When both compatibility fields are known, the class is their ordered
-pair.  If either field is a sentinel, the target receives a target-specific
-compatibility class so an unknown compartment or pool cannot induce sharing
-through any of the modeled fields.
+The three active fields are global main effects. Two targets carrying the same
+modeled non-reference level share that field contribution without an additional
+partition by `specimen_compartment`, `analyte_pool`, quantity kind, study, or
+another recorded field. The inactive fields do not create interactions or
+target-private effects. This stronger pooling assumption is deliberate: it
+keeps the primary model low-dimensional and makes failures of that assumption
+visible rather than automatically adding increasingly specific mechanisms.
 
 The three active references are fixed method inputs, not categories selected
 from the current corpus. An alternative scientifically defensible reference is
@@ -317,7 +318,8 @@ The change spans three repositories but the responsibilities remain separate:
 2. **pdac-paper** adds the new block to the 39 active empirical YAMLs and adapts
    `campaign/stages/corpus.py` to preserve it.
 3. **vpop** adds the structured context to `Target`/`RowSpec` serialization and
-   constructs the single $K_\gamma$ design over every empirical target.
+   constructs the direct weighted main-effect matrix $X_\gamma$ over every
+   empirical target. $K_\gamma$ is derived for audit, not factorized for fitting.
 
 Study grouping remains separate.  The 20 active cohorts map to 17 studies.  The
 PDAC campaign now uses each cohort registry entry's explicit `source_tag` as
@@ -335,9 +337,10 @@ insert study identity into the measurement-context kernel.
 4. Extend vpop's corpus schema, reference configuration and round-trip tests.
 5. Carry the context through the PDAC corpus adapter and snapshot the resulting
    automatic design before changing any priors or rerunning the sampler. Audit
-   shared target pairs, singleton levels, redundant covariance components,
-   reference support and rank without using fit quality to tune the design.
+   shared target pairs, singleton levels, redundant columns, reference support,
+   rank and constant-direction aliasing without using fit quality to tune the
+   design.
 6. Replace the retired kind-by-assay and scale-discrepancy constructions with
-   the single covariance-preserving $K_\gamma$ design and rerun its tests and
-   diagnostics. Study grouping is already implemented and remains an
-   independently controlled model component.
+   the direct $X_\gamma$ main-effect design and rerun its tests and diagnostics.
+   Study grouping is already implemented and remains an independently
+   controlled model component.
