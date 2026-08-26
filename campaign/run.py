@@ -170,10 +170,9 @@ def _reduce(cfg: Config):
 #: asserted.
 #:
 #: One qualification, so the column is not read as more than it claims: `problem`
-#: is marked vpop and contains three lines that are not -- `study_of_cohort`
-#: reads this corpus's `<author><year>_<arm>` naming to group a trial's arms for
-#: eq:studyeff. It is inert at the tau_eta this campaign runs, and it is the only
-#: project convention in a rung marked vpop.
+#: is marked vpop but reads the cohort registry's explicit `source_tag` as the
+#: publication id for eq:studyeff. The automatic pushforward and joint covariance
+#: are vpop's; deciding which cohorts one publication reported is corpus work.
 LADDER: tuple[tuple[str, str, str], ...] = (
     ("prior",     "pdac", "the elicitation, reduced to eq:pop's five arrays"),
     # Before the cluster and not after it. The corpus reads no artifact of the

@@ -158,19 +158,29 @@ def fit_spec(cfg: Config, parts, *, mu_basis=None, u_basis=None, held=()):
     )
 
 
-def study_of_cohort(cohort_ids) -> dict[str, str]:
-    """``cohort -> study``. eq:studyeff indexes the trial, not the arm.
+def study_of_cohort(registry, cohort_ids) -> dict[str, str]:
+    """Explicit ``cohort -> study`` mapping from the cohort registry.
 
     Arms of one trial share a lab, a protocol and a patient stream, so their
     levels move together, and a study effect giving each arm its own offset would
     absorb the treatment contrast the arms exist to measure.
 
-    This corpus names cohorts ``<author><year>_<arm>``, so the study is the
-    leading token: ``li2022_baseline``, ``li2022_arm_a`` and ``li2022_arm_b`` are
-    one study. That convention is this project's, which is why the rule is here
-    and not in vpop -- :func:`~vpop.model.blocks.study_effect` takes the mapping.
+    ``source_tag`` is already the registry's canonical publication identifier.
+    Reading it is explicit and stable when a cohort is renamed; inferring the
+    study from a cohort-name prefix made a typo look like an independent source.
     """
-    return {c: c.split("_")[0] for c in cohort_ids}
+    wanted = set(cohort_ids)
+    out = {c.cohort_id: c.source_tag for c in registry.cohorts
+           if c.cohort_id in wanted}
+    missing = sorted(wanted - set(out))
+    if missing:
+        raise ValueError(f"cohort registry does not define {missing}")
+    missing_source = sorted(c for c, source in out.items()
+                            if source is None or not str(source).strip())
+    if missing_source:
+        raise ValueError(
+            f"cohort registry does not give source_tag for {missing_source}")
+    return out
 
 
 def _pool_readouts(cfg: Config, mech, parts):
@@ -285,18 +295,34 @@ def build(cfg: Config):
     E, E_means = emulator_E(plans, diffs,
                             {c: len(s) for c, s in specs_by_cohort.items()})
 
-    # eq:studyeff, marginalised exactly, so what reaches the likelihood is a
-    # rank-one block per study. Zeros at tau_eta = 0, which is it switched off.
-    study_of = study_of_cohort({c for p in plans for c in p.cohort_ids})
-    eta = study_effect(plans, specs_by_cohort, study_of,
-                       float(cfg.prior["tau_eta"]))
+    # eq:studyeff. One internal-channel offset per publication is differentiated
+    # through the complete patient-to-statistic map at the plug-in. Its
+    # marginal covariance is joint across every logical observation block and
+    # requires no location/width row classification or sampled coordinate.
+    import jax.numpy as jnp
+
+    from vpop.model.predict import patient_cloud, readout_cloud
+
+    cohort_ids = {c for p in plans for c in p.cohort_ids}
+    study_of = study_of_cohort(corpus.cohorts, cohort_ids)
+    vartheta_0 = patient_cloud(jnp.asarray(mu_0), jnp.asarray(omega_0), mech)
+    if problem.screens is None:
+        w_eta = mech.surrogate.p_ok(vartheta_0)
+    else:
+        w_eta = {c: (None if f is None else f(vartheta_0))
+                 for c, f in problem.screens.items()}
+    x_eta = readout_cloud(
+        jnp.asarray(mu_0), jnp.asarray(omega_0),
+        jnp.zeros(len(np.asarray(mech.measurement.beta_species))), mech,
+        jnp.asarray(log_R_0))
+    eta = study_effect(
+        x_eta, plans, specs_by_cohort, refs, mech, study_of,
+        float(cfg.prior["tau_eta"]), designs=problem.designs,
+        mass_table=problem.mass_table, w=w_eta)
     cov = assemble_V(plans, v_boot, E, eta=eta)
 
     # The eligibility model at the plug-in, for the report only. It is applied
     # above for a source target and is diagnostic-only for a diagnosed target.
-    import jax.numpy as jnp
-
-    from vpop.model.predict import patient_cloud
     p_ok = np.asarray(mech.surrogate.p_ok(
         patient_cloud(jnp.asarray(mu_0), jnp.asarray(omega_0), mech)))
 
