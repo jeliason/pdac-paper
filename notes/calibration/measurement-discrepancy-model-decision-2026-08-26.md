@@ -98,13 +98,28 @@ The number of enum levels does not divide a field's weight. Each target occupies
 at most one level of a field, so adding another allowed assay category neither
 widens an existing target's prior nor shrinks existing level effects.
 
-`specimen_compartment` and `analyte_pool` define compatibility groups within
-which an active field may induce sharing. They add no variance themselves.
-Sentinel levels never create a shared effect, and a sentinel in either
-compatibility field gives the target a unique group.
+Each active-field effect is global across the corpus: targets with the same
+modeled non-reference level share that field contribution without further
+partitioning by specimen compartment, analyte pool, quantity kind, study, or
+any other recorded field. This is a deliberately lean main-effects model.
+`specimen_compartment` and `analyte_pool` remain factual metadata but are
+inactive in the primary discrepancy model.
 
-For computation, a possibly thin factor of \(K_\gamma\) may be used. This is a
-parameterization choice and must not change the covariance.
+For fitting, concatenate the explicitly weighted reference-coded columns,
+
+\[
+X_\gamma=
+\left[\sqrt{w_1}X_1\mid\cdots\mid\sqrt{w_F}X_F\right],
+\qquad
+\gamma=\tau_\gamma X_\gamma\alpha_\gamma,
+\qquad
+\alpha_\gamma\sim\mathcal N(0,I).
+\]
+
+This direct representation is the primary computational parameterization.
+Do not replace it preemptively with an eigendecomposition or another rotated
+factor of \(K_\gamma\). The covariance remains a derived audit quantity,
+\(K_\gamma=\tau_\gamma^2X_\gamma X_\gamma^{\mathsf T}\).
 
 The publication effect remains
 
@@ -185,8 +200,10 @@ measurement model does not identify them automatically.
    the overall scale \(\tau_\gamma\) before fitting as a separate prior decision.
 3. Keep the weights summing to one so recording or activating additional fields
    in a sensitivity analysis cannot silently increase the total prior variance.
-4. Do not infer effects for `unknown` or `not_applicable`, and do not allow two
-   targets to share an effect merely because the same information is missing.
+4. Do not infer effects for `unknown` or `not_applicable`. A sentinel in an
+   active field contributes zero for that field and never creates a shared or
+   target-private coefficient. Flag `unknown` active-field values during the
+   pre-fit audit rather than adding uncertainty automatically.
 5. Check the observed design matrix for a constant or nearly constant direction
    assembled from non-reference columns. Reference coding alone does not
    guarantee that the realized corpus lacks such a direction.
@@ -238,9 +255,10 @@ inference must be reported explicitly.
 1. Reconcile the manuscript and supplement to the frozen active fields, equal
    allocation, and exchangeable-level assumption.
 2. Update Maple and migrate only active targets.
-3. Audit the realized, pre-fit design: shared target pairs, singleton levels,
-   redundant covariance components, reference support, and rank of
-   \(K_\gamma\). This audit may expose a schema or coding error but must not tune
-   fields or weights to improve fit.
+3. Audit the realized, pre-fit design: which targets share each main effect,
+   singleton levels, redundant columns, reference support, rank of
+   \(X_\gamma\), and any exact or near-constant direction in its column space.
+   This audit may expose a schema or coding error but must not alter, center,
+   rotate, drop, or tune fields or weights to improve fit.
 4. Implement the model and dedicated aliasing diagnostics in vpop.
 5. Refit and evaluate the predeclared no-discrepancy and sensitivity analyses.
