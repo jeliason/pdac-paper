@@ -63,10 +63,14 @@ Assay and quantity kind are insufficient.  In particular, the 26 mIHC targets
 include biopsy and resection specimens, whole-tumour regions, TMA cores,
 non-lymphoid ROIs, and lymphoid aggregates with several different denominators.
 
-## Proposed Maple schema, version 1
+## Reconciled version-1 schema
 
-Add a required `measurement_context` to a literature `Readout`.  Keep it absent
-and forbidden for a mechanistic target, just as `readout` itself is absent.
+This section is reconciled to the intended reference-coded random-effects
+construction in the vpop manuscript.  Add a required, flat
+`measurement_context` to every literature `Readout`.  Keep it absent and
+forbidden for a mechanistic target, just as `readout` itself is absent.
+`quantity_kind` and `assay_modality` remain first-class readout fields because
+they already determine other observation-model behavior.
 
 ```yaml
 observable:
@@ -79,67 +83,163 @@ observable:
     reference: null
 
     measurement_context:
-      specimen:
-        compartment: primary_tumor
-        material: tissue_section
-        preservation: ffpe
-      sampling:
-        unit: region_of_interest
-        region: non_lymphoid_tumor
+      acquisition_method: resection
+      specimen_compartment: primary_tumor
+      specimen_material: tissue_section
+      preservation: ffpe
+      sampling_unit: region_of_interest
+      sampling_region: non_lymphoid_tumor
+      detection_basis: marker_defined_cells
       analyte_pool: cellular
-      normalization:
-        basis: cell_count
-        reference: all_nucleated_cells
+      normalization_mode: cell_fraction_of_all_nucleated_cells
 ```
 
-### Typed components
+Every model-forming field is a closed enum.  In particular,
+`normalization_mode` is one enum describing the complete denominator
+convention.  There is no free-form `normalization.reference` and no separate
+`normalization_basis` effect.  Splitting those two pieces would both permit
+invalid combinations and count one measurement convention twice in the prior
+covariance.  The source's exact wording remains in
+`experimental_denominator` as provenance and never creates a model
+coefficient.
 
-```python
-class MeasurementContext(BaseModel):
-    specimen: SpecimenContext
-    sampling: SamplingContext
-    analyte_pool: AnalytePool
-    normalization: NormalizationContext
+### Field roles and fixed references
 
-class SpecimenContext(BaseModel):
-    compartment: SpecimenCompartment
-    material: SpecimenMaterial
-    preservation: SpecimenPreservation
+| Field | Use in location, $\gamma$ | Use in scale, $\log\kappa$ | Fixed reference | Reason for reference |
+|---|:---:|:---:|---|---|
+| `quantity_kind` | yes | yes | `density` | Absolute density is the canonical non-parent-normalized tissue readout. |
+| `assay_modality` | yes | yes | `mihc` | Marker-resolved multiplex histology is the primary tissue-cell measurement platform for this application. |
+| `acquisition_method` | yes | yes | `resection` | A surgical resection is the canonical intact-tumour acquisition. |
+| `specimen_material` | yes | yes | `tissue_section` | An intact histologic section is the canonical measured material. |
+| `preservation` | yes | yes | `ffpe` | FFPE is the canonical preparation for the reference histology readout. |
+| `sampling_unit` | yes | yes | `whole_section` | A whole section avoids an additional selected-unit departure. |
+| `sampling_region` | yes | yes | `whole_tumor` | The complete tumour region is the canonical spatial extent. |
+| `detection_basis` | yes | yes | `marker_defined_cells` | Marker-defined cell calls are the canonical detection rule for the reference histology readout. |
+| `normalization_mode` | yes | yes | `cell_count_per_tissue_area` | Cell count per measured tissue area completes the absolute-density reference. |
+| `specimen_compartment` | compatibility only | compatibility only | none | It gates scientifically allowed sharing rather than adding an effect. |
+| `analyte_pool` | compatibility only | compatibility only | none | It gates scientifically allowed sharing rather than adding an effect. |
 
-class SamplingContext(BaseModel):
-    unit: SamplingUnit
-    region: SamplingRegion
+The nine references jointly describe an absolute cell-density measurement by
+mIHC in a whole FFPE section from a resected primary tumour, using
+marker-defined cells per tissue area.  They are references for field effects,
+not a privileged target.  No target has to occupy the complete all-reference
+combination, and every target—including one at all reference levels—retains its
+independent target-specific discrepancy.
 
-class NormalizationContext(BaseModel):
-    basis: NormalizationBasis
-    reference: str | None
+### No target or row partition
+
+Both $d_\gamma$ and $d_\kappa$ are indexed by **every active empirical target**.
+Do not declare some targets location-eligible and others scale-eligible, and do
+not route reported statistics into separate location and scale likelihoods.
+The discrepancy map acts on each patient's readout first; the model then
+computes the statistic the source reported from that corrected patient cloud.
+The statistic's algebra determines its sensitivity to $\gamma$ and $\kappa$.
+
+There is a useful but deliberately rough interpretation: means, medians and
+central quantiles tend to inform $\gamma$ more strongly, whereas SDs, IQRs and
+SEMs tend to inform $\kappa$ more strongly.  This is not an exact partition.
+The cohort-specific pivot, nonlinear readout links and finite-sample statistic
+operators leave some confounding, which the joint model and priors must retain
+rather than remove with an eligibility rule.
+
+An SEM is a distinct reported statistic, not an across-patient SD and not a
+reason to remove a target's $\kappa$.  When the source meaning and sample size
+have been checked, retain it as `stat: se`; vpop predicts the expected sample
+SD divided by $\sqrt n$ from the same corrected patient cloud.  Do not convert
+it into an inferred `stat: sd`.  If an accepted SEM is left only in provenance,
+it supplies no likelihood information at all.
+
+Specimen material and preservation are deliberately included in both
+hierarchies: sectioning, homogenization or dissociation can preserve or average
+patient heterogeneity differently, while preservation-dependent recovery and
+thresholding can compress or expand the observed patient spread rather than
+merely shift its center.
+
+### Closed enum vocabulary
+
+The version-1 vocabulary is exactly:
+
+```yaml
+quantity_kind:
+  [density, fraction, ratio, foldchange, concentration, intensity, time]
+
+assay_modality:
+  [mihc, ihc, mif, flow_cytometry, scrnaseq, multiplex_immunoassay,
+   elisa, multiphoton_microscopy, digital_histopathology, imaging, clinical]
+
+acquisition_method:
+  [resection, needle_biopsy, blood_draw, in_situ_imaging, unknown]
+
+specimen_compartment:
+  [primary_tumor, peripheral_blood, unknown]
+
+specimen_material:
+  [tissue_section, tissue_homogenate, dissociated_cells, whole_blood,
+   in_situ_tumor, unknown]
+
+preservation:
+  [ffpe, fresh, frozen, not_applicable, unknown]
+
+sampling_unit:
+  [whole_section, tissue_microarray_core, region_of_interest,
+   bulk_tissue_sample, whole_blood_sample, imaged_lesion, unknown]
+
+sampling_region:
+  [whole_tumor, selected_tumor_region, non_lymphoid_tumor,
+   lymphoid_aggregate, tumor_stroma, tumor_cluster, not_applicable, unknown]
+
+detection_basis:
+  [marker_defined_cells, transcriptomic_cluster, soluble_analyte,
+   label_free_matrix_signal, morphologic_segmentation, anatomic_imaging,
+   unknown]
+
+analyte_pool:
+  [cellular, soluble_tissue_extract, structural_matrix, tissue_morphology,
+   anatomic_lesion, unknown]
+
+normalization_mode:
+  [cell_count_per_tissue_area, cell_count_per_whole_blood_volume,
+   cell_count_ratio_within_sampling_unit,
+   cell_fraction_of_all_nucleated_cells, cell_fraction_of_cd4_t_cells,
+   cell_fraction_of_cd8_t_cells, cell_fraction_of_cafs,
+   cell_fraction_of_total_dendritic_cells,
+   fibroblast_area_fraction_of_classified_fibroblast_area,
+   matrix_signal_area_fraction_of_image_field_area,
+   stroma_area_fraction_of_total_tissue_area,
+   analyte_amount_per_total_protein_mass,
+   elapsed_time_between_serial_images, unknown]
 ```
 
-The required enum values for the active corpus are:
+The existing Maple spellings `foldchange`, `scrnaseq` and `mihc` are retained
+to avoid an unrelated compatibility migration.
 
-| Type | Required values |
-|---|---|
-| `SpecimenCompartment` | `primary_tumor`, `peripheral_blood` |
-| `SpecimenMaterial` | `tissue_section`, `tissue_homogenate`, `dissociated_cells`, `whole_blood`, `in_situ_tumor` |
-| `SpecimenPreservation` | `ffpe`, `fresh`, `frozen`, `not_applicable`, `unknown` |
-| `SamplingUnit` | `whole_section`, `tissue_microarray_core`, `region_of_interest`, `bulk_tissue_sample`, `blood_draw`, `longitudinal_imaging` |
-| `SamplingRegion` | `whole_tumor`, `tumor_region`, `non_lymphoid_tumor`, `lymphoid_aggregate`, `tumor_stroma`, `tumor_cluster`, `not_applicable` |
-| `AnalytePool` | `cellular`, `soluble_tissue_extract`, `structural_matrix`, `tissue_morphology`, `anatomic_lesion` |
-| `NormalizationBasis` | `cell_count`, `tissue_area`, `protein_mass`, `fluid_volume`, `elapsed_time` |
-
-`normalization.reference` should be a canonical lower-snake-case identifier,
-but not a closed Maple enum.  Parent populations and physical reference bases
-will grow with new indications.  Examples in this corpus include
-`all_nucleated_cells`, `cd4_t_cells`, `cafs`, `total_dcs`,
-`tumor_tissue_area`, `tumor_stromal_area`, `total_protein`, and
-`whole_blood_volume`.  Maple should validate the identifier syntax; a project
-lint can enforce a local vocabulary and catch near-duplicates.
+`unknown` means that the protocol was reviewed and did not report the fact; it
+is not a substitute for an unreviewed missing value.  `not_applicable` means
+the field genuinely has no referent, such as preservation for an in-situ image
+or a tumour sampling region for peripheral blood.  Neither sentinel receives
+a shared-effect column, neither can be a reference, and two targets carrying a
+sentinel do not share discrepancy through that field.  A missing field is a
+schema error.
 
 The normalization describes the **source measurement before any observable
 conversion**, not merely the final units presented to vpop.  Thus the Ghassem-
-Zadeh IL-6 and CCL2 targets have `basis: protein_mass` and `reference:
-total_protein`, even though their empirical values have already been converted
-from pg/mg protein to nM.
+Zadeh IL-6 and CCL2 targets use
+`analyte_amount_per_total_protein_mass`, even though their empirical values
+have already been converted from pg/mg protein to nM.
+
+`specimen_compartment` and `analyte_pool` jointly define the compatibility
+class within which field-level sharing is allowed.  They do not add variance
+components themselves and therefore have no reference levels.  Treatment,
+timepoint, stage, response group and study identity do not belong in this
+class.  When both compatibility fields are known, the class is their ordered
+pair.  If either field is a sentinel, the target receives a target-specific
+compatibility class so an unknown compartment or pool cannot induce sharing
+through any of the modeled fields.
+
+The references are fixed method inputs, not categories selected from the
+current corpus.  An alternative scientifically defensible reference is a
+sensitivity analysis; it is not silently substituted when the reference level
+has low or zero support in a particular corpus.
 
 ### Deliberate omissions from version 1
 
@@ -160,41 +260,42 @@ These omissions keep the schema factual and keep the initial migration small.
 
 | Study | Active targets | Proposed measurement profiles | Review needed before propagation |
 |---|---:|---|---|
-| Li 2022 | 15 | biopsy section/non-LA ROI; resection section/non-LA ROI; resection section/lymphoid aggregate | Confirm preservation once from Methods; distinguish the TLA target and baseline biopsy from the 12 non-LA resection fractions |
-| Liudahl 2021 | 6 | FFPE section/tumour region; cell densities and a DC ratio derived from area densities | Decide whether the paper's `Tumor (T)` region is best named `tumor_region` or `whole_tumor` |
-| Jansen 2021 | 2 | FFPE TMA core/complete core area | Confirm preservation from the shared protocol; propagate identically to DOG1 strata |
-| Ghassem-Zadeh 2017 | 2 | frozen tissue homogenate/soluble extract/protein-mass normalization | No target-specific decision; preserve the original pg/mg protein basis despite conversion to nM |
+| Li 2022 | 15 | needle-biopsy or resection section; non-lymphoid ROI or lymphoid aggregate; marker-defined cells; all-nucleated-cell fraction | Confirm preservation once from Methods; distinguish the TLA target and baseline biopsy from the 12 non-LA resection fractions |
+| Liudahl 2021 | 6 | resection section; selected or whole tumour; marker-defined cells; cell density or total-DC fraction | Determine from the protocol whether `Tumor (T)` means `whole_tumor` or `selected_tumor_region` |
+| Jansen 2021 | 2 | FFPE TMA core/complete core area | Confirm preservation from the shared protocol; propagate identically to DOG1 strata. The accepted SEMs are fitted directly as `stat: se` rows and are not converted to SDs. |
+| Ghassem-Zadeh 2017 | 2 | frozen bulk tumour homogenate; soluble analyte; amount per total protein | No target-specific decision; preserve the original pg/mg protein basis despite conversion to nM |
 | Plesca 2022 | 2 | FFPE section/whole tumour cross-section/tissue-area normalization | Confirm `whole_tumor` region label once |
-| Costa 2022 | 1 | FFPE section/stromal ROI/cellular/tissue-area basis | Record that the final M1:M2 ratio is derived from two densities sharing stromal area |
-| Xu 2017 | 1 | tissue section/tumour image field/structural-matrix signal/tissue-area basis | Confirm section preservation and whether the imaged field was selected or systematic |
-| Bengtsson 2026 | 1 | FFPE TMA core/tumour-selected region/tissue morphology/tissue-area basis | Decide whether `tumor_region` is sufficient or whether `tumor_selected` is a necessary region enum |
+| Costa 2022 | 1 | FFPE section/stromal ROI/marker-defined cells/cell-count ratio | Record that the final M1:M2 ratio is derived from two densities sharing stromal area |
+| Xu 2017 | 1 | tissue section/tumour image field/label-free matrix signal/image-field-area fraction | Confirm section preservation and whether the imaged field was selected or systematic |
+| Bengtsson 2026 | 1 | FFPE TMA core/selected tumour region/morphologic segmentation/total-tissue-area fraction | Confirm that the analyzed region was selected; otherwise use `whole_tumor` rather than `selected_tumor_region` |
 | Shen 2017 | 1 | FFPE section/tumour region/cellular/CD8 denominator | Confirm whole-section versus selected-field sampling |
 | Shibuya 2014 | 1 | fresh dissociated tumour cells/cellular/parent-cell denominator | `dissociated_cells` already represents enzymatic processing; no separate digestion flag is needed in v1 |
-| Sierzega 2016 | 1 | fresh whole blood/blood draw/cellular/fluid-volume normalization | Direct mapping |
+| Sierzega 2016 | 1 | fresh whole-blood sample/blood draw/marker-defined cells/count per blood volume | Direct mapping |
 | Elyada 2019 | 1 | fresh dissociated tumour cells/cellular/CAF denominator | Record the pooled-cell rather than patient-level nature only in existing evidence provenance, not measurement context |
 | Hiraoka 2006 | 1 | FFPE section/tumour stroma/cellular/CD4 denominator | Confirm whether the analyzed fields were selected ROIs or whole stromal regions |
-| Ogawa 2021 | 1 | FFPE section/whole-tissue slide/stromal region/tissue-area normalization | Canonicalize the ACTA2/FAP fibroblast-area denominator |
-| Golesworthy 2022 | 1 | FFPE TMA core/tumour-cluster region/cellular/tissue-area basis | Record that the final CD8:Treg ratio derives from counts on the same core geometry |
-| Delitto 2015 | 1 | fresh tissue homogenate/soluble extract/protein-mass normalization | Direct mapping; retain total-protein normalization |
-| Ahn 2017 | 1 | in-situ tumour/longitudinal imaging/anatomic lesion/elapsed time | Uses `preservation: not_applicable` and `region: not_applicable` |
+| Ogawa 2021 | 1 | FFPE whole section/tumour stroma/marker-defined fibroblast area/classified-fibroblast-area fraction | Verify that `whole_section` describes the physical sampling unit |
+| Golesworthy 2022 | 1 | FFPE TMA core/tumour-cluster region/marker-defined cells/cell-count ratio | Record that the final CD8:Treg ratio derives from counts on the same core geometry |
+| Delitto 2015 | 1 | fresh bulk tissue homogenate/soluble analyte/amount per total protein | Direct mapping; retain total-protein normalization |
+| Ahn 2017 | 1 | in-situ tumour/imaged lesion/anatomic imaging/elapsed serial-imaging time | Uses `preservation: not_applicable`; the anatomical region is the whole imaged tumour |
 
 ## Deterministic migration versus review
 
 The following can be populated mechanically, followed by protocol-level review:
 
-- `compartment` from system and tissue source;
-- `material` from assay, system, and tissue source;
-- `sampling.unit` from TMA/ROI/whole-section/homogenate/blood/imaging language;
+- `specimen_compartment` from system and tissue source;
+- `specimen_material` from assay, system, and tissue source;
+- `sampling_unit` from TMA/ROI/whole-section/homogenate/blood/imaging language;
 - `analyte_pool` from assay and measured entity;
-- normalization for the 35 targets already carrying a free-text experimental
-  denominator, plus the original source units for the remaining concentration
-  targets.
+- `normalization_mode` for the 35 targets already carrying a free-text
+  experimental denominator, plus the original source units for the remaining
+  concentration targets.
 
 The genuinely judgment-bearing fields are:
 
 - preservation where FFPE/frozen/fresh is not explicit in the current target;
 - whole-section versus selected-field sampling in several histology studies;
-- the canonical region token for `Tumor (T)` and tumour-selected TMA cores;
+- whether `Tumor (T)` and tumour-selected TMA cores are `whole_tumor` or
+  `selected_tumor_region`;
 - whether Xu's multiphoton fields were selected or systematically sampled.
 
 Those decisions occur at the 17 protocol-profile level.  They should be
@@ -209,21 +310,24 @@ The change spans three repositories but the responsibilities remain separate:
 2. **pdac-paper** adds the new block to the 39 active empirical YAMLs and adapts
    `campaign/stages/corpus.py` to preserve it.
 3. **vpop** adds the structured context to `Target`/`RowSpec` serialization and
-   constructs the automatic discrepancy design or kernel from selected fields.
+   constructs both automatic discrepancy designs over every empirical target.
 
-Study grouping remains separate.  The 20 active cohorts map to 17 studies.
-Before activating `tau_eta`, replace the project's cohort-name-prefix heuristic
-with an explicit `study_id` in the cohort registry (or an equally explicit
-registry mapping).  Do not also insert unrestricted study identity into the
-systematic measurement-discrepancy kernel.
+Study grouping remains separate.  The 20 active cohorts map to 17 studies.  The
+PDAC campaign now uses each cohort registry entry's explicit `source_tag` as
+study identity and assembles one joint study covariance over all rows, with
+`tau_eta: 0.20` as the default and zero reserved for an ablation.  Do not also
+insert study identity into the measurement-context kernel.
 
 ## Recommended implementation order
 
-1. Agree on the v1 field names and the two open region labels noted above.
-2. Implement the Maple models, validators, prompt, examples, and schema tests.
+1. Review and freeze this vocabulary and the fixed reference levels.
+2. Implement the Maple enums, model, validators, extraction prompt, examples,
+   and schema tests.
 3. Migrate the 39 active targets by 17 reviewed protocol profiles.
-4. Extend vpop's corpus schema and round-trip tests.
+4. Extend vpop's corpus schema, reference configuration and round-trip tests.
 5. Carry the context through the PDAC corpus adapter and snapshot the resulting
    automatic design before changing any priors or rerunning the sampler.
-6. Add explicit study grouping and evaluate nonzero `tau_eta` separately from
-   the measurement-context change.
+6. Replace the retired kind-by-assay discrepancy construction with the two
+   covariance-preserving reference-coded designs and rerun its tests and
+   diagnostics.  Study grouping is already implemented and remains an
+   independently controlled model component.

@@ -17,7 +17,8 @@ key_assumptions:
   omits an explicit dispersion legend, every within-partition row has an
   essentially constant `reported width * sqrt(n)`; for the two stromal strata,
   15.0*sqrt(368) and 33.0*sqrt(76) both equal approximately 287.7 cells/mm^2.
-  The SEM is recorded as source metadata but is not fitted as patient spread.
+  The SEM is fitted directly as `stat: se`; it is not converted to an inferred
+  patient SD.
 key_study_limitations:
 - |
   The CD8+ T-cell densities are derived from 0.6-mm tissue microarray cores rather than whole-slide sections, so spatial heterogeneity of T-cell infiltration within individual tumors may not be fully captured.
@@ -25,8 +26,8 @@ key_study_limitations:
   The patient cohort consists of surgically resected PDACs with mixed pathologic stages (pT1 to pT4, pN0 and pN+), and the original paper does not explicitly report neoadjuvant therapy status; using this cohort as a proxy for treatment-naive, resectable PDAC introduces some uncertainty in matching the exact model context.
 - |
   Only a group mean and its SEM are available for this stratum. The target
-  therefore constrains the population centre but not directly reported patient
-  spread.
+  models both printed statistics, with the SEM evaluated as expected sample SD
+  divided by sqrt(n) rather than reinterpreted as a patient SD.
 - |
   CD8+ T-cell density is measured in two-dimensional histologic sections (cells/mm^2), whereas the model represents a three-dimensional tumor compartment; conversion using cross-sectional area and cellularity assumes approximate spherical cells and homogeneous cellular packing, which may not hold in all regions of the desmoplastic PDAC microenvironment.
 observable:
@@ -126,9 +127,11 @@ scenario:
 empirical_data:
   units: cell / millimeter**2
   observed_distribution:
-    # The SEM is documented below, but only the reported group mean is fit.
+    # Fit the two statistics the source printed. The SEM remains an SE and is
+    # never converted to an inferred patient SD.
     statistics:
     - {stat: mean, value: 227.7}
+    - {stat: se, value: 15.0}
     spread_source: across_patient
   inputs:
   - name: mean_cd8_stroma_neg
@@ -152,8 +155,8 @@ empirical_data:
     units: cell / millimeter**2
     description: |
       Standard error of the mean (SEM) printed as +/-15.0 beside the
-      DOG1-negative mean. It is retained as source metadata and is not used as
-      a patient-level dispersion likelihood statistic.
+      DOG1-negative mean. It is fitted directly as an SE statistic and is not
+      reinterpreted as a patient-level SD.
     source_ref: Jansen2021_DOG1_PDAC
     value_location: |
       Table 4 (DOG1 immunostaining and CD8 positivity), ductal adenocarcinomas, DOG1 in stroma cells: negative
