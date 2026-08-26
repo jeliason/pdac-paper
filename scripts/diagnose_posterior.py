@@ -28,7 +28,12 @@ from scipy.stats import rankdata
 
 
 COLORS = ("#3b6ea5", "#d1802f", "#5c9a5c", "#a4526e")
-LATENT_CANDIDATES = ("mu_c", "u_c", "a", "b", "s", "log_R")
+# Keep both discrepancy parameterisations so the same bundle can compare the
+# archived fits (``a``/``b``) with current fits (``alpha_gamma``/``beta_raw``).
+# Deterministic output variables such as ``gamma`` remain intentionally absent.
+LATENT_CANDIDATES = (
+    "mu_c", "u_c", "alpha_gamma", "beta_raw", "a", "b", "s", "log_R",
+)
 
 
 def _style() -> None:
