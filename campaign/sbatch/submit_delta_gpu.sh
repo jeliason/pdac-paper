@@ -24,8 +24,11 @@ CHAINS=${CHAINS:-2}
 
 CPU_ACCOUNT=${CPU_ACCOUNT:-bgre-delta-cpu}
 GPU_ACCOUNT=${GPU_ACCOUNT:-bgre-delta-gpu}
-CPU_PARTITION=${CPU_PARTITION:-cpu-preempt}
-GPU_PARTITION=${GPU_PARTITION:-gpuA100x4-preempt}
+# Regular partitions are the operational default.  The preempt QOS left both
+# the metric and an otherwise runnable two-chain array eligible but unplaced;
+# callers can still opt into a preempt partition explicitly when desired.
+CPU_PARTITION=${CPU_PARTITION:-cpu}
+GPU_PARTITION=${GPU_PARTITION:-gpuA100x4}
 
 if (( CHAINS < 1 )); then
     echo "CHAINS must be positive, got $CHAINS" >&2
