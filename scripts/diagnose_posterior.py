@@ -488,7 +488,7 @@ Files:
 - `ppc_rows.csv`, `ppc_targets.csv`, and `summary.json`.
 
 The PSIS-LOO values in `summary.json` are diagnostics only. Pareto-k failures
-make this short fit unsuitable for LOO model comparison.
+make this fit unsuitable for LOO model comparison.
 """
     (out / "README.md").write_text(readme)
     print(f"diagnostic bundle: {out}")
