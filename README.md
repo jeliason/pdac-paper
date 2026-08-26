@@ -16,6 +16,7 @@ Split out of `qspio-pdac` on 2026-08-19, with history preserved.
 | `elicitation/` | the composite log-space prior: copula, loadings, omega roles |
 | `reduce/` | the two cluster rungs, which submit the simulator and reduce its output |
 | `scripts/` | the sync checks, the submodel-prior pipeline, the prediction-target schema |
+| `paper/` | the application-paper plan, checklist, generated numbers and figure scripts |
 | `paper/model-cut-register.md` | the paper-model scope decisions and prespecified ablation contract |
 | `paper/c05-ablation.json` | the reproducible, posterior-independent C05 screening report |
 | `paper/c05-structural-audit.json` | the immutable-full versus structurally reduced C05 report |
@@ -41,13 +42,13 @@ the command above work from a clone of this one. What does need it is the sync
 checks, which exist to compare the two sides:
 
 ```bash
-git clone git@github.com:popellab/qspio-pdac.git ../pdac-build
+git clone git@github.com:popellab/qspio-pdac.git ../qspio-pdac
 make check-priors-sync          # parameters_PDAC.m vs pdac_priors.csv
 make check-cpp-sync             # live priors vs the C++ param XML
 make check-observables-sync     # is the generated observables module stale?
 ```
 
-`MODEL_ROOT` names that checkout and defaults to `../pdac-build`; both the
+`MODEL_ROOT` names that checkout and defaults to `../qspio-pdac`; both the
 Makefile and the Python side read it, so they cannot disagree about which
 checkout they mean. `make help` lists the rest.
 

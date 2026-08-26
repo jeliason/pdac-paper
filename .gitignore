@@ -66,6 +66,11 @@ notes/calibration/parameter_audit_report_files/*.svg
 figures/
 **/figures/
 
+# ...except the paper's, which are SCRIPTS and have to be tracked. A negation
+# cannot reach inside an excluded directory, so the directory itself has to be
+# re-included first; `paper/figures/out/` below then excludes only the output.
+!paper/figures/
+
 # Working and scratch directories
 scratch
 batch_jobs
@@ -92,3 +97,14 @@ parameters/omega_corr.npz
 
 # Office temp files
 ~$*
+
+# The paper's generated output. Its scripts and paper/numbers.json are tracked
+# -- the record of which run produced which number is the point -- but the PDFs
+# are rebuilt by `make figures` from whatever campaign ARTIFACTS names.
+paper/figures/out/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz

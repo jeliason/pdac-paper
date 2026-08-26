@@ -1,0 +1,12 @@
+# What the PAPER needs, on top of requirements.txt at the repo root.
+#
+# Separate because the root file is deliberate about its dependency surface --
+# "no matplotlib: the fit needs none of them" -- and that should stay true. The
+# campaign runs on the cluster with the root requirements; the figures run on a
+# laptop with these as well.
+#
+#     pip install -r requirements.txt -r paper/requirements.txt
+
+matplotlib>=3.8        # paper/figures/
+h5netcdf>=1.3          # reading fit/posterior.nc without the netCDF4 C library
+h5py>=3.10             # h5netcdf's backend
