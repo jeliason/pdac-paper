@@ -168,14 +168,14 @@ def test_the_paper_measurement_design_is_declared_and_audited():
     )
     audit = audit_gamma_design(build_gamma_design(corpus.targets, spec))
 
-    assert len(corpus.targets) == 39
-    assert len(corpus.rows) == 95
+    assert len(corpus.targets) == 37
+    assert len(corpus.rows) == 89
     assert audit["n_columns"] == 14
     assert audit["rank"] == 10
     assert audit["reference_support"] == {
-        "assay_modality": 26,
-        "specimen_material": 32,
-        "preservation": 31,
+        "assay_modality": 23,
+        "specimen_material": 29,
+        "preservation": 28,
     }
     assert all(not targets for targets in audit["unknown_targets"].values())
     assert not audit["has_constant_direction"]
@@ -194,6 +194,20 @@ def test_the_exploratory_campaign_only_overrides_its_short_run():
     assert short.simulate["tag"] != full.simulate["tag"]
     assert short.out != full.out
     assert short.out.name == "campaign_exploratory_direct_discrepancy_2026-08"
+
+
+def test_the_source_audit_campaign_preserves_earlier_checkpoints():
+    full = load_config(Path("campaign/campaign.yaml"))
+    audited = load_config(Path("campaign/exploratory-source-audit.yaml"))
+
+    assert audited.population_target == "diagnosed"
+    assert audited.simulate["tag"] == "vpop_reduced_diagnosed_2026_08a"
+    assert audited.fit["basis_rank"] == full.fit["basis_rank"]
+    assert audited.fit["u_basis_rank"] == full.fit["u_basis_rank"]
+    assert audited.fit["chains"] == 2
+    assert audited.fit["warmup"] == audited.fit["samples"] == 300
+    assert audited.out.name == "campaign_exploratory_source_audit_2026-08"
+    assert audited.out != load_config(Path("campaign/exploratory-diagnosed.yaml")).out
 
 
 def test_the_pinned_discrepancy_campaign_only_changes_the_fit_layer():

@@ -1,4 +1,11 @@
 study_interpretation: |
+  EXCLUDED FROM CALIBRATION AFTER THE 2026-08-26 FLAGGED-ROW SOURCE AUDIT.
+  The source statistic is valid, but the model has no lymphoid-aggregate
+  compartment and cannot reproduce its all-nucleated-cell denominator: B cells,
+  which dominate these aggregates, are absent. The previous bulk immune-cell
+  denominator was therefore a systematically biased estimand rather than a noisy
+  approximation. This record remains here as source evidence.
+
   Li et al. (Cancer Cell 2022) performed multi-omic profiling of tumor specimens from a platform trial in resectable PDAC in which patients received neoadjuvant GVAX alone (arm A) or GVAX plus nivolumab (arm B) followed by surgical resection. Multiplex IHC was used to quantify CD4+ and CD8+ T cell subsets, including FoxP3+ regulatory T cells (Tregs), in intratumoral tertiary lymphoid aggregate (LA) regions and non-LA tumor areas. Figure 2A reports post-treatment densities (percentage of all cells in the region of interest) of multiple immune cell subtypes in LAs for arm A and arm B. We extract the mean and standard deviation of the fraction of FoxP3+ Tregs among all cells in post-treatment LAs in arm B as a proxy for the regulatory T cell fraction in the tumor after neoadjuvant GVAX + nivolumab.
 key_assumptions:
 - |

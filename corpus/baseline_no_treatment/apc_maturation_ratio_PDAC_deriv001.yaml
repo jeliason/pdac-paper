@@ -76,7 +76,7 @@ experimental_context:
   cell_lines: null
   culture_conditions: null
   tissue_source: |
-    Primary PDAC resection specimens (FFPE), treatment-naive, from Sivagnanam et al. 2021 (n=113). Cell densities from Supplementary Table S5, Tumor (T) region.
+    Primary PDAC resection specimens (FFPE), treatment-naive, from Liudahl et al. 2021 (n=113). Cell densities from Supplementary Table S5, Tumor (T) region.
   assay_type: Multiplex immunohistochemistry (mIHC) with digital image analysis.
 scenario:
   description: |

@@ -1,16 +1,16 @@
 study_interpretation: |
-  Plesca et al. analyzed tumor-infiltrating dendritic cell subsets in primary PDAC resections from 58 patients (40 with multiplex IHC data for cDC1/cDC2). Using multiplex immunohistochemistry and automated image analysis, they identified CD1c+CLEC10A+ cells as human cDC2s and quantified their density (cells/mm^2) within the whole tumor area (intraepithelial tumor plus tumor stroma) on formalin-fixed, paraffin-embedded sections. For calibration, we use the mean CD1c+CLEC10A+ cDC2 density in the whole tumor area (2.98 ± 0.597 cells/mm^2, n = 40), interpreted as the density of all CD4-priming cDC2s (immature + mature) in resectable human PDAC. In the QSP model this maps to the sum of immature and mature cDC2s in the tumor compartment (V_T.cDC2 + V_T.mcDC2), normalized by whole tumor area derived from modeled cancer cell counts and a fixed PDAC cellularity fraction.
+  Plesca et al. analyzed tumor-infiltrating dendritic cell subsets in primary PDAC resections from 58 patients (40 with multiplex IHC data for cDC1/cDC2). Using multiplex immunohistochemistry and automated image analysis, they identified CD1c+CLEC10A+ cells as human cDC2s and quantified their density (cells/mm^2) within the whole tumor area (intraepithelial tumor plus tumor stroma) on formalin-fixed, paraffin-embedded sections. For calibration, we use the mean CD1c+CLEC10A+ cDC2 density in the whole tumor area (2.98 ± 0.597 cells/mm^2, n = 40), interpreted as the density of all CD4-priming cDC2s (immature + mature) in resectable human PDAC. In the QSP model this maps to the sum of immature and mature cDC2s in the tumor compartment (V_T.cDC2 + V_T.mcDC2), projected from modeled tumor-volume density to section-area density.
 key_assumptions:
 - |
   CD1c+CLEC10A+ tumor-infiltrating cells in human PDAC correspond predominantly to the cDC2 subset and are appropriately mapped to V_T.cDC2 + V_T.mcDC2 in the model. CD1c can also label monocyte-derived DCs (moDCs); the CLEC10A co-staining partially mitigates this but may not fully exclude moDCs.
 - |
-  The reported 2.98 ± 0.597 cDC2s/mm^2 values in the WTA are treated as mean ± SEM across 40 patients, as explicitly stated in the Statistical Analysis section; we convert SEM to SD using SD = SEM·sqrt(n) and assume an underlying lognormal distribution for positive cell densities.
+  The reported 2.98 ± 0.597 cDC2s/mm^2 values in the WTA are treated as mean ± SEM across 40 patients, as explicitly stated in the Statistical Analysis section. The SEM remains a fitted `stat: se`; it is not converted into an inferred patient SD.
 - |
   Densities measured on 25–50% of tumor-containing regions per slide (as defined by a pathologist) are assumed to be representative of the entire primary tumor immune microenvironment for each patient.
 - |
   Although 36% of patients received neoadjuvant chemotherapy before resection and 64% underwent primary resection without neoadjuvant therapy, we treat the pooled cDC2 density as characteristic of resectable PDAC at surgery, based on the authors' finding that neoadjuvant chemotherapy did not significantly change DC frequencies.
 - |
-  Tumor cellularity is approximated as a fixed 15% across patients (pdac_cellularity_fraction) when converting model cancer cell counts to whole tumor area; inter-patient variability in cellularity and stromal content is not explicitly propagated into the uncertainty of the observable.
+  The 3D-to-2D projection assumes a spatially uniform tumor-volume density through a 4-micrometer section and uses a fixed 13-micrometer dendritic-cell diameter for the Abercrombie term. Spatial heterogeneity is not propagated into the observable.
 key_study_limitations:
 - |
   Retrospective single-center cohort of 58 PDAC patients (40 with multiplex IHC data for cDC1/cDC2) treated between 2008 and 2015; results may not generalize to other institutions, ethnicities, or treatment eras.

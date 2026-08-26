@@ -1,5 +1,13 @@
 study_interpretation: |
-  Sivagnanam et al. Table S5 reports Neutrophil/Eosinophil density of 49 (17-149) cells/mm^2 in the Tumor region. This provides an approximate upper bound for PMN-MDSC density, as tumor-infiltrating neutrophils in PDAC include both conventional neutrophils and PMN-MDSCs that share surface markers.
+  EXCLUDED FROM CALIBRATION AFTER THE 2026-08-26 FLAGGED-ROW SOURCE AUDIT.
+  Supplementary Table S5 reports Neutrophil/Eosinophil density, not MDSC
+  density. The record correctly describes those counts as an approximate upper
+  bound for PMN-MDSCs, but the live likelihood fitted all three quantiles as
+  equalities. Until the likelihood supports a one-sided bound or a source gives
+  an MDSC-specific phenotype, this is source evidence rather than calibration
+  evidence.
+
+  Liudahl et al. Table S5 reports Neutrophil/Eosinophil density of 49 (17-149) cells/mm^2 in the Tumor region. This provides an approximate upper bound for PMN-MDSC density, as tumor-infiltrating neutrophils in PDAC include both conventional neutrophils and PMN-MDSCs that share surface markers.
 key_assumptions:
 - |
   Neutrophil/Eosinophil density provides an approximate proxy for V_T.MDSC, acknowledging that not all tumor-infiltrating neutrophils are MDSCs.
@@ -89,7 +97,7 @@ experimental_context:
   cell_lines: null
   culture_conditions: null
   tissue_source: |
-    Primary PDAC resection specimens (FFPE), treatment-naive, from Sivagnanam et al. 2021 (n=113). Cell densities from Supplementary Table S5, Tumor (T) region.
+    Primary PDAC resection specimens (FFPE), treatment-naive, from Liudahl et al. 2021 (n=113). Cell densities from Supplementary Table S5, Tumor (T) region.
   assay_type: Multiplex immunohistochemistry (mIHC) with digital image analysis.
 scenario:
   description: |

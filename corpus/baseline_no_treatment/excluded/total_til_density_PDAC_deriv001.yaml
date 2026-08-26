@@ -1,54 +1,46 @@
 study_interpretation: |
-  Table S5 reports the four T helper subtypes separately, in the Tumor (T) region:
-  Th0 77 (34-134), Th1 3 (1-6), Th2 7 (2-18), Th17 1 (0-4) cells/mm^2. They are the
-  subsets of one gate, CD3+CD8- T helper cells, and Tregs are counted on their own
-  row, so the four sum to conventional CD4 helpers excluding Treg. That is what
-  Th_total_T = V_T.Th + V_T.Th_exh is defined to be, so all four are summed:
-  88 cells/mm^2, quartiles 37 and 162.
+  EXCLUDED FROM CALIBRATION AFTER THE 2026-08-26 FLAGGED-ROW SOURCE AUDIT.
+  Supplementary Table S5 reports marginal medians and IQRs for six T-cell
+  subsets, not the distribution of their patient-level sum. Adding marginal
+  quantiles assumes comonotonic patient rankings and does not produce observed
+  quantiles of total TIL density. The component measurements remain available as
+  direct targets; this record is retained only as a documented derived check.
 
-  Th0 is 87% of that total. Three targets elsewhere in the corpus constrain the
-  same ratio and agree with including it: Th_total_T / V_T.Treg comes to 8.3 in Li
-  2022 arm A and 5.9 in arm B, against 6.3 for the four-subtype sum over Liudahl's
-  own Treg row of 14. Summing only the polarised subsets gives 0.8, which would put
-  Tregs above conventional helpers and matches no source.
+  Total TIL density from Table S5, Tumor region, as the sum of the CD3+ rows:
+  CD8+ 76 (31-142), Th0 77 (34-134), Th1 3 (1-6), Th2 7 (2-18), Th17 1 (0-4) and
+  Treg 14 (5-26) cells/mm^2. That is 178, quartiles 73 and 330. B cells (21) and
+  NK cells are excluded, since Tcell_total_T is the CD3+ populations only.
 key_assumptions:
 - |
-  Th0 is included. V_T.Th + V_T.Th_exh is the conventional CD4 helper pool excluding
-  Treg, and the model has no separate compartment for an unpolarised helper in the
-  tumour, so a Th0 cell has nowhere else to map.
+  Total TILs = CD8+ + all four Th subtypes + Treg, corresponding to
+  V_T.CD8 + V_T.CD8_exh + V_T.Th + V_T.Th_exh + V_T.Treg.
+- B cells (CD20+, 21 cells/mm^2) and NK cells are excluded from this TIL count per the model formula.
 - |
-  The median of the per-patient sum is taken as the sum of the printed per-subtype
-  medians, and likewise for the quartiles. Table S5 gives no joint, so the sum's own
-  quantiles are not recoverable. Th0 carries 87% of the centre and most of the width,
-  its own IQR being 34-134 against 37-162 for the sum, so the error this introduces
-  is a few percent rather than the load-bearing assumption it would be over the
-  polarised subsets alone. Adding quantiles is exact when patients rank together and
-  overstates the width otherwise, so 37-162 is the widest reading of the data.
+  The sum's quantiles are taken as the sums of the printed per-subset quantiles.
+  Table S5 gives no joint, so the sum's own are not recoverable. Adding quantiles
+  is exact when patients rank together and overstates the width otherwise, so
+  73-330 is the widest reading. The paper states that CD8+ T cell, Th0 and Treg
+  densities were the subsets most strongly associated with total leukocyte
+  density, which is the co-variation this assumes and covers the two co-dominant
+  terms, CD8 at 76 and Th0 at 77 of the 178.
 key_study_limitations:
-- |
-  Th17 has Q1=0 in Table S5, so a quarter of patients have no detectable Th17. It
-  contributes 1 cell/mm^2 at the median and is kept as printed.
-- Some CD4+ T cells may not fit cleanly into Th0/1/2/17 categories.
-- |
-  Hiraoka 2006 puts Treg at 34.6% of CD4 by FOXP3 IHC, implying Th_total_T/V_T.Treg
-  near 1.9 where Li 2022 gives 5.9 to 8.3. FOXP3 by IHC also marks transiently
-  activated conventional CD4 cells, which inflates the Treg share; the gap is a
-  measurement effect for the discrepancy term rather than something reconciled here.
+- Excluding B cells underestimates total lymphocyte infiltration by ~10-15%.
+- NK cells are not reported in Table S5 and are not included.
 observable:
   code: |
     def compute_observable(time, species_dict, constants):
-        """mIHC-equivalent CD4 helper density via V_T-based 3D->2D projection."""
-        th = species_dict['Th_total_T']
+        """mIHC-equivalent total TIL density via V_T-based 3D->2D projection."""
+        total = species_dict['Tcell_total_T']
         V_T = species_dict['V_T']
         thickness = constants['section_thickness_um']
         cell_diameter = constants['cell_diameter_um']  # Abercrombie correction term
-        density = th / V_T * (thickness + cell_diameter)
+        density = total / V_T * (thickness + cell_diameter)
         return (density) * 1e-06
   units: cell / millimeter**2
   readout_time: 0.0
   readout_time_unit: day
   species:
-  - Th_total_T
+  - Tcell_total_T
   - V_T
   constants:
   - name: section_thickness_um
@@ -72,11 +64,8 @@ observable:
     source_tag: null
   support: positive
   mapping_rationale: |
-    Sum of all four T helper subtypes (Th0+Th1+Th2+Th17), which is the CD3+CD8- gate
-    of Table S5 and excludes Treg, projected from 3D V_T density to 2D mIHC section
-    via section_thickness scaling. Maps that sum to
-    Th_total_T = (V_T.Th + V_T.Th_exh) / V_T * thickness, the model's conventional
-    CD4 helper pool excluding Treg.
+    Sum of T cell subtypes (CD8 + CD8_exh + Th + Th_exh + Treg) projected from
+    3D V_T density to 2D mIHC section via section_thickness scaling.
   readout:
     quantity_kind: density
     assay_modality: mihc
@@ -91,12 +80,12 @@ observable:
       analyte_pool: cellular
       normalization_mode: cell_count_per_tissue_area
     numerator_species:
-    - Th_total_T
+    - Tcell_total_T
     denominator_species:
     - V_T
     experimental_denominator: 'mm^2 of tumor tissue section'
     reference: null
-  unmodeled_denominator_components: null
+  unmodeled_denominator_components: B cells, NK cells, NKT cells not included in this TIL count.
   aggregation: null
 experimental_context:
   species: human
@@ -114,7 +103,7 @@ experimental_context:
   cell_lines: null
   culture_conditions: null
   tissue_source: |
-    Primary PDAC resection specimens (FFPE), treatment-naive, from Sivagnanam et al. 2021 (n=113). Cell densities from Supplementary Table S5, Tumor (T) region.
+    Primary PDAC resection specimens (FFPE), treatment-naive, from Liudahl et al. 2021 (n=113). Cell densities from Supplementary Table S5, Tumor (T) region.
   assay_type: Multiplex immunohistochemistry (mIHC) with digital image analysis.
 scenario:
   description: |
@@ -123,24 +112,112 @@ scenario:
   - intervention_description: No neoadjuvant therapy. Standard pancreatic resection.
 empirical_data:
   median:
-  - 88.0
+  - 178.0
   ci95:
-  - - 7.0969
-    - 518.3536
+  - - 13.3529
+    - 1070.1877
   units: cell / millimeter**2
-  # ci95 extrapolates the printed quartiles through a two-piece lognormal, for the
-  # legacy centre channel only. The quartile rows below are what the fit sees.
   observed_distribution:
     statistics:
-    - {stat: quantile, p: 0.25, value: 37.0}
-    - {stat: quantile, p: 0.5, value: 88.0}
-    - {stat: quantile, p: 0.75, value: 162.0}
+    - {stat: quantile, p: 0.25, value: 73.0}
+    - {stat: quantile, p: 0.5, value: 178.0}
+    - {stat: quantile, p: 0.75, value: 330.0}
     spread_source: across_patient
   inputs:
+  - name: cd8_density_median
+    value: 76.0
+    units: cell / millimeter**2
+    description: Median CD8+ density
+    source_ref: Liudahl2021_LeukocyteHeterogeneityPDAC
+    value_location: Supplementary Table S5, Cell Density section, Tumor (T) column
+    value_snippet: CD8+ T cell 76 (31-142)
+    input_type: direct_parameter
+    conversion_formula: null
+    source_type: table
+    figure_id: null
+    extraction_method: null
+    extraction_notes: null
+    dispersion_type: null
+    dispersion_type_rationale: null
+  - name: cd8_density_q1
+    value: 31.0
+    units: cell / millimeter**2
+    description: Q1
+    source_ref: Liudahl2021_LeukocyteHeterogeneityPDAC
+    value_location: Supplementary Table S5, Cell Density section, Tumor (T) column
+    value_snippet: CD8+ T cell 76 (31-142)
+    input_type: direct_parameter
+    conversion_formula: null
+    source_type: table
+    figure_id: null
+    extraction_method: null
+    extraction_notes: null
+    dispersion_type: null
+    dispersion_type_rationale: null
+  - name: cd8_density_q3
+    value: 142.0
+    units: cell / millimeter**2
+    description: Q3
+    source_ref: Liudahl2021_LeukocyteHeterogeneityPDAC
+    value_location: Supplementary Table S5, Cell Density section, Tumor (T) column
+    value_snippet: CD8+ T cell 76 (31-142)
+    input_type: direct_parameter
+    conversion_formula: null
+    source_type: table
+    figure_id: null
+    extraction_method: null
+    extraction_notes: null
+    dispersion_type: null
+    dispersion_type_rationale: null
+  - name: treg_density_median
+    value: 14.0
+    units: cell / millimeter**2
+    description: Median Treg density
+    source_ref: Liudahl2021_LeukocyteHeterogeneityPDAC
+    value_location: Supplementary Table S5, Cell Density section, Tumor (T) column
+    value_snippet: Treg 14 (5-26)
+    input_type: direct_parameter
+    conversion_formula: null
+    source_type: table
+    figure_id: null
+    extraction_method: null
+    extraction_notes: null
+    dispersion_type: null
+    dispersion_type_rationale: null
+  - name: treg_density_q1
+    value: 5.0
+    units: cell / millimeter**2
+    description: Q1
+    source_ref: Liudahl2021_LeukocyteHeterogeneityPDAC
+    value_location: Supplementary Table S5, Cell Density section, Tumor (T) column
+    value_snippet: Treg 14 (5-26)
+    input_type: direct_parameter
+    conversion_formula: null
+    source_type: table
+    figure_id: null
+    extraction_method: null
+    extraction_notes: null
+    dispersion_type: null
+    dispersion_type_rationale: null
+  - name: treg_density_q3
+    value: 26.0
+    units: cell / millimeter**2
+    description: Q3
+    source_ref: Liudahl2021_LeukocyteHeterogeneityPDAC
+    value_location: Supplementary Table S5, Cell Density section, Tumor (T) column
+    value_snippet: Treg 14 (5-26)
+    input_type: direct_parameter
+    conversion_formula: null
+    source_type: table
+    figure_id: null
+    extraction_method: null
+    extraction_notes: null
+    dispersion_type: null
+    dispersion_type_rationale: null
   - name: th0_density_median
     value: 77.0
     units: cell / millimeter**2
-    description: Median Th0 density
+    description: Median Th0
     source_ref: Liudahl2021_LeukocyteHeterogeneityPDAC
     value_location: Supplementary Table S5, Cell Density section, Tumor (T) column
     value_snippet: Th0 T cell 77 (34-134)
@@ -185,7 +262,7 @@ empirical_data:
   - name: th1_density_median
     value: 3.0
     units: cell / millimeter**2
-    description: Median Th1 density
+    description: Median Th1
     source_ref: Liudahl2021_LeukocyteHeterogeneityPDAC
     value_location: Supplementary Table S5, Cell Density section, Tumor (T) column
     value_snippet: Th1 T cell 3 (1-6)
@@ -230,7 +307,7 @@ empirical_data:
   - name: th2_density_median
     value: 7.0
     units: cell / millimeter**2
-    description: Median Th2 density
+    description: Median Th2
     source_ref: Liudahl2021_LeukocyteHeterogeneityPDAC
     value_location: Supplementary Table S5, Cell Density section, Tumor (T) column
     value_snippet: Th2 T cell 7 (2-18)
@@ -275,7 +352,7 @@ empirical_data:
   - name: th17_density_median
     value: 1.0
     units: cell / millimeter**2
-    description: Median Th17 density
+    description: Median Th17
     source_ref: Liudahl2021_LeukocyteHeterogeneityPDAC
     value_location: Supplementary Table S5, Cell Density section, Tumor (T) column
     value_snippet: Th17 T cell 1 (0-4)
@@ -290,7 +367,7 @@ empirical_data:
   - name: th17_density_q1
     value: 0.0
     units: cell / millimeter**2
-    description: Q1
+    description: Q1 (floored from 0)
     source_ref: Liudahl2021_LeukocyteHeterogeneityPDAC
     value_location: Supplementary Table S5, Cell Density section, Tumor (T) column
     value_snippet: Th17 T cell 1 (0-4)
@@ -322,14 +399,12 @@ empirical_data:
     def derive_distribution(inputs, ureg):
         import numpy as np
 
-        # Th_total_T is conventional CD4 helpers excluding Treg, so all four printed
-        # subtypes are summed. Table S5 gives no joint, so the sum's quantiles are
-        # taken as the sums of the printed ones. Th0 is 87% of the total and of the
-        # width, which is what keeps that cheap.
+        # The CD3+ rows of Table S5, summed to Tcell_total_T. Their joint is not
+        # printed, so the sum's quantiles are taken as the sums of the printed ones.
+        parts = ('cd8', 'treg', 'th0', 'th1', 'th2', 'th17')
+
         def total(suffix):
-            return sum(
-                inputs[f'th{c}_density_{suffix}'] for c in ('0', '1', '2', '17')
-            )
+            return sum(inputs[f'{c}_density_{suffix}'] for c in parts)
 
         med, q1, q3 = total('median'), total('q1'), total('q3')
 
@@ -368,7 +443,7 @@ primary_data_source:
     validation_warnings:
     - Values from Supplementary Table S5 (Tumor region), n=113 specimens.
 secondary_data_sources: []
-calibration_target_id: cd4_helper_density
+calibration_target_id: total_til_density
 cancer_type: PDAC
 tags:
 - ai-generated

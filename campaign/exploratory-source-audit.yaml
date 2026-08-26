@@ -1,0 +1,18 @@
+# Short target-repair checkpoint after the 2026-08-26 flagged-row source audit.
+# It reuses the reduced-model simulations and surrogate, rebuilds every
+# target-dependent stage, and preserves all earlier exploratory artifacts.
+extends: campaign.yaml
+
+out: ../../pdac-build/artifacts/campaign_exploratory_source_audit_2026-08
+
+simulate:
+  tag: vpop_reduced_diagnosed_2026_08a
+
+fit:
+  chains: 2
+  warmup: 300
+  samples: 300
+
+emit:
+  draws: 50
+  n_patients: 500

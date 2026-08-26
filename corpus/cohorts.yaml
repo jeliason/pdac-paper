@@ -217,6 +217,21 @@ cohorts:
     n_c: 8
     source_tag: Xu2017_MPM_PDAC
 
+  - cohort_id: zhang2017_pdac_tissue
+    description: >
+      Freshly resected PDAC tissue digests quantified for phenotype-defined
+      neutrophil-like MDSCs by multiparameter flow cytometry and normalized to
+      wet tissue mass.
+    scenarios: [baseline_no_treatment]
+    n_c: 10
+    source_tag: Zhang2017_CD13hi_nMDSC_PDAC
+    notes: >
+      The numeric target is the total CD45+ HLA-DR- CD11b+ CD33+ CD14- CD15+
+      nMDSC population from Figure 2F, not the later CD13-high subset from
+      Figure 4B. The aggregate model MDSC state is mapped to this dominant
+      granulocytic population because the study found no corresponding PDAC
+      expansion of monocytic MDSCs.
+
   # -------------------------------------------------------------------------
   # clinical_progression
   # -------------------------------------------------------------------------

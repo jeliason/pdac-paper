@@ -12,7 +12,6 @@ STATES = (
     'V_T.CD8_exh',
     'V_T.CD8_pex',
     'V_T.C_x',
-    'V_T.IL10',
     'V_T.IL6',
     'V_T.MDSC',
     'V_T.Mac_M1',
@@ -61,7 +60,6 @@ SI_FACTOR = {
     'V_T.CD8_exh': 1.66053872801495e-24,
     'V_T.CD8_pex': 1.66053872801495e-24,
     'V_T.C_x': 1.66053872801495e-24,
-    'V_T.IL10': 1e-12,
     'V_T.IL6': 1e-12,
     'V_T.MDSC': 1.66053872801495e-24,
     'V_T.Mac_M1': 1.66053872801495e-24,
@@ -99,13 +97,11 @@ SI_FACTOR = {
     'CD8_total_T': 1.66053872801495e-24,
     'DC_total_T': 1.66053872801495e-24,
     'Mac_total_T': 1.66053872801495e-24,
-    'Tcell_total_T': 1.66053872801495e-24,
     'Th_total_T': 1.66053872801495e-24,
     'V_C': 0.001,
     'V_T': 1e-06,
     'V_T.C1': 1.66053872801495e-24,
     'V_T.CCL2': 1e-12,
-    'V_T.IL10': 1e-12,
     'V_T.IL6': 1e-12,
     'V_T.MDSC': 1.66053872801495e-24,
     'V_T.Mac_M1': 1.66053872801495e-24,
@@ -117,11 +113,9 @@ SI_FACTOR = {
     'V_T.iCAF': 1.66053872801495e-24,
     'cDC1_lineage_T': 1.66053872801495e-24,
     'cDC2_lineage_T': 1.66053872801495e-24,
-    'immune_total_T': 1.66053872801495e-24,
     'mDC_total_T': 1.66053872801495e-24,
     'nucleated_total_T': 1.66053872801495e-24,
     'phi_collagen': 1.0,
-    'rho_collagen': 1000.0,
 }
 
 OBSERVABLES = (
@@ -132,13 +126,11 @@ OBSERVABLES = (
     'CD8_total_T',
     'DC_total_T',
     'Mac_total_T',
-    'Tcell_total_T',
     'Th_total_T',
     'V_C',
     'V_T',
     'V_T.C1',
     'V_T.CCL2',
-    'V_T.IL10',
     'V_T.IL6',
     'V_T.MDSC',
     'V_T.Mac_M1',
@@ -150,11 +142,9 @@ OBSERVABLES = (
     'V_T.iCAF',
     'cDC1_lineage_T',
     'cDC2_lineage_T',
-    'immune_total_T',
     'mDC_total_T',
     'nucleated_total_T',
     'phi_collagen',
-    'rho_collagen',
 )
 
 
@@ -171,7 +161,6 @@ def observables(states, constants=CONSTANTS):
     V_T_CD8_exh = states['V_T.CD8_exh'] * 1.66053872801495e-24
     V_T_CD8_pex = states['V_T.CD8_pex'] * 1.66053872801495e-24
     V_T_C_x = states['V_T.C_x'] * 1.66053872801495e-24
-    V_T_IL10 = states['V_T.IL10'] * 1e-12
     V_T_IL6 = states['V_T.IL6'] * 1e-12
     V_T_MDSC = states['V_T.MDSC'] * 1.66053872801495e-24
     V_T_Mac_M1 = states['V_T.Mac_M1'] * 1.66053872801495e-24
@@ -211,14 +200,12 @@ def observables(states, constants=CONSTANTS):
     CD8_total_T = V_T_CD8 + V_T_CD8_exh + V_T_CD8_pex
     DC_total_T = V_T_cDC1 + V_T_cDC2 + V_T_mcDC1 + V_T_mcDC2
     Mac_total_T = V_T_Mac_M1 + V_T_Mac_M2
-    Tcell_total_T = CD8_total_T + CD4_total_T
     C_total = 0.0 * cell + V_T_C1
     T_total = 0.0 * cell + V_T_Treg + V_T_CD8 + V_T_Th
     M_total = V_T_Mac_M1 + V_T_Mac_M2
     V_T = V_Tmin + ((((V_T_C_x + C_total) * vol_cell) + ((V_T_CD8_exh + V_T_CD8_pex + V_T_Th_exh + T_total) * vol_Tcell) + M_total * vol_Mcell + V_T_qPSC * vol_qPSCcell + V_T_iCAF * vol_iCAFcell + V_T_myCAF * vol_myCAFcell + V_T_apCAF * vol_apCAFcell) / Ve_T) + V_T_collagen / rho_collagen
     cDC1_lineage_T = V_T_cDC1 + V_T_mcDC1
     cDC2_lineage_T = V_T_cDC2 + V_T_mcDC2
-    immune_total_T = Tcell_total_T + Mac_total_T + V_T_MDSC + DC_total_T
     mDC_total_T = V_T_mcDC1 + V_T_mcDC2
     nucleated_total_T = V_T_C1 + V_T_C_x + CD8_total_T + V_T_Th + V_T_Th_exh + V_T_Treg + V_T_Mac_M1 + V_T_Mac_M2 + V_T_MDSC + V_T_cDC1 + V_T_cDC2 + V_T_mcDC1 + V_T_mcDC2 + V_T_qPSC + V_T_iCAF + V_T_myCAF + V_T_apCAF
     phi_collagen = V_T_collagen / rho_collagen / (V_T_collagen / rho_collagen + ((((V_T_C_x + C_total) * vol_cell) + ((V_T_CD8_exh + V_T_CD8_pex + V_T_Th_exh + T_total) * vol_Tcell) + M_total * vol_Mcell + V_T_qPSC * vol_qPSCcell + V_T_iCAF * vol_iCAFcell + V_T_myCAF * vol_myCAFcell + V_T_apCAF * vol_apCAFcell) / Ve_T) + V_Tmin)
@@ -231,13 +218,11 @@ def observables(states, constants=CONSTANTS):
         'CD8_total_T': CD8_total_T / 1.66053872801495e-24,
         'DC_total_T': DC_total_T / 1.66053872801495e-24,
         'Mac_total_T': Mac_total_T / 1.66053872801495e-24,
-        'Tcell_total_T': Tcell_total_T / 1.66053872801495e-24,
         'Th_total_T': Th_total_T / 1.66053872801495e-24,
         'V_C': V_C / 0.001,
         'V_T': V_T / 1e-06,
         'V_T.C1': V_T_C1 / 1.66053872801495e-24,
         'V_T.CCL2': V_T_CCL2 / 1e-12,
-        'V_T.IL10': V_T_IL10 / 1e-12,
         'V_T.IL6': V_T_IL6 / 1e-12,
         'V_T.MDSC': V_T_MDSC / 1.66053872801495e-24,
         'V_T.Mac_M1': V_T_Mac_M1 / 1.66053872801495e-24,
@@ -249,9 +234,7 @@ def observables(states, constants=CONSTANTS):
         'V_T.iCAF': V_T_iCAF / 1.66053872801495e-24,
         'cDC1_lineage_T': cDC1_lineage_T / 1.66053872801495e-24,
         'cDC2_lineage_T': cDC2_lineage_T / 1.66053872801495e-24,
-        'immune_total_T': immune_total_T / 1.66053872801495e-24,
         'mDC_total_T': mDC_total_T / 1.66053872801495e-24,
         'nucleated_total_T': nucleated_total_T / 1.66053872801495e-24,
         'phi_collagen': phi_collagen,
-        'rho_collagen': rho_collagen / 1000.0,
     }

@@ -1,16 +1,16 @@
 study_interpretation: |
-  Plesca et al. analyzed tumor-infiltrating dendritic cell subsets in primary PDAC resections from 58 patients (40 with multiplex IHC data for cDC1/cDC2). Using multiplex immunohistochemistry and automated image analysis, they identified CLEC9A+ cells as human cDC1s and quantified their density (cells/mm^2) within the whole tumor area (intraepithelial tumor plus tumor stroma) on formalin-fixed, paraffin-embedded sections. They reported mean ± SEM densities for cDC1s, cDC2s, and pDCs in distinct tumor regions and correlated these with clinicopathologic parameters and survival. For calibration, we use the mean CLEC9A+ cDC1 density in the whole tumor area (9.84 ± 1.16 cells/mm^2, n = 40), interpreted as the density of all cross-presenting cDC1s (immature + mature) in resectable human PDAC. In the QSP model this maps to the sum of immature and mature cross-presenting dendritic cells in the tumor compartment (V_T.cDC1 + V_T.mcDC1), normalized by whole tumor area derived from modeled cancer cell counts and a fixed PDAC cellularity fraction.
+  Plesca et al. analyzed tumor-infiltrating dendritic cell subsets in primary PDAC resections from 58 patients (40 with multiplex IHC data for cDC1/cDC2). Using multiplex immunohistochemistry and automated image analysis, they identified CLEC9A+ cells as human cDC1s and quantified their density (cells/mm^2) within the whole tumor area (intraepithelial tumor plus tumor stroma) on formalin-fixed, paraffin-embedded sections. They reported mean ± SEM densities for cDC1s, cDC2s, and pDCs in distinct tumor regions and correlated these with clinicopathologic parameters and survival. For calibration, we use the mean CLEC9A+ cDC1 density in the whole tumor area (9.84 ± 1.16 cells/mm^2, n = 40), interpreted as the density of all cross-presenting cDC1s (immature + mature) in resectable human PDAC. In the QSP model this maps to the sum of immature and mature cross-presenting dendritic cells in the tumor compartment (V_T.cDC1 + V_T.mcDC1), projected from modeled tumor-volume density to section-area density.
 key_assumptions:
 - |
   CLEC9A+ tumor-infiltrating cells in human PDAC correspond predominantly to the cDC1 subset (co-expressing CD141/BDCA-3 and XCR1) and are appropriately mapped to the total cross-presenting dendritic cell population represented by V_T.cDC1 + V_T.mcDC1 in the model.
 - |
-  The reported 9.84 ± 1.16 cDC1s/mm^2 values in the WTA are treated as mean ± SEM across 40 patients, as explicitly stated in the Statistical Analysis section; we convert SEM to SD using SD = SEM·sqrt(n) and assume an underlying lognormal distribution for positive cell densities.
+  The reported 9.84 ± 1.16 cDC1s/mm^2 values in the WTA are treated as mean ± SEM across 40 patients, as explicitly stated in the Statistical Analysis section. The SEM remains a fitted `stat: se`; it is not converted into an inferred patient SD.
 - |
   Densities measured on 25–50% of tumor-containing regions per slide (as defined by a pathologist) are assumed to be representative of the entire primary tumor immune microenvironment for each patient.
 - |
   Although 36% of patients received neoadjuvant chemotherapy before resection and 64% underwent primary resection without neoadjuvant therapy, we treat the pooled cDC1 density as characteristic of resectable, untreated PDAC at surgery, based on the authors’ finding that neoadjuvant chemotherapy did not significantly change cDC1 frequencies.
 - |
-  Tumor cellularity is approximated as a fixed 25% across patients (pdac_cellularity_fraction) when converting model cancer cell counts to whole tumor area; inter-patient variability in cellularity and stromal content is not explicitly propagated into the uncertainty of the observable.
+  The 3D-to-2D projection assumes a spatially uniform tumor-volume density through a 4-micrometer section and uses a fixed 13-micrometer dendritic-cell diameter for the Abercrombie term. Spatial heterogeneity is not propagated into the observable.
 key_study_limitations:
 - |
   Retrospective single-center cohort of 58 PDAC patients (40 with multiplex IHC data for cDC1/cDC2) treated between 2008 and 2015; results may not generalize to other institutions, ethnicities, or treatment eras.
@@ -64,7 +64,7 @@ observable:
     source_tag: null
   support: positive
   mapping_rationale: |
-    Plesca et al. quantified tumor-infiltrating cDC1s in resected human PDAC using multiplex IHC for CLEC9A (a canonical human cDC1 marker, co-expressed with CD141/BDCA-3 and XCR1). They reported mean densities of CLEC9A+ cDC1s per mm^2 of the whole tumor area (WTA), defined as intraepithelial tumor plus tumor stroma. In the QSP model, immature and mature cross-presenting dendritic cells are represented by V_T.cDC1 and V_T.mcDC1 in the tumor compartment. We map the experimental CLEC9A+ cDC1 counts to the sum V_T.cDC1 + V_T.mcDC1, and convert model cancer cell counts (V_T.C1) to whole tumor area using the PDAC cancer cell cross-sectional area and a fixed 25% tumor cellularity fraction, so that the observable returns total cDC1 density (cells/mm^2 of WTA) comparable to the mIHC measurement.
+    Plesca et al. quantified tumor-infiltrating cDC1s in resected human PDAC using multiplex IHC for CLEC9A (a canonical human cDC1 marker, co-expressed with CD141/BDCA-3 and XCR1). They reported mean densities of CLEC9A+ cDC1s per mm^2 of the whole tumor area (WTA), defined as intraepithelial tumor plus tumor stroma. In the QSP model, immature and mature cross-presenting dendritic cells are represented by V_T.cDC1 and V_T.mcDC1 in the tumor compartment. We map the experimental counts to `cDC1_lineage_T` and project its volumetric density through the modeled tumor volume `V_T` to section-area density with the declared thickness and cell-diameter correction.
   readout:
     quantity_kind: density
     assay_modality: mihc
@@ -85,7 +85,7 @@ observable:
     experimental_denominator: 'mm^2 of whole tumor tissue cross-section (intraepithelial tumor area plus tumor stroma) on resected PDAC specimens, as defined in the multiplex IHC analysis.'
     reference: null
   unmodeled_denominator_components: |
-    The experimental denominator (whole tumor area) includes stromal fibroblasts, vasculature, extracellular matrix, and non-malignant cells that are not explicitly modeled as area-contributing species. We approximate their contribution via a fixed PDAC cellularity fraction (0.25), but residual heterogeneity in stromal content and non-cancer cellularity may introduce systematic error in the absolute density.
+    The model uses one well-mixed bulk tumor volume and does not reproduce the spatial selection of the 25-50% of tumor-containing section area analyzed by the source. The target assumes those regions represent the whole-tumor-area density.
   aggregation: null
 experimental_context:
   species: human
@@ -222,27 +222,7 @@ primary_data_source:
     tme_compatibility_notes: |
       Measurements were made on whole tumor area (intraepithelial tumor + stroma) of resected PDAC specimens, capturing the characteristic desmoplastic microenvironment. CLEC9A is a well-validated cDC1-specific marker.
     validation_warnings: null
-secondary_data_sources:
-- source_tag: ReferenceDB_PDAC_Morphology
-  title: |
-    Curated reference values for PDAC tumor morphology and cellularity (pdac_cancer_cell_cross_section, pdac_cellularity_fraction) used in QSP model calibration
-  first_author: ModelingCore
-  year: 2023
-  doi_or_url: null
-  source_relevance:
-    indication_match: exact
-    indication_match_justification: |
-      The study analyzed primary PDAC resections (pM0, UICC stage I-II) using multiplex IHC for dendritic cell subsets. All 40 patients with cDC1 data had histologically confirmed PDAC, making this an exact-match indication.
-    species_source: human
-    species_target: human
-    source_quality: primary_human_clinical
-    perturbation_type: pathological_state
-    perturbation_relevance: |
-      cDC1 densities were measured on resected PDAC tumor tissue. Although 36% of patients received neoadjuvant chemotherapy, the authors found no significant effect on cDC1 frequencies, supporting use as a baseline measurement.
-    tme_compatibility: high
-    tme_compatibility_notes: |
-      Measurements were made on whole tumor area (intraepithelial tumor + stroma) of resected PDAC specimens, capturing the characteristic desmoplastic microenvironment. CLEC9A is a well-validated cDC1-specific marker.
-    validation_warnings: null
+secondary_data_sources: []
 calibration_target_id: cdc1_density_baseline
 cancer_type: PDAC
 tags:

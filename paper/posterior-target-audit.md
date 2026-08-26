@@ -1,6 +1,7 @@
 # Calibration-target audit for the exploratory diagnosed fit
 
 Date: 2026-08-24
+Jansen disposition reconciled: 2026-08-26
 Fit: `artifacts/campaign_exploratory_diagnosed_2026-08`
 Scope: high-tension held-in targets only; no QSP simulations or refit were run.
 
@@ -21,8 +22,9 @@ The most important changes are:
    model population. The source papers do not report pooled Herremans or Sierzega
    distributions, so do not synthesize them: preserve those YAMLs under `excluded/`.
    Jansen is different: its two disjoint DOG1 strata have nearly identical means,
-   so retain both directly reported means as evidence about one common centre.
-   DOG1 remains source-level stratification rather than modeled biology.
+   so retain both directly reported means and their source SEMs as evidence about
+   one common population. The SEMs are fitted as `stat: se`, not converted into
+   patient SDs. DOG1 remains source-level stratification rather than modeled biology.
 3. Exclude Golesworthy absolute CD8 because its within-10-micrometre spatial
    numerator is not total tumour CD8 over `V_T`; retain its per-core CD8:FOXP3
    ratio. Do not add a singleton discrepancy factor solely to rescue the absolute
@@ -33,6 +35,10 @@ The most important changes are:
 6. Retain the Li post-treatment M1:M2 quantiles calculated from the digitized
    individual-level observations; do not interpret the isolated Q3 miss as a
    missing mechanism.
+7. Exclude Liudahl total-TIL density and the Li lymphoid-aggregate Treg mean,
+   re-encode Liudahl's directly reported Th0 quartiles without summing marginal
+   subtype quantiles, and replace the Liudahl neutrophil/eosinophil MDSC proxy
+   with Zhang's phenotype-defined absolute human PDAC nMDSC measurement.
 
 These changes address the target model. They do not assert that the biological QSP
 model is correct.
@@ -42,14 +48,18 @@ model is correct.
 | Target family | Audit finding | Recommended action before the next fit |
 | --- | --- | --- |
 | Liu 2015 intratumoral CD8 | Definite corpus/source mismatch, plus an internally inconsistent published summary | Move the documented target under `excluded/` pending clarification of the dispersion and microscope field area |
-| Jansen 2021 CD8, DOG1-negative/positive | Disjoint patient strata from one study have nearly identical means; Table 4 omits a dispersion legend, but its complete numerical pattern identifies each `+/-` as an SEM | Retain both directly reported means (`227.7`, `n = 368`; `220.1`, `n = 76`) as centre evidence. Record `15.0` and `33.0` as SEM metadata, not patient-width likelihood rows; do not synthesize a pooled target |
+| Jansen 2021 CD8, DOG1-negative/positive | Disjoint patient strata from one study have nearly identical means; Table 4 omits a dispersion legend, but its complete numerical pattern identifies each `+/-` as an SEM | Retain both directly reported means (`227.7`, `n = 368`; `220.1`, `n = 76`) and fit `15.0` and `33.0` as `stat: se`. Do not convert either SEM to an inferred patient SD and do not synthesize a pooled target |
 | Golesworthy 2022 absolute CD8 | Direct mean and SD, but “intratumoral” includes only cells within 10 micrometres of tumour-cluster edges and normalizes them by tumour-cluster area | Exclude the absolute target because the model has no corresponding spatial numerator; retain the directly reported per-core CD8:FOXP3 ratio |
-| Absolute tumour CD8 as a family | Jansen and Golesworthy have nearly identical CVs but differ by an approximately 5.6-fold scale under different spatial counting rules | Fit both directly reported Jansen stratum means; exclude Golesworthy and Liu absolute CD8; retain the Jansen SEMs as metadata rather than patient-width rows |
+| Absolute tumour CD8 as a family | Jansen and Golesworthy have nearly identical CVs but differ by an approximately 5.6-fold scale under different spatial counting rules | Fit both directly reported Jansen stratum means and SEMs; exclude Golesworthy and Liu absolute CD8. The SEM rows constrain estimator spread and are not patient-width SD rows |
 | Herremans 2023 tumour IL-10 | Two machine-learned inflammatory phenotypes from the same 59 patients are separate likelihood blocks; pooling would not repair the fragile conversion from total homogenate pg/mg protein to free interstitial nM | Exclude both phenotype-specific targets; retain them under `excluded/` as source evidence |
 | Sierzega 2016 circulating CD8 | NLR strata are mutually exclusive components of one cohort and NLR selection is biologically related to lymphocyte count; the paper does not report overall absolute-CD8 quartiles | Replace both conditional targets with one explicitly synthesized n=54 mixture target reconstructed from the reported subgroup quartiles and sample sizes |
 | Bengtsson 2026 stromal fraction | Only median and range are reported; current min/max likelihood rows are unstable extreme order statistics and dominate influence | Keep the directly reported median `66.1%`; treat `27.8--99.9%` as a range check, not two fitted rows |
 | Xu 2017 collagen | The paper directly defines collagen pixel density as `A_collagen/A_total` and reports tumour `20.85 +/- 4.50` percentage points | Fit `phi_collagen` directly to mean `0.2085`, SD `0.0450`; remove the biochemical normal-pancreas reference |
 | Li 2022 GVAX+nivolumab M1:M2 | Ten digitized individual-level observations are visibly heterogeneous; selected ROIs surround treatment-induced lymphoid aggregates | Retain Q1, median, and Q3 as empirical summaries. Treat the Q3 PPC miss as tentative evidence, not a reason to exclude the target |
+| Liudahl 2021 total TIL | Sum of separately reported marginal subtype quantiles; no unique modeled species is identified by the aggregate | Exclude from calibration and retain as a documented derived check |
+| Liudahl 2021 conventional helper density | Old target summed marginal Th0/Th1/Th2/Th17 quantiles, which are not quantiles of the patient-level sum | Fit the directly printed Th0 Q1/median/Q3 (`34/77/134 cells/mm2`) with an explicit `0.875` aggregate-helper-to-Th0 observation fraction |
+| Liudahl 2021 neutrophil/eosinophil density | Phenotype is not MDSC-specific and is only an approximate upper bound, but the old likelihood fitted it as an equality | Exclude the proxy; replace it with Zhang 2017 absolute CD45+ HLA-DR- CD11b+ CD33+ CD14- CD15+ nMDSCs per gram of human PDAC tissue |
+| Li 2022 lymphoid-aggregate Treg mean | Spatially selected tertiary-lymphoid niche is not represented by the bulk tumour compartment; the same species remains constrained by non-LA and baseline Treg targets | Exclude the LA-specific mean; retain the non-LA Treg target |
 
 ## Source and likelihood findings
 
@@ -119,16 +129,18 @@ A Golesworthy-specific denominator term would be supported by only this target a
 would learn its correction almost entirely from the conflict it is meant to explain.
 The lean choice is therefore to exclude Golesworthy absolute CD8 while retaining its
 directly reported per-core CD8:FOXP3 ratio. Both non-overlapping Jansen stromal
-strata remain mean-only whole-tissue anchors for the common unconditioned centre.
+strata remain whole-tissue anchors for the common unconditioned population, with
+their means and SEMs represented as distinct reported statistics.
 
 Jansen Table 4 does not print a dispersion legend, but the complete table identifies
 the `+/-` values as SEMs: within each DOG1 partition, `width * sqrt(n)` is essentially
 constant. In the stromal PDAC rows, `15*sqrt(368) = 287.7` and
 `33*sqrt(76) = 287.7`; the four tumour-cell DOG1 rows independently show the same
-pattern. Record `15.0` and `33.0` as SEM source metadata. Do not promote their
-derived patient SDs to fitted population-width rows, and do not fit the algebraic
-weighted mean `226.4 cells/mm2`, because neither derived statistic is reported by
-the source. The two directly reported means themselves are eligible.
+pattern. Fit `15.0` and `33.0` directly as `stat: se`: the population model predicts
+the expected sample SD divided by `sqrt(n)` for each stratum. Do not promote their
+derived patient SDs to fitted `stat: sd` rows, and do not fit the algebraic weighted
+mean `226.4 cells/mm2`, because none of those derived statistics is reported by the
+source. The two directly reported means and the two source SEMs are eligible.
 
 ### 3. Phenotype strata require case-by-case treatment
 
@@ -243,13 +255,43 @@ empirical summaries of digitized individual-level observations; they are not the
 kind of synthetic statistics reconstructed from incomplete group summaries that
 this audit rejects. Their provenance labels should be corrected separately.
 
+### 7. The two Liudahl proxy targets can be replaced without inventing data
+
+Liudahl Supplementary Table S5 prints Th0, Th1, Th2, and Th17 medians and IQRs
+separately. The old helper target added the four medians and the four quartile
+endpoints. Those sums are not the median or quartiles of the patient-level sum
+unless the unreported joint ranks align. The repaired target instead fits the
+direct Th0 row, `77 (34--134) cells/mm2`, and maps the model's aggregate
+conventional-helper pool to the marker-defined Th0 subset with the declared median
+fraction `77 / (77 + 3 + 7 + 1) = 0.875`. This preserves direct reported statistics
+while making the phenotype bridge visible in the observation model.
+
+The old MDSC target was more consequential: Liudahl reports a combined
+neutrophil/eosinophil mIHC phenotype, not MDSCs. That quantity is at most a useful
+upper-bound proxy for PMN-MDSCs, so fitting all three printed quantiles as equalities
+was not defensible. Zhang et al. directly counted `CD45+ HLA-DR- CD11b+ CD33+
+CD14- CD15+` nMDSCs in fresh human PDAC digests and reported `18.62 x 10^4/g`
+with SEM `3.27 x 10^4/g` in ten tumors
+([primary study](https://pmc.ncbi.nlm.nih.gov/articles/PMC5353902/)). The model's
+single MDSC state is mapped to this granulocytic population because Zhang found
+nMDSCs, but not mMDSCs, significantly expanded in PDAC tissue. Khaled et al.
+independently found the same granulocytic predominance with a closely matching
+HLA-DR-negative phenotype in seven untreated pancreatic-cancer tissues
+([primary study](https://pmc.ncbi.nlm.nih.gov/articles/PMC3987936/)).
+
+The Zhang measurement is still not perfect: digestion recovery can lower cells/g,
+the cohort is small, and the model cannot represent a separate monocytic minority.
+It is nevertheless a direct phenotype-specific absolute tissue measurement, not a
+surrogate equality. The old Liudahl file remains under `excluded/` as a concrete
+use case for future one-sided/censored likelihood support in VPop.
+
 ## Proposed lean calibration set after repair
 
 For the affected quantities, the next fit should use:
 
-- tumour CD8 absolute density: both directly reported Jansen DOG1-stratum means as
-  centre-only whole-tissue anchors; retain their SEMs as metadata, not patient-width
-  likelihood rows;
+- tumour CD8 absolute density: both directly reported Jansen DOG1-stratum means and
+  their SEMs as whole-tissue anchors; encode the latter as `stat: se`, not inferred
+  patient-width `stat: sd` rows;
 - tumour CD8 relative composition: retain the Golesworthy CD8:Treg ratio;
 - circulating CD8: one n=54 Sierzega target synthesized deterministically from the
   two exhaustive NLR-stratum summaries; keep the original subgroup targets under
@@ -259,12 +301,18 @@ For the affected quantities, the next fit should use:
 - stromal fraction: Bengtsson median only;
 - collagen: direct Xu tumour fraction, mean `0.2085`, SD `0.0450`;
 - post-GVAX+nivolumab M1:M2: retain the three empirical quantiles.
+- conventional helper density: fit Liudahl's direct Th0 quartiles with the declared
+  aggregate-helper observation fraction; do not sum marginal subtype quantiles;
+- tumour MDSC density: fit Zhang's directly reported nMDSC mean and SEM per gram;
+  retain Liudahl neutrophil/eosinophil density only as excluded upper-bound evidence;
+- total TIL and lymphoid-aggregate Treg: exclude; neither is the only constraint on
+  a modeled species, and the latter's spatial niche is outside the bulk observable.
 
 Golesworthy absolute CD8, Liu absolute CD8, stromal extrema, the original Sierzega
 strata, and the Herremans strata should remain in the repository under `excluded/`
 as documented source evidence rather than disappear. One pooled Sierzega target is
-live. Both Jansen means remain live; their SEMs remain documented in those targets
-without becoming calibration rows.
+live. Both Jansen means and both `stat: se` rows remain live; the SEMs are not
+converted to patient-width SDs.
 
 ## Next computational step
 

@@ -5,13 +5,11 @@ CD8_total_C
 CD8_total_T
 DC_total_T
 Mac_total_T
-Tcell_total_T
 Th_total_T
 V_C
 V_T
 V_T.C1
 V_T.CCL2
-V_T.IL10
 V_T.IL6
 V_T.MDSC
 V_T.Mac_M1
@@ -23,8 +21,6 @@ V_T.apCAF
 V_T.iCAF
 cDC1_lineage_T
 cDC2_lineage_T
-immune_total_T
 mDC_total_T
 nucleated_total_T
 phi_collagen
-rho_collagen
