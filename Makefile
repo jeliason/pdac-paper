@@ -28,7 +28,7 @@ LIVE_TARGETS := $(shell find $(addprefix corpus/,$(LIVE_ARMS)) -name '*.yaml' 2>
 
 .PHONY: help check-model-root check-priors-sync check-submodel-sync \
         refresh-observables check-observables-sync check-cpp-sync \
-        test test-fast test-slow
+        test test-fast test-slow numbers figures paper clean-paper
 
 help:
 	@echo "pdac-paper — corpus, priors and the campaign."
@@ -39,6 +39,11 @@ help:
 	@echo "  make check-cpp-sync           -- live priors vs param_all.xml"
 	@echo "  make refresh-observables      -- re-emit $(OBSERVABLES) from the SBML"
 	@echo "  make check-observables-sync   -- is $(OBSERVABLES) stale?"
+	@echo
+	@echo "  make numbers                  -- paper/numbers.{json,tex} from a campaign"
+	@echo "  make figures                  -- paper/figures/out/*.pdf"
+	@echo "  make paper                    -- both"
+	@echo "     ARTIFACTS=$(ARTIFACTS)"
 	@echo
 	@echo "  MODEL_ROOT=$(MODEL_ROOT)"
 	@echo "  The campaign itself needs none of the above: python -m campaign.run <rung>"
@@ -92,6 +97,34 @@ check-observables-sync: check-model-root
 	    diff $$tmp/observables.py $(OBSERVABLES) | head -20; \
 	    rm -rf $$tmp; exit 1; \
 	fi
+
+# ---------------------------------------------------------------------- paper
+#
+# Nothing in the manuscript is typed by hand: figures are scripts over an
+# artifact directory and every quoted scalar comes from numbers.json. Re-pointing
+# the paper at a new campaign is this one variable. See paper/README.md.
+#
+# The default is the read-only mirror and NOT campaign.yaml's out:. The prior is
+# not bit-reproducible across machines, so the laptop must never read a directory
+# a local campaign run could also write.
+ARTIFACTS  ?= $(if $(PAPER_ARTIFACTS),$(PAPER_ARTIFACTS),artifacts/rockfish-mirror-2026-08)
+# The figures want matplotlib, which the root requirements deliberately exclude.
+PAPER_PY   ?= $(PY)
+FIGURES    := $(wildcard paper/figures/fig_*.py)
+
+numbers:
+	@$(PAPER_PY) paper/make_numbers.py --artifacts $(ARTIFACTS)
+
+figures:
+	@for f in $(FIGURES); do \
+	    echo ">> $$f"; \
+	    $(PAPER_PY) $$f --artifacts $(ARTIFACTS) || exit 1; \
+	done
+
+paper: numbers figures
+
+clean-paper:
+	rm -rf paper/figures/out
 
 test:
 	$(PYTEST) tests/ -q
