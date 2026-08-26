@@ -193,6 +193,27 @@ def test_diagnosed_fit_submission_builds_one_shared_metric_first(tmp_path):
     assert "every chain reads that same matrix" in command
 
 
+def test_study_mapping_reads_the_explicit_registry_source_tag():
+    from campaign.stages.problem import study_of_cohort
+    from vpop.corpus import CohortRegistry
+
+    registry = CohortRegistry.model_validate({
+        "cohorts": [
+            {"cohort_id": "renamed_baseline", "description": "d",
+             "scenarios": ["s"], "n_c": 4, "source_tag": "Paper2026"},
+            {"cohort_id": "unrelated_name", "description": "d",
+             "scenarios": ["s"], "n_c": 5, "source_tag": "Paper2026"},
+        ],
+        "blocks": [],
+    })
+
+    assert study_of_cohort(
+        registry, {"renamed_baseline", "unrelated_name"}) == {
+            "renamed_baseline": "Paper2026",
+            "unrelated_name": "Paper2026",
+        }
+
+
 def test_a_shared_metric_is_accepted_only_for_its_recorded_fit(tmp_path,
                                                                monkeypatch):
     from campaign.stages import fit as fit_stage
