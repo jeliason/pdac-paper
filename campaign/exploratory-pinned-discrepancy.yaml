@@ -1,10 +1,11 @@
 # Diagnostic refit of the audited 39-target PDAC corpus with the complete
-# measurement-discrepancy layer pinned to its identity (gamma = 0, kappa = 1).
+# measurement-discrepancy layer pinned to its identity (gamma = 0). The primary
+# model has no scale correction kappa.
 #
 # This inherits the scientific campaign rather than copying it. It deliberately
 # keeps the same simulator tag, surrogate, corpus, covariance problem, and
-# population bases as the unpinned exploratory fit: pinning a and b changes only
-# the fitted coordinate set and requires no new QSP simulations.
+# population bases as the unpinned exploratory fit: pinning alpha_gamma changes
+# only the fitted coordinate set and requires no new QSP simulations.
 extends: campaign.yaml
 
 # Separate from both the unpinned fit and the downloaded read-only diagnostics.
