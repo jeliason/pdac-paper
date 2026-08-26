@@ -313,7 +313,10 @@ def build(cfg: Config):
     x_eta = readout_cloud(
         jnp.asarray(mu_0), jnp.asarray(omega_0),
         jnp.zeros(len(np.asarray(mech.measurement.beta_species))), mech,
-        jnp.asarray(log_R_0))
+        # No active auxiliary conversion is represented by ``None`` all the
+        # way through vpop's readout API.  Converting that sentinel to a JAX
+        # array raises before the study-effect covariance can be assembled.
+        None if log_R_0 is None else jnp.asarray(log_R_0))
     eta = study_effect(
         x_eta, plans, specs_by_cohort, mech, study_of,
         float(cfg.prior["tau_eta"]), designs=problem.designs,
