@@ -7,8 +7,8 @@ Three objects, from three earlier stages, and vpop keeps them apart on purpose:
 ``Surrogate``    parameters to readouts, plus eq:elig's status head. From stage 4,
                  with ``h_r`` from :mod:`readouts` -- the one piece vpop expects a
                  model to bring.
-``Measurement``  eq:disc. The assay designs and which readout each target reads.
-                 From stage 5.
+``Measurement``  eq:disc. The predeclared reference-coded measurement-context
+                 design and which readout each target reads. From stage 5.
 
 This stage writes no array. It builds the forward map, checks it, and records
 what it resolved to; the later stages call :func:`build` again. That is the point
@@ -106,7 +106,8 @@ def build(cfg: Config):
 
     import jax.numpy as jnp
 
-    from vpop.corpus import build_Z, z_conditioning
+    from vpop.corpus import (GammaSpec, audit_gamma_design,
+                             build_gamma_design)
     from vpop.model.mechanism import Measurement, Mechanism, Population
     from vpop.surrogate.emulator import Emulator, load_arm
 
@@ -204,16 +205,20 @@ def build(cfg: Config):
                             logit=None if prior.logit is None
                             else jnp.asarray(prior.logit))
 
-    # eq:disc's calibration intercept and slope take the SAME rank-reduced,
-    # zero-sum kind-by-assay contrast space. There is no global column: s is the
-    # sole global population-width level.
-    # Giving b the coarser denominator basis instead was measured on 2026-08-10
-    # and cost omega n_eff 84.8 -> 25.6 and s R-hat 1.279 -> 1.861, for no gain in
-    # b's own n_eff. build_Z_from_labels stays reachable in vpop; it is not the
-    # default here.
-    design = build_Z(corpus.targets)
+    # eq:disc is the direct, predeclared main-effect design. The factual target
+    # context does not decide its own activation: fields, references and weights
+    # are explicit method inputs in campaign.yaml. No centering, conditioning,
+    # rank reduction, interactions or target partition occurs here.
+    declared = cfg.mechanism["measurement"]
+    gamma_spec = GammaSpec(
+        active_fields=tuple(declared["active_fields"]),
+        references=dict(declared["references"]),
+        weights={name: float(value)
+                 for name, value in declared["weights"].items()},
+    )
+    design = build_gamma_design(corpus.targets, gamma_spec)
     measurement = Measurement.of(
-        design, design, {t.target_id: t.readout for t in corpus.targets},
+        design, {t.target_id: t.readout for t in corpus.targets},
         surrogate.readouts,
         # |S| = 0. eq:betaprior centres beta, so a lone free species gives
         # beta = 0 identically: declare the whole shared-denominator set, or none.
@@ -223,9 +228,9 @@ def build(cfg: Config):
         surrogate=surrogate, population=population, measurement=measurement,
         population_target=cfg.population_target)
     return mech, {"scenarios": scenarios, "arms": sorted(arms), "states": states,
-                  "dim_a": measurement.Z_a.shape[1],
-                  "dim_b": measurement.Z_b.shape[1],
-                  "design": design, "conditioning": z_conditioning(design),
+                  "dim_gamma": measurement.X_gamma.shape[1],
+                  "measurement": measurement,
+                  "design": design, "design_audit": audit_gamma_design(design),
                   "extra": extra, "aux": aux["names"], "corpus": corpus,
                   "log_R_0": aux["log_R_0"], "sigma_R": aux["sigma_R"],
                   "prior": prior, "specs": specs}
@@ -294,11 +299,13 @@ def run(cfg: Config) -> Path:
         "n_params": len(prior.names),
         "population_target": mech.population_target,
         "auxiliary": parts["aux"],
-        "Z": {"columns": list(design.columns),
-              "reference": design.reference,
-              "folded": list(design.dropped),
-              "merged": [list(m) for m in design.merged],
-              **parts["conditioning"]},
+        "measurement_design": {
+            "active_fields": list(design.spec.active_fields),
+            "references": dict(design.spec.references),
+            "weights": dict(design.spec.weights),
+            "columns": [list(column) for column in design.columns],
+            **parts["design_audit"],
+        },
         "eligibility_model_at_centre": {
             "used_in_likelihood": mech.population_target == "source",
             "mean": float(p_ok.mean()),
@@ -312,9 +319,11 @@ def run(cfg: Config) -> Path:
     for i, (a, t) in enumerate(parts["scenarios"]):
         mark = f"  +{parts['extra'][i]}" if i in parts["extra"] else ""
         print(f"  scenario {i}   {a} @ {t:g} d{mark}")
-    print(f"  Z_a          {design.Z.shape}  {list(design.columns)}")
-    print(f"               reference {design.reference}"
-          + (f", folded {list(design.dropped)}" if design.dropped else ""))
+    audit = parts["design_audit"]
+    print(f"  X_gamma      {design.shape}  {list(design.columns)}")
+    print(f"               rank {audit['rank']}, "
+          f"singletons {list(audit['singletons'])}, "
+          f"constant direction {audit['has_constant_direction']}")
     use = "used by the likelihood" if mech.population_target == "source" else \
           "diagnostic only; not used by the likelihood"
     print(f"  eligibility  head at the prior centre: mean {p_ok.mean():.3f}, "

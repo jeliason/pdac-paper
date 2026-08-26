@@ -56,6 +56,16 @@ observable:
   readout:
     quantity_kind: concentration
     assay_modality: multiplex_immunoassay
+    measurement_context:
+      acquisition_method: resection
+      specimen_compartment: primary_tumor
+      specimen_material: tissue_homogenate
+      preservation: fresh
+      sampling_unit: bulk_tissue_sample
+      sampling_region: selected_tumor_region
+      detection_basis: soluble_analyte
+      analyte_pool: soluble_tissue_extract
+      normalization_mode: analyte_amount_per_total_protein_mass
     numerator_species:
     - V_T.VEGF
     denominator_species:

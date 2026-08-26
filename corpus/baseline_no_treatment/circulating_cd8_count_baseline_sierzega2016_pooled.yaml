@@ -188,6 +188,16 @@ observable:
   readout:
     quantity_kind: density
     assay_modality: flow_cytometry
+    measurement_context:
+      acquisition_method: blood_draw
+      specimen_compartment: peripheral_blood
+      specimen_material: whole_blood
+      preservation: fresh
+      sampling_unit: whole_blood_sample
+      sampling_region: not_applicable
+      detection_basis: marker_defined_cells
+      analyte_pool: cellular
+      normalization_mode: cell_count_per_whole_blood_volume
     numerator_species:
     - CD8_total_C
     denominator_species:

@@ -111,6 +111,20 @@ mechanism:
   # simulator's status head remains available as a validity diagnostic, but it
   # is not applied as a second selection model inside V or the likelihood.
   population_target: diagnosed
+  # The primary measurement-discrepancy design is fixed before fitting. These
+  # are global reference-coded main effects; all other recorded context remains
+  # factual metadata and creates no correction column. Equal weights divide one
+  # prior-variance budget and are not likelihood weights.
+  measurement:
+    active_fields: [assay_modality, specimen_material, preservation]
+    references:
+      assay_modality: mihc
+      specimen_material: tissue_section
+      preservation: ffpe
+    weights:
+      assay_modality: 0.3333333333333333
+      specimen_material: 0.3333333333333333
+      preservation: 0.3333333333333333
   # cohorts.yaml names the scenario a cohort's rows are evaluated under; the
   # simulator names the protocol it encoded. They are different vocabularies --
   # who the patients are against which arm was run -- so the corpus does not have
