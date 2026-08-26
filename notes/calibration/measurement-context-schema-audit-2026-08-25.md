@@ -103,57 +103,63 @@ covariance.  The source's exact wording remains in
 `experimental_denominator` as provenance and never creates a model
 coefficient.
 
-### Field roles and fixed references
+### Frozen primary field roles
 
-| Field | Use in location, $\gamma$ | Use in scale, $\log\kappa$ | Fixed reference | Reason for reference |
-|---|:---:|:---:|---|---|
-| `quantity_kind` | yes | yes | `density` | Absolute density is the canonical non-parent-normalized tissue readout. |
-| `assay_modality` | yes | yes | `mihc` | Marker-resolved multiplex histology is the primary tissue-cell measurement platform for this application. |
-| `acquisition_method` | yes | yes | `resection` | A surgical resection is the canonical intact-tumour acquisition. |
-| `specimen_material` | yes | yes | `tissue_section` | An intact histologic section is the canonical measured material. |
-| `preservation` | yes | yes | `ffpe` | FFPE is the canonical preparation for the reference histology readout. |
-| `sampling_unit` | yes | yes | `whole_section` | A whole section avoids an additional selected-unit departure. |
-| `sampling_region` | yes | yes | `whole_tumor` | The complete tumour region is the canonical spatial extent. |
-| `detection_basis` | yes | yes | `marker_defined_cells` | Marker-defined cell calls are the canonical detection rule for the reference histology readout. |
-| `normalization_mode` | yes | yes | `cell_count_per_tissue_area` | Cell count per measured tissue area completes the absolute-density reference. |
-| `specimen_compartment` | compatibility only | compatibility only | none | It gates scientifically allowed sharing rather than adding an effect. |
-| `analyte_pool` | compatibility only | compatibility only | none | It gates scientifically allowed sharing rather than adding an effect. |
+The complete schema records factual measurement context, but the primary
+discrepancy model activates only three fields.  This distinction is part of the
+model specification, not a choice to revisit after examining fit.
 
-The nine references jointly describe an absolute cell-density measurement by
-mIHC in a whole FFPE section from a resected primary tumour, using
-marker-defined cells per tissue area.  They are references for field effects,
-not a privileged target.  No target has to occupy the complete all-reference
-combination, and every target—including one at all reference levels—retains its
-independent target-specific discrepancy.
+| Field | Primary role | Primary reference | Reason |
+|---|---|---|---|
+| `assay_modality` | active $\gamma$ effect | `mihc` | Measurement technology can change recovery, calibration and thresholding for an otherwise matched quantity. |
+| `specimen_material` | active $\gamma$ effect | `tissue_section` | Sectioning, homogenization, dissociation and in-situ measurement impose different recovery processes. |
+| `preservation` | active $\gamma$ effect | `ffpe` | Fresh, frozen and FFPE preparation can systematically alter recovery or detection. |
+| `specimen_compartment` | compatibility gate only | none | Prevents effects from being transferred between, for example, tumour and blood. |
+| `analyte_pool` | compatibility gate only | none | Prevents effects from being transferred between cellular, soluble, structural and imaging quantities. |
+| `detection_basis` | recorded; inactive in primary | none | Potentially defensible, but largely redundant with assay and may change the operational definition; reserve for predeclared sensitivity analysis. |
+| `sampling_unit` | recorded; inactive in primary | none | Primarily a spatial-sampling and uncertainty issue; reserve a mean-shift use for sensitivity analysis. |
+| `quantity_kind` | readout definition; inactive | none | Defines the mathematical quantity and link rather than how it was measured. |
+| `normalization_mode` | readout definition; inactive | none | Defines the denominator and often the estimand itself; represent it in $h_r$. |
+| `acquisition_method` | biological sampling; inactive | none | Biopsy versus resection principally changes which tissue or patients were sampled. |
+| `sampling_region` | biological estimand; inactive | none | Whole tumour, stroma, lymphoid aggregates and selected regions are different biological populations. |
+
+The three active references describe an mIHC measurement on an FFPE tissue
+section. They anchor field effects rather than naming a privileged target. No
+target has to occupy the complete reference combination. A target at all three
+references receives no $\gamma$ contribution; it still carries sampling error,
+study-level uncertainty $\eta_d$, and any separately justified explicit assay
+conversion.
+
+The primary weights are fixed at
+
+\[
+w_{\mathrm{assay}}=w_{\mathrm{material}}=w_{\mathrm{preservation}}=1/3.
+\]
+
+These weights divide a fixed prior variance budget; they are not likelihood
+weights. All modeled non-reference levels within one active field are
+exchangeable a priori and receive the same variance relative to that field's
+reference. This is an equal prior root-mean-square departure assumption, not a
+claim that, for example, mIF and scRNA-seq are equally similar to mIHC. The
+assumption and any alternative level-distance sensitivity must be declared
+before fitting.
 
 ### No target or row partition
 
-Both $d_\gamma$ and $d_\kappa$ are indexed by **every active empirical target**.
-Do not declare some targets location-eligible and others scale-eligible, and do
-not route reported statistics into separate location and scale likelihoods.
-The discrepancy map acts on each patient's readout first; the model then
-computes the statistic the source reported from that corrected patient cloud.
-The statistic's algebra determines its sensitivity to $\gamma$ and $\kappa$.
+Every active empirical target is passed through the same patient-level
+measurement map. Do not declare some targets location-eligible or width-eligible
+and do not route reported statistics into separate likelihoods. The retained
+$\gamma$ shift is applied on the internal channel to each patient's readout;
+the model then computes whatever statistic the source reported. It may therefore
+change both a natural-unit center and a natural-unit width through the inverse
+link, but it cannot independently stretch patient differences on the internal
+channel. There is no $\kappa$ hierarchy or target-specific discrepancy term.
 
-There is a useful but deliberately rough interpretation: means, medians and
-central quantiles tend to inform $\gamma$ more strongly, whereas SDs, IQRs and
-SEMs tend to inform $\kappa$ more strongly.  This is not an exact partition.
-The cohort-specific pivot, nonlinear readout links and finite-sample statistic
-operators leave some confounding, which the joint model and priors must retain
-rather than remove with an eligibility rule.
-
-An SEM is a distinct reported statistic, not an across-patient SD and not a
-reason to remove a target's $\kappa$.  When the source meaning and sample size
-have been checked, retain it as `stat: se`; vpop predicts the expected sample
-SD divided by $\sqrt n$ from the same corrected patient cloud.  Do not convert
-it into an inferred `stat: sd`.  If an accepted SEM is left only in provenance,
-it supplies no likelihood information at all.
-
-Specimen material and preservation are deliberately included in both
-hierarchies: sectioning, homogenization or dissociation can preserve or average
-patient heterogeneity differently, while preservation-dependent recovery and
-thresholding can compress or expand the observed patient spread rather than
-merely shift its center.
+An SEM remains a distinct reported statistic, not an across-patient SD. When
+the source meaning and sample size have been checked, retain it as `stat: se`;
+vpop predicts the expected sample SD divided by $\sqrt n$ from the same corrected
+patient cloud. Do not convert it into an inferred `stat: sd`. If an accepted SEM
+is left only in provenance, it supplies no likelihood information.
 
 ### Closed enum vocabulary
 
@@ -236,10 +242,11 @@ pair.  If either field is a sentinel, the target receives a target-specific
 compatibility class so an unknown compartment or pool cannot induce sharing
 through any of the modeled fields.
 
-The references are fixed method inputs, not categories selected from the
-current corpus.  An alternative scientifically defensible reference is a
-sensitivity analysis; it is not silently substituted when the reference level
-has low or zero support in a particular corpus.
+The three active references are fixed method inputs, not categories selected
+from the current corpus. An alternative scientifically defensible reference is
+a sensitivity analysis; it is not silently substituted when the reference
+level has low or zero support in a particular corpus. Inactive fields require
+no reference in the primary model merely because their enum values are stored.
 
 ### Deliberate omissions from version 1
 
@@ -310,7 +317,7 @@ The change spans three repositories but the responsibilities remain separate:
 2. **pdac-paper** adds the new block to the 39 active empirical YAMLs and adapts
    `campaign/stages/corpus.py` to preserve it.
 3. **vpop** adds the structured context to `Target`/`RowSpec` serialization and
-   constructs both automatic discrepancy designs over every empirical target.
+   constructs the single $K_\gamma$ design over every empirical target.
 
 Study grouping remains separate.  The 20 active cohorts map to 17 studies.  The
 PDAC campaign now uses each cohort registry entry's explicit `source_tag` as
@@ -320,14 +327,17 @@ insert study identity into the measurement-context kernel.
 
 ## Recommended implementation order
 
-1. Review and freeze this vocabulary and the fixed reference levels.
+1. Review and freeze this vocabulary, the three active fields, their references,
+   and equal prior-variance weights. **Completed in the design specification.**
 2. Implement the Maple enums, model, validators, extraction prompt, examples,
    and schema tests.
 3. Migrate the 39 active targets by 17 reviewed protocol profiles.
 4. Extend vpop's corpus schema, reference configuration and round-trip tests.
 5. Carry the context through the PDAC corpus adapter and snapshot the resulting
-   automatic design before changing any priors or rerunning the sampler.
-6. Replace the retired kind-by-assay discrepancy construction with the two
-   covariance-preserving reference-coded designs and rerun its tests and
-   diagnostics.  Study grouping is already implemented and remains an
+   automatic design before changing any priors or rerunning the sampler. Audit
+   shared target pairs, singleton levels, redundant covariance components,
+   reference support and rank without using fit quality to tune the design.
+6. Replace the retired kind-by-assay and scale-discrepancy constructions with
+   the single covariance-preserving $K_\gamma$ design and rerun its tests and
+   diagnostics. Study grouping is already implemented and remains an
    independently controlled model component.
