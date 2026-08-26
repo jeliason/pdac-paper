@@ -75,6 +75,17 @@ The active fields, references, and weights are frozen as follows:
 | `specimen_material` | `tissue_section` | \(1/3\) |
 | `preservation` | `ffpe` | \(1/3\) |
 
+For the PDAC application, the fixed overall scale is
+\(\tau_\gamma=0.29\) on the internal log/logit channel. This is an explicit
+continuity prior from the retired additive location correction, not an estimate
+from the measurement literature or from the new fit. A target differing from
+all three references therefore has correction SD 0.29 (a 1.34-fold or odds
+shift per SD), while a target differing in one field has SD
+\(0.29/\sqrt{3}=0.167\) (1.18-fold or odds shift per SD). The pinned
+\(\gamma=0\) comparison and prior-scale sensitivity remain required because the
+current corpus cannot identify this scale independently of the biological
+population centers.
+
 Thus \(\mathcal F_\gamma\) contains exactly these three fields and
 \(\sum_f w_f=1\). The weights allocate one fixed *prior variance* budget; they
 are not likelihood weights and do not change how strongly a target counts as
@@ -196,8 +207,9 @@ measurement model does not identify them automatically.
 1. Preserve the complete enum vocabulary as factual metadata, but activate only
    `assay_modality`, `specimen_material`, and `preservation` in the primary
    discrepancy model.
-2. Keep their reference levels and equal weights fixed before fitting. Choose
-   the overall scale \(\tau_\gamma\) before fitting as a separate prior decision.
+2. Keep their reference levels and equal weights fixed before fitting. The PDAC
+   application fixes \(\tau_\gamma=0.29\) as the documented continuity prior
+   above; changing it is a predeclared sensitivity analysis, not fit tuning.
 3. Keep the weights summing to one so recording or activating additional fields
    in a sensitivity analysis cannot silently increase the total prior variance.
 4. Do not infer effects for `unknown` or `not_applicable`. A sentinel in an

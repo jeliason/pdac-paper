@@ -98,6 +98,16 @@ observable:
   readout:
     quantity_kind: fraction
     assay_modality: digital_histopathology
+    measurement_context:
+      acquisition_method: resection
+      specimen_compartment: primary_tumor
+      specimen_material: tissue_section
+      preservation: ffpe
+      sampling_unit: tissue_microarray_core
+      sampling_region: selected_tumor_region
+      detection_basis: morphologic_segmentation
+      analyte_pool: tissue_morphology
+      normalization_mode: stroma_area_fraction_of_total_tissue_area
     numerator_species:
     - V_T.C1
     denominator_species:

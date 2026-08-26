@@ -309,6 +309,46 @@ The genuinely judgment-bearing fields are:
 Those decisions occur at the 17 protocol-profile level.  They should be
 reviewed once and propagated to all targets sharing that protocol.
 
+## Implemented PDAC migration snapshot
+
+The protocol review was applied on 2026-08-26 to the 39 active empirical
+targets. All nine context fields are populated, all values validate against the
+Maple enums, and none of the three active fields is `unknown`.
+
+The judgment-bearing spatial decisions were resolved as follows:
+
+- Li 2022 uses an FFPE EUS-FNB section for the pretreatment target and FFPE
+  resection sections for the post-treatment targets. The measurement unit is an
+  ROI; the region is `non_lymphoid_tumor` except for the explicitly lymphoid-
+  aggregate Treg target.
+- Liudahl 2021's segmented `Tumor (T)` compartment is recorded as a
+  `region_of_interest` in a `selected_tumor_region`, not as a whole-tumour
+  section.
+- Jansen 2021, Bengtsson 2026 and Golesworthy 2022 use FFPE TMA cores. The first
+  two are selected tumour regions; Golesworthy's explicitly selected geometry
+  is a `tumor_cluster`.
+- Plesca 2022 uses an FFPE whole section and the paper's whole-tumour area.
+- Costa 2022 and Hiraoka 2006 use stromal ROIs. Shen 2017 uses a selected tumour
+  ROI. Ogawa 2021 uses the whole section but normalizes within tumour stroma.
+- Xu 2017 uses a selected image field on a frozen tissue section. The field is
+  recorded as spatial sampling context and does not become a primary
+  discrepancy effect.
+- Dissociated-cell, homogenate, whole-blood and in-situ imaging protocols use
+  their corresponding material, preservation, sampling and normalization enums
+  directly from the source methods.
+
+With the frozen active fields, references and equal weights, the realized
+primary design has 39 rows, 14 columns, rank 10 and no constant direction. The
+reference supports are 26 for `assay_modality: mihc`, 32 for
+`specimen_material: tissue_section`, and 31 for `preservation: ffpe`. Seven
+columns are singletons. Exact duplicate columns occur for
+`assay_modality: imaging` with `specimen_material: in_situ_tumor`, and for
+`assay_modality: multiplex_immunoassay` with
+`specimen_material: tissue_homogenate`; broader protocol co-occurrence accounts
+for the remaining null directions. Per the frozen direct-design decision, the
+audit reports these facts but does not merge, rotate, rank-reduce or delete any
+declared column.
+
 ## Downstream ownership
 
 The change spans three repositories but the responsibilities remain separate:
@@ -332,9 +372,11 @@ insert study identity into the measurement-context kernel.
 1. Review and freeze this vocabulary, the three active fields, their references,
    and equal prior-variance weights. **Completed in the design specification.**
 2. Implement the Maple enums, model, validators, extraction prompt, examples,
-   and schema tests.
-3. Migrate the 39 active targets by 17 reviewed protocol profiles.
+   and schema tests. **Completed on the Maple feature branch.**
+3. Migrate the 39 active targets by 17 reviewed protocol profiles. **Completed
+   on the PDAC target-migration branch.**
 4. Extend vpop's corpus schema, reference configuration and round-trip tests.
+   **Completed in vpop.**
 5. Carry the context through the PDAC corpus adapter and snapshot the resulting
    automatic design before changing any priors or rerunning the sampler. Audit
    shared target pairs, singleton levels, redundant columns, reference support,
@@ -342,5 +384,9 @@ insert study identity into the measurement-context kernel.
    design.
 6. Replace the retired kind-by-assay and scale-discrepancy constructions with
    the direct $X_\gamma$ main-effect design and rerun its tests and diagnostics.
+   The vpop implementation is complete; the PDAC campaign adapter now builds and
+   audits the direct design. The PDAC application now fixes
+   $\tau_\gamma=0.29$ as a documented continuity prior, and the fit-stage adapter
+   consumes the direct design rather than the retired intercept/slope terms.
    Study grouping is already implemented and remains an independently
    controlled model component.

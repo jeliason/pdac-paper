@@ -48,6 +48,16 @@ observable:
   readout:
     quantity_kind: fraction
     assay_modality: multiphoton_microscopy
+    measurement_context:
+      acquisition_method: resection
+      specimen_compartment: primary_tumor
+      specimen_material: tissue_section
+      preservation: frozen
+      sampling_unit: region_of_interest
+      sampling_region: selected_tumor_region
+      detection_basis: label_free_matrix_signal
+      analyte_pool: structural_matrix
+      normalization_mode: matrix_signal_area_fraction_of_image_field_area
     numerator_species:
     - phi_collagen
     denominator_species: []

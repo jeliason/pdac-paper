@@ -111,6 +111,20 @@ mechanism:
   # simulator's status head remains available as a validity diagnostic, but it
   # is not applied as a second selection model inside V or the likelihood.
   population_target: diagnosed
+  # The primary measurement-discrepancy design is fixed before fitting. These
+  # are global reference-coded main effects; all other recorded context remains
+  # factual metadata and creates no correction column. Equal weights divide one
+  # prior-variance budget and are not likelihood weights.
+  measurement:
+    active_fields: [assay_modality, specimen_material, preservation]
+    references:
+      assay_modality: mihc
+      specimen_material: tissue_section
+      preservation: ffpe
+    weights:
+      assay_modality: 0.3333333333333333
+      specimen_material: 0.3333333333333333
+      preservation: 0.3333333333333333
   # cohorts.yaml names the scenario a cohort's rows are evaluated under; the
   # simulator names the protocol it encoded. They are different vocabularies --
   # who the patients are against which arm was run -- so the corpus does not have
@@ -293,9 +307,11 @@ asserted:
 prior:
   tau_s: 0.30                           # eq:omegaassumed, the global width level
   tau_u: 0.30                           # per-parameter width deviations
-  sigma_a: 0.29                         # eq:disc calibration-intercept contrasts
-  sigma_b: 0.29                         # eq:disc calibration-slope contrasts
-  tau_beta: 0.15                        # eq:betaprior
+  # Continuity prior from the retired additive location correction, not a
+  # literature estimate. A target differing from all three references has SD
+  # 0.29 on its internal log/logit channel; one differing in one field has SD
+  # 0.29/sqrt(3) = 0.167. Prior-scale sensitivity is part of the fit audit.
+  tau_gamma: 0.29                       # direct context-location correction
   # One SD on the internal log/logit measurement channel. 0.20 means a 1.22x
   # multiplicative or odds shift; eta is marginalized into the joint row V.
   tau_eta: 0.20                         # eq:studyeff; 0 is the ablation

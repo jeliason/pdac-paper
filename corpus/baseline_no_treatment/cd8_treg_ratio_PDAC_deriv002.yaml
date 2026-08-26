@@ -60,6 +60,16 @@ observable:
   readout:
     quantity_kind: ratio
     assay_modality: mihc
+    measurement_context:
+      acquisition_method: resection
+      specimen_compartment: primary_tumor
+      specimen_material: tissue_section
+      preservation: ffpe
+      sampling_unit: tissue_microarray_core
+      sampling_region: tumor_cluster
+      detection_basis: marker_defined_cells
+      analyte_pool: cellular
+      normalization_mode: cell_count_ratio_within_sampling_unit
     numerator_species:
     - CD8_total_T
     denominator_species:

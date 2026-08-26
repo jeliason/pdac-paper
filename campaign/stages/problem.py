@@ -120,13 +120,13 @@ def fit_spec(cfg: Config, parts, *, mu_basis=None, u_basis=None, held=()):
 
     hyper = cfg.prior
     return parts["prior"].for_fit(
+        parts["measurement"],
         tau_s=float(hyper["tau_s"]), tau_u=float(hyper["tau_u"]),
-        sigma_a=float(hyper["sigma_a"]), sigma_b=float(hyper["sigma_b"]),
-        tau_beta=float(hyper["tau_beta"]),
-        # |S| = 0. eq:betaprior centres beta, so a lone free species gives
-        # beta = 0 identically: declare the whole shared-denominator set or none.
-        n_beta=0,
-        dim_a=int(parts["dim_a"]), dim_b=int(parts["dim_b"]),
+        tau_gamma=float(hyper["tau_gamma"]),
+        # The PDAC model declares no species-level measurement bias. vpop keeps
+        # the generic beta interface, but with |S| = 0 its scale is structurally
+        # unused and therefore is not a campaign hyperparameter.
+        tau_beta=0.0, n_beta=0,
         log_R_0=np.asarray(parts["log_R_0"], dtype=float),
         sigma_R=np.asarray(parts["sigma_R"], dtype=float),
         # The paper campaign leaves eq:disc on. A named diagnostic campaign may
@@ -378,22 +378,22 @@ def run(cfg: Config) -> Path:
                          for e in E])
     bias_z = np.abs(bias) / np.maximum(se, 1e-300)
     # eq:absorbfrac. Differentiate the actual patient-map -> natural-unit-row
-    # chain: a calibration intercept is not location-only after the inverse link,
-    # and a slope can move location, spread and shape.
+    # chain: an additive internal-channel correction can move both natural-unit
+    # location and width after the inverse link.
     # eq:ratio, the draft's first check: can the model produce the spread the
     # sources report? The prior predictive residual on the rows that carry
-    # width, at phi_0, so it needs no fit. s is now the ONLY global width level;
-    # b contains zero-sum relative calibration slopes and contributes no global
-    # budget.
+    # width, at phi_0, so it needs no fit. s is the ONLY global width level; the
+    # primary discrepancy model has no scale correction.
     budget = float(cfg.prior["tau_s"])
     spec = fit_spec(cfg, parts)
     width = width_shortfall(parts["observed"], spec, problem,
                             parts["cov"].V, budget=budget)
 
     mech = problem.mech
-    effects = [row_sensitivity(spec, problem, site=site)
-               for site, dim in (("a", spec.dim_a), ("b", spec.dim_b)) if dim]
-    captured = dbar_absorption(parts["E_means"], parts["cov"].chol, effects)
+    effects = ([row_sensitivity(spec, problem, site="alpha_gamma")]
+               if spec.dim_gamma and not spec.pin_discrepancy else [])
+    captured = (dbar_absorption(parts["E_means"], parts["cov"].chol, effects)
+                if effects else 0.0)
     k = sum(len(o) for o in parts["observed"])
 
     write_meta(cfg, "problem", {
