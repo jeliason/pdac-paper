@@ -106,8 +106,12 @@ def build(cfg: Config):
                                   held=tuple(held))
     names = list(parts["prior"].names)
     design = parts["design"]
-    labels = Labels(param=names, z_a=list(design.columns),
-                    z_b=list(design.columns), aux=list(parts["aux"]))
+    labels = Labels(
+        param=names,
+        gamma=[f"{field}:{level}" for field, level in design.columns],
+        target=list(design.targets),
+        aux=list(parts["aux"]),
+    )
 
     return (spec, problem, [jnp.asarray(L) for L in cov.chol],
             [jnp.asarray(o) for o in observed], labels,

@@ -385,7 +385,8 @@ insert study identity into the measurement-context kernel.
 6. Replace the retired kind-by-assay and scale-discrepancy constructions with
    the direct $X_\gamma$ main-effect design and rerun its tests and diagnostics.
    The vpop implementation is complete; the PDAC campaign adapter now builds and
-   audits the direct design. Selecting the PDAC value of $\tau_\gamma$ and
-   reconciling the remaining fit-stage calls are separate prior/campaign work.
+   audits the direct design. The PDAC application now fixes
+   $\tau_\gamma=0.29$ as a documented continuity prior, and the fit-stage adapter
+   consumes the direct design rather than the retired intercept/slope terms.
    Study grouping is already implemented and remains an independently
    controlled model component.

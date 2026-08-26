@@ -71,9 +71,7 @@ gate:
 prior:
   tau_s: 0.3
   tau_u: 0.3
-  sigma_a: 0.29
-  sigma_b: 0.29
-  tau_beta: 0.15
+  tau_gamma: 0.29
   tau_eta: 0.0
 emit:
   n_patients: 4
@@ -181,6 +179,7 @@ def test_the_paper_measurement_design_is_declared_and_audited():
     }
     assert all(not targets for targets in audit["unknown_targets"].values())
     assert not audit["has_constant_direction"]
+    assert cfg.prior["tau_gamma"] == pytest.approx(0.29)
 
 
 def test_the_exploratory_campaign_only_overrides_its_short_run():
@@ -280,8 +279,8 @@ def test_metric_carries_the_provenance_checked_combine_view(tmp_path,
     centred = np.eye(P) - np.ones((P, P)) / P
     B = np.linalg.qr(centred[:, :2])[0][:, :2]
     spec = prior.for_fit(
-        tau_s=0.3, tau_u=0.2, sigma_a=0.1, sigma_b=0.1,
-        tau_beta=0.1, n_beta=0, dim_a=0, dim_b=0,
+        tau_s=0.3, tau_u=0.2, tau_gamma=0.1,
+        tau_beta=0.0, n_beta=0, dim_gamma=0,
         log_R_0=np.zeros(0), sigma_R=np.zeros(0),
         pin_discrepancy=False, pin_aux=False, log_R_low=None,
         mu_basis=B, u_basis=B)
@@ -654,6 +653,8 @@ def test_an_asserted_marginal_reaches_the_fit_spec_as_a_held_coordinate(tmp_path
     the spec has to say which of the dropped ones are asserted: a zero row of B
     says only that the fit does not sample the coordinate, and the reporting draw
     hands back everything it is not told to withhold."""
+    from types import SimpleNamespace
+
     from campaign.stages import problem as problem_stage
 
     cfg = load_config(_write_config(tmp_path))
@@ -670,11 +671,13 @@ def test_an_asserted_marginal_reaches_the_fit_spec_as_a_held_coordinate(tmp_path
         B[list(held)] = 0.0
         return B
 
-    parts = {"prior": _tiny_prior(), "dim_a": 2, "dim_b": 1,
+    parts = {"prior": _tiny_prior(),
+             "measurement": SimpleNamespace(X_gamma=np.zeros((1, 3))),
              "log_R_0": np.zeros(0), "sigma_R": np.zeros(0)}
     spec = problem_stage.fit_spec(cfg, parts, mu_basis=basis(2, False),
                                   u_basis=basis(2, True), held=held)
     assert spec.mu_held == held and spec.u_held == held
+    assert spec.dim_gamma == 3
 
     # and an unreduced spec asserts nothing, because there is nothing dropped
     plain = problem_stage.fit_spec(cfg, parts, held=held)

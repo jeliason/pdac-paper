@@ -307,9 +307,11 @@ asserted:
 prior:
   tau_s: 0.30                           # eq:omegaassumed, the global width level
   tau_u: 0.30                           # per-parameter width deviations
-  sigma_a: 0.29                         # eq:disc calibration-intercept contrasts
-  sigma_b: 0.29                         # eq:disc calibration-slope contrasts
-  tau_beta: 0.15                        # eq:betaprior
+  # Continuity prior from the retired additive location correction, not a
+  # literature estimate. A target differing from all three references has SD
+  # 0.29 on its internal log/logit channel; one differing in one field has SD
+  # 0.29/sqrt(3) = 0.167. Prior-scale sensitivity is part of the fit audit.
+  tau_gamma: 0.29                       # direct context-location correction
   # One SD on the internal log/logit measurement channel. 0.20 means a 1.22x
   # multiplicative or odds shift; eta is marginalized into the joint row V.
   tau_eta: 0.20                         # eq:studyeff; 0 is the ablation
