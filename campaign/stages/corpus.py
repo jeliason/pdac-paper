@@ -111,6 +111,8 @@ def build(cfg: Config):
     registry = load_cohorts(cfg.inputs.cohorts)
     known = set(registry.as_dict())
     precomposed = dict(cfg.corpus["precomposed"] or {})
+    excluded = set(cfg.corpus.get("exclude_targets") or ())
+    seen: set[str] = set()
 
     targets: list[Target] = []
     readouts: dict[str, dict] = {}
@@ -136,6 +138,9 @@ def build(cfg: Config):
         # anything about the measurement, so it does not belong in the corpus
         # table of a paper.
         tid = doc.get("calibration_target_id") or path.stem
+        seen.add(tid)
+        if tid in excluded:
+            continue
         readout = precomposed.get(tid, tid)
 
         target = Target(
@@ -198,7 +203,14 @@ def build(cfg: Config):
               "registry cannot resolve is a typo or a registry edit, and dropping "
               "it would reweight the fit with nothing to see.")
 
-    stale = sorted(set(precomposed) - {t.target_id for t in targets})
+    missing_exclusions = sorted(excluded - seen)
+    if missing_exclusions:
+        raise SystemExit(
+            f"campaign excludes {missing_exclusions}, which no live target is. "
+            "A sensitivity exclusion must name an existing calibration_target_id; "
+            "otherwise a typo could silently leave the fit unchanged.")
+
+    stale = sorted(set(precomposed) - {t.target_id for t in targets} - excluded)
     if stale:
         raise SystemExit(
             f"campaign.yaml precomposes {stale}, which no live target is. The "
@@ -239,6 +251,7 @@ def run(cfg: Config) -> Path:
                   "config:corpus": sha256_config(cfg, "corpus")},
         "n_targets": len(corpus.targets), "n_rows": len(rows),
         "n_cohorts": len(corpus.cohorts.cohorts),
+        "excluded_targets": sorted(excluded),
         "scenarios": scenarios,
         "statistics": stats,
         "quantile_conventions_assumed": assumed,
@@ -248,6 +261,8 @@ def run(cfg: Config) -> Path:
 
     print(f"corpus         {len(corpus.targets)} targets, {len(rows)} rows, "
           f"{len(corpus.cohorts.cohorts)} cohorts")
+    if excluded:
+        print(f"  excluded     {sorted(excluded)}")
     print("  statistics   " + ", ".join(f"{k} {v}" for k, v in sorted(stats.items())))
     print(f"  scenarios    {scenarios}")
     # Every quantile row in this corpus assumes an estimator convention, because

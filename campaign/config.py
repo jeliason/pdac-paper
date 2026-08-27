@@ -61,7 +61,7 @@ SCHEMA = {
     # knew. See campaign.yaml for what each code is.
     "surrogate": ("min_r2", "reject_below", "reject_above", "max_epochs"),
     "gate": ("hidden", "max_epochs"),
-    "corpus": ("precomposed",),
+    "corpus": ("precomposed", "exclude_targets"),
     "mechanism": ("arms", "gate", "population_target", "measurement"),
     # `hold` is gone: it named the parameters the corpus may not infer, which is
     # what the `asserted` section below now says once, for the prior, the two

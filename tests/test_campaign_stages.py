@@ -40,6 +40,7 @@ surrogate:
   reject_above: [5]
   max_epochs: 5
 corpus:
+  exclude_targets: []
   precomposed: {{}}
 mechanism:
   gate: false
@@ -238,6 +239,50 @@ def test_the_source_audit_long_campaign_has_the_full_sampling_budget():
     assert long.fit["warmup"] == long.fit["samples"] == 1000
     assert long.out.name == "campaign_exploratory_source_audit_long_2026-08"
     assert long.out != load_config(Path("campaign/exploratory-source-audit.yaml")).out
+
+
+@pytest.mark.parametrize(
+    ("filename", "excluded", "out_name"),
+    [
+        ("exploratory-freeze-audit-no-mdsc.yaml",
+         {"mdsc_density_baseline"},
+         "campaign_exploratory_freeze_audit_no_mdsc_2026-08"),
+        ("exploratory-freeze-audit-no-li-cd8.yaml",
+         {"cd8_pct_baseline_li2022"},
+         "campaign_exploratory_freeze_audit_no_li_cd8_2026-08"),
+        ("exploratory-freeze-audit-no-mdsc-li-cd8.yaml",
+         {"mdsc_density_baseline", "cd8_pct_baseline_li2022"},
+         "campaign_exploratory_freeze_audit_no_mdsc_li_cd8_2026-08"),
+    ],
+)
+def test_freeze_audit_campaigns_only_exclude_declared_targets(
+        filename, excluded, out_name):
+    from campaign.stages import corpus as corpus_stage
+
+    primary = load_config(Path("campaign/exploratory-source-audit-long.yaml"))
+    audit = load_config(Path("campaign") / filename)
+    built, _readouts, _aux = corpus_stage.build(audit)
+
+    assert set(audit.corpus["exclude_targets"]) == excluded
+    assert {t.target_id for t in built.targets}.isdisjoint(excluded)
+    assert len(built.targets) == 38 - len(excluded)
+    expected_rows = 95 - (2 if "mdsc_density_baseline" in excluded else 0)
+    expected_rows -= 3 if "cd8_pct_baseline_li2022" in excluded else 0
+    assert len(built.rows) == expected_rows
+    assert audit.fit == primary.fit
+    assert audit.simulate == primary.simulate
+    assert audit.out.name == out_name
+
+
+def test_unknown_sensitivity_exclusion_is_refused():
+    from dataclasses import replace
+    from campaign.stages import corpus as corpus_stage
+
+    cfg = load_config(Path("campaign/campaign.yaml"))
+    cfg = replace(cfg, corpus={**cfg.corpus,
+                               "exclude_targets": ["misspelled_target"]})
+    with pytest.raises(SystemExit, match="no live target"):
+        corpus_stage.build(cfg)
 
 
 def test_the_pinned_discrepancy_campaign_only_changes_the_fit_layer():

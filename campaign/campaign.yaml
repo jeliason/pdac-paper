@@ -90,6 +90,10 @@ surrogate:
 
 # -------------------------------------------------------------- stage 5, corpus
 corpus:
+  # Target-level exclusions are reserved for explicit sensitivity campaigns.
+  # The primary fit includes every live target; named exclusions are validated
+  # against the live corpus so a typo cannot silently leave a fit unchanged.
+  exclude_targets: []
   # Targets whose readout the REDUCE already composed, so the surrogate emits it
   # as a column of its own and no observable body is compiled. Written as
   # target_id -> readout name, which is all the distinction amounts to in

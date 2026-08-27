@@ -1,0 +1,21 @@
+# Model-freeze sensitivity: remove only Li et al.'s baseline non-LA CD8 fraction.
+# No biological, prior, discrepancy, or sampling setting differs from the full
+# source-audit convergence fit.
+extends: campaign.yaml
+
+out: ../../pdac-build/artifacts/campaign_exploratory_freeze_audit_no_li_cd8_2026-08
+
+simulate:
+  tag: vpop_reduced_diagnosed_2026_08a
+
+corpus:
+  exclude_targets: [cd8_pct_baseline_li2022]
+
+fit:
+  chains: 4
+  warmup: 1000
+  samples: 1000
+
+emit:
+  draws: 50
+  n_patients: 500
