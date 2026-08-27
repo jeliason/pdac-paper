@@ -10,6 +10,40 @@ discovered as auxiliary-parameter members**:
 They are kept for provenance and in case the decision is revisited — they
 are valid, current-schema targets, just not used in inference.
 
+## 2026-08-27 — Elyada 2019 pooled apCAF fraction, validation-only
+
+`apcaf_fraction_of_caf_elyada2019_PDAC_deriv001.yaml` is preserved under the
+baseline scenario's `excluded/` directory but no longer fit. Its 20.9% is pooled
+HLA-DRA/CD74 transcript coexpression, not an across-patient estimate of
+functional surface-positive apCAFs. Supplementary Table S11 shows that one
+selectively fibroblast-enriched donor supplied 634/953 (66.5%) of the tumor CAFs;
+the cell-count weights have Kish effective donor count 2.11. The table does not
+cross-tabulate marker positivity by donor, so a patient mean, median, and width
+cannot be recovered.
+
+The observation remains a useful posterior-predictive validation rail: a fitted
+functional apCAF fraction below 20.9% is compatible with it. It is not assigned
+an equality likelihood or an invented bound width. A generic censored-likelihood
+implementation can be considered separately if multiple well-defined bound
+targets justify the additional VPop machinery.
+
+## 2026-08-27 — Hiraoka 2006 Treg/CD4 fraction, cohort mismatch
+
+`treg_fraction_cd4_hiraoka2006_PDAC_deriv002.yaml` is preserved under the
+baseline scenario's `excluded/` directory but no longer fit. Its 34.6% mean
+comes from a treatment-naive surgical series in which 66/198 patients were M1
+and 98/198 were stage IV. The target therefore sat well above the resectable,
+node-limited baseline population represented by the other corpus cohorts. It
+also used single-marker FOXP3 IHC with CD4 counted on an adjacent section, so
+numerator and denominator were not co-gated.
+
+It is replaced by `treg_fraction_cd4_pearce2023`, measured in fresh dissociated
+tissue from ten prospectively recruited, treatment-naive localized PDAC patients
+by CyTOF. The replacement carries the ten plotted tumor values rather than an
+assumed distribution. Hiraoka remains useful as evidence that Treg prevalence
+rises with advanced stage, but not as an equality target for the baseline
+resectable scenario.
+
 ## 2026-08-21 — `nk_fraction_baseline`, deferred with the C14 scope cut
 
 `nk_fraction_baseline_PDAC_deriv001.yaml` directly required the NK state and a

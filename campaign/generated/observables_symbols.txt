@@ -10,6 +10,9 @@ V_C
 V_T
 V_T.C1
 V_T.CCL2
+V_T.CD8
+V_T.CD8_exh
+V_T.CD8_pex
 V_T.IL6
 V_T.MDSC
 V_T.Mac_M1
@@ -17,7 +20,6 @@ V_T.Mac_M2
 V_T.Th_exh
 V_T.Treg
 V_T.VEGF
-V_T.apCAF
 V_T.iCAF
 cDC1_lineage_T
 cDC2_lineage_T

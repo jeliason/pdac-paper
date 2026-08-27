@@ -47,10 +47,11 @@ cohorts:
       the reported fraction is one cell-level composition over the pooled cells,
       so it carries no across-patient spread at all.
 
-      Six is an upper bound on the effective count. Only sample hT137 was FACS
-      enriched for fibroblasts; the other five contributed whatever fibroblasts
-      survived in an unenriched viable-cell fraction, so hT137 supplies a large
-      share of the 962. The per-sample split is in Supplementary Table S11.
+      Six is an upper bound on the effective count. Supplementary Table S11
+      gives tumor-donor CAF counts 38, 89, 126, 634, 26, and 40; hT137 therefore
+      supplies 66.5% of the 953 tumor-derived CAFs after selective fibroblast
+      enrichment. The Kish effective donor count of these weights is 2.11.
+      Donor-specific HLA-DRA/CD74 positivity is not reported.
 
   - cohort_id: ghassemzadeh2017
     description: >
@@ -84,20 +85,38 @@ cohorts:
     n_c: 27
     source_tag: Herremans2023
 
-  - cohort_id: hiraoka2006
+  - cohort_id: freed_pastor2021_cd8_terminal
     description: >
-      Resected PDAC stained for FOXP3 and CD4 by immunohistochemistry.
+      Fresh human PDAC resections with evaluable PD-1+TCF1-low CD8 TIL values.
     scenarios: [baseline_no_treatment]
-    n_c: 198
-    source_tag: Hiraoka2006
+    n_c: 8
+    source_tag: FreedPastor2021_CD8_TIL
     notes: >
-      The most advanced cohort in the corpus. Table 1, UICC TNM: pM0 132 /
-      pM1 66, stage I 16 / II 10 / III 74 / IVA 32 / IVB 66, pT3 101 and pT4 59.
-      A third are metastatic and half are stage IV, against the resectable,
-      node-limited disease the other baseline cohorts describe. Every patient
-      was resected and none had prior therapy, both stated in Materials and
-      Methods, so the treatment-naive grouping is right and the stage grouping
-      is a plurality rather than a description.
+      Figure 4D shows eight distinct PD-1+TCF1-low patient values. These eight
+      are the shared subset of the nine specimens with a Tpex value, represented
+      explicitly by block freed_pastor2021_cd8.
+
+  - cohort_id: freed_pastor2021_cd8_tpex
+    description: >
+      Fresh human PDAC resections with evaluable PD-1+TCF1-high Tpex values.
+    scenarios: [baseline_no_treatment]
+    n_c: 9
+    source_tag: FreedPastor2021_CD8_TIL
+    notes: >
+      Figure 4D shows nine distinct PD-1+TCF1-high patient values. Eight belong
+      to the terminal target's evaluable subset and one is Tpex-only.
+
+  - cohort_id: pearce2023_cytof
+    description: >
+      Treatment-naive localized PDAC resections profiled by CyTOF for T-cell
+      composition in matched tumor and peripheral blood.
+    scenarios: [baseline_no_treatment]
+    n_c: 10
+    source_tag: Pearce2023_TissueResidentMemory_PDAC
+    notes: >
+      Ten of the 45 prospectively recruited, treatment-naive localized PDAC
+      patients contributed samples to the discovery CyTOF analysis. Only the
+      tumor points in Figure 2H are used by the Treg target.
 
   - cohort_id: jansen2021_dog1_neg
     description: >
@@ -271,6 +290,20 @@ cohorts:
       li2022_baseline.
 
 blocks:
+
+  - block_id: freed_pastor2021_cd8
+    description: >
+      The nine Figure 4D PDAC specimens and the overlap of their terminal and
+      progenitor-like CD8 measurements.
+    cohorts: [freed_pastor2021_cd8_terminal, freed_pastor2021_cd8_tpex]
+    strata:
+      - {cohorts: [freed_pastor2021_cd8_terminal, freed_pastor2021_cd8_tpex], n: 8}
+      - {cohorts: [freed_pastor2021_cd8_tpex], n: 1}
+    notes: >
+      Counted directly from Figure 4D: eight visible PD-1+TCF1-low points and
+      nine visible PD-1+TCF1-high points. Both gates are shown for the same
+      fresh-tissue analysis, so the eight terminal-evaluable specimens are the
+      shared subset rather than an independent cohort.
 
   - block_id: li2022
     description: >

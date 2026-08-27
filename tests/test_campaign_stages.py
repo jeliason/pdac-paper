@@ -168,15 +168,31 @@ def test_the_paper_measurement_design_is_declared_and_audited():
     )
     audit = audit_gamma_design(build_gamma_design(corpus.targets, spec))
 
-    assert len(corpus.targets) == 37
-    assert len(corpus.rows) == 89
-    assert audit["n_columns"] == 14
-    assert audit["rank"] == 10
+    assert len(corpus.targets) == 38
+    assert len(corpus.rows) == 95
+    assert audit["n_columns"] == 12
+    assert audit["rank"] == 8
     assert audit["reference_support"] == {
         "assay_modality": 23,
-        "specimen_material": 29,
-        "preservation": 28,
+        "specimen_material": 28,
+        "preservation": 27,
     }
+    freed = [t for t in corpus.targets
+             if t.target_id in {
+                 "cd8_terminal_exhausted_fraction_freedpastor2021",
+                 "cd8_tpex_fraction_freedpastor2021",
+             }]
+    assert len(freed) == 2
+    assert {t.cohort_id for t in freed} == {
+        "freed_pastor2021_cd8_terminal",
+        "freed_pastor2021_cd8_tpex",
+    }
+    block = next(b for b in corpus.cohorts.blocks
+                 if b.block_id == "freed_pastor2021_cd8")
+    assert block.overlap(
+        "freed_pastor2021_cd8_terminal",
+        "freed_pastor2021_cd8_tpex",
+    ) == 8
     assert all(not targets for targets in audit["unknown_targets"].values())
     assert not audit["has_constant_direction"]
     assert cfg.prior["tau_gamma"] == pytest.approx(0.29)
@@ -208,6 +224,20 @@ def test_the_source_audit_campaign_preserves_earlier_checkpoints():
     assert audited.fit["warmup"] == audited.fit["samples"] == 300
     assert audited.out.name == "campaign_exploratory_source_audit_2026-08"
     assert audited.out != load_config(Path("campaign/exploratory-diagnosed.yaml")).out
+
+
+def test_the_source_audit_long_campaign_has_the_full_sampling_budget():
+    full = load_config(Path("campaign/campaign.yaml"))
+    long = load_config(Path("campaign/exploratory-source-audit-long.yaml"))
+
+    assert long.population_target == "diagnosed"
+    assert long.simulate["tag"] == "vpop_reduced_diagnosed_2026_08a"
+    assert long.fit["basis_rank"] == full.fit["basis_rank"]
+    assert long.fit["u_basis_rank"] == full.fit["u_basis_rank"]
+    assert long.fit["chains"] == 4
+    assert long.fit["warmup"] == long.fit["samples"] == 1000
+    assert long.out.name == "campaign_exploratory_source_audit_long_2026-08"
+    assert long.out != load_config(Path("campaign/exploratory-source-audit.yaml")).out
 
 
 def test_the_pinned_discrepancy_campaign_only_changes_the_fit_layer():

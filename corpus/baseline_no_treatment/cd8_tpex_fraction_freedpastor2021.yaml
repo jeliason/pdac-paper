@@ -1,0 +1,146 @@
+study_interpretation: |
+  Figure 4D of Freed-Pastor et al. resolves the PD-1+TCF1-high progenitor-like
+  CD8 TIL compartment that the aggregate Shen PD-1 target cannot distinguish.
+  In nine evaluable fresh PDAC specimens, its median is about 2.0% of total CD8,
+  with quartiles 1.0% and 5.0%.
+key_assumptions:
+- |
+  PD-1+TCF1-high CD8 TILs map to V_T.CD8_pex, the model's progenitor-exhausted
+  reservoir. This is the marker/state correspondence used to define Tpex.
+- |
+  Two points lie on the plot's zero line and are encoded as zero at figure
+  resolution; they may represent values below detection rather than biological
+  absence. The fitted quartiles remain strictly inside (0, 1).
+- |
+  Figure coordinates were calibrated separately below the broken y-axis. Values
+  are rounded to the precision supported by the raster.
+key_study_limitations:
+- Small fresh-tissue cohort (n=9 evaluable of 13 collected specimens).
+- Prior treatment status is not resolved for the nine plotted specimens.
+- Patient identities are not printed, so Figure 4C and 4D points cannot be paired.
+observable:
+  code: |
+    def compute_observable(time, species_dict, constants):
+        import numpy as np
+        tpex = species_dict['V_T.CD8_pex']
+        total_cd8 = species_dict['CD8_total_T']
+        return np.divide(tpex, total_cd8,
+                         out=np.zeros_like(tpex),
+                         where=total_cd8 > 0.0)
+  units: dimensionless
+  readout_time: 0.0
+  readout_time_unit: day
+  species:
+  - V_T.CD8_pex
+  - CD8_total_T
+  constants: []
+  support: unit_interval
+  mapping_rationale: |
+    PD-1+TCF1-high progenitor-like CD8 TILs map directly to V_T.CD8_pex and are
+    divided by the model's total intratumoral CD8 population.
+  readout:
+    quantity_kind: fraction
+    assay_modality: flow_cytometry
+    measurement_context:
+      acquisition_method: resection
+      specimen_compartment: primary_tumor
+      specimen_material: dissociated_cells
+      preservation: fresh
+      sampling_unit: bulk_tissue_sample
+      sampling_region: whole_tumor
+      detection_basis: marker_defined_cells
+      analyte_pool: cellular
+      normalization_mode: cell_fraction_of_cd8_t_cells
+    numerator_species:
+    - V_T.CD8_pex
+    denominator_species:
+    - CD8_total_T
+    experimental_denominator: Viable CD8+ tumor-infiltrating lymphocytes.
+    reference: null
+  unmodeled_denominator_components: null
+  aggregation: null
+experimental_context:
+  species: human
+  system: clinical.resection
+  mouse_subspecifier: null
+  indication: PDAC
+  treatment:
+    history: []
+    status: off_treatment
+    specifier: Prior treatment status was not reported for the nine plotted specimens.
+  stage:
+    extent: resectable
+    burden: moderate
+  cell_lines: null
+  culture_conditions: null
+  tissue_source: Fresh human primary PDAC resection tissue.
+  assay_type: Multiparameter flow cytometry of dissociated viable CD8 TILs.
+scenario:
+  description: CD8 T-cell state composition in primary human PDAC at resection.
+  interventions:
+  - intervention_description: No study intervention before tissue measurement.
+empirical_data:
+  median:
+  - 0.020
+  ci95:
+  - - 0.0
+    - 0.100
+  units: dimensionless
+  observed_distribution:
+    statistics:
+    - {stat: quantile, p: 0.25, value: 0.010}
+    - {stat: quantile, p: 0.5, value: 0.020}
+    - {stat: quantile, p: 0.75, value: 0.050}
+    spread_source: across_patient
+  inputs:
+  - {name: val_01, value: 0.000, units: dimensionless, description: Digitized PD-1+TCF1-high fraction of CD8 TILs, source_ref: FreedPastor2021_CD8_TIL, value_location: Figure 4D, input_type: direct_parameter, source_type: figure, figure_id: Figure 4D, figure_excerpt: {figure_id: Figure 4D, value: "patient point recorded in input", description: "Digitized PD-1+TCF1-high CD8 TIL patient point", context: "Progenitor-like group; broken y-axis is percent of CD8+"}, extraction_method: digitizer}
+  - {name: val_02, value: 0.000, units: dimensionless, description: Digitized PD-1+TCF1-high fraction of CD8 TILs, source_ref: FreedPastor2021_CD8_TIL, value_location: Figure 4D, input_type: direct_parameter, source_type: figure, figure_id: Figure 4D, figure_excerpt: {figure_id: Figure 4D, value: "patient point recorded in input", description: "Digitized PD-1+TCF1-high CD8 TIL patient point", context: "Progenitor-like group; broken y-axis is percent of CD8+"}, extraction_method: digitizer}
+  - {name: val_03, value: 0.010, units: dimensionless, description: Digitized PD-1+TCF1-high fraction of CD8 TILs, source_ref: FreedPastor2021_CD8_TIL, value_location: Figure 4D, input_type: direct_parameter, source_type: figure, figure_id: Figure 4D, figure_excerpt: {figure_id: Figure 4D, value: "patient point recorded in input", description: "Digitized PD-1+TCF1-high CD8 TIL patient point", context: "Progenitor-like group; broken y-axis is percent of CD8+"}, extraction_method: digitizer}
+  - {name: val_04, value: 0.016, units: dimensionless, description: Digitized PD-1+TCF1-high fraction of CD8 TILs, source_ref: FreedPastor2021_CD8_TIL, value_location: Figure 4D, input_type: direct_parameter, source_type: figure, figure_id: Figure 4D, figure_excerpt: {figure_id: Figure 4D, value: "patient point recorded in input", description: "Digitized PD-1+TCF1-high CD8 TIL patient point", context: "Progenitor-like group; broken y-axis is percent of CD8+"}, extraction_method: digitizer}
+  - {name: val_05, value: 0.020, units: dimensionless, description: Digitized PD-1+TCF1-high fraction of CD8 TILs, source_ref: FreedPastor2021_CD8_TIL, value_location: Figure 4D, input_type: direct_parameter, source_type: figure, figure_id: Figure 4D, figure_excerpt: {figure_id: Figure 4D, value: "patient point recorded in input", description: "Digitized PD-1+TCF1-high CD8 TIL patient point", context: "Progenitor-like group; broken y-axis is percent of CD8+"}, extraction_method: digitizer}
+  - {name: val_06, value: 0.027, units: dimensionless, description: Digitized PD-1+TCF1-high fraction of CD8 TILs, source_ref: FreedPastor2021_CD8_TIL, value_location: Figure 4D, input_type: direct_parameter, source_type: figure, figure_id: Figure 4D, figure_excerpt: {figure_id: Figure 4D, value: "patient point recorded in input", description: "Digitized PD-1+TCF1-high CD8 TIL patient point", context: "Progenitor-like group; broken y-axis is percent of CD8+"}, extraction_method: digitizer}
+  - {name: val_07, value: 0.050, units: dimensionless, description: Digitized PD-1+TCF1-high fraction of CD8 TILs, source_ref: FreedPastor2021_CD8_TIL, value_location: Figure 4D, input_type: direct_parameter, source_type: figure, figure_id: Figure 4D, figure_excerpt: {figure_id: Figure 4D, value: "patient point recorded in input", description: "Digitized PD-1+TCF1-high CD8 TIL patient point", context: "Progenitor-like group; broken y-axis is percent of CD8+"}, extraction_method: digitizer}
+  - {name: val_08, value: 0.100, units: dimensionless, description: Digitized PD-1+TCF1-high fraction of CD8 TILs, source_ref: FreedPastor2021_CD8_TIL, value_location: Figure 4D, input_type: direct_parameter, source_type: figure, figure_id: Figure 4D, figure_excerpt: {figure_id: Figure 4D, value: "patient point recorded in input", description: "Digitized PD-1+TCF1-high CD8 TIL patient point", context: "Progenitor-like group; broken y-axis is percent of CD8+"}, extraction_method: digitizer}
+  - {name: val_09, value: 0.112, units: dimensionless, description: Digitized PD-1+TCF1-high fraction of CD8 TILs, source_ref: FreedPastor2021_CD8_TIL, value_location: Figure 4D, input_type: direct_parameter, source_type: figure, figure_id: Figure 4D, figure_excerpt: {figure_id: Figure 4D, value: "patient point recorded in input", description: "Digitized PD-1+TCF1-high CD8 TIL patient point", context: "Progenitor-like group; broken y-axis is percent of CD8+"}, extraction_method: digitizer}
+  assumptions: []
+  distribution_code: |
+    def derive_distribution(inputs, ureg):
+        import numpy as np
+        from maple.core.calibration import population as pop
+        rng = np.random.default_rng(42)
+        vals = [inputs['val_01'], inputs['val_02'], inputs['val_03'], inputs['val_04'],
+                inputs['val_05'], inputs['val_06'], inputs['val_07'], inputs['val_08'],
+                inputs['val_09']]
+        median_obs, ci95_lower, ci95_upper = pop.bootstrap_median(vals, rng=rng)
+        return {
+            'median_obs': median_obs,
+            'ci95_lower': ci95_lower,
+            'ci95_upper': ci95_upper,
+            'samples': pop.empirical_population(vals, rng=rng, n=10000),
+        }
+cohort_id: freed_pastor2021_cd8_tpex
+primary_data_source:
+  source_tag: FreedPastor2021_CD8_TIL
+  title: The CD155/TIGIT axis promotes and maintains immune evasion in neoantigen-expressing pancreatic cancer
+  first_author: Freed-Pastor
+  year: 2021
+  doi: 10.1016/j.ccell.2021.07.007
+  source_relevance:
+    indication_match: exact
+    indication_match_justification: Fresh human primary PDAC resection specimens.
+    species_source: human
+    species_target: human
+    source_quality: primary_human_clinical
+    perturbation_type: physiological_baseline
+    perturbation_relevance: Human tissue was phenotyped without ex-vivo perturbation.
+    tme_compatibility: high
+    tme_compatibility_notes: Viable CD8 TILs from dissociated primary tumors.
+    validation_warnings:
+    - Prior treatment status is not stated for the evaluable specimens.
+secondary_data_sources: []
+calibration_target_id: cd8_tpex_fraction_freedpastor2021
+cancer_type: PDAC
+tags:
+- manual
+- figure-digitized
+- human-verified

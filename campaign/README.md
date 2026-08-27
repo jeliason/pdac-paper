@@ -3,7 +3,7 @@
 Fits a Bayesian virtual population to the PDAC summary corpus and emits an
 ensemble of populations: `S` posterior draws × `N` patients × `P` parameters,
 one population per draw and never pooled. The current reduced corpus resolves to
-37 targets and 89 rows; the prior artifact records `P`. Eleven rungs run from
+38 targets and 95 rows; the prior artifact records `P`. Eleven rungs run from
 the submodel elicitation to that file.
 
 The model is specified in `docs/model-draft.tex`. Every docstring here cites its
@@ -43,7 +43,7 @@ on a different parameter vector. Those are the design, not breakage.
 | # | rung | owner | what it does |
 |---|---|---|---|
 | 0 | `prior` | pdac | the submodel elicitation, reduced to eq:pop's five arrays |
-| 1 | `corpus` | pdac | 37 extraction records → a `vpop.corpus.Corpus`, 89 rows |
+| 1 | `corpus` | pdac | 38 extraction records → a `vpop.corpus.Corpus`, 95 rows |
 | 2 | `pool` | vpop | the mixture design the simulator runs |
 | 3 | `simulate` | pdac | the C++ model over the pool **[cluster barrier]** |
 | 4 | `reduce` | pdac | chunks → one training table per arm **[cluster barrier]** |
@@ -120,6 +120,10 @@ The post-source-audit checkpoint uses
 [`exploratory-source-audit.yaml`](exploratory-source-audit.yaml). It has another
 artifact root, keeps the same reduced-model simulation tag, and rebuilds only the
 target-dependent corpus, mechanism, problem, basis, metric, and fit stages.
+The corresponding full convergence run uses
+[`exploratory-source-audit-long.yaml`](exploratory-source-audit-long.yaml): four
+chains with 1,000 warmup and 1,000 retained draws, with Elyada apCAF retained as
+validation-only.
 
 The retired-discrepancy checkpoint remains read-only at
 `campaign_exploratory_diagnosed_2026-08`. The current config writes to

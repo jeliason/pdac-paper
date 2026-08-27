@@ -22,6 +22,9 @@ species:
   V_T.C_x: 6.82e+07
   V_T.CD8: 5.46e+07
   V_T.CD8_exh: 2.07e+07
+  # This state was not among the May-2026 target closure. The value is the
+  # baseline reference endpoint from paper/c13-structural-check.json.
+  V_T.CD8_pex: 5.32e+07
   V_T.Th: 3.82e+05
   V_T.Th_exh: 1.53e+06
   V_T.Treg: 1.94e+07
@@ -36,6 +39,11 @@ species:
   V_T.iCAF: 7.96e+08
   V_T.myCAF: 2.12e+09
   V_T.qPSC: 9.73e+06
+
+  # Generated aggregate observables used directly by calibration-target bodies.
+  CD8_total_T: 1.285e+08
+  CD8_exh_total_T: 7.39e+07
+  CD4_total_T: 2.1312e+07
 
   # cytokines / chemokines (nM unless noted in model_structure.json)
   V_T.IL1: 0.102

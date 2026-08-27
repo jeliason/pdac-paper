@@ -1,16 +1,41 @@
 study_interpretation: |
+  VALIDATION-ONLY: this extraction is retained as directional evidence and is
+  not loaded into the calibration corpus.
+
   This study used single-cell RNA sequencing of dissociated cells from six resected, untreated human PDAC tumors to characterize the composition and transcriptional states of tumor and stromal cell populations. Within the CAF compartment, cells expressing pan-fibroblast markers were clustered into myCAF and iCAF subpopulations, analogous to previous work, and a subset of CAFs co-expressing MHC class II genes (HLA-DRA, HLA-DPA1, HLA-DQA1) and CD74 was identified. These MHC-II+ CD74+ CAFs correspond to antigen-presenting CAFs (apCAFs). Quantification of the human CAF dataset showed that 20.9% of CAFs co-expressed HLA-DRA and CD74 at the transcript level.
 
   IMPORTANT: This 20.9% is a transcriptomic (mRNA) upper bound, not a protein-level measurement. Ogawa et al. (CCR 2021, n=215 treatment-naive PDACs) found protein-level apCAFs to be "extremely limited in number" using multiplex IHC, but printed no percentage, so the size of the transcript-to-protein gap is not measured in either source. The target records the 20.9% that was printed and leaves that gap to the scrnaseq measurement correction, which is what the assay_modality on the readout exists to carry.
 
-  The 962 CAFs are one pooled cell-level composition, not six patient values, so the study supplies no across-patient spread for this fraction. The only across-subject apCAF measurement in the paper is the mouse arm: flow cytometry of 20 KPC tumours giving 44.4% iCAF, 45.3% myCAF and 10.3% apCAF (Fig. 5D). This target does not use it.
+  The 962 CAFs are one pooled cell-level composition, not six patient values, so
+  the study supplies no across-patient spread for this fraction. Supplementary
+  Table S11 shows that the pooling was highly unequal: the six tumor donors
+  contributed 38, 89, 126, 634, 26, and 40 CAFs, respectively. Sample hT137
+  supplied 23 CAFs from its viable fraction plus 611 from its selectively
+  fibroblast-enriched fraction, or 634/953 (66.5%) of all tumor-derived CAFs.
+  The Kish effective donor count of those cell-count weights is only 2.11. The
+  remaining nine cells were from two adjacent-normal samples, giving the printed
+  962-cell total. Table S11 reports iCAF/myCAF assignments but not HLA-DRA/CD74
+  coexpression by donor, so it cannot reconstruct patient-level apCAF fractions.
+  Table S12 also reports 972 fibroblasts (963 tumor-derived), ten more than both
+  Table S11 and the main-text total; the supplement does not explain this
+  discrepancy, so Table S11 and the main-text total are retained here.
+
+  The only across-subject apCAF measurement in the paper is the mouse arm: flow
+  cytometry of 20 KPC tumours giving 44.4% iCAF, 45.3% myCAF and 10.3% apCAF
+  (Fig. 5D). This target does not use it.
 key_assumptions:
 - |
   The fraction of CAFs that co-express HLA-DRA and CD74 in the single-cell RNA-seq dataset is representative of the in vivo fraction of apCAFs among all CAFs in untreated primary PDAC at the time of resection.
 - |
   Cells co-expressing HLA-DRA and CD74 in human CAF scRNA-seq data correspond directly to the model species V_T.apCAF, while CAFs lacking this signature are represented by V_T.iCAF and V_T.myCAF.
 - |
-  The set of 962 fibroblasts analyzed adequately samples the CAF compartment across the six PDAC resections, so that the estimated 20.9% fraction is generalizable to typical resectable, treatment-naive PDAC tumors. Only sample hT137 was FACS enriched for fibroblasts; the other five contributed fibroblasts digitally extracted from an unenriched viable-cell fraction, so the pooled 20.9% is weighted towards hT137 by an amount Supplementary Table S11 would give and this target does not know.
+  The pooled 20.9% is assumed to provide directional information about typical
+  resectable, treatment-naive PDAC despite severe donor imbalance. Supplementary
+  Table S11 shows that hT137 contributed 66.5% of the tumor CAFs after combining
+  its viable and selectively fibroblast-enriched fractions. The resulting cell-
+  count weights have Kish effective donor count 2.11, not six. Because the table
+  does not cross-tabulate donor with HLA-DRA/CD74 positivity, neither an
+  unweighted donor mean nor a patient-level median is recoverable.
 - |
   Fibroblast-like populations not captured in the CAF gate (e.g., perivascular fibroblasts or lipofibroblasts) make a negligible contribution to the overall CAF count relevant for apCAF fraction, and therefore can be ignored in the denominator of the observable.
 - |
@@ -22,6 +47,10 @@ key_study_limitations:
   Single-cell dissociation and FACS enrichment can introduce sampling bias, potentially under-representing fragile or spatially constrained CAF populations, which may slightly distort the estimated apCAF fraction.
 - |
   The cohort size (six untreated PDAC resections, 962 CAFs) is modest and may not capture inter-patient heterogeneity in CAF subtype composition across the broader PDAC population.
+- |
+  The 20.9% denominator contains nine adjacent-normal fibroblasts as well as 953
+  tumor-derived CAFs. This is less than 1% of the pool, but confirms that the
+  printed fraction is not a strictly tumor-only patient statistic.
 - |
   Clinical staging information beyond being resected, untreated primary PDAC is not fully specified, so residual heterogeneity in disease stage and tumor burden may influence CAF composition.
 - |
@@ -114,8 +143,10 @@ empirical_data:
   units: dimensionless
   # ci95 is the binomial standard error of the printed proportion over the 962
   # CAFs scored, so it is precision on the pooled cell-level number and not a
-  # spread across the six donors. It serves the legacy center channel only; the
-  # single q0.5 row is what the fit sees.
+  # spread across the six donors. Supplementary Table S11 gives cell-count
+  # weights with Kish effective donor count 2.11, but no donor-specific marker
+  # positivity from which to estimate across-patient spread. It serves the legacy
+  # center channel only; the single q0.5 row is what the current equality fit sees.
   observed_distribution:
     statistics:
     - {stat: quantile, p: 0.5, value: 0.209}
@@ -198,8 +229,14 @@ primary_data_source:
       measurement of Fig. 6C, not the mouse flow-cytometry number of Fig. 5D
       (10.3% apCAFs across 20 KPC tumours), which this target does not use.
     validation_warnings:
-    - Six donors, and only sample hT137 was FACS enriched for fibroblasts, so one
-      patient supplies a large share of the 962 pooled CAFs.
+    - Six tumor donors, but hT137 supplies 634/953 (66.5%) of the tumor-derived
+      CAFs after selective fibroblast enrichment; Kish effective donor count is
+      2.11 from the Supplementary Table S11 cell-count weights.
+    - Table S11 does not report HLA-DRA/CD74 coexpression by donor, so the pooled
+      20.9% cannot be converted into a patient-level mean, median, or width.
+    - Nine of the 962 pooled fibroblasts came from adjacent-normal samples.
+    - Supplementary Table S12 reports 972 total fibroblasts (963 tumor-derived),
+      ten more than Table S11 and the main text, without explaining the mismatch.
     - Transcript-level co-expression, an upper bound on functional MHC-II surface
       presentation. Carried by the scrnaseq measurement correction, not by the value.
     - MHC-II+ CAFs did not form a separate cluster in human and were admixed with

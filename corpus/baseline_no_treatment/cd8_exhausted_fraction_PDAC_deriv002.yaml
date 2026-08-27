@@ -2,7 +2,7 @@ study_interpretation: |
   Shen et al. (2017) quantified PD-1 expression on CD8+ T lymphocytes in resected
   human PDAC (n=94) by double immunofluorescence staining. The mean PD-1+ fraction
   of CD8+ TILs was 30.62 ± 16.80% in tumor tissues vs 9.35 ± 6.60% in adjacent
-  non-tumor tissues. This provides a direct measurement of the exhausted CD8 fraction
+  non-tumor tissues. This provides a direct measurement of the PD-1+ CD8 fraction
   in the PDAC TME, complementing the Shibuya 2014 flow cytometry data (deriv001)
   with a larger cohort and a different assay methodology (IF vs flow cytometry).
   The lower mean (31% vs 70%) likely reflects differences in PD-1 detection
@@ -10,8 +10,9 @@ study_interpretation: |
 key_assumptions:
 - |
   PD-1 expression on CD8+ TILs measured by double immunofluorescence is used as a
-  proxy for the exhausted/dysfunctional CD8 subset (V_T.CD8_exh). PD-1 alone is an
-  imperfect marker; some PD-1+ cells retain effector function.
+  proxy for the combined terminal and progenitor-exhausted CD8 pools
+  (V_T.CD8_exh + V_T.CD8_pex). PD-1 alone is an imperfect marker; it includes
+  the TCF1-high progenitor-like compartment and some cells that retain function.
 - |
   The mean ± SD (30.62 ± 16.80%) is assumed to represent a normal distribution on
   the fraction, truncated to [0, 1]. Given the moderate CV (~0.55), this is a
@@ -56,8 +57,8 @@ observable:
   support: unit_interval
   mapping_rationale: |
     Shen et al. measured PD-1+ fraction of CD8+ TILs by double immunofluorescence.
-    In the QSP model, exhausted CD8 T cells are V_T.CD8_exh and functional CD8 T
-    cells are V_T.CD8. The observable maps to V_T.CD8_exh / (V_T.CD8 + V_T.CD8_exh).
+    In the QSP model, CD8_exh_total_T is V_T.CD8_exh + V_T.CD8_pex, matching the
+    terminal and progenitor PD-1+ pools. CD8_total_T adds functional V_T.CD8.
   readout:
     quantity_kind: fraction
     assay_modality: mif
@@ -80,7 +81,7 @@ on FFPE tumor sections (n=94 resected PDAC).'
     reference: null
   unmodeled_denominator_components: |
     None; experimental denominator is all CD8+ T cells in tumor, represented by
-    V_T.CD8 + V_T.CD8_exh.
+    V_T.CD8 + V_T.CD8_exh + V_T.CD8_pex.
   aggregation: null
 experimental_context:
   species: human
