@@ -285,6 +285,20 @@ def test_unknown_sensitivity_exclusion_is_refused():
         corpus_stage.build(cfg)
 
 
+def test_sensitivity_exclusion_is_written_to_corpus_metadata(tmp_path):
+    from dataclasses import replace
+    from campaign.stages import corpus as corpus_stage
+
+    cfg = load_config(Path("campaign/exploratory-freeze-audit-no-mdsc.yaml"))
+    cfg = replace(cfg, out=tmp_path / "audit")
+    corpus_stage.run(cfg)
+
+    meta = json.loads((cfg.out / "corpus" / "meta.json").read_text())
+    assert meta["excluded_targets"] == ["mdsc_density_baseline"]
+    assert meta["n_targets"] == 37
+    assert meta["n_rows"] == 93
+
+
 def test_the_pinned_discrepancy_campaign_only_changes_the_fit_layer():
     full = load_config(Path("campaign/campaign.yaml"))
     pinned = load_config(

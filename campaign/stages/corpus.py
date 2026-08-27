@@ -224,6 +224,7 @@ def build(cfg: Config):
 def run(cfg: Config) -> Path:
     """Write the corpus, the observable specs, and what they add up to."""
     corpus, readouts, aux = build(cfg)
+    excluded = set(cfg.corpus.get("exclude_targets") or ())
     out = stage_dir(cfg, "corpus")
 
     # The whole schema, round-trippable: `load` below reads it back through
