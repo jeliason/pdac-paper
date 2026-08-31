@@ -257,9 +257,8 @@ rows, 8 cores:
 | 500 | 42 |
 | 250 | 22 |
 
-`N_CLOUD` in `vpop_config.yaml` is 2000, which was chosen to keep Monte Carlo
-noise in `V` down and is not the same question as how large the fit's own cloud
-should be. Shrinking it is safe in the sense that eq:Vsplit folds the cloud error
+`fit.n_cloud` in `campaign/campaign.yaml` is 2000, chosen to keep Monte Carlo
+noise in `V` down. Shrinking it is safe in the sense that eq:Vsplit folds the cloud error
 into `V`, so an affected row gets a wider error bar rather than a wrong one: at
 `--n-cloud 500` the median row's cloud noise is 5% of its bootstrap sd. What you
 lose is information on a few rows, not correctness.

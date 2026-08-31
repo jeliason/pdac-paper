@@ -5,9 +5,8 @@
 # In log-space this is a linear-Gaussian child; qsp-inference apply_derived_priors
 # injects it into the composite copula prior as one more dimension (closed-form
 # marginal + correlation from the parents), and the theta pool folds this file into
-# its cache hash so the derived params reach the training cloud. Applied AFTER the
-# σ-overlay (parameters/vpop_vary_policy.yaml), so a derived child tracks its
-# post-overlay parents and is itself neither pinned nor population-widened.
+# its cache hash so the derived params reach the training cloud. A derived child
+# tracks its parents and is not independently pinned or population-widened.
 #
 # This is the DEFENSIBLE home for no-data params that are genuine structural
 # children of a data-anchored parent: a submodel target for them would be invented
