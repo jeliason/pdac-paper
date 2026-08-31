@@ -50,10 +50,7 @@ READOUT_TIMES = {
 TIME_TOL_DAYS = 0.51  # the saved grid is 12 h, so the nearest point is within half a day
 
 # Volume doubling time, emitted per arm that carries the target rather than left
-# for h_r. It reads each patient's FIRST and LAST timepoint, and the last is
-# patient-dependent: 52% of solved clinical_progression runs stop before day 30,
-# so no fixed second readout time can express it. Computed here, where the whole
-# trajectory is still in hand.
+# for h_r. It reads days 0 and 90 from the full trajectory.
 #
 # Pre-composing it does not give up what eq:disc puts between g and h_r: the
 # doubling time is a log-ratio of C1 at two times, so a per-species bias cancels
@@ -67,6 +64,7 @@ TIME_TOL_DAYS = 0.51  # the saved grid is 12 h, so the nearest point is within h
 VDT_ARMS = {"clinical_progression"}
 VDT_NAME = "tumor_doubling_time"
 VDT_SPECIES = "V_T.C1"
+VDT_DAYS = (0.0, 90.0)
 
 
 def _resolve(columns) -> dict[str, str]:
@@ -99,19 +97,26 @@ def _resolve(columns) -> dict[str, str]:
 
 
 def doubling_time(grids, traj) -> np.ndarray:
-    """log(2) over the exponential growth rate between each row's first and last point.
+    """log(2) over the exponential growth rate from day 0 to day 90.
 
     NaN where the tumour did not grow, matching the target: a doubling time is
-    undefined for a shrinking tumour, and that is an eligibility fact rather than
-    a defect. NaN also where a row carries fewer than two points.
+    undefined for a shrinking tumour, and that is an eligibility fact rather
+    than a defect. NaN also where either readout day is absent.
     """
     out = np.full(len(grids), np.nan)
     for i, (t, c) in enumerate(zip(grids, traj)):
         t = np.asarray(t, dtype=float)
         c = np.asarray(c, dtype=float)
-        if t.size < 2 or c.size < 2 or t[-1] <= t[0] or c[0] <= 0 or c[-1] <= 0:
+        if t.size < 2 or c.size < 2:
             continue
-        rate = (np.log(c[-1]) - np.log(c[0])) / (t[-1] - t[0])
+        j = [int(np.argmin(np.abs(t - day))) for day in VDT_DAYS]
+        if any(abs(t[k] - day) > TIME_TOL_DAYS for k, day in zip(j, VDT_DAYS)):
+            continue
+        t0, t1 = t[j[0]], t[j[1]]
+        c0, c1 = c[j[0]], c[j[1]]
+        if t1 <= t0 or c0 <= 0 or c1 <= 0:
+            continue
+        rate = (np.log(c1) - np.log(c0)) / (t1 - t0)
         if rate > 0:
             out[i] = np.log(2.0) / rate
     return out
