@@ -1,64 +1,63 @@
 # pdac-paper
 
-The virtual-population fit to published PDAC cohort summaries, and the corpus it
-is fitted to. This is the analysis behind the npj Systems Biology manuscript;
-the QSP model it simulates lives in [popellab/qspio-pdac](https://github.com/popellab/qspio-pdac).
+The canonical PDAC calibration corpus, population prior, and QSP staging
+pipeline for the application paper. The active posterior fitter is
+[`vpop2`](../vpop2); the QSP model lives in
+[`qspio-pdac`](https://github.com/popellab/qspio-pdac).
 
-Split out of `qspio-pdac` on 2026-08-19, with history preserved.
+This repository was split from `qspio-pdac` on 2026-08-19 with history
+preserved.
 
 ## What is here
 
-| | |
+| Path | Contents |
 |---|---|
-| `corpus/` | the extraction records — one YAML per measured quantity, with its source, reading and assumptions |
-| `parameters/` | the priors: `pdac_priors.csv`, the submodel posteriors, the omega elicitation |
-| `campaign/` | the ladder — prior, pool, corpus, mechanism, problem, basis, train, gate, fit, emit |
-| `elicitation/` | the composite log-space prior: copula, loadings, omega roles |
-| `reduce/` | the two cluster rungs, which submit the simulator and reduce its output |
-| `scripts/` | the sync checks, the submodel-prior pipeline, the prediction-target schema |
-| `paper/` | the application-paper plan, checklist, generated numbers and figure scripts |
-| `paper/model-cut-register.md` | the paper-model scope decisions and prespecified ablation contract |
-| `paper/c05-ablation.json` | the reproducible, posterior-independent C05 screening report |
-| `paper/c05-structural-audit.json` | the immutable-full versus structurally reduced C05 report |
+| `corpus/` | Source-backed extraction records and the cohort registry |
+| `parameters/` | Marginal priors, submodel posteriors, and between-patient width inputs |
+| `elicitation/` | Composite prior, loading, and omega-role assembly |
+| `campaign/` | The content-fingerprinted preparation and legacy end-to-end ladder |
+| `reduce/` | QSP submission and simulation-output reduction |
+| `scripts/` | Sync checks, prior maintenance, and prediction-target tooling |
+| `paper/` | Analysis plan, scope decisions, checks, and figure code |
 
-## Running the fit
+## The `vpop2` boundary
 
-The campaign reads eleven inputs, all of them in this checkout, and nothing else:
+`vpop2/tools/make_pool.py` imports `campaign.config.load_config` and
+`campaign.stages.prior.build` from this checkout. The prior builder consumes the
+canonical `campaign/campaign.yaml`, `parameters/`, and `elicitation/` inputs.
+The simulator staging and reductions here supply the QSP data used to train the
+new emulator.
+
+From sibling checkouts, the current pool build is:
 
 ```bash
-pip install -r requirements.txt
-python -m campaign.run fit            # or any rung; it climbs to the one you name
-python -m campaign.run emit --replan  # what is stale, without running anything
+cd ../vpop2
+python -m tools.make_pool
 ```
 
-Each rung is fingerprinted by the content of its inputs, so a rung whose inputs
-have not changed is skipped rather than recomputed. `campaign/README.md` has the
-rung-by-rung detail.
+The reusable campaign stages remain available for validating or rebuilding the
+inputs:
 
-## The model checkout
+```bash
+PYTHONPATH=.:../vpop/src python -m campaign.run emit --replan
+PYTHONPATH=.:../vpop/src python -m campaign.run corpus
+```
 
-The fit needs nothing from the model repository at run time — that is what makes
-the command above work from a clone of this one. What does need it is the sync
-checks, which exist to compare the two sides:
+Each stage fingerprints the files and configuration it reads. Generated pools,
+simulations, emulators, and fits are intentionally ignored by Git; active
+`vpop2` outputs belong under `../vpop2/artifacts/` and `../vpop2/data/`.
+
+## Model synchronization
+
+The sync checks compare this repository's inputs with the sibling model
+checkout:
 
 ```bash
 git clone git@github.com:popellab/qspio-pdac.git ../qspio-pdac
-make check-priors-sync          # parameters_PDAC.m vs pdac_priors.csv
-make check-cpp-sync             # live priors vs the C++ param XML
-make check-observables-sync     # is the generated observables module stale?
+make check-priors-sync
+make check-cpp-sync
+make check-observables-sync
 ```
 
-`MODEL_ROOT` names that checkout and defaults to `../qspio-pdac`; both the
-Makefile and the Python side read it, so they cannot disagree about which
-checkout they mean. `make help` lists the rest.
-
-## Where the fitted objects are
-
-Stage artifacts are gitignored and run to gigabytes. The 2026-08 campaign is
-archived on Rockfish with checksums; `campaign/where-things-are.md` records the
-paths, the provenance and what it costs to rebuild each rung.
-
-The calibration and inference notes were dropped on 2026-08-19 — they documented
-the SBI-era work the campaign replaced. Corpus YAMLs still cite `notes/...`
-paths as provenance for a reading or an exclusion; those resolve in the frozen
-`jeliason/pdac-build` mirror, not in this repository.
+`MODEL_ROOT` defaults to `../qspio-pdac`; both the Makefile and Python tooling
+use the same setting. Run `make help` for the remaining maintenance commands.

@@ -199,81 +199,6 @@ def test_the_paper_measurement_design_is_declared_and_audited():
     assert cfg.prior["tau_gamma"] == pytest.approx(0.29)
 
 
-def test_the_exploratory_campaign_only_overrides_its_short_run():
-    full = load_config(Path("campaign/campaign.yaml"))
-    short = load_config(Path("campaign/exploratory-diagnosed.yaml"))
-
-    assert short.population_target == "diagnosed"
-    assert short.fit["basis_rank"] == full.fit["basis_rank"]
-    assert short.fit["u_basis_rank"] == full.fit["u_basis_rank"]
-    assert short.fit["chains"] == 2
-    assert short.fit["warmup"] == short.fit["samples"] == 300
-    assert short.simulate["tag"] != full.simulate["tag"]
-    assert short.out != full.out
-    assert short.out.name == "campaign_exploratory_direct_discrepancy_2026-08"
-
-
-def test_the_source_audit_campaign_preserves_earlier_checkpoints():
-    full = load_config(Path("campaign/campaign.yaml"))
-    audited = load_config(Path("campaign/exploratory-source-audit.yaml"))
-
-    assert audited.population_target == "diagnosed"
-    assert audited.simulate["tag"] == "vpop_reduced_diagnosed_2026_08a"
-    assert audited.fit["basis_rank"] == full.fit["basis_rank"]
-    assert audited.fit["u_basis_rank"] == full.fit["u_basis_rank"]
-    assert audited.fit["chains"] == 2
-    assert audited.fit["warmup"] == audited.fit["samples"] == 300
-    assert audited.out.name == "campaign_exploratory_source_audit_2026-08"
-    assert audited.out != load_config(Path("campaign/exploratory-diagnosed.yaml")).out
-
-
-def test_the_source_audit_long_campaign_has_the_full_sampling_budget():
-    full = load_config(Path("campaign/campaign.yaml"))
-    long = load_config(Path("campaign/exploratory-source-audit-long.yaml"))
-
-    assert long.population_target == "diagnosed"
-    assert long.simulate["tag"] == "vpop_reduced_diagnosed_2026_08a"
-    assert long.fit["basis_rank"] == full.fit["basis_rank"]
-    assert long.fit["u_basis_rank"] == full.fit["u_basis_rank"]
-    assert long.fit["chains"] == 4
-    assert long.fit["warmup"] == long.fit["samples"] == 1000
-    assert long.out.name == "campaign_exploratory_source_audit_long_2026-08"
-    assert long.out != load_config(Path("campaign/exploratory-source-audit.yaml")).out
-
-
-@pytest.mark.parametrize(
-    ("filename", "excluded", "out_name"),
-    [
-        ("exploratory-freeze-audit-no-mdsc.yaml",
-         {"mdsc_density_baseline"},
-         "campaign_exploratory_freeze_audit_no_mdsc_2026-08"),
-        ("exploratory-freeze-audit-no-li-cd8.yaml",
-         {"cd8_pct_baseline_li2022"},
-         "campaign_exploratory_freeze_audit_no_li_cd8_2026-08"),
-        ("exploratory-freeze-audit-no-mdsc-li-cd8.yaml",
-         {"mdsc_density_baseline", "cd8_pct_baseline_li2022"},
-         "campaign_exploratory_freeze_audit_no_mdsc_li_cd8_2026-08"),
-    ],
-)
-def test_freeze_audit_campaigns_only_exclude_declared_targets(
-        filename, excluded, out_name):
-    from campaign.stages import corpus as corpus_stage
-
-    primary = load_config(Path("campaign/exploratory-source-audit-long.yaml"))
-    audit = load_config(Path("campaign") / filename)
-    built, _readouts, _aux = corpus_stage.build(audit)
-
-    assert set(audit.corpus["exclude_targets"]) == excluded
-    assert {t.target_id for t in built.targets}.isdisjoint(excluded)
-    assert len(built.targets) == 38 - len(excluded)
-    expected_rows = 95 - (2 if "mdsc_density_baseline" in excluded else 0)
-    expected_rows -= 3 if "cd8_pct_baseline_li2022" in excluded else 0
-    assert len(built.rows) == expected_rows
-    assert audit.fit == primary.fit
-    assert audit.simulate == primary.simulate
-    assert audit.out.name == out_name
-
-
 def test_unknown_sensitivity_exclusion_is_refused():
     from dataclasses import replace
     from campaign.stages import corpus as corpus_stage
@@ -289,31 +214,18 @@ def test_sensitivity_exclusion_is_written_to_corpus_metadata(tmp_path):
     from dataclasses import replace
     from campaign.stages import corpus as corpus_stage
 
-    cfg = load_config(Path("campaign/exploratory-freeze-audit-no-mdsc.yaml"))
-    cfg = replace(cfg, out=tmp_path / "audit")
+    cfg = load_config(Path("campaign/campaign.yaml"))
+    cfg = replace(
+        cfg,
+        out=tmp_path / "audit",
+        corpus={**cfg.corpus, "exclude_targets": ["mdsc_density_baseline"]},
+    )
     corpus_stage.run(cfg)
 
     meta = json.loads((cfg.out / "corpus" / "meta.json").read_text())
     assert meta["excluded_targets"] == ["mdsc_density_baseline"]
     assert meta["n_targets"] == 37
     assert meta["n_rows"] == 93
-
-
-def test_the_pinned_discrepancy_campaign_only_changes_the_fit_layer():
-    full = load_config(Path("campaign/campaign.yaml"))
-    pinned = load_config(
-        Path("campaign/exploratory-pinned-discrepancy.yaml"))
-
-    assert full.fit["pin_discrepancy"] is False
-    assert pinned.fit["pin_discrepancy"] is True
-    assert pinned.fit["chains"] == 2
-    assert pinned.fit["warmup"] == pinned.fit["samples"] == 300
-    assert pinned.simulate == full.simulate | {
-        "tag": "vpop_reduced_diagnosed_2026_08a"
-    }
-    assert pinned.out != full.out
-    assert pinned.out.name == (
-        "campaign_exploratory_pinned_direct_discrepancy_2026-08")
 
 
 def test_diagnosed_fit_submission_builds_one_shared_metric_first(tmp_path):

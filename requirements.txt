@@ -1,14 +1,13 @@
 # Python requirements for pdac-paper — the corpus, the priors and the campaign.
 #
-# Derived from what the tracked Python actually imports, re-measured
-# 2026-08-19 after the extraction and SBI-era tooling was cut. No torch, no
-# sbi, no matplotlib, no LLM client: the fit needs none of them, and the
-# posterior is ArviZ InferenceData so trace/pair/ess/loo figures come from
-# ArviZ rather than from plotting code kept here.
+# Derived from what the tracked Python imports. The active posterior fitter is
+# vpop2, while this environment supports the canonical prior, corpus, staging,
+# reduction, and retained reproducibility ladder.
 
-# --- the fit ---------------------------------------------------------------
-# vpop is the fit itself. Pre-release and not on PyPI, so it installs from the
-# repository; use an editable local checkout while both move together:
+# --- the reusable ladder ---------------------------------------------------
+# vpop supplies the prior, pool, corpus, and ladder primitives imported here
+# and by vpop2/tools/make_pool.py. It is pre-release and not on PyPI, so use an
+# editable local checkout while the projects move together:
 #     pip install -e ../vpop
 vpop @ git+ssh://git@github.com/popellab/vpop.git@main
 

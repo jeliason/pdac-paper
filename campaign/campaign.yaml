@@ -6,12 +6,9 @@
 
 root: ..                                # the checkout whose parameters/ and
                                         # corpus/ everything reads
-# The 3.1 G of stage artifacts stayed in the model checkout at the 2026-08-19
-# split rather than moving with the campaign: the archive's CHECKSUMS.txt and
-# campaign/where-things-are.md both record them by that path, and
-# moving them would invalidate a provenance record to gain nothing. The two
-# checkouts are siblings, so this resolves the same on the laptop and Rockfish.
-out: ../../pdac-build/artifacts/campaign_2026-08
+# Generated preparation artifacts belong to this checkout. Active posterior
+# artifacts are written separately by vpop2.
+out: ../artifacts/campaign
 
 # ---------------------------------------------------------------- stage 1, pool
 pool:
@@ -252,9 +249,9 @@ fit:
   # Trajectory cap: WALNUTS doublings for a weighted source-population fit, or
   # numpyro tree depth for this unweighted diagnosed-population fit.
   max_doublings: 9
-  # The reported model estimates eq:disc. Diagnostic variants may pin both its
-  # intercept and slope to the identity to expose mismatch otherwise absorbed
-  # by assay terms; see exploratory-pinned-discrepancy.yaml.
+  # The legacy model estimates eq:disc. A temporary diagnostic config may pin
+  # both its intercept and slope to expose mismatch otherwise absorbed by assay
+  # terms; no such one-off fit configuration is kept in this repository.
   pin_discrepancy: false
 
 # ------------------------------------------------- asserted marginals, stage 0
