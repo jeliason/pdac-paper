@@ -17,7 +17,7 @@ preserved.
 | `elicitation/` | Composite prior, loading, and omega-role assembly |
 | `campaign/` | The content-fingerprinted preparation and legacy end-to-end ladder |
 | `reduce/` | QSP submission and simulation-output reduction |
-| `scripts/` | Sync checks, prior maintenance, and prediction-target tooling |
+| `scripts/` | Prior/model synchronization and observable generation |
 | `paper/` | Analysis plan, scope decisions, checks, and figure code |
 
 ## The `vpop2` boundary

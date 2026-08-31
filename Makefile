@@ -1,7 +1,7 @@
 # pdac-paper — the campaign, the corpus and the priors.
 # `make help` for the menu.
 #
-# Five of these targets compare a paper-side artifact against a model-side one,
+# The synchronization targets compare a paper-side artifact against a model-side one,
 # so they need the qspio-pdac checkout. MODEL_ROOT names it in one place; the
 # Python side reads the same variable through scripts/model_root.py, so the
 # Makefile and a bare `python scripts/...` agree about which checkout they mean.
@@ -26,7 +26,7 @@ LIVE_ARMS   := baseline_no_treatment clinical_progression gvax_neoadjuvant \
                gvax_nivo_neoadjuvant
 LIVE_TARGETS := $(shell find $(addprefix corpus/,$(LIVE_ARMS)) -name '*.yaml' 2>/dev/null)
 
-.PHONY: help check-model-root check-priors-sync check-submodel-sync \
+.PHONY: help check-model-root check-priors-sync \
         refresh-observables check-observables-sync check-cpp-sync \
         test test-fast test-slow numbers figures paper clean-paper
 
@@ -35,7 +35,6 @@ help:
 	@echo
 	@echo "  make test                     -- the suite"
 	@echo "  make check-priors-sync        -- parameters_PDAC.m vs pdac_priors.csv"
-	@echo "  make check-submodel-sync      -- submodel target YAMLs vs the model"
 	@echo "  make check-cpp-sync           -- live priors vs param_all.xml"
 	@echo "  make refresh-observables      -- re-emit $(OBSERVABLES) from the SBML"
 	@echo "  make check-observables-sync   -- is $(OBSERVABLES) stale?"
@@ -64,9 +63,6 @@ check-priors-sync: check-model-root
 	@echo
 	@echo ">> test_prior_consistency (median==exp(mu), CSV/.m default + unit match)..."
 	@$(PYTEST) tests/scenarios/test_prior_consistency.py -q
-
-check-submodel-sync: check-model-root
-	@$(PY) scripts/check_submodel_sync.py
 
 check-cpp-sync: check-model-root
 	$(PYTEST) tests/test_cpp_xml_sync.py -q

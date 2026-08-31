@@ -19,12 +19,6 @@ arviz>=0.17            # the posterior is InferenceData; vpop writes NetCDF
 jax>=0.4.30            # the forward pass and its gradients
 ruamel.yaml>=0.18      # elicitation/copula.py, which round-trips comments
 
-# --- the priors ------------------------------------------------------------
-# Per-component MCMC/NPE, aggregated into parameters/submodel_priors.yaml,
-# which is a campaign ROOT_INPUTS entry. Read by regen_submodel_priors.py and
-# the freshness check that says whether that entry is stale.
-qsp-submodel @ git+ssh://git@github.com/popellab/qsp-submodel.git@main
-
 # --- reading across to the model checkout ----------------------------------
 # emit_observables.py and tests/test_cpp_xml_sync.py compare this repo against
 # qspio-pdac. See scripts/model_root.py for how that checkout is located.
@@ -34,9 +28,6 @@ qsp-codegen @ git+ssh://git@github.com/popellab/qsp-codegen.git@main
 # reduce/ submits the simulator and reduces its output. Pulls pyarrow, which is
 # what the pools are written as.
 qsp-hpc-tools @ git+ssh://git@github.com/popellab/qsp-hpc-tools.git@main
-
-# --- the prediction-target schema ------------------------------------------
-pydantic>=2.0
 
 pytest>=7.0.0
 
