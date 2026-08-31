@@ -1,15 +1,9 @@
-# Paper workspace
+# PDAC paper workspace
 
-This directory holds the current manuscript plan and task list:
+[`outline.md`](outline.md) is the initial outline for the PDAC virtual population
+application paper.
 
-- [`plan.md`](plan.md) is the proposed argument and bullet outline.
-- [`checklist.md`](checklist.md) is the living analysis, writing, and submission checklist.
-
-The active fitting and evaluation implementation lives in the sibling `vpop2`
-repository. Paper figures and generated-number tooling should be added only after
-the vpop2 analysis contract and output formats are frozen. The previous scripts
-in this directory read artifacts from the superseded vpop campaign and were
-removed rather than adapted silently.
-
-Historical model-reduction decisions and retired fit material remain available
-in Git history and in the relevant model repositories.
+The vpop2 methods paper is separate. Its synthetic benchmarks, likelihood
+comparisons, and computational validation are intentionally not part of this
+outline. A detailed PDAC-paper checklist will be created only after this outline
+and the paper's central biological question are agreed.

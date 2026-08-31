@@ -1,0 +1,167 @@
+# PDAC virtual population paper — working outline
+
+This is the PDAC application paper. The statistical validation and benchmarking
+of vpop2 belong in the separate methods paper. Here, vpop2 is the fitting engine,
+not the scientific subject.
+
+## Working paper question
+
+- What can a calibrated mechanistic virtual population reveal about biological
+  heterogeneity in pancreatic ductal adenocarcinoma and heterogeneous response
+  to GVAX and nivolumab?
+
+## Working title
+
+- **A calibrated virtual population model of pancreatic cancer heterogeneity and
+  neoadjuvant immunotherapy response**
+
+## Abstract
+
+- PDAC has marked stromal and immune heterogeneity and generally poor response to
+  immunotherapy.
+- We constructed a mechanistic QSP model and a source-backed calibration corpus
+  spanning untreated PDAC, tumor progression, GVAX, and GVAX plus nivolumab.
+- We calibrated a virtual population rather than a single nominal patient.
+- Summarize how well the fitted population reproduces the evidence.
+- State the principal biological finding about population heterogeneity or
+  treatment response once the analysis is complete.
+- State the predictive or held-out result, if one is included.
+- Close with the intended use and the limits of the model.
+
+## Introduction
+
+- Clinical problem
+  - PDAC remains highly lethal and immunologically resistant.
+  - GVAX and checkpoint blockade alter the tumor immune microenvironment, but
+    responses vary substantially across patients.
+- Modeling problem
+  - A single nominal QSP patient cannot represent the observed variation in
+    tumor, stromal, and immune measurements.
+  - Published PDAC evidence is fragmented across studies, assays, cohorts, and
+    treatment settings.
+- Gap
+  - Existing PDAC QSP work does not provide a calibrated joint population that
+    connects mechanistic heterogeneity to treatment-response heterogeneity.
+- Objective
+  - Build and calibrate a PDAC virtual population from published evidence.
+  - Determine which biological features vary across the inferred population.
+  - Use paired simulations to characterize heterogeneous responses to GVAX and
+    incremental nivolumab treatment.
+
+## Results
+
+### 1. A mechanistic PDAC model connects tumor, stroma, and immunity across treatment scenarios
+
+- Summarize the biological modules and compartments.
+- Show the modeled interactions most relevant to the paper's biological claims.
+- Define the untreated, progression, GVAX, and GVAX plus nivolumab scenarios.
+- State what the model does not represent and which clinical claims are outside
+  scope.
+
+### 2. A source-backed evidence corpus defines the calibratable population
+
+- Describe the baseline, progression, and neoadjuvant evidence.
+- Summarize targets by biological system, scenario, measurement type, and cohort.
+- Explain the mapping from published measurements to model observables.
+- Describe which evidence constrains population centers versus population
+  variation.
+- Introduce the biological prior and fixed correlation structure only as needed
+  to understand the PDAC population.
+
+### 3. The calibrated virtual population reproduces the retained PDAC evidence
+
+- Present prior and posterior predictive checks for every fitted target.
+- Show performance by scenario and biological subsystem.
+- Identify systematic successes and remaining mismatches.
+- Distinguish calibration performance from external prediction.
+
+### 4. Calibration changes specific features of the inferred PDAC population
+
+- Compare prior and posterior population centers and widths.
+- Map the largest supported changes back to interpretable mechanisms.
+- Emphasize biological patterns rather than listing parameters.
+- Report where the data leave the prior essentially unchanged.
+
+### 5. The inferred population captures clinically relevant PDAC heterogeneity
+
+- Select a small set of interpretable baseline population features, such as:
+  - CD8/Treg balance;
+  - progenitor and terminal CD8 exhaustion;
+  - macrophage M1/M2 balance;
+  - dendritic-cell abundance or maturation;
+  - stromal and collagen burden;
+  - untreated tumor growth.
+- Show distributions within posterior population draws.
+- Identify coherent biological phenotypes or axes only if they are robust and
+  interpretable.
+
+### 6. Paired virtual-patient simulations reveal heterogeneous immunotherapy responses
+
+- Compare untreated versus GVAX in the same virtual patients.
+- Compare GVAX versus GVAX plus nivolumab in the same virtual patients.
+- Define response using prespecified biological or tumor endpoints.
+- Quantify the fraction and range of patients with favorable, neutral, and
+  unfavorable responses.
+- Relate baseline biological features to treatment response without claiming
+  causal biomarkers unless the analysis supports that interpretation.
+
+### 7. Predictive evaluation tests the population outside its calibration data
+
+- Use a prospectively selected publication-level holdout or another clearly
+  external target set.
+- State exactly what was withheld and why it is informative.
+- Compare predicted cohort summaries with withheld observations.
+- Describe the result as a limited predictive test, not broad clinical
+  validation.
+- Omit this section if a defensible external test is not completed.
+
+## Discussion
+
+- Principal biological finding from the inferred PDAC population.
+- What the population suggests about heterogeneous response to GVAX and
+  nivolumab.
+- How the findings relate to existing experimental and clinical literature.
+- What a population model adds beyond a nominal-patient QSP analysis.
+- Limitations
+  - aggregate and cross-study calibration data;
+  - fixed between-parameter correlation;
+  - model structural uncertainty and omitted biology;
+  - diagnosis and cohort-selection assumptions;
+  - emulator and fitting approximations;
+  - no individual-patient or survival prediction claim.
+- Experimental or clinical measurements that would most reduce uncertainty.
+- Appropriate future uses of the virtual population.
+
+## Methods
+
+- PDAC QSP model structure and biological scope.
+- Treatment scenarios, dosing, and simulation protocol.
+- Literature search, evidence inclusion, and extraction.
+- Model-observable definitions, units, transformations, and cohort structure.
+- Construction of parameter marginals and the fixed correlation prior.
+- Virtual population calibration with vpop2, referring methodological validation
+  to the separate methods paper.
+- Emulator and dimension-reduction implementation details needed to reproduce
+  this application.
+- Posterior predictive checks and biological population summaries.
+- Paired treatment contrasts.
+- External holdout or predictive evaluation, if used.
+- Sensitivity analyses and reproducibility.
+
+## Proposed main figures
+
+- **Figure 1:** PDAC model, treatment scenarios, and evidence-to-population
+  workflow.
+- **Figure 2:** Evidence corpus and posterior predictive checks.
+- **Figure 3:** Prior-to-posterior changes in the inferred population.
+- **Figure 4:** Baseline biological heterogeneity across posterior populations.
+- **Figure 5:** Paired GVAX and nivolumab response heterogeneity.
+- **Figure 6:** External predictive evaluation, if completed.
+
+## Proposed tables
+
+- **Table 1:** Model scope, scenarios, and calibration evidence.
+- **Table 2:** Primary biological population and treatment-response endpoints.
+- **Supplement:** full corpus, model equations/parameters, prior provenance,
+  posterior parameter summaries, complete predictive checks, and sensitivity
+  analyses.
