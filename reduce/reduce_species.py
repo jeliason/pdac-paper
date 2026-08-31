@@ -51,13 +51,12 @@ READOUT_TIMES = {
 TIME_TOL_DAYS = 0.51  # the saved grid is 12 h, so the nearest point is within half a day
 
 # Annualized signed diameter growth over the available pre-day-90 interval.
-# Cancer-cell count is treated as proportional to tumor volume using the same
-# 1e9 cells/cm3 fallback as scripts/clinical_endpoints.py.
+# V_T is the tumor-compartment volume in mL = cm3, and is the same quantity the
+# diagnosis hook uses to define the simulated patient's initial diameter.
 GROWTH_ARMS = {"clinical_progression"}
 GROWTH_NAME = "tumor_diameter_growth_cm_per_year"
-GROWTH_SPECIES = "V_T.C1"
+GROWTH_VOLUME = "V_T"
 GROWTH_DAYS = 90.0
-CELLS_PER_CM3 = 1.0e9
 
 
 def _resolve(columns) -> dict[str, str]:
@@ -89,22 +88,22 @@ def _resolve(columns) -> dict[str, str]:
     return out
 
 
-def tumor_diameter_growth(grids, traj) -> np.ndarray:
+def tumor_diameter_growth(grids, volumes) -> np.ndarray:
     """Signed diameter growth in cm/year over the available pre-day-90 interval."""
     out = np.full(len(grids), np.nan)
-    for i, (t, c) in enumerate(zip(grids, traj)):
+    for i, (t, v) in enumerate(zip(grids, volumes)):
         t = np.asarray(t, dtype=float)
-        c = np.asarray(c, dtype=float)
-        if t.size < 2 or c.size < 2:
+        v = np.asarray(v, dtype=float)
+        if t.size < 2 or v.size < 2:
             continue
         keep = np.flatnonzero(t <= GROWTH_DAYS + TIME_TOL_DAYS)
         if keep.size < 2:
             continue
         j0, j1 = keep[0], keep[-1]
-        t0, t1, c0, c1 = t[j0], t[j1], c[j0], c[j1]
-        if t1 <= t0 or c0 <= 0 or c1 <= 0:
+        t0, t1, v0, v1 = t[j0], t[j1], v[j0], v[j1]
+        if t1 <= t0 or v0 <= 0 or v1 <= 0:
             continue
-        d0, d1 = 2.0 * np.cbrt(3.0 * np.array([c0, c1]) / (4.0 * np.pi * CELLS_PER_CM3))
+        d0, d1 = 2.0 * np.cbrt(3.0 * np.array([v0, v1]) / (4.0 * np.pi))
         out[i] = 365.0 * (d1 - d0) / (t1 - t0)
     return out
 
@@ -156,8 +155,10 @@ def reduce_arm(chunks: list[str], times: list[float], emit_growth: bool) -> pd.D
                             vals[i] = v[j]
                 out[f"sp:{s}@{t:g}"] = vals
         if emit_growth:
+            if GROWTH_VOLUME not in df:
+                raise KeyError(f"{path}: no {GROWTH_VOLUME} compartment volume")
             growth = tumor_diameter_growth(
-                grids, df[col[GROWTH_SPECIES]].to_numpy(dtype=object)
+                grids, df[GROWTH_VOLUME].to_numpy(dtype=object)
             )
             for t in times:
                 out[f"sp:{GROWTH_NAME}@{t:g}"] = growth

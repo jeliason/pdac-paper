@@ -4,8 +4,8 @@ study_interpretation: |
   This direct rate retains regressors and avoids the singular reciprocal used
   by volume doubling time.
 key_assumptions:
-- Cancer-cell count is proportional to CT-visible tumor volume over the scan interval.
-- A spherical tumor with 1e9 cancer cells/cm3 maps cell count to diameter.
+- The modeled tumor-compartment volume represents CT-visible tumor volume.
+- A spherical tumor maps compartment volume to diameter.
 - The first and last available points through day 90 represent the serial-scan interval.
 key_study_limitations:
 - Single-center retrospective cohort with heterogeneous stage and tumor size.
@@ -16,26 +16,26 @@ observable:
     def compute_observable(time, species_dict, constants):
         import numpy as np
         t = np.asarray(time, dtype=float)
-        c = np.asarray(species_dict['V_T.C1'], dtype=float)
+        v = np.asarray(species_dict['V_T'], dtype=float)
         keep = np.flatnonzero(t <= 90.5)
         if keep.size < 2:
             return np.full_like(t, np.nan)
         i, j = keep[0], keep[-1]
-        if t[j] <= t[i] or c[i] <= 0 or c[j] <= 0:
+        if t[j] <= t[i] or v[i] <= 0 or v[j] <= 0:
             return np.full_like(t, np.nan)
-        d = 2 * np.cbrt(3 * c[[i, j]] / (4 * np.pi * 1e9))
+        d = 2 * np.cbrt(3 * v[[i, j]] / (4 * np.pi))
         growth = 365 * (d[1] - d[0]) / (t[j] - t[i])
         return np.full_like(t, growth)
   units: centimeter/year
   readout_time: 0.0
   readout_time_unit: day
-  species: [V_T.C1]
+  species: [V_T]
   constants: []
   support: real
   mapping_rationale: |
     The source reports annualized signed diameter growth directly. The model
-    uses the same cancer-cell-to-diameter fallback as the clinical endpoint
-    utilities and annualizes the available pre-day-90 interval.
+    uses the tumor-compartment volume employed by the diagnosis hook and
+    annualizes the available pre-day-90 interval.
   readout:
     quantity_kind: rate
     assay_modality: imaging
@@ -49,7 +49,7 @@ observable:
       detection_basis: anatomic_imaging
       analyte_pool: anatomic_lesion
       normalization_mode: elapsed_time_between_serial_images
-    numerator_species: [V_T.C1]
+    numerator_species: [V_T]
     denominator_species: []
     experimental_denominator: null
     reference: null
