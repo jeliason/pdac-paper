@@ -19,15 +19,12 @@ evaluator, a target naming a cohort the registry does not have, an ``n`` above
 its cohort's ``n_c``, a quantile with no ``p``. Two checks are this project's and
 so live here, and both are about a stale declaration rather than a malformed one.
 
-**The cohort registry is the gate, and the asymmetry is deliberate.** A target
-with no ``cohort_id`` is skipped in silence: this corpus holds 22 mechanistic
-checks and 36 predictions that are deliberately not evidence, and they say so by
-naming no patients. A target that names a cohort the registry does not have is
-REFUSED, because that is a misspelling or a registry edit, and skipping it would
-drop a published row and reweight the fit with nothing to see. Every target
-outside the five fit directories names no cohort, so the rule needs no directory
-list -- which is what retires the arm-to-directory table
-the driver this replaces carried.
+**The cohort registry is the gate.** A target with no ``cohort_id`` is skipped
+in silence. A target that names a cohort the registry does not have is REFUSED,
+because that is a misspelling or a registry edit, and skipping it would drop a
+published row and reweight the fit with nothing to see. Historical mechanistic,
+prediction, excluded, and submodel target collections live in Git history rather
+than beside the active corpus.
 
 **A readout is not a target.** vpop lets two cohorts reporting one quantity read
 one column of the surrogate; this project happens not to use that, so a target's

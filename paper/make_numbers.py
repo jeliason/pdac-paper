@@ -119,10 +119,6 @@ def corpus_numbers(art: A.Artifacts, n: Numbers) -> None:
         n.add(f"corpus.arm-{arm.replace('_', '-')}", count)
     n.add("corpus.arms", len(by_arm))
 
-    excluded = list((A.REPO / "corpus/excluded").glob("*.yaml"))
-    n.add("corpus.excluded", len(excluded))
-
-
 # ----------------------------------------------------------- the elicitation
 
 def prior_numbers(art: A.Artifacts, n: Numbers) -> None:

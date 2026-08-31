@@ -11,12 +11,11 @@
 # The serum:tumor bridge groups (serum_to_tumor, serum_to_tumor_local) and the
 # active_fraction group remain unused: the four cytokine targets that carried
 # their members (IL-12, ArgI, TGFb serum/plasma bridges; IL-1 active-fraction)
-# were parked in corpus/excluded/ in 2026-05 — each constrained
+# were removed from the live corpus in 2026-05 — each constrained
 # only the product of a model species and a free, observable-unique nuisance
-# ratio, i.e. nothing real about the QSP. To restore one: move its YAML back
-# into the scenario dir AND re-add its group block here (recover the prior
-# schema + the implicit-group-mean sampling pattern from git history,
-# qsp_inference.auxiliary option 4). See corpus/excluded/README.md.
+# ratio, i.e. nothing real about the QSP. Their YAMLs and prior schemas remain
+# recoverable from git history if this observation model is revisited
+# (qsp_inference.auxiliary option 4).
 #
 # total_to_free escapes that pathology because its member's free species
 # (V_T.IL10) is independently constrained by the IL-10-dependent immune

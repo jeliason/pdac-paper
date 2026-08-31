@@ -113,9 +113,9 @@ published comparator and should not be promised before the audit.
 
 ### 3.2 Establish that a comparator exists
 
-`corpus/predictions/` holds endpoint *definitions* and, by design, no empirical
-data, provenance, or source. No observed long-horizon outcome suitable for the
-headline is recorded in this repository.
+The retired prediction-target definitions contained no empirical data,
+provenance, or source and remain available in git history. No observed
+long-horizon outcome suitable for the headline is recorded in this repository.
 
 Audit candidate untreated natural-history cohorts against the frozen contract:
 population and stage, time origin, treatment-free interval, endpoint definition,
@@ -238,8 +238,8 @@ Per the boundary note, the elicitation ladder lives in **our** supplement and th
 numerical/algorithmic detail lives in the methods supplement — neither carries
 the other's material. Ours: full corpus table with extraction records, the five
 persona transcripts, exact model provenance and the disagreement register
-(`parameters/elicitation/*/review.md`), the exclusion register
-(`corpus/excluded/`, 12 records), the prediction-target definitions, and the
+(`parameters/elicitation/*/review.md`), the historical exclusion register and
+prediction-target definitions (recoverable from git history), and the
 per-parameter prior/posterior table.
 
 ---

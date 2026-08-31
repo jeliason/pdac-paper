@@ -268,8 +268,7 @@ primary_data_source:
       reconstructed as a sample-size-weighted (39/54, 15/54) mixture.
     - Each stratum is reconstructed with a two-piece (split) lognormal that reproduces the reported median
       and both quartiles exactly (a symmetric lognormal cannot).
-    - The 5 L V_C volume is a model-geometry constant (reference_values.yaml 'blood_volume'), not a value
-      reported by Sierzega2016.
+    - The 5 L V_C volume is a fixed model-geometry constant, not a value reported by Sierzega2016.
     - Yang2026 (iScience) was evaluated as the planned patient-level source but reports cryopreserved-PBMC
       subset FREQUENCIES, which cannot yield absolute cells/uL (PBMC isolation discards the volumetric
       whole-blood reference). Sierzega2016's BD Trucount bead-based whole-blood assay is the correct absolute-count
