@@ -99,14 +99,10 @@ corpus:
   # target_id -> readout name, which is all the distinction amounts to in
   # vpop: the corpus names a readout and the surrogate defines it.
   #
-  # tumor_doubling_time reads each patient's first and last timepoint, and the
-  # last is patient-dependent, so no fixed readout time expresses it. The reduce
-  # computes it where the trajectory still exists.
-  #
-  # It maps to itself here, which is not a no-op: the extraction and the reduce
-  # happened to choose the same name, and the mapping is what lets them not.
+  # Diameter growth reads each patient's available pre-day-90 interval, so the
+  # reduce computes it while the full trajectory still exists.
   precomposed:
-    tumor_doubling_time: tumor_doubling_time
+    tumor_diameter_growth: tumor_diameter_growth_cm_per_year
 
 # ----------------------------------------------------------- stage 6, mechanism
 mechanism:

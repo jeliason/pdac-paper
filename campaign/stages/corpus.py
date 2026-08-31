@@ -217,7 +217,9 @@ def build(cfg: Config):
             f"target was renamed or excluded, and the reason recorded beside the "
             f"entry no longer applies to anything.")
 
-    return Corpus(targets=targets, cohorts=registry), readouts, _auxiliary(
+    corpus = Corpus(targets=targets, cohorts=registry,
+                    scale_kinds={"rate": "asinh"})
+    return corpus, readouts, _auxiliary(
         cfg, aux_group)
 
 

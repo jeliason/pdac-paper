@@ -56,11 +56,10 @@ That check is vpop's rather than ours because it is about eq:readout's contract
 and not about where the function came from: a hand-written ``readouts_of`` can
 reduce over the patient axis just as easily as a generated one.
 
-**Some readouts are not functions of the species at a readout time.** The tumour
-volume doubling time reads each patient's first and last timepoint, and the last
-is patient-dependent -- 52% of solved ``clinical_progression`` runs stop before
-day 30 -- so no fixed readout time expresses it. The reduce computes it while the
-trajectory is still in hand and the surrogate emits it as a column of its own.
+**Some readouts are not functions of the species at a readout time.** Tumour
+diameter growth reads each patient's available pre-day-90 interval, whose end is
+patient-dependent, so the reduce computes it while the trajectory is still in
+hand and the surrogate emits it as a column of its own.
 Nothing here composes it; it arrives already made and only takes its channel.
 That is ``precomposed`` in ``campaign.yaml``, and vpop's ``extra_outputs`` is what
 carries it, so no arm has to emit a column it has no rows for.

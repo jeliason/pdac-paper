@@ -1,18 +1,21 @@
 import numpy as np
 
-from reduce.reduce_species import tumor_doublings_90
+from reduce.reduce_species import tumor_diameter_growth
 
 
-def test_tumor_doublings_use_day_90_not_trajectory_end():
-    value = tumor_doublings_90([[0, 90, 365]], [[1, 2, 32]])
-    np.testing.assert_allclose(value, [1])
+def test_diameter_growth_uses_day_90_not_trajectory_end():
+    c0 = 4 * np.pi / 3 * 1e9
+    value = tumor_diameter_growth([[0, 90, 365]], [[c0, 8 * c0, 64 * c0]])
+    np.testing.assert_allclose(value, [365 * 2 / 90])
 
 
-def test_tumor_doublings_scale_an_early_terminal_trajectory():
-    value = tumor_doublings_90([[0, 30]], [[1, 2]])
-    np.testing.assert_allclose(value, [3])
+def test_diameter_growth_annualizes_an_early_terminal_trajectory():
+    c0 = 4 * np.pi / 3 * 1e9
+    value = tumor_diameter_growth([[0, 30]], [[c0, 8 * c0]])
+    np.testing.assert_allclose(value, [365 * 2 / 30])
 
 
-def test_tumor_doublings_retain_regression():
-    value = tumor_doublings_90([[0, 90]], [[2, 1]])
-    np.testing.assert_allclose(value, [-1])
+def test_diameter_growth_retains_regression():
+    c0 = 4 * np.pi / 3 * 1e9
+    value = tumor_diameter_growth([[0, 90]], [[8 * c0, c0]])
+    np.testing.assert_allclose(value, [-365 * 2 / 90])

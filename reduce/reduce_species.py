@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import glob
+import hashlib
 import json
 from pathlib import Path
 
@@ -49,14 +50,14 @@ READOUT_TIMES = {
 }
 TIME_TOL_DAYS = 0.51  # the saved grid is 12 h, so the nearest point is within half a day
 
-# Equivalent tumor doublings over 90 days. For a trajectory that terminates
-# early, use its last available pre-90-day point and scale that observed log
-# growth rate to 90 days. Unlike VDT's reciprocal, this remains finite at zero
-# growth and retains regressors as negative values.
+# Annualized signed diameter growth over the available pre-day-90 interval.
+# Cancer-cell count is treated as proportional to tumor volume using the same
+# 1e9 cells/cm3 fallback as scripts/clinical_endpoints.py.
 GROWTH_ARMS = {"clinical_progression"}
-GROWTH_NAME = "tumor_doublings_90"
+GROWTH_NAME = "tumor_diameter_growth_cm_per_year"
 GROWTH_SPECIES = "V_T.C1"
 GROWTH_DAYS = 90.0
+CELLS_PER_CM3 = 1.0e9
 
 
 def _resolve(columns) -> dict[str, str]:
@@ -88,8 +89,8 @@ def _resolve(columns) -> dict[str, str]:
     return out
 
 
-def tumor_doublings_90(grids, traj) -> np.ndarray:
-    """Observed pre-day-90 log growth, expressed as doublings per 90 days."""
+def tumor_diameter_growth(grids, traj) -> np.ndarray:
+    """Signed diameter growth in cm/year over the available pre-day-90 interval."""
     out = np.full(len(grids), np.nan)
     for i, (t, c) in enumerate(zip(grids, traj)):
         t = np.asarray(t, dtype=float)
@@ -103,12 +104,13 @@ def tumor_doublings_90(grids, traj) -> np.ndarray:
         t0, t1, c0, c1 = t[j0], t[j1], c[j0], c[j1]
         if t1 <= t0 or c0 <= 0 or c1 <= 0:
             continue
-        out[i] = GROWTH_DAYS * np.log(c1 / c0) / ((t1 - t0) * np.log(2.0))
+        d0, d1 = 2.0 * np.cbrt(3.0 * np.array([c0, c1]) / (4.0 * np.pi * CELLS_PER_CM3))
+        out[i] = 365.0 * (d1 - d0) / (t1 - t0)
     return out
 
 
 def reduce_arm(chunks: list[str], times: list[float], emit_growth: bool) -> pd.DataFrame:
-    frames = []
+    frames, max_time = [], 0.0
     for path in sorted(chunks):
         df = pd.read_parquet(path)
         col = _resolve(df.columns)
@@ -129,6 +131,10 @@ def reduce_arm(chunks: list[str], times: list[float], emit_growth: bool) -> pd.D
 
         # Per row, because a failed solve can stop early and carry a short grid.
         grids = [np.asarray(t, dtype=float) for t in df["time"]]
+        max_time = max(max_time, max(
+            (g[-1] for g, status in zip(grids, out["status"]) if g.size and status == 0),
+            default=0.0,
+        ))
         picks = np.full((len(df), len(times)), -1, dtype=np.int64)
         for i, g in enumerate(grids):
             if g.size == 0:
@@ -150,12 +156,14 @@ def reduce_arm(chunks: list[str], times: list[float], emit_growth: bool) -> pd.D
                             vals[i] = v[j]
                 out[f"sp:{s}@{t:g}"] = vals
         if emit_growth:
-            growth = tumor_doublings_90(
+            growth = tumor_diameter_growth(
                 grids, df[col[GROWTH_SPECIES]].to_numpy(dtype=object)
             )
             for t in times:
                 out[f"sp:{GROWTH_NAME}@{t:g}"] = growth
         frames.append(pd.DataFrame(out))
+    if emit_growth and max_time < GROWTH_DAYS:
+        raise ValueError(f"clinical trajectories stop at day {max_time:g}, before day {GROWTH_DAYS:g}")
     return pd.concat(frames, ignore_index=True).sort_values("sample_index")
 
 
@@ -202,7 +210,7 @@ def check_complete(arm: str, sample_index, expected, pool="the pool dir", *,
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--pool-root", required=True, help="dir holding the per-arm pool dirs")
-    ap.add_argument("--tag", default="vpop_emul_v1")
+    ap.add_argument("--tag", required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--arms", default=None)
     ap.add_argument("--pool-meta", default=None,
@@ -249,6 +257,10 @@ def main() -> None:
               f"({summary[arm]['survival']:.1%})  -> {path.name}")
         print(f"{'':44s} {'':6s}        " + "  ".join(
             f"{k} {v}" for k, v in sorted(counts.items()) if k != "ok"))
+    summary["_meta"] = {
+        "reducer_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:16],
+        "growth": GROWTH_NAME,
+    }
     (args.out / "reduce_summary.json").write_text(json.dumps(summary, indent=2))
 
 

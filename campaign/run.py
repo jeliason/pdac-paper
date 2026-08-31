@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 
 from campaign.config import Config, load_config
-from vpop.ladder import Barrier, read_meta, sha256_config, write_meta
+from vpop.ladder import Barrier, read_meta, sha256_config, sha256_file, write_meta
 from vpop.ladder import main as ladder_main
 
 __all__ = ["LADDER", "BARRIERS", "main"]
@@ -108,6 +108,9 @@ def _reduce(cfg: Config):
     summary = cfg.out / "reduced" / "reduce_summary.json"
     if summary.exists():
         got = json.loads(summary.read_text())
+        reducer = Path(__file__).parents[1] / "reduce/reduce_species.py"
+        if got.get("_meta", {}).get("reducer_sha256") != sha256_file(reducer):
+            raise Barrier(f"{summary} was written by a different reducer; rerun stage 3.")
         n = int(json.loads((cfg.out / "pool" / "pool_meta.json").read_text())
                 ["n_total"])
         arms = _arms(cfg)

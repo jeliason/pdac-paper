@@ -6,15 +6,16 @@ state, instead of one array per arm each redoing the burn-in. Failures in the
 campaign smoke test were overwhelmingly properties of theta rather than the
 arm, so both the computational cost and failures are concentrated in burn-in.
 
-``t_end_days`` is one value for the whole fused set, so every arm runs to the
-longest horizon. That is free: in the smoke run a t_end=1 arm and a t_end=30 arm
-took the same wall clock to within noise, because the burn-in dominates.
+``t_end_days`` is one fallback for the fused set; each scenario YAML overrides
+it. The fallback is therefore derived from those same YAMLs, not repeated here.
 """
 from __future__ import annotations
 
 import argparse
 import json
 from pathlib import Path
+
+import yaml
 
 from qsp_hpc.batch.hpc_job_manager import HPCJobManager
 
@@ -26,7 +27,6 @@ ARMS = [
     "gvax_neoadjuvant_zheng2022",
     "gvax_nivo_neoadjuvant_zheng2022",
 ]
-T_END_DAYS = 30.0  # the longest arm; the short ones ride along for free
 CADENCE_HOURS = 12.0
 
 
@@ -34,7 +34,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--pool-dir", required=True,
                     help="remote dir holding theta.csv and pool_meta.json")
-    ap.add_argument("--tag", default="vpop_emul_v2")
+    ap.add_argument("--tag", required=True)
     ap.add_argument("--cpp-branch", default=None,
                     help="pdac-build branch to build qsp_sim from; must be PUSHED")
     ap.add_argument("--scenarios-dir", default="scenarios")
@@ -66,6 +66,10 @@ def main() -> None:
     for p in [drug_yaml, healthy_yaml, model_structure, *scen_yamls.values()]:
         if not p.exists():
             raise SystemExit(f"missing {p}; run from the pdac-build repo root")
+    t_end_days = max(
+        float(yaml.safe_load(path.read_text())["sim_config"]["stop_time"])
+        for path in scen_yamls.values()
+    )
 
     jm = HPCJobManager(verbose=True)
     if args.cpp_branch:
@@ -140,7 +144,7 @@ def main() -> None:
         samples_csv_remote=f"{args.pool_dir}/theta.csv",
         num_simulations=n_sims,
         samples_start_offset=args.start_offset,
-        t_end_days=T_END_DAYS,
+        t_end_days=t_end_days,
         min_cadence_hours=CADENCE_HOURS,
         healthy_state_yaml_remote=healthy_remote,
         model_structure_remote=struct_remote,
