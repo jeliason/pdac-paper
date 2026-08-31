@@ -1,12 +1,18 @@
 import numpy as np
 
-from reduce.reduce_species import doubling_time
+from reduce.reduce_species import tumor_doublings_90
 
 
-def test_doubling_time_uses_day_90_not_trajectory_end():
-    value = doubling_time([[0, 90, 365]], [[1, 2, 32]])
-    np.testing.assert_allclose(value, [90])
+def test_tumor_doublings_use_day_90_not_trajectory_end():
+    value = tumor_doublings_90([[0, 90, 365]], [[1, 2, 32]])
+    np.testing.assert_allclose(value, [1])
 
 
-def test_doubling_time_requires_day_90():
-    assert np.isnan(doubling_time([[0, 89, 365]], [[1, 2, 32]])[0])
+def test_tumor_doublings_scale_an_early_terminal_trajectory():
+    value = tumor_doublings_90([[0, 30]], [[1, 2]])
+    np.testing.assert_allclose(value, [3])
+
+
+def test_tumor_doublings_retain_regression():
+    value = tumor_doublings_90([[0, 90]], [[2, 1]])
+    np.testing.assert_allclose(value, [-1])

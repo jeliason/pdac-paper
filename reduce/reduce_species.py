@@ -43,28 +43,20 @@ SPECIES = [
 # One trajectory per arm serves all of that arm's readout times.
 READOUT_TIMES = {
     "baseline_no_treatment": [0.0],
-    "clinical_progression": [0.0, 90.0],
+    "clinical_progression": [0.0],
     "gvax_neoadjuvant_zheng2022": [0.0, 21.0],
     "gvax_nivo_neoadjuvant_zheng2022": [0.0, 21.0],
 }
 TIME_TOL_DAYS = 0.51  # the saved grid is 12 h, so the nearest point is within half a day
 
-# Volume doubling time, emitted per arm that carries the target rather than left
-# for h_r. It reads days 0 and 90 from the full trajectory.
-#
-# Pre-composing it does not give up what eq:disc puts between g and h_r: the
-# doubling time is a log-ratio of C1 at two times, so a per-species bias cancels
-# identically and beta could never have reached it.
-# Emitted only for the arm that carries the target. Uniform emission was tried and
-# is wrong: the doubling time is NaN for a shrinking tumour, ``train_emulator``
-# drops any row with a non-finite target, and so emitting it everywhere cost the
-# urelumab arm 21% of its rows -- the responders, which is exactly the wrong fifth
-# to lose. ``build_extra_fn`` carries it in a channel beside ``g_fn``'s fixed-width
-# block, so the state vector does not have to be uniform across arms.
-VDT_ARMS = {"clinical_progression"}
-VDT_NAME = "tumor_doubling_time"
-VDT_SPECIES = "V_T.C1"
-VDT_DAYS = (0.0, 90.0)
+# Equivalent tumor doublings over 90 days. For a trajectory that terminates
+# early, use its last available pre-90-day point and scale that observed log
+# growth rate to 90 days. Unlike VDT's reciprocal, this remains finite at zero
+# growth and retains regressors as negative values.
+GROWTH_ARMS = {"clinical_progression"}
+GROWTH_NAME = "tumor_doublings_90"
+GROWTH_SPECIES = "V_T.C1"
+GROWTH_DAYS = 90.0
 
 
 def _resolve(columns) -> dict[str, str]:
@@ -96,33 +88,26 @@ def _resolve(columns) -> dict[str, str]:
     return out
 
 
-def doubling_time(grids, traj) -> np.ndarray:
-    """log(2) over the exponential growth rate from day 0 to day 90.
-
-    NaN where the tumour did not grow, matching the target: a doubling time is
-    undefined for a shrinking tumour, and that is an eligibility fact rather
-    than a defect. NaN also where either readout day is absent.
-    """
+def tumor_doublings_90(grids, traj) -> np.ndarray:
+    """Observed pre-day-90 log growth, expressed as doublings per 90 days."""
     out = np.full(len(grids), np.nan)
     for i, (t, c) in enumerate(zip(grids, traj)):
         t = np.asarray(t, dtype=float)
         c = np.asarray(c, dtype=float)
         if t.size < 2 or c.size < 2:
             continue
-        j = [int(np.argmin(np.abs(t - day))) for day in VDT_DAYS]
-        if any(abs(t[k] - day) > TIME_TOL_DAYS for k, day in zip(j, VDT_DAYS)):
+        keep = np.flatnonzero(t <= GROWTH_DAYS + TIME_TOL_DAYS)
+        if keep.size < 2:
             continue
-        t0, t1 = t[j[0]], t[j[1]]
-        c0, c1 = c[j[0]], c[j[1]]
+        j0, j1 = keep[0], keep[-1]
+        t0, t1, c0, c1 = t[j0], t[j1], c[j0], c[j1]
         if t1 <= t0 or c0 <= 0 or c1 <= 0:
             continue
-        rate = (np.log(c1) - np.log(c0)) / (t1 - t0)
-        if rate > 0:
-            out[i] = np.log(2.0) / rate
+        out[i] = GROWTH_DAYS * np.log(c1 / c0) / ((t1 - t0) * np.log(2.0))
     return out
 
 
-def reduce_arm(chunks: list[str], times: list[float], emit_vdt: bool) -> pd.DataFrame:
+def reduce_arm(chunks: list[str], times: list[float], emit_growth: bool) -> pd.DataFrame:
     frames = []
     for path in sorted(chunks):
         df = pd.read_parquet(path)
@@ -164,10 +149,12 @@ def reduce_arm(chunks: list[str], times: list[float], emit_vdt: bool) -> pd.Data
                         if j < v.size:
                             vals[i] = v[j]
                 out[f"sp:{s}@{t:g}"] = vals
-        if emit_vdt:
-            vdt_col = doubling_time(grids, df[col[VDT_SPECIES]].to_numpy(dtype=object))
+        if emit_growth:
+            growth = tumor_doublings_90(
+                grids, df[col[GROWTH_SPECIES]].to_numpy(dtype=object)
+            )
             for t in times:
-                out[f"sp:{VDT_NAME}@{t:g}"] = vdt_col
+                out[f"sp:{GROWTH_NAME}@{t:g}"] = growth
         frames.append(pd.DataFrame(out))
     return pd.concat(frames, ignore_index=True).sort_values("sample_index")
 
@@ -239,7 +226,7 @@ def main() -> None:
         chunks = glob.glob(f"{pool}/batch_*/chunk_*.parquet") + glob.glob(f"{pool}/batch_*.parquet")
         if not chunks:
             raise SystemExit(f"no chunks under {pool}")
-        df = reduce_arm(chunks, READOUT_TIMES[arm], arm in VDT_ARMS)
+        df = reduce_arm(chunks, READOUT_TIMES[arm], arm in GROWTH_ARMS)
 
         check_complete(arm, df["sample_index"], expected, pool,
                        allow_incomplete=args.allow_incomplete)
