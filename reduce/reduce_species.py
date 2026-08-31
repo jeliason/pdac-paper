@@ -43,7 +43,7 @@ SPECIES = [
 # One trajectory per arm serves all of that arm's readout times.
 READOUT_TIMES = {
     "baseline_no_treatment": [0.0],
-    "clinical_progression": [0.0],
+    "clinical_progression": [0.0, 90.0],
     "gvax_neoadjuvant_zheng2022": [0.0, 21.0],
     "gvax_nivo_neoadjuvant_zheng2022": [0.0, 21.0],
 }
