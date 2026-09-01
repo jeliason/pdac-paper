@@ -87,6 +87,10 @@ morris-cache
 # Fetched simulator pools and stage artifacts, not artifacts of this repo.
 artifacts/
 
+# API-generated PDAC evidence-inventory runs. The tracked assignment, schema,
+# and runner reproduce these; candidate reports remain unverified working data.
+inventory/runs/
+
 # omega elicitation build products. Both regenerate in seconds from
 # committed inputs, and a 500 KB matrix in a diff is not reviewable.
 #   packs.json    <- elicit_omega.py pack

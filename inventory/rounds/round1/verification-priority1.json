@@ -1,0 +1,1226 @@
+{
+  "artifact_type": "dataset_verification_review",
+  "verification_status": "source_checked_machine_verification",
+  "report_count": 6,
+  "reports": [
+    {
+      "cluster_id": "round1_001",
+      "canonical_title": "AACR Project GENIE BioPharma Collaborative Pancreatic Cancer Cohort v1.0-public",
+      "overall_verdict": "verified_with_corrections",
+      "claims": [
+        {
+          "claim_name": "Dataset identity, release, and cohort size",
+          "scout_claim": "GENIE-BPC-PANC-1.0-public is an open 1,109-patient pancreatic-cancer cohort from MSK, DFCI, UHN, and VICC.",
+          "status": "verified",
+          "finding": "The official AACR landing page identifies BPC PANC v1.0-public as 1,109 pancreatic-cancer patients from MSK, DFCI, UHN, and VICC. The official Synapse release folder is syn72666404 and reports 1,109 patients and 1,130 samples. The scout accession string is a release label, not the Synapse accession; the verified release accession is syn72666404.",
+          "sources": [
+            {
+              "url": "https://aacrprojectgenie.org/data/panc-1-0-public/",
+              "source_type": "official_repository",
+              "supports": "Dataset title, 1,109 pancreatic-cancer patients, four institutions, and Synapse distribution."
+            },
+            {
+              "url": "https://www.synapse.org/Synapse:syn72666404",
+              "source_type": "official_repository",
+              "supports": "PANC 1.0-public release folder metadata: 1,109 patients and 1,130 samples."
+            }
+          ]
+        },
+        {
+          "claim_name": "PDAC specificity and denominator",
+          "scout_claim": "The cohort is pancreatic cancer and requires histology-based filtering to obtain a PDAC-only cohort.",
+          "status": "partially_verified",
+          "finding": "Histology filtering is required. Eligibility includes Pancreatic Adenocarcinoma (PAAD), pancreatic adenosquamous carcinoma, acinar cell carcinoma, and undifferentiated pancreatic carcinoma—not PDAC alone. A PDAC/PAAD patient count is not established by the landing page, guide, or exposed Synapse metadata.",
+          "sources": [
+            {
+              "url": "https://www.aacr.org/wp-content/uploads/2026/03/GENIE-BPC-PANC-1.0-public-Analytic-Data-Guide.pdf",
+              "source_type": "dataset_documentation",
+              "supports": "PANC eligibility specifies PAAD, PAASC, PAAC, and UCP; no subtype-specific denominator is reported."
+            }
+          ]
+        },
+        {
+          "claim_name": "Patient versus sample resolution and linkage",
+          "scout_claim": "Patient-level longitudinal records, imaging, tumor markers, treatments, and genomic data are linkable by a de-identified patient ID.",
+          "status": "verified",
+          "finding": "The release has 1,109 patients and 1,130 samples. The patient file is one record per patient; record_id is a de-identified unique patient identifier and the primary key for GENIE genomic PATIENT_ID. Cohort plus record_id link patient-level, imaging, medical-oncology, tumor-marker, pathology, diagnosis, regimen, and panel-test data; ca_seq supplies cancer-diagnosis/regimen/panel-test linkage where applicable.",
+          "sources": [
+            {
+              "url": "https://www.synapse.org/Synapse:syn72666404",
+              "source_type": "official_repository",
+              "supports": "Separates 1,109 patients from 1,130 samples."
+            },
+            {
+              "url": "https://www.aacr.org/wp-content/uploads/2026/03/GENIE-BPC-PANC-1.0-public-Analytic-Data-Guide.pdf",
+              "source_type": "dataset_documentation",
+              "supports": "Patient-level row definition; de-identified record_id; cross-file linkage keys; and genomic PATIENT_ID correspondence."
+            }
+          ]
+        },
+        {
+          "claim_name": "Released files and downloadability",
+          "scout_claim": "Complete post-processed phenomic and genomic data are open-downloadable through Synapse.",
+          "status": "partially_verified",
+          "finding": "AACR states that complete post-processed data are available on Synapse. The official release folder exposes clinical-data file entities, including patient_level_dataset.csv, cancer-level diagnosis files, regimen_cancer_level_dataset.csv, ca_radtx_dataset.csv, pathology_report_level_dataset.csv, imaging_level_dataset.csv, med_onc_note_level_dataset.csv, tm_level_dataset.csv, and cancer_panel_test_level_dataset.csv. However, the audited official pages did not expose an actual file-download control or manifest URL; open download is therefore not verified.",
+          "sources": [
+            {
+              "url": "https://aacrprojectgenie.org/data/panc-1-0-public/",
+              "source_type": "official_repository",
+              "supports": "AACR states that complete post-processed data are available on Synapse."
+            },
+            {
+              "url": "https://www.synapse.org/Synapse:syn72666498",
+              "source_type": "official_repository",
+              "supports": "Official clinical-data folder exposes ten file entities."
+            },
+            {
+              "url": "https://www.aacr.org/wp-content/uploads/2026/03/GENIE-BPC-PANC-1.0-public-Analytic-Data-Guide.pdf",
+              "source_type": "dataset_documentation",
+              "supports": "Names and describes the ten CSV analytic datasets."
+            }
+          ]
+        },
+        {
+          "claim_name": "Longitudinal treatment, imaging, and tumor-marker observations",
+          "scout_claim": "Repeated imaging and numeric tumor-marker records, including CA19-9, are linkable to treatment timelines.",
+          "status": "verified",
+          "finding": "The guide defines report-level imaging, monthly curated medical-oncology assessments, and result-level tumor-marker records. The tumor-marker file contains collection timing relative to first project-cancer diagnosis, marker type including CA19-9, numeric result, unit, and normal-range fields. Regimens are cancer-diagnosis-associated and include drug start/stop intervals; investigational drugs may be masked. No explicit pre/post-treatment pairing variable was verified.",
+          "sources": [
+            {
+              "url": "https://www.aacr.org/wp-content/uploads/2026/03/GENIE-BPC-PANC-1.0-public-Analytic-Data-Guide.pdf",
+              "source_type": "dataset_documentation",
+              "supports": "Repeated-row definitions, treatment interval fields, CA19-9 type, numeric result, units, normal ranges, and linkage through record_id/ca_seq."
+            }
+          ]
+        },
+        {
+          "claim_name": "Endpoints, censoring, progression, and metastatic structure",
+          "scout_claim": "The release supports OS, advanced-disease OS, imaging/medical-oncology PFS, regimen-level PFS, response/progression, and metastatic progression modeling.",
+          "status": "verified",
+          "finding": "OS-from-diagnosis and OS-from-advanced-disease status/time variables are documented, with death as the event and censoring when not known dead. Advanced-disease endpoints are restricted to cancers with distant metastasis. PFS-I uses radiologist progression or death; PFS-M uses medical-oncology progression or death. Regimen-level PFS is censored at the next regimen or end of follow-up. Imaging supplies ordinal responding/stable/mixed/progressing assessments and cancer sites. Metastatic-site/time fields exist, but the guide explicitly says site-specific metastasis times cannot themselves be used as time-to-event endpoints because death and censoring are not accounted for.",
+          "sources": [
+            {
+              "url": "https://www.aacr.org/wp-content/uploads/2026/03/GENIE-BPC-PANC-1.0-public-Analytic-Data-Guide.pdf",
+              "source_type": "dataset_documentation",
+              "supports": "OS/PFS definitions, censoring, eligibility restrictions, imaging response states, and limitations of metastasis-time variables."
+            }
+          ]
+        },
+        {
+          "claim_name": "Publication linkage and overlap with a PDAC outcomes study",
+          "scout_claim": "No linked primary PDAC-specific outcomes publication was verified; institutional overlap with other cohorts is possible but unlinked.",
+          "status": "partially_verified",
+          "finding": "The release guide cites cross-cancer GENIE-BPC methods and quality-assurance publications, including the genieBPC processing-pipeline publication, but no primary publication reporting this PANC v1.0-public cohort or a PDAC-specific outcomes analysis was established in the audited sources. No patient-level cross-study linkage or overlap field was verified.",
+          "sources": [
+            {
+              "url": "https://www.aacr.org/wp-content/uploads/2026/03/GENIE-BPC-PANC-1.0-public-Analytic-Data-Guide.pdf",
+              "source_type": "dataset_documentation",
+              "supports": "Release references are general GENIE-BPC methods/QA publications rather than an identified PANC v1.0-public outcomes paper."
+            }
+          ]
+        }
+      ],
+      "assets": [
+        {
+          "label": "PANC v1.0-public Synapse release and clinical phenomic CSV files",
+          "accession": "syn72666404; clinical-data folder syn72666498; file entities syn72666501, syn72666500, syn72666507, syn72666499, syn72666505, syn72666508, syn72666504, syn72666502, syn72666503, syn72666506",
+          "url": "https://www.synapse.org/Synapse:syn72666404",
+          "access_status": "unclear",
+          "download_verified": false,
+          "file_types": [
+            "CSV"
+          ],
+          "row_level_resolution": "One patient-level CSV plus cancer-diagnosis-, regimen/cancer-, radiation/cancer-, pathology-report-, imaging-report-, medical-oncology-assessment-, tumor-marker-result-, and cancer-panel-test-level CSVs.",
+          "patient_or_donor_linkage": "De-identified unique record_id is the patient identifier and joins files with cohort; ca_seq links cancer diagnosis, regimen, and cancer-panel-test records. record_id is also documented as the genomic PATIENT_ID primary key.",
+          "source": {
+            "url": "https://www.aacr.org/wp-content/uploads/2026/03/GENIE-BPC-PANC-1.0-public-Analytic-Data-Guide.pdf",
+            "source_type": "dataset_documentation",
+            "supports": "Defines the ten CSV files, their row granularities, and record_id/cohort/ca_seq linkage."
+          }
+        }
+      ],
+      "verified_usable_observations": [
+        "1,109 unique patients and 1,130 samples in the verified PANC v1.0-public release metadata.",
+        "Longitudinal, patient-linked cancer-directed regimen exposure intervals and radiation records; investigational drugs can be masked and no dosing is provided.",
+        "Repeated imaging-report cancer-status/response categories and anatomic-site fields, plus repeated monthly medical-oncology assessments.",
+        "Repeated tumor-marker observations including CA19-9 marker type, numeric value, units, normal ranges, and timing relative to first project-cancer diagnosis.",
+        "Right-censored OS and PFS-derived time/status variables, with documented endpoint-specific event and censoring rules.",
+        "Histology, pathology-report, clinical-grade panel-test, and linked GENIE genomic identifiers for filtering or stratification."
+      ],
+      "model_utility": "needs_observation_model",
+      "model_utility_rationale": "This release can calibrate longitudinal CA19-9 and real-world response/progression observations against patient-linked treatment histories and OS/PFS. The current model lacks a CA19-9 observation model and survival/recurrence hazard; additionally, its mechanism set does not represent chemotherapy exposures. Thus direct calibration is not currently supported without an observation/end-point extension, with regimen effects initially handled empirically or through a subsequent mechanistic scenario extension.",
+      "blocking_questions": [
+        "Obtain and inspect the official downloadable Synapse files or a file manifest to verify actual download access, row counts, missingness, and module completeness.",
+        "Derive and validate the PAAD/PDAC analytic denominator from cancer_level_dataset_index.csv; do not treat all 1,109 patients as PDAC.",
+        "Inspect treatment fields to identify usable standard chemotherapy regimens and quantify investigational-drug masking.",
+        "Check CA19-9 completeness, units, assay/reference-range heterogeneity, and timing relative to systemic treatment before longitudinal calibration.",
+        "Confirm whether imaging fields contain only curated report assessments/sites or any quantitative lesion measurements; the guide verifies categorical assessments, not RECIST target-lesion measurements.",
+        "Define a censoring-aware metastatic transition endpoint; documented site-specific metastasis times alone are explicitly not valid time-to-event endpoints."
+      ],
+      "recommended_next_action": "Request/download the Synapse release through the official access path, archive its manifest and data-use terms, then create a PAAD-only linked analytic extract using record_id/cohort/ca_seq. Audit per-patient availability of CA19-9, imaging, regimens, OS/PFS, and metastasis fields before constructing a CA19-9/progression observation model.",
+      "verification_status": "source_checked_machine_verification"
+    },
+    {
+      "cluster_id": "round1_006",
+      "canonical_title": "Single-nucleus and spatial transcriptome profiling of pancreatic cancer identifies multicellular dynamics associated with neoadjuvant treatment",
+      "overall_verdict": "verified_with_corrections",
+      "claims": [
+        {
+          "claim_name": "Dataset identity and accessions",
+          "scout_claim": "GSE199102 and GSE202051 are paired components of the Hwang et al. PDAC study; PRJNA818705 is an associated SRA BioProject.",
+          "status": "partially_verified",
+          "finding": "The primary publication explicitly identifies GSE202051 for snRNA-seq and GSE199102 for NanoString GeoMx reads/count matrices. The GSE199102 landing page identifies BioProject PRJNA818705. The supplied record should not imply that PRJNA818705 covers the snRNA-seq accession as well: GSE202051 instead displays BioProject PRJNA834096.",
+          "sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10290535/",
+              "source_type": "primary_publication",
+              "supports": "Data-availability statement assigns GSE202051 to patient-derived tumor/organoid snRNA-seq and GSE199102 to GeoMx reads/count matrices."
+            },
+            {
+              "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE199102",
+              "source_type": "official_repository",
+              "supports": "Official GSE199102 landing page identifies BioProject PRJNA818705."
+            },
+            {
+              "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE202051",
+              "source_type": "official_repository",
+              "supports": "Official GSE202051 landing page identifies BioProject PRJNA834096."
+            }
+          ]
+        },
+        {
+          "claim_name": "PDAC specificity and study overlap",
+          "scout_claim": "The resources describe primary human PDAC resection specimens, with untreated and neoadjuvant-treated tumors, and represent one generating study rather than independent cohorts.",
+          "status": "verified",
+          "finding": "The publication reports non-metastatic PDAC resection cases with or without neoadjuvant therapy. GSE199102 and GSE202051 cite the same publication and study description. The publication further establishes partial multimodal overlap: 21 tumors underwent DSP, 18 of those had matching snRNA-seq, and three DSP tumors did not have snRNA-seq.",
+          "sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10290535/",
+              "source_type": "primary_publication",
+              "supports": "Methods specify non-metastatic PDAC resection cases; results state that 21 tumors underwent DSP and 18 had matching snRNA-seq."
+            },
+            {
+              "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE199102",
+              "source_type": "official_repository",
+              "supports": "GSE199102 is titled as spatial transcriptome profiling of pancreatic cancer and cites the Hwang publication."
+            },
+            {
+              "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE202051",
+              "source_type": "official_repository",
+              "supports": "GSE202051 describes the same 43-primary-PDAC study and cites the Hwang publication."
+            }
+          ]
+        },
+        {
+          "claim_name": "Unique patients versus specimens, nuclei, spatial profiles, and MIBI",
+          "scout_claim": "The cohort comprises 43 primary PDAC specimens (18 untreated, 25 treated), with a 5-untreated/2-treated MIBI subset.",
+          "status": "verified",
+          "finding": "The 43 count is a patient/tumor count for the snRNA-seq PDAC cohort, not a count of all released spatial records: 224,988 nuclei were profiled across 43 tumors (18 untreated, 25 treated). The GeoMx/DSP dataset is a 21-tumor subset (14 untreated, 7 treated on the GEO landing page) represented by 608 submitted GEO samples/AOI-segment profiles. MIBI was performed in seven cases, summarized as five untreated and two treated tumors. Two additional snRNA-seq specimens were non-malignant pancreas; three tumors were DSP-only.",
+          "sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10290535/",
+              "source_type": "primary_publication",
+              "supports": "Reports 224,988 nuclei from 43 PDAC patients/tumors, 21 DSP tumors, seven MIBI cases, two non-malignant snRNA-seq specimens, and three DSP-only tumors."
+            },
+            {
+              "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE199102",
+              "source_type": "official_repository",
+              "supports": "Official record reports 14 untreated and 7 pre-resection-treated specimens and 608 GEO samples."
+            }
+          ]
+        },
+        {
+          "claim_name": "Access, downloadability, and released data types",
+          "scout_claim": "GSE199102 releases GeoMx count matrices, segment properties, worksheets, and R objects; GSE202051 releases snRNA-seq data; Science Data Bank provides raw MIBI and GeoMx images.",
+          "status": "verified",
+          "finding": "Both GEO series are public and expose actual downloadable files. GSE199102 exposes DCC raw-data TAR, TXT raw/BioProbe/negative-normalized/Q3-normalized count matrices, segment properties, a laboratory worksheet, PKC, and RDS objects. GSE202051 exposes three H5AD files, including a 2.4-GB aggregate file, and identifies SRA raw data. The publication states that raw MIBI and GeoMx images are publicly available at Science Data Bank, but the audited Science Data Bank landing page did not expose a file manifest/download control to verify downloadable imaging files directly.",
+          "sources": [
+            {
+              "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE199102",
+              "source_type": "official_repository",
+              "supports": "Official public record lists downloadable TAR/DCC, TXT, RDS, PKC, segment-properties, and worksheet files."
+            },
+            {
+              "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE202051",
+              "source_type": "official_repository",
+              "supports": "Official public record lists downloadable H5AD files and states that raw data are available in SRA."
+            },
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10290535/",
+              "source_type": "primary_publication",
+              "supports": "Data-availability statement states that raw MIBI and GeoMx images are publicly available through Science Data Bank."
+            }
+          ]
+        },
+        {
+          "claim_name": "Patient/donor identifiers and cross-file linkage",
+          "scout_claim": "Exact donor-to-AOI, donor-to-MIBI-image, and regimen mappings require worksheet/supplement inspection.",
+          "status": "partially_verified",
+          "finding": "The paper analyzes nuclei by patient ID and states that 18 of 21 DSP tumors have matching snRNA-seq; it also identifies downloadable GeoMx laboratory-worksheet and segment-properties files. However, the audited landing pages do not establish the exact patient-ID field names, whether all GEO files use a common donor key, or a donor-to-Science-Data-Bank-image linkage key. Those mappings remain unresolved without inspecting the downloadable tables/files.",
+          "sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10290535/",
+              "source_type": "primary_publication",
+              "supports": "Reports patient-ID-based analyses and that 18 DSP tumors had matching snRNA-seq."
+            },
+            {
+              "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE199102",
+              "source_type": "official_repository",
+              "supports": "Lists downloadable laboratory worksheet and segment-properties files, but the landing page does not document their identifier columns."
+            }
+          ]
+        },
+        {
+          "claim_name": "Longitudinal or paired structure",
+          "scout_claim": "This is cross-sectional resection material stratified by pre-resection treatment, with no repeated within-patient time series.",
+          "status": "verified",
+          "finding": "The publication explicitly states that the study lacked matched pre- and post-treatment specimens. Thus treated and untreated resection tumors are cross-sectional groups, not within-patient longitudinal pairs. Multimodal matches within the same surgical tumor exist only for the stated subsets.",
+          "sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10290535/",
+              "source_type": "primary_publication",
+              "supports": "Discussion states lack of matched pre- and post-treatment specimens; methods/results describe matched snRNA-seq and DSP subsets."
+            }
+          ]
+        },
+        {
+          "claim_name": "Treatment/arm linkage",
+          "scout_claim": "Treatment includes FOLFIRINOX-based chemoradiation, losartan in some cases, and nivolumab in some cases.",
+          "status": "verified",
+          "finding": "The publication documents heterogeneous neoadjuvant exposure: most treated patients had FOLFIRINOX followed by radiotherapy with concurrent 5-FU/capecitabine; five had CRT plus losartan; and two trial participants received FOLFIRINOX, SBRT, and nivolumab, with one also receiving losartan. The GSE199102 record reduces the DSP subset to a binary untreated versus heterogeneous pre-resection-treated design (14 versus 7), so treatment should not be modeled there as a randomized or uniformly specified arm unless the worksheet is inspected.",
+          "sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10290535/",
+              "source_type": "primary_publication",
+              "supports": "Provides regimen composition and counts for CRT, CRT-plus-losartan, and nivolumab-containing treatment."
+            },
+            {
+              "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE199102",
+              "source_type": "official_repository",
+              "supports": "States the 21-specimen DSP design as 14 untreated and 7 receiving chemotherapy, radiotherapy, losartan, and/or nivolumab."
+            }
+          ]
+        },
+        {
+          "claim_name": "Endpoints and censoring variables",
+          "scout_claim": "The candidate supports treatment-associated composition/program and spatial-community observations.",
+          "status": "partially_verified",
+          "finding": "Directly supported observations are cell/nucleus composition, expression programs, and GeoMx AOI-segment expression/deconvolution by treatment status. Treated surgical samples also have pathology treatment-response grades in the publication. The reported TTP/OS analyses, including 154 progression events and 167 deaths, were conducted in separate TCGA and PanCuRx/ICGC bulk-RNA-seq cohorts rather than the 43-patient spatial/snRNA-seq cohort. No audited GEO landing page establishes released patient-level survival time, event, or censoring variables for this candidate dataset.",
+          "sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10290535/",
+              "source_type": "primary_publication",
+              "supports": "Describes pathology response grades for treated samples and specifies that TTP/OS analyses used separate TCGA and PanCuRx/ICGC cohorts."
+            },
+            {
+              "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE202051",
+              "source_type": "official_repository",
+              "supports": "Lists expression-data downloads but does not document survival/event/censoring variables."
+            }
+          ]
+        }
+      ],
+      "assets": [
+        {
+          "label": "NanoString GeoMx digital spatial profiling of PDAC",
+          "accession": "GSE199102",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE199102",
+          "access_status": "open_download",
+          "download_verified": true,
+          "file_types": [
+            "TAR (DCC raw digital-count files)",
+            "TXT.gz count matrices",
+            "TXT.gz laboratory worksheet",
+            "TXT.gz segment properties",
+            "RDS.gz",
+            "PKC.gz"
+          ],
+          "row_level_resolution": "608 submitted GEO samples representing GeoMx AOI/segment-level sequencing profiles; the study analyzed 21 independent PDAC tumors by DSP.",
+          "patient_or_donor_linkage": "A downloadable laboratory worksheet and segment-properties file are present, but exact patient-ID column names and a complete cross-file donor key were not established from the landing page.",
+          "source": {
+            "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE199102",
+            "source_type": "official_repository",
+            "supports": "Public landing page lists 608 samples, the 21-specimen design, and direct downloads for GeoMx matrices, DCC archive, worksheet, segment properties, and R objects."
+          }
+        },
+        {
+          "label": "PDAC single-nucleus RNA-seq",
+          "accession": "GSE202051",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE202051",
+          "access_status": "open_download",
+          "download_verified": true,
+          "file_types": [
+            "H5AD.gz",
+            "SRA raw sequencing data"
+          ],
+          "row_level_resolution": "Single-nucleus/cell-level expression data; the publication reports 224,988 high-quality nuclei across 43 primary PDAC tumors, while the GEO series also includes normal-pancreas and organoid records.",
+          "patient_or_donor_linkage": "The publication uses patient IDs and establishes partial matching to DSP, but the audited accession landing page does not document the observation-metadata donor field or a cross-accession linkage key.",
+          "source": {
+            "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE202051",
+            "source_type": "official_repository",
+            "supports": "Public landing page exposes three downloadable H5AD files and SRA availability; identifies the PDAC snRNA-seq study and BioProject PRJNA834096."
+          }
+        },
+        {
+          "label": "Raw MIBI and NanoString GeoMx images",
+          "accession": "10.57760/sciencedb.01706",
+          "url": "https://doi.org/10.57760/sciencedb.01706",
+          "access_status": "unclear",
+          "download_verified": false,
+          "file_types": [],
+          "row_level_resolution": "Image-level material; the publication describes MIBI in seven cases and GeoMx DSP in 21 tumors, but the audited landing page did not expose a machine-readable manifest or direct file listing.",
+          "patient_or_donor_linkage": "Unresolved from the audited landing page.",
+          "source": {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10290535/",
+            "source_type": "primary_publication",
+            "supports": "Data-availability statement names the Science Data Bank DOI for public raw MIBI and GeoMx images."
+          }
+        }
+      ],
+      "verified_usable_observations": [
+        "Patient/tumor-level snRNA-seq compartment compositions and malignant/CAF program scores across 43 primary PDAC tumors: 18 untreated and 25 neoadjuvant-treated.",
+        "GeoMx AOI/segment-level raw and normalized whole-transcriptome counts, segment properties, and a laboratory worksheet for 21 PDAC tumors: 14 untreated and 7 heterogeneous neoadjuvant-treated.",
+        "Within-tumor spatial epithelial, CAF, and immune segment expression and deconvolution observations; 18 DSP tumors are matched to snRNA-seq.",
+        "Treatment-associated, non-random cross-sectional differences in tumor/immune/stromal composition and transcriptional programs.",
+        "MIBI-derived composition comparison is available in the publication for a nested seven-tumor subset, but reusable raw-image downloads were not independently verified."
+      ],
+      "model_utility": "needs_observation_model",
+      "model_utility_rationale": "This dataset can calibrate or test treatment-conditioned compartment fractions and spatial tumor/CAF/immune program observations, with hierarchical donor and AOI/segment structure. It is not currently a direct fit to the present mechanistic model because the released measurements are transcriptomic/imaging observations requiring an observation model, treatment is heterogeneous and non-random, and the model lacks chemotherapy and losartan mechanisms. Nivolumab exposure exists only in a very small heterogeneous subset; no survival/recurrence, metastatic-lesion, CA19-9, or ctDNA observation model is established for this cohort.",
+      "blocking_questions": [
+        "Inspect the GSE199102 laboratory worksheet and segment-properties file to identify patient, specimen, ROI, AOI/segment, tissue-compartment, and treatment fields and determine the complete linkage graph.",
+        "Inspect GSE202051 H5AD observation metadata to identify donor/specimen/treatment identifiers, distinguish PDAC tumors from normal pancreas and organoids, and test linkage to the GeoMx worksheet.",
+        "Determine whether the Science Data Bank record exposes downloadable raw images, processed MIBI segmentation/cell tables, image-to-patient identifiers, and a usable license.",
+        "Establish whether pathology response grade and other clinicopathologic variables in the publication supplement are keyed to released donor IDs; do not assume survival/event/censoring columns are available."
+      ],
+      "recommended_next_action": "Download and inspect the GSE199102 worksheet/segment-properties TXT files and GSE202051 aggregate H5AD metadata; construct a donor–specimen–ROI/AOI–modality linkage table, retain the 21-tumor DSP subset separately from the 43-tumor snRNA-seq cohort, and only then define hierarchical observation likelihoods.",
+      "verification_status": "source_checked_machine_verification"
+    },
+    {
+      "cluster_id": "round1_007",
+      "canonical_title": "Gemcitabine and nab-paclitaxel with or without the VDR agonist paricalcitol for metastatic pancreatic cancer: a randomized, multiarm, run-in phase trial",
+      "overall_verdict": "verified_with_corrections",
+      "claims": [
+        {
+          "claim_name": "Dataset identity and accessions",
+          "scout_claim": "The candidate is the Zenodo dataset 10.5281/zenodo.17771350 linked to trial NCT03520790 and the Perez et al. Nature Cancer publication.",
+          "status": "verified",
+          "finding": "The scout's Zenodo record 17771350 is v1.0. The current corrected release is v1.0.1, record 17969216 under concept DOI 10.5281/zenodo.17771349. It explicitly identifies the Perez et al. Nature Cancer trial, NCT03520790, publication DOI 10.1038/s43018-026-01165-8, and PMID 42185478.",
+          "sources": [
+            {
+              "url": "https://zenodo.org/records/17969216",
+              "source_type": "official_repository",
+              "supports": "Current v1.0.1 dataset, DOI 10.5281/zenodo.17969216, concept DOI 10.5281/zenodo.17771349, and stated derivation from the Perez et al. clinical trial."
+            },
+            {
+              "url": "https://clinicaltrials.gov/study/NCT03520790",
+              "source_type": "trial_registry",
+              "supports": "Official parent-trial identifier and regimen context."
+            },
+            {
+              "url": "https://www.nature.com/articles/s43018-026-01165-8",
+              "source_type": "primary_publication",
+              "supports": "Publication identity, DOI, and trial linkage."
+            }
+          ]
+        },
+        {
+          "claim_name": "PDAC specificity",
+          "scout_claim": "The imaged cohort is metastatic PDAC.",
+          "status": "partially_verified",
+          "finding": "The trial eligibility specifies histologically confirmed metastatic pancreatic adenocarcinoma or poorly differentiated carcinoma and excludes neuroendocrine and acinar carcinomas. Zenodo labels the dataset with the keyword “pancreatic adenocarcinoma.” The current archive carries no per-biopsy histology field, so strict all-sample PDAC status remains unresolved.",
+          "sources": [
+            {
+              "url": "https://clinicaltrials.gov/study/NCT03520790",
+              "source_type": "trial_registry",
+              "supports": "Eligibility criteria specify metastatic pancreatic adenocarcinoma or poorly differentiated carcinoma and exclude neuroendocrine/acinar carcinoma."
+            },
+            {
+              "url": "https://zenodo.org/records/17969216",
+              "source_type": "official_repository",
+              "supports": "Repository keyword identifies pancreatic adenocarcinoma; archive inspection found no per-biopsy histology field."
+            }
+          ]
+        },
+        {
+          "claim_name": "Participant count versus biopsy/image observations",
+          "scout_claim": "There were 36 randomized participants, with an unverified number contributing usable paired biopsies and public images.",
+          "status": "verified",
+          "finding": "The registry and publication report 36 randomized participants. Direct inspection of the checksum-matched v1.0.1 archive establishes that the VDR cell table contains 707,874 cells from 35 de-identified patients across 433 MSI/ROI identifiers; 49 patient-timepoint groups imply 14 patients with both pre- and on-treatment VDR-panel material. The fibroblast MSI-level table contains 389 ROI rows, 35 patients, and 48 patient-timepoint groups, implying 13 paired patients. These are nested observations, not independent patients.",
+          "sources": [
+            {
+              "url": "https://clinicaltrials.gov/study/NCT03520790",
+              "source_type": "trial_registry",
+              "supports": "Actual enrollment is 36."
+            },
+            {
+              "url": "https://www.nature.com/articles/s43018-026-01165-8",
+              "source_type": "primary_publication",
+              "supports": "Reports 36 randomized patients and pretreatment/on-treatment biopsies."
+            },
+            {
+              "url": "https://zenodo.org/records/17969216",
+              "source_type": "official_repository",
+              "supports": "Official v1.0.1 archive; checksum-matched local inspection established the deposited row counts, patient IDs, timepoints, and ROI identifiers."
+            }
+          ]
+        },
+        {
+          "claim_name": "Public access, downloadability, and released file types",
+          "scout_claim": "Open processed mIF data and images are downloadable, with exact manifest requiring inspection.",
+          "status": "verified",
+          "finding": "The current Zenodo v1.0.1 release is open under CC BY 4.0. Its 263,211,241-byte ZIP was downloaded and matched the published MD5 a01c34eac4a59aeb7acb8f95153b69d2. It contains six XLSX tables: VDR cell-level phenotypes and tissue-region areas plus fibroblast cell-level phenotypes, subtype proportions, tissue-region areas, and MSI-level density summaries. Cell coordinates, marker measurements, tissue category, phenotype, patient, ROI, timepoint, metastatic site, and arm fields are present; whole-slide image pixels are not deposited.",
+          "sources": [
+            {
+              "url": "https://zenodo.org/records/17969216",
+              "source_type": "official_repository",
+              "supports": "Current open v1.0.1 ZIP, CC BY 4.0 license, checksum, linked author code, and processed mIF description."
+            }
+          ]
+        },
+        {
+          "claim_name": "Patient identifiers, cross-file linkage, and longitudinal pairing",
+          "scout_claim": "Pretreatment and on-treatment biopsies may be paired, potentially using trial participant IDs.",
+          "status": "verified",
+          "finding": "Patient-level longitudinal pairing is reconstructable. The deposited VDR table contains ID, MSI_ID, Sample (pre/on), Arm, Site, coordinates, tissue category, and phenotypes; the fibroblast tables contain Patient.ID, Sample, Sample.ID, Sample.Name, Arm, coordinates, tissue area, and phenotypes. Stable de-identified IDs identify 14 paired patients in the VDR panel and 13 in the fibroblast MSI-level table. Cross-panel overlap is possible through patient ID, timepoint, and arm, although ROI identifiers differ by panel.",
+          "sources": [
+            {
+              "url": "https://www.nature.com/articles/s43018-026-01165-8",
+              "source_type": "primary_publication",
+              "supports": "Reports pretreatment and on-treatment tumor biopsies in the randomized cohort."
+            },
+            {
+              "url": "https://zenodo.org/records/17969216",
+              "source_type": "official_repository",
+              "supports": "Official archive inspection verified patient, timepoint, arm, ROI, site, coordinate, and phenotype fields."
+            }
+          ]
+        },
+        {
+          "claim_name": "Treatment-arm linkage",
+          "scout_claim": "The public imaging data may support treatment-arm effects.",
+          "status": "verified",
+          "finding": "Arm linkage is explicit on each deposited VDR cell record and the fibroblast tables. The three observed values are gemcitabine/nab-paclitaxel plus oral placebo, intravenous paricalcitol, or oral paricalcitol. The linked author code uses patient ID as a random effect and pre/on timepoint-by-treatment interactions, confirming the intended pairing and arm semantics. Dose/exposure and exact cycle/day are not in the mIF archive.",
+          "sources": [
+            {
+              "url": "https://clinicaltrials.gov/study/NCT03520790",
+              "source_type": "trial_registry",
+              "supports": "Three randomized treatment groups and their interventions."
+            },
+            {
+              "url": "https://zenodo.org/records/17969216",
+              "source_type": "official_repository",
+              "supports": "Official archive inspection verifies row-linked arm and pre/on fields; the record links the authors' analysis-code repository."
+            }
+          ]
+        },
+        {
+          "claim_name": "Clinical endpoints and censoring variables",
+          "scout_claim": "Response, safety, and potentially survival/outcome data may be available if linkable.",
+          "status": "contradicted",
+          "finding": "The registry defines safety, overall survival, response rate, and progression-free survival as trial outcomes, but it states “No Results Posted.” The Zenodo record describes processed tissue mIF data and does not document RECIST, safety, survival-time, event, censoring, recurrence, or clinical follow-up fields. The public dataset should not be treated as providing patient-level endpoint or censoring variables.",
+          "sources": [
+            {
+              "url": "https://clinicaltrials.gov/study/NCT03520790",
+              "source_type": "trial_registry",
+              "supports": "Planned OS, PFS, response, and adverse-event outcomes; no posted results."
+            },
+            {
+              "url": "https://zenodo.org/records/17969216",
+              "source_type": "official_repository",
+              "supports": "Repository scope is processed multiplex immunofluorescence imaging rather than clinical outcome data."
+            }
+          ]
+        },
+        {
+          "claim_name": "Overlap with the primary publication",
+          "scout_claim": "The Zenodo image package derives from the trial reported by Perez et al.",
+          "status": "verified",
+          "finding": "The Zenodo description explicitly says that the dataset is from the clinical trial of gemcitabine/nab-paclitaxel with or without paricalcitol reported by Perez et al. The publication identifies NCT03520790 and reports the same regimen, randomized three-arm run-in design, and pharmacodynamic biopsy analyses.",
+          "sources": [
+            {
+              "url": "https://zenodo.org/records/17969216",
+              "source_type": "official_repository",
+              "supports": "Explicit Perez et al. trial attribution."
+            },
+            {
+              "url": "https://www.nature.com/articles/s43018-026-01165-8",
+              "source_type": "primary_publication",
+              "supports": "Same treatment context, trial identifier, and biopsy-based pharmacodynamic analyses."
+            }
+          ]
+        }
+      ],
+      "assets": [
+        {
+          "label": "Processed multiplex immunofluorescence dataset",
+          "accession": "10.5281/zenodo.17969216 (v1.0.1; concept DOI 10.5281/zenodo.17771349)",
+          "url": "https://zenodo.org/records/17969216",
+          "access_status": "open_download",
+          "download_verified": true,
+          "file_types": [
+            "ZIP archive",
+            "XLSX"
+          ],
+          "row_level_resolution": "Six XLSX tables include 707,874 VDR-panel cells, 433 VDR MSI/ROI identifiers, 439,244 fibroblast-subtype cell rows, 389 fibroblast MSI-level density rows, tissue-region areas, coordinates, marker values, phenotypes, metastatic biopsy site, and arm/timepoint metadata.",
+          "patient_or_donor_linkage": "De-identified ID/Patient.ID plus Sample pre/on and Arm link nested observations. VDR material includes 35 patients and 14 matched pre/on patients; the fibroblast MSI-level table includes 35 patients and 13 matched pre/on patients.",
+          "source": {
+            "url": "https://zenodo.org/records/17969216",
+            "source_type": "official_repository",
+            "supports": "Current CC BY 4.0 release, published checksum, six-table archive, and linked author analysis code."
+          }
+        },
+        {
+          "label": "Parent clinical-trial record",
+          "accession": "NCT03520790",
+          "url": "https://clinicaltrials.gov/study/NCT03520790",
+          "access_status": "metadata_only",
+          "download_verified": false,
+          "file_types": [
+            "Study registry metadata"
+          ],
+          "row_level_resolution": "Aggregate study protocol and registered outcome metadata; no participant-level observations or results are posted.",
+          "patient_or_donor_linkage": "No participant-level identifiers or linkage data are released in the registry record.",
+          "source": {
+            "url": "https://clinicaltrials.gov/study/NCT03520790",
+            "source_type": "trial_registry",
+            "supports": "Trial eligibility, enrollment, arms, planned outcomes, and no-results-posted status."
+          }
+        }
+      ],
+      "verified_usable_observations": [
+        "Checksum-verified CC BY 4.0 archive with six machine-readable XLSX tables from metastatic pancreatic biopsy whole slides.",
+        "VDR panel: 707,874 cells from 35 patients and 433 MSI/ROI identifiers, including 14 patients with matched pre/on-treatment material.",
+        "Fibroblast panel: 439,244 phenotype rows and a 389-row MSI-level density table from 35 patients, including 13 patients with matched pre/on-treatment material.",
+        "One panel includes VDR with CD4+ T cells, CD8+ T cells, CD4−CD8− T cells, macrophages, other immune cells, stromal cells, pan-cytokeratin-positive tumor cells, and DAPI nuclei.",
+        "A second panel identifies fibroblasts by alpha-SMA and FAP positivity, with pan-cytokeratin and DAPI included.",
+        "Patient, pre/on-treatment timepoint, randomized arm, metastatic biopsy site, ROI, coordinates, tissue area, and phenotype are linked at row level; public RECIST/PFS/OS variables are absent."
+      ],
+      "model_utility": "needs_mechanistic_extension",
+      "model_utility_rationale": "This is genuinely usable paired IPD for treatment-conditioned tumor, immune, myeloid, CAF, tumor/stroma, and spatial-distance observations, with randomized arm and patient-level pre/on pairing. It adds a within-patient pharmacodynamic axis absent from the current corpus. The present model still lacks gemcitabine/nab-paclitaxel and paricalcitol/VDR mechanisms, so treatment-effect calibration requires a mechanistic extension; public RECIST/PFS/OS are absent.",
+      "blocking_questions": [
+        "Are every released biopsy and imaged specimen histologically PDAC, versus the broader registry eligibility category of pancreatic adenocarcinoma or poorly differentiated carcinoma?",
+        "Why does the VDR panel contain 14 paired patients while the fibroblast MSI-level table contains 13, and which paired patients overlap across both panels?",
+        "What exact biopsy day/cycle and dose/exposure correspond to the coarse pre/on labels?",
+        "Can the 35 public mIF IDs be linked under an appropriate agreement to patient-level RECIST, safety, PFS, and OS data?"
+      ],
+      "recommended_next_action": "Admit v1.0.1 as verified paired individual-level mIF evidence. Build patient-panel-timepoint-arm-ROI summaries with area-normalized cell densities and spatial metrics, preserve patient/ROI hierarchy, and prototype likelihoods for within-patient change and treatment-by-time interaction before adding gemcitabine/nab-paclitaxel and paricalcitol/VDR mechanisms.",
+      "verification_status": "source_checked_machine_verification"
+    },
+    {
+      "cluster_id": "round1_009",
+      "canonical_title": "Multiplexed imaging mass cytometry analysis characterizes the vascular niche in pancreatic cancer",
+      "overall_verdict": "verified_with_corrections",
+      "claims": [
+        {
+          "claim_name": "Dataset identity and accessions",
+          "scout_claim": "The dataset is Zenodo DOI 10.5281/zenodo.10246315 and corresponds to PMCID PMC11250934.",
+          "status": "verified",
+          "finding": "Zenodo record 10246315 has the identical title, declares that it contains all data supporting the publication, and displays DOI 10.5281/zenodo.10246315. The primary publication is Cancer Research 2024, DOI 10.1158/0008-5472.CAN-23-2352, with PMCID PMC11250934.",
+          "sources": [
+            {
+              "url": "https://zenodo.org/records/10246315",
+              "source_type": "official_repository",
+              "supports": "Record title, DOI, and statement that it contains all supporting data."
+            },
+            {
+              "url": "https://aacrjournals.org/cancerres/article-split/84/14/2364/746369/Multiplexed-Imaging-Mass-Cytometry-Analysis",
+              "source_type": "primary_publication",
+              "supports": "Publication identity, title, journal citation, and DOI."
+            }
+          ]
+        },
+        {
+          "claim_name": "PDAC specificity and clinical setting",
+          "scout_claim": "Resected human PDAC specimens obtained through the Cooperative Human Tissue Network were studied.",
+          "status": "verified",
+          "finding": "The publication describes surgically resected tissue specimens from patients with PDAC obtained from CHTN. Supplementary Table S1 identifies all nine specimens as pancreatic adenocarcinoma/PDAC samples.",
+          "sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11250934/",
+              "source_type": "primary_publication",
+              "supports": "Patient-cohort methods state resected PDAC tissue from CHTN."
+            },
+            {
+              "url": "https://aacrjournals.org/cancerres/article-abstract/84/14/2364/746369/Multiplexed-Imaging-Mass-Cytometry-Analysis?redirectedFrom=fulltext",
+              "source_type": "supplement",
+              "supports": "Table S1 lists the nine PDAC specimens and pathology characteristics."
+            }
+          ]
+        },
+        {
+          "claim_name": "Unique donor count versus ROI and cell counts",
+          "scout_claim": "Nine patients and 34-35 IMC ROIs were reported.",
+          "status": "partially_verified",
+          "finding": "The correct study-level count is 9 patients, 35 ROIs, and more than 140,000 cells. Table S1 assigns P1 through P9 and lists 3 ROIs for P1 plus 4 each for P2-P9, totaling 35. The source manuscript is internally inconsistent: its abstract reports 35 ROIs, whereas a Results/Discussion passage reports 34. The segmentation archive contains 35 ROI directories/masks, supporting 35 as the released-data count. Cells and ROIs are nested observations, not independent patients.",
+          "sources": [
+            {
+              "url": "https://aacrjournals.org/cancerres/article-split/84/14/2364/746369/Multiplexed-Imaging-Mass-Cytometry-Analysis",
+              "source_type": "primary_publication",
+              "supports": "Abstract reports 35 ROIs across 9 patients and more than 140,000 cells."
+            },
+            {
+              "url": "https://aacrjournals.org/cancerres/article-abstract/84/14/2364/746369/Multiplexed-Imaging-Mass-Cytometry-Analysis?redirectedFrom=fulltext",
+              "source_type": "supplement",
+              "supports": "Table S1 enumerates P1-P9 and their 3/4 ROI allocation."
+            },
+            {
+              "url": "https://zenodo.org/records/10246315/preview/Segmentation_Files.zip?include_deleted=0",
+              "source_type": "official_repository",
+              "supports": "Archive preview enumerates 35 case/ROI segmentation directories and corresponding whole-cell masks."
+            }
+          ]
+        },
+        {
+          "claim_name": "Open access, downloadability, and released formats",
+          "scout_claim": "The archive openly provides raw and processed IMC images, H&E/ROI images, segmentation, and an annotated Seurat object.",
+          "status": "verified",
+          "finding": "The Zenodo landing page is marked Open and exposes direct downloads for six files: processed OME-TIFF ZIP, H&E SVS ZIP, annotated RDS, raw TIFF ZIP, ROI-selection ZIP, and segmentation ZIP. The repository description specifies compensation/hot-pixel removal, Mesmer segmentation, and cell-type/neighborhood annotations in the RDS.",
+          "sources": [
+            {
+              "url": "https://zenodo.org/records/10246315",
+              "source_type": "official_repository",
+              "supports": "Open status, direct download controls, named files, formats, checksums, and repository descriptions."
+            },
+            {
+              "url": "https://zenodo.org/records/10246315/preview/Raw_Data_TIFF_Files.zip?include_deleted=0",
+              "source_type": "official_repository",
+              "supports": "Preview shows per-marker OME-TIFF acquisition files and segmentation MAT files."
+            },
+            {
+              "url": "https://zenodo.org/records/10246315/preview/Segmentation_Files.zip?include_deleted=0",
+              "source_type": "official_repository",
+              "supports": "Preview shows TXT marker data, MAT masks, and TIFF nuclear/whole-cell segmentations."
+            }
+          ]
+        },
+        {
+          "claim_name": "Patient and ROI linkage",
+          "scout_claim": "Case identifiers may map cleanly across image and Seurat-object files.",
+          "status": "partially_verified",
+          "finding": "Cross-file linkage is verified for the imaging and segmentation assets: case and ROI tokens occur in raw-image and segmentation paths (for example, PDAC56841 ROI 01) and Table S1 maps patient labels P1-P9 to specimen IDs and ROI counts. The H&E archive contains the same nine case-level identifiers. However, the RDS contents/metadata schema were not exposed by the landing page or manifest; linkage from individual RDS cell records to patient and ROI identifiers remains unresolved until the RDS is inspected.",
+          "sources": [
+            {
+              "url": "https://aacrjournals.org/cancerres/article-abstract/84/14/2364/746369/Multiplexed-Imaging-Mass-Cytometry-Analysis?redirectedFrom=fulltext",
+              "source_type": "supplement",
+              "supports": "Table S1 maps P1-P9 to specimen IDs and number of ROIs."
+            },
+            {
+              "url": "https://zenodo.org/records/10246315/preview/Segmentation_Files.zip?include_deleted=0",
+              "source_type": "official_repository",
+              "supports": "Segmentation paths encode both case and ROI identifiers."
+            },
+            {
+              "url": "https://zenodo.org/records/10246315/preview/HE_Images_40x_SVS.zip?include_deleted=0",
+              "source_type": "official_repository",
+              "supports": "H&E filenames expose the nine case-level identifiers."
+            }
+          ]
+        },
+        {
+          "claim_name": "Longitudinal, paired, treatment, and outcome structure",
+          "scout_claim": "The resource is cross-sectional resection material with no longitudinal treatment sampling.",
+          "status": "partially_verified",
+          "finding": "The evidence establishes one resection-specimen spatial-imaging set per patient with multiple within-specimen ROIs; no longitudinal or pre/post-treatment pairing is documented. Supplementary Table S1 provides age, sex, grade, TNM stage, lymphovascular invasion, margins, and pathology notes, but no treatment-arm, survival, recurrence, time-to-event, or censoring variables were verified in the released documentation. Whether unexamined RDS metadata contain additional clinical variables is unresolved.",
+          "sources": [
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11250934/",
+              "source_type": "primary_publication",
+              "supports": "Methods describe surgically resected PDAC tissue and morphology-guided ROI acquisition."
+            },
+            {
+              "url": "https://aacrjournals.org/cancerres/article-abstract/84/14/2364/746369/Multiplexed-Imaging-Mass-Cytometry-Analysis?redirectedFrom=fulltext",
+              "source_type": "supplement",
+              "supports": "Table S1 exposes the available specimen-level clinical/pathology fields and ROI allocation."
+            }
+          ]
+        },
+        {
+          "claim_name": "Overlap with the described publication and prior cohorts",
+          "scout_claim": "The Zenodo archive is the data release for this publication; specimens were previously characterized and possible overlap with other Penn/CHTN cohorts requires checking.",
+          "status": "partially_verified",
+          "finding": "Direct overlap with the named publication is verified because the Zenodo record explicitly states that it contains all data supporting that publication. The manuscript states that the CHTN specimens had been previously characterized, but the available sources do not establish participant-level overlap with a particular external Penn/CHTN dataset; that broader overlap remains unresolved.",
+          "sources": [
+            {
+              "url": "https://zenodo.org/records/10246315",
+              "source_type": "official_repository",
+              "supports": "Record explicitly identifies itself as supporting data for the named publication."
+            },
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11250934/",
+              "source_type": "primary_publication",
+              "supports": "Methods state that the specimens had been previously characterized."
+            }
+          ]
+        }
+      ],
+      "assets": [
+        {
+          "label": "Zenodo spatial IMC release",
+          "accession": "10.5281/zenodo.10246315",
+          "url": "https://zenodo.org/records/10246315",
+          "access_status": "open_download",
+          "download_verified": true,
+          "file_types": [
+            "OME-TIFF",
+            "SVS",
+            "TIFF",
+            "MAT",
+            "TXT",
+            "RDS",
+            "ZIP",
+            "PNG"
+          ],
+          "row_level_resolution": "Cell-level observations are represented in the released annotated Seurat RDS; raw/processed images and segmentation are organized at ROI level, with 35 ROI-level segmentation directories/masks.",
+          "patient_or_donor_linkage": "Nine donor/specimen IDs are linked to P1-P9 in Table S1; image and segmentation filenames encode case and ROI identifiers. RDS cell-level donor/ROI metadata were not directly inspected.",
+          "source": {
+            "url": "https://zenodo.org/records/10246315",
+            "source_type": "official_repository",
+            "supports": "Official open record exposes six downloadable archives/files, including the annotated RDS, raw/processed imaging, H&E, ROI-selection, and segmentation assets."
+          }
+        }
+      ],
+      "verified_usable_observations": [
+        "Nine resected human PDAC donors, with 35 pathology-guided IMC ROIs (P1: 3; P2-P9: 4 each).",
+        "More than 140,000 single cells measured using a 26-antibody IMC panel, with available cell-type and neighborhood annotations in the released RDS.",
+        "ROI-resolved raw marker images, processed OME-TIFFs, nuclear and whole-cell segmentation masks, and marker-intensity TXT files support reconstruction of cell counts, densities, and spatial coordinates.",
+        "Case/ROI-linked image assets support donor-clustered estimation of tumor, immune, myeloid, stromal/collagen, and endothelial composition and vessel-proximity/spatial-neighborhood summaries.",
+        "Table S1 supplies donor-level age, sex, grade, TNM, lymphovascular invasion, surgical margins, and pathology notes; it does not verify survival, recurrence, treatment exposure, or censoring data."
+      ],
+      "model_utility": "needs_observation_model",
+      "model_utility_rationale": "This is strong cross-sectional evidence for spatial cellular composition and tumor/immune/myeloid/stromal/endothelial/vascular relationships already represented mechanistically. It requires an explicit imaging-to-model observation layer and donor/ROI hierarchy; it cannot currently calibrate longitudinal treatment response, survival/recurrence, metastatic compartments, CA19-9/ctDNA, chemotherapy, or paricalcitol effects.",
+      "blocking_questions": [
+        "Inspect PDAC_IMC_Seurat_FINAL.rds to verify its cell metadata columns, especially patient/specimen ID, ROI ID, coordinates, cell type, neighborhood, and area/scale fields.",
+        "Determine whether the RDS contains any clinical, treatment, or outcome metadata beyond Table S1.",
+        "Resolve participant-level overlap with the previously characterized CHTN cohort cited by the paper before pooling with other Penn/CHTN PDAC data.",
+        "Use 35, not 34, as the released ROI count unless a formal author correction identifies one archived ROI as excluded from analysis."
+      ],
+      "recommended_next_action": "Download and inspect the RDS plus the ROI/segmentation manifests; construct a donor-to-ROI linkage table from the verified specimen IDs, then derive donor-clustered spatial composition and vessel-distance observations.",
+      "verification_status": "source_checked_machine_verification"
+    },
+    {
+      "cluster_id": "round1_011",
+      "canonical_title": "REVOLUTION phase 1 trial public clinical, laboratory, serum-proteomic, and immune-monitoring data",
+      "overall_verdict": "verified_with_corrections",
+      "claims": [
+        {
+          "claim_name": "Dataset identity, accession, and publication overlap",
+          "scout_claim": "The public repository represents REVOLUTION/NCT04787991 and is tied to O'Reilly et al. DOI:10.1136/jitc-2025-012864.",
+          "status": "verified",
+          "finding": "The ParkerICI repository identifies itself as summary datasets from REVOLUTION in untreated metastatic pancreatic ductal adenocarcinoma, NCT04787991, and gives the same manuscript title as the subsequently published 2026 JITC article. Correction: the repository README's “In Revision” publication status is stale; the article was published January 30, 2026.",
+          "sources": [
+            {
+              "url": "https://github.com/ParkerICI/revolution-trial-data",
+              "source_type": "official_repository",
+              "supports": "Repository title, REVOLUTION/NCT04787991 identity, disease description, and manuscript title."
+            },
+            {
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12863344/",
+              "source_type": "primary_publication",
+              "supports": "Published article identity, DOI 10.1136/jitc-2025-012864, and public-repository data-availability statement."
+            }
+          ]
+        },
+        {
+          "claim_name": "PDAC specificity and first-line metastatic setting",
+          "scout_claim": "The study is in untreated metastatic pancreatic adenocarcinoma/PDAC.",
+          "status": "verified",
+          "finding": "The registry specifies histologically or cytologically documented metastatic pancreatic ductal adenocarcinoma, measurable RECIST v1.1 disease, and no prior systemic therapy in the metastatic setting.",
+          "sources": [
+            {
+              "url": "https://clinicaltrials.gov/study/NCT04787991",
+              "source_type": "trial_registry",
+              "supports": "Official title, mPDAC eligibility, measurable disease requirement, and untreated-metastatic eligibility."
+            }
+          ]
+        },
+        {
+          "claim_name": "Unique participant count versus trial enrollment",
+          "scout_claim": "The repository does not state an analyzable participant count; exact count must be derived from public files.",
+          "status": "contradicted",
+          "finding": "The released subject-level clinical CSV has 30 data rows: 15 deidentified IDs in cohort A (1A–15A) and 15 in cohort B (1B–15B). Thus the public A/B clinical dataset contains 30 unique participants, not the registry's full trial enrollment of 45. The registry includes cohort C, whereas the repository release lists A/B data only.",
+          "sources": [
+            {
+              "url": "https://raw.githubusercontent.com/ParkerICI/revolution-trial-data/refs/heads/main/clinical-data/REV_clinical_data_public.csv",
+              "source_type": "official_repository",
+              "supports": "Thirty participant-level rows with unique manuscript.id values 1A–15A and 1B–15B; cohort and treatment fields."
+            },
+            {
+              "url": "https://clinicaltrials.gov/study/NCT04787991",
+              "source_type": "trial_registry",
+              "supports": "Actual enrollment of 45 and registry-listed cohort C intervention."
+            }
+          ]
+        },
+        {
+          "claim_name": "Open access, downloadability, and released formats",
+          "scout_claim": "Public CSVs are open-downloadable.",
+          "status": "verified",
+          "finding": "The public GitHub repository exposes raw-download controls and downloadable CSV files. Released files include clinical, adverse-event, laboratory, prior-therapy, cohort-specific Olink, cohort-specific flow-cytometry, MSI/TMB, and mutation-call CSVs. No repository license or versioned release DOI was established from the landing page.",
+          "sources": [
+            {
+              "url": "https://github.com/ParkerICI/revolution-trial-data/tree/main/clinical-data",
+              "source_type": "official_repository",
+              "supports": "Clinical-data CSV manifest."
+            },
+            {
+              "url": "https://github.com/ParkerICI/revolution-trial-data/tree/main/translational-data",
+              "source_type": "official_repository",
+              "supports": "Translational-data CSV manifest."
+            },
+            {
+              "url": "https://github.com/ParkerICI/revolution-trial-data/blob/main/clinical-data/REV_labs_public.csv",
+              "source_type": "official_repository",
+              "supports": "Raw-download control for a released clinical laboratory CSV."
+            }
+          ]
+        },
+        {
+          "claim_name": "Patient linkage and longitudinal/paired structure",
+          "scout_claim": "Deidentified manuscript IDs join clinical, laboratory, serum-proteomic, and flow-cytometry data; longitudinal data are indexed by visit/study day or timepoint.",
+          "status": "verified",
+          "finding": "manuscript.id is the cross-file deidentified subject identifier. Clinical labs contain visit and study.day; Olink data contain timepoint.id, with observed repeated Olink measurements for an individual at C1D1 and C1D22. The repository therefore supports participant-level cross-file linkage and longitudinal blood-derived observations. It does not establish paired tumor biopsy availability in the released CSVs.",
+          "sources": [
+            {
+              "url": "https://github.com/ParkerICI/revolution-trial-data",
+              "source_type": "official_repository",
+              "supports": "Data dictionary defining manuscript.id, laboratory visit/study.day, and translational timepoint.id fields."
+            },
+            {
+              "url": "https://raw.githubusercontent.com/ParkerICI/revolution-trial-data/refs/heads/main/clinical-data/REV_labs_public.csv",
+              "source_type": "official_repository",
+              "supports": "Repeated subject-level laboratory records indexed by visit and study.day."
+            },
+            {
+              "url": "https://raw.githubusercontent.com/ParkerICI/revolution-trial-data/refs/heads/main/translational-data/REV_cohortA_olink_public.csv",
+              "source_type": "official_repository",
+              "supports": "Olink rows with manuscript.id and repeated C1D1/C1D22 timepoint identifiers."
+            }
+          ]
+        },
+        {
+          "claim_name": "Treatment-arm linkage and outcomes/censoring",
+          "scout_claim": "Treatment cohort and RECIST response are join keys, with PFS/OS times and event indicators where 0 denotes censoring.",
+          "status": "verified",
+          "finding": "The clinical release includes cohort, treatment, RECIST 1.1 best overall response, PFS.months, PFS.event.flag, PFS event description, os.months, os.event.flag, and os.1yr.status. It explicitly encodes PFS/OS flag 0 as censored and 1 as an observed event. Arms are gemcitabine/nab-paclitaxel/nivolumab/ipilimumab (A) and gemcitabine/nab-paclitaxel/ipilimumab/hydroxychloroquine (B). Dated radiographic assessments and administered-dose records are not released in the verified files.",
+          "sources": [
+            {
+              "url": "https://raw.githubusercontent.com/ParkerICI/revolution-trial-data/refs/heads/main/clinical-data/REV_clinical_data_public.csv",
+              "source_type": "official_repository",
+              "supports": "Arm-specific treatment, RECIST best response, PFS/OS durations, event flags, and censoring-related descriptions."
+            },
+            {
+              "url": "https://github.com/ParkerICI/revolution-trial-data",
+              "source_type": "official_repository",
+              "supports": "Definitions of RECIST, PFS/OS fields, event-flag coding, and treatment/cohort linkage."
+            }
+          ]
+        },
+        {
+          "claim_name": "CA19-9/CEA and serial laboratory availability",
+          "scout_claim": "Baseline CA19-9 and CEA are public; whether they recur in the longitudinal laboratory file needed verification.",
+          "status": "verified",
+          "finding": "Baseline CA19-9 and CEA are present in the subject-level clinical CSV. The released longitudinal laboratory CSV has 26,047 data rows and repeat clinical chemistry/hematology/thyroid records, but searches of that file found no CA19-9 or carcinoembryonic-antigen test names. Therefore serial CA19-9/CEA should not be claimed from this release.",
+          "sources": [
+            {
+              "url": "https://raw.githubusercontent.com/ParkerICI/revolution-trial-data/refs/heads/main/clinical-data/REV_clinical_data_public.csv",
+              "source_type": "official_repository",
+              "supports": "Baseline CA19.9.baseline and CEA.baseline columns."
+            },
+            {
+              "url": "https://raw.githubusercontent.com/ParkerICI/revolution-trial-data/refs/heads/main/clinical-data/REV_labs_public.csv",
+              "source_type": "official_repository",
+              "supports": "Longitudinal lab schema and records; no verified CA19-9 or CEA test entries."
+            }
+          ]
+        }
+      ],
+      "assets": [
+        {
+          "label": "REVOLUTION A/B public summary-data repository",
+          "accession": "NCT04787991; PICI0044",
+          "url": "https://github.com/ParkerICI/revolution-trial-data",
+          "access_status": "open_download",
+          "download_verified": true,
+          "file_types": [
+            "CSV"
+          ],
+          "row_level_resolution": "Participant-level clinical records for 30 A/B participants; repeated laboratory and blood-derived Olink/flow rows; selected participant-level MSI/TMB and mutation-call summaries.",
+          "patient_or_donor_linkage": "manuscript.id is present in the clinical, laboratory, flow-cytometry, Olink, MSI/TMB, and mutation files; cohort and treatment are retained as linkage fields.",
+          "source": {
+            "url": "https://github.com/ParkerICI/revolution-trial-data",
+            "source_type": "official_repository",
+            "supports": "Public repository data dictionary and released-file manifest."
+          }
+        },
+        {
+          "label": "REV_clinical_data_public.csv",
+          "accession": "NCT04787991; PICI0044",
+          "url": "https://raw.githubusercontent.com/ParkerICI/revolution-trial-data/refs/heads/main/clinical-data/REV_clinical_data_public.csv",
+          "access_status": "open_download",
+          "download_verified": true,
+          "file_types": [
+            "CSV"
+          ],
+          "row_level_resolution": "One row per released A/B participant; 30 rows/30 unique deidentified manuscript.id values.",
+          "patient_or_donor_linkage": "manuscript.id joins to the other released tables; cohort and treatment identify arm.",
+          "source": {
+            "url": "https://raw.githubusercontent.com/ParkerICI/revolution-trial-data/refs/heads/main/clinical-data/REV_clinical_data_public.csv",
+            "source_type": "official_repository",
+            "supports": "Downloadable subject-level clinical data with arm, baseline biomarkers/burden, RECIST, PFS, and OS fields."
+          }
+        },
+        {
+          "label": "REV_labs_public.csv",
+          "accession": "NCT04787991; PICI0044",
+          "url": "https://raw.githubusercontent.com/ParkerICI/revolution-trial-data/refs/heads/main/clinical-data/REV_labs_public.csv",
+          "access_status": "open_download",
+          "download_verified": true,
+          "file_types": [
+            "CSV"
+          ],
+          "row_level_resolution": "Long-format repeated clinical laboratory observations (26,047 data rows) indexed by participant, visit, study day, lab test, units, reference bounds, and baseline/change fields.",
+          "patient_or_donor_linkage": "manuscript.id, cohort, treatment, response, and one-year OS status are retained on each row.",
+          "source": {
+            "url": "https://raw.githubusercontent.com/ParkerICI/revolution-trial-data/refs/heads/main/clinical-data/REV_labs_public.csv",
+            "source_type": "official_repository",
+            "supports": "Downloadable longitudinal laboratory observations and linkage fields."
+          }
+        }
+      ],
+      "verified_usable_observations": [
+        "Thirty released A/B participants with assigned regimen, baseline tumor burden, baseline CA19-9, baseline CEA, RECIST best overall response, PFS duration/event status, and OS duration/event status.",
+        "Repeated routine clinical laboratory measurements with study-day timing, test units, reference ranges, baseline values, and changes from baseline; serial CA19-9 and CEA were not verified.",
+        "Repeated serum Olink NPX protein observations and peripheral-blood flow-cytometry percent-of-parent-population observations, linkable by deidentified participant ID and treatment arm.",
+        "Selected tumor genomic summary observations: MSI classification and TMB at baseline or archival timepoint, plus mutation-call summaries."
+      ],
+      "model_utility": "needs_mechanistic_extension",
+      "model_utility_rationale": "The release is useful for arm-linked longitudinal biomarker and clinical-outcome calibration, but the trial regimens include gemcitabine/nab-paclitaxel, ipilimumab, and hydroxychloroquine, for which the current model has no chemotherapy, CTLA-4, or hydroxychloroquine mechanisms. Moreover, PFS/OS require a survival/recurrence hazard not in the present model, and CA19-9 has no current observation model. Olink cytokine/immune proteins and flow-derived immune populations could support observation-model extensions or limited anti-PD-1-related exploratory analyses.",
+      "blocking_questions": [
+        "Whether all released Olink and flow records cover the same 30 participants and which participants/timepoints overlap across modalities requires programmatic file-level counting.",
+        "No released treatment-administration dates, doses, exposure intensity, or dated imaging assessments were verified.",
+        "The repository does not establish a license, a DOI/versioned archive, or whether its summary data are complete representations of the publication analysis sets.",
+        "The public release omits registry cohort C despite total registry enrollment of 45; no public C-cohort subject-level data were verified."
+      ],
+      "recommended_next_action": "Acquire and checksum the repository at a recorded commit; programmatically count IDs and timepoints in every CSV, build the manuscript.id linkage matrix, and restrict initial use to A/B arm-linked clinical/laboratory/Olink/flow observations while explicitly excluding serial CA19-9/CEA, dosing, imaging-time, and cohort-C analyses.",
+      "verification_status": "source_checked_machine_verification"
+    },
+    {
+      "cluster_id": "round1_019",
+      "canonical_title": "PanTrack: Longitudinal Pancreatic Cancer Tracking Benchmark",
+      "overall_verdict": "verified_with_corrections",
+      "claims": [
+        {
+          "claim_name": "Dataset identity and accessions",
+          "scout_claim": "PanTrack is hosted as Hugging Face mrokuss/PanTrack and is associated with arXiv:2605.23118.",
+          "status": "verified",
+          "finding": "The official dataset card is titled “PanTrack: Longitudinal Pancreatic Cancer Tracking Benchmark,” identifies the repository as mrokuss/PanTrack, and links arXiv:2605.23118. The arXiv primary publication identifies PanTrack as the newly curated pancreatic-cancer benchmark.",
+          "sources": [
+            {
+              "url": "https://huggingface.co/datasets/mrokuss/PanTrack",
+              "source_type": "official_repository",
+              "supports": "Dataset title, repository identity, and associated arXiv identifier."
+            },
+            {
+              "url": "https://arxiv.org/abs/2605.23118",
+              "source_type": "primary_publication",
+              "supports": "Primary publication identity and statement that PanTrack was curated and released."
+            }
+          ]
+        },
+        {
+          "claim_name": "PDAC specificity",
+          "scout_claim": "The cohort is pancreatic adenocarcinoma, but PDAC histology is not explicitly confirmed.",
+          "status": "partially_verified",
+          "finding": "Both the repository and publication describe 45 patients with pancreatic adenocarcinoma. Neither source establishes histopathologic PDAC restriction, diagnostic criteria, or exclusion of other pancreatic adenocarcinoma histologies. The dataset should therefore not be labeled histology-confirmed PDAC.",
+          "sources": [
+            {
+              "url": "https://huggingface.co/datasets/mrokuss/PanTrack",
+              "source_type": "official_repository",
+              "supports": "States that the cohort contains 45 patients with pancreatic adenocarcinoma."
+            },
+            {
+              "url": "https://arxiv.org/pdf/2605.23118",
+              "source_type": "primary_publication",
+              "supports": "Describes PanTrack as 45 patients with pancreatic adenocarcinoma."
+            }
+          ]
+        },
+        {
+          "claim_name": "Unit counts and lesion composition",
+          "scout_claim": "45 patients, 161 CT examinations, and 292 annotated lesion instances, including pancreatic, liver, and lymph-node lesions.",
+          "status": "verified",
+          "finding": "The repository documents 45 patients, 161 CT examinations (2–11 per patient), 116 consecutive tracking pairs, and 292 lesion instances: 165 pancreatic, 124 liver, and 3 lymph-node. These are distinct levels of observation; 292 is not a patient count.",
+          "sources": [
+            {
+              "url": "https://huggingface.co/datasets/mrokuss/PanTrack",
+              "source_type": "official_repository",
+              "supports": "Documents patient, examination, pair, and lesion-instance counts and organ breakdown."
+            },
+            {
+              "url": "https://huggingface.co/datasets/mrokuss/PanTrack/resolve/main/patients.json?download=true",
+              "source_type": "official_repository",
+              "supports": "Exposes 45 top-level PanTrack patient identifiers with chronologically ordered scan identifiers."
+            }
+          ]
+        },
+        {
+          "claim_name": "Access, downloadability, license, and released file types",
+          "scout_claim": "The release is openly downloadable under CC BY-NC 4.0 and includes CT, lesion masks, organ masks, and JSON metadata.",
+          "status": "verified",
+          "finding": "The repository is publicly accessible, declares CC BY-NC 4.0, and exposes downloadable NIfTI CT and label files plus JSON metadata. The files page and individual image/label file pages expose download controls; the release includes images/, labels/, totalseg/, patients.json, tracking.json, organ_annotations.json, and recommended_split.json.",
+          "sources": [
+            {
+              "url": "https://huggingface.co/datasets/mrokuss/PanTrack",
+              "source_type": "official_repository",
+              "supports": "License and documented release structure."
+            },
+            {
+              "url": "https://huggingface.co/datasets/mrokuss/PanTrack/tree/main",
+              "source_type": "official_repository",
+              "supports": "Top-level released directories and JSON files."
+            },
+            {
+              "url": "https://huggingface.co/datasets/mrokuss/PanTrack/blob/main/images/PanTrack_001_20220111_0000.nii.gz",
+              "source_type": "official_repository",
+              "supports": "Actual downloadable NIfTI CT file."
+            }
+          ]
+        },
+        {
+          "claim_name": "Patient and cross-file linkage",
+          "scout_claim": "Patient identifiers, chronological scan mappings, and stable lesion tracking are available across the release.",
+          "status": "verified",
+          "finding": "patients.json maps each PanTrack patient ID to ordered scan IDs. Those scan IDs match image and label filenames, while tracking.json records baseline and follow-up scan IDs and lesion-level baseline/follow-up points. Important correction: organ_annotations.json uses a different lesion numbering scheme than mask instance values, so it cannot alone be used to link lesion identity across time; tracking.json is the documented correspondence source.",
+          "sources": [
+            {
+              "url": "https://huggingface.co/datasets/mrokuss/PanTrack/resolve/main/patients.json?download=true",
+              "source_type": "official_repository",
+              "supports": "Patient IDs and chronological scan-ID lists."
+            },
+            {
+              "url": "https://huggingface.co/datasets/mrokuss/PanTrack/resolve/main/tracking.json?download=true",
+              "source_type": "official_repository",
+              "supports": "Patient-keyed baseline/follow-up scan IDs, lesion IDs, and correspondence fields."
+            },
+            {
+              "url": "https://huggingface.co/datasets/mrokuss/PanTrack",
+              "source_type": "official_repository",
+              "supports": "Documents matching filename conventions and the organ-annotation numbering caveat."
+            }
+          ]
+        },
+        {
+          "claim_name": "Longitudinal structure and vanishing annotations",
+          "scout_claim": "There are longitudinal consecutive scan-pair links and 36 vanishing lesion pairs with absent follow-up annotation.",
+          "status": "verified",
+          "finding": "The release has chronologically ordered scans per patient and 116 consecutive baseline-to-follow-up tracking pairs. It documents 36 vanishing-lesion pairs represented by null/NaN follow-up points in tracking.json. This represents absent follow-up lesion annotation/correspondence, not a clinically adjudicated disappearance endpoint or cause of disappearance. Scan identifiers visibly contain YYYYMMDD strings; whether dates are shifted or otherwise de-identified is not documented.",
+          "sources": [
+            {
+              "url": "https://huggingface.co/datasets/mrokuss/PanTrack",
+              "source_type": "official_repository",
+              "supports": "Chronological ordering, pair count, and definition/count of vanishing pairs."
+            },
+            {
+              "url": "https://huggingface.co/datasets/mrokuss/PanTrack/resolve/main/tracking.json?download=true",
+              "source_type": "official_repository",
+              "supports": "Concrete null/NaN follow-up point entries and baseline/follow-up scan IDs."
+            }
+          ]
+        },
+        {
+          "claim_name": "Treatment/arm linkage and clinical endpoints",
+          "scout_claim": "Chemotherapy exposure is implied, but individual regimens, dosing, timing, survival, RECIST, and outcomes are absent.",
+          "status": "partially_verified",
+          "finding": "The primary publication states that the cohort includes patients with long-term stable chemotherapy and rapid progression, but it provides no patient-level treatment assignment. The released schema documents imaging, masks, organ metadata, patient scan order, tracking points, and a suggested split; it does not document treatment/arm fields or survival, recurrence, RECIST, death, or censoring variables. Absence from undocumented file contents cannot be established beyond this published release schema.",
+          "sources": [
+            {
+              "url": "https://arxiv.org/pdf/2605.23118",
+              "source_type": "primary_publication",
+              "supports": "States that some cohort members underwent stable chemotherapy and others had rapid progression."
+            },
+            {
+              "url": "https://huggingface.co/datasets/mrokuss/PanTrack",
+              "source_type": "official_repository",
+              "supports": "Documents the released files and their stated variables, without clinical treatment or outcome tables."
+            }
+          ]
+        },
+        {
+          "claim_name": "Overlap with the associated publication",
+          "scout_claim": "The public PanTrack release is the pancreatic OOD test cohort in the associated lesion-tracking publication.",
+          "status": "verified",
+          "finding": "The dataset card identifies the associated MICCAI 2026 paper and states PanTrack was used exclusively as a held-out OOD test set, never for training or model selection. The primary publication reports evaluation on PanTrack and describes the same 45-patient/161-examination cohort.",
+          "sources": [
+            {
+              "url": "https://huggingface.co/datasets/mrokuss/PanTrack",
+              "source_type": "official_repository",
+              "supports": "States exclusive held-out OOD use and links the paper."
+            },
+            {
+              "url": "https://arxiv.org/pdf/2605.23118",
+              "source_type": "primary_publication",
+              "supports": "Describes the 45-patient, 161-examination PanTrack cohort and its OOD evaluation role."
+            }
+          ]
+        }
+      ],
+      "assets": [
+        {
+          "label": "PanTrack imaging, annotation, and tracking release",
+          "accession": "mrokuss/PanTrack",
+          "url": "https://huggingface.co/datasets/mrokuss/PanTrack",
+          "access_status": "open_download",
+          "download_verified": true,
+          "file_types": [
+            "NIfTI (.nii.gz) portal-venous CT images",
+            "NIfTI (.nii.gz) lesion instance masks",
+            "NIfTI (.nii.gz) TotalSegmentator organ masks",
+            "JSON metadata and tracking files"
+          ],
+          "row_level_resolution": "One CT examination per image/mask file; patients.json supplies patient-to-scan mapping; tracking.json supplies consecutive scan-pair and lesion-level entries.",
+          "patient_or_donor_linkage": "Pseudonymous PanTrack_001 through PanTrack_045 IDs link patients.json, scan filenames, and tracking.json. Cross-timepoint lesion linkage is provided by tracking.json; organ_annotations.json lesion numbers require caution because they differ from mask instance values.",
+          "source": {
+            "url": "https://huggingface.co/datasets/mrokuss/PanTrack",
+            "source_type": "official_repository",
+            "supports": "Repository card, documented structure, and downloadable file release."
+          }
+        },
+        {
+          "label": "Associated primary publication",
+          "accession": "arXiv:2605.23118",
+          "url": "https://arxiv.org/abs/2605.23118",
+          "access_status": "open_download",
+          "download_verified": true,
+          "file_types": [
+            "PDF",
+            "arXiv source"
+          ],
+          "row_level_resolution": "Publication-level; no patient-level clinical table or supplement was identified on the primary record.",
+          "patient_or_donor_linkage": "No individual-level linkage file is provided by the publication record.",
+          "source": {
+            "url": "https://arxiv.org/abs/2605.23118",
+            "source_type": "primary_publication",
+            "supports": "Open primary paper and its description of PanTrack."
+          }
+        }
+      ],
+      "verified_usable_observations": [
+        "Per-scan portal-venous CT volumes and lesion instance segmentation masks for 161 examinations across 45 pancreatic-adenocarcinoma patients.",
+        "Patient-linked, chronologically ordered serial scan identifiers, allowing derivation of per-patient imaging intervals from the released scan IDs, subject to unresolved date-shifting/de-identification status.",
+        "Lesion-level consecutive baseline-to-follow-up correspondence, lesion centroids, propagated points, and merge/vanishing annotation states in tracking.json.",
+        "Per-scan lesion organ and anatomic-location metadata, with explicit caution that its lesion numbering differs from mask instance labels.",
+        "Derived longitudinal lesion volumes or diameters for annotated primary pancreatic lesions and radiologist-selected hepatic metastases; liver coverage is incomplete and should not be interpreted as whole-liver tumor burden."
+      ],
+      "model_utility": "needs_scenario_extension",
+      "model_utility_rationale": "The release can inform an imaging observation model and longitudinal primary-lesion segmentation-derived burden trajectories. Its explicitly linked liver metastases would require a metastatic-lesion compartment absent from the current model. Patient-level therapy, dosing, survival/recurrence, and clinical response endpoints are not released, so it cannot calibrate chemotherapy effects, treatment-response mechanisms, or survival hazards.",
+      "blocking_questions": [
+        "Is the pancreatic-adenocarcinoma cohort histologically confirmed PDAC, and are any non-PDAC adenocarcinoma subtypes included?",
+        "Were YYYYMMDD values in released scan identifiers consistently shifted/de-identified, and can they be used as true interscan intervals?",
+        "Are treatment regimens, timing, and clinical outcome data available through a controlled-access companion source?",
+        "What selection rule determined which hepatic metastases were annotated, beyond radiologist relevance?"
+      ],
+      "recommended_next_action": "Include as an open longitudinal imaging/lesion-tracking asset, labeled pancreatic adenocarcinoma rather than confirmed PDAC. Use only annotated-lesion imaging trajectories and explicitly model partial hepatic annotation; do not infer treatment exposure, response, survival, or clinical disappearance from the release.",
+      "verification_status": "source_checked_machine_verification"
+    }
+  ]
+}

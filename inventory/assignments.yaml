@@ -1,0 +1,146 @@
+version: 1
+
+# Assignments sharing an overlap_group intentionally cover some of the same
+# ground using a different search strategy.
+assignments:
+  - id: clinical_registry
+    overlap_group: clinical_outcomes
+    domain: clinical outcomes and survival
+    lens: registry-first
+    objective: >
+      Find PDAC interventional and observational cohorts with reusable arm-level
+      or patient-level response, progression, overall-survival, adverse-event,
+      or longitudinal tumor-burden data. Start from trial registries, data-sharing
+      portals, supplementary deposits, and study accessions, then connect them
+      to primary publications.
+    search_seeds:
+      - pancreatic ductal adenocarcinoma individual patient data trial dataset
+      - PDAC clinical trial data sharing progression survival response
+      - pancreatic cancer trial supplementary patient level tumor measurements
+
+  - id: clinical_literature
+    overlap_group: clinical_outcomes
+    domain: clinical outcomes and survival
+    lens: publication-first
+    objective: >
+      Find influential and data-rich PDAC studies reporting survival curves,
+      competing risks, response categories, progression, recurrence, or serial
+      tumor measurements. Follow data-availability statements, supplements,
+      secondary analyses, and linked repositories. Prefer cohorts whose raw or
+      reconstructable observations can support an explicit likelihood.
+    search_seeds:
+      - PDAC cohort longitudinal tumor size progression survival dataset
+      - pancreatic ductal adenocarcinoma Kaplan Meier supplementary data
+      - PDAC recurrence competing risk cohort data availability
+
+  - id: biomarker_clinical
+    overlap_group: longitudinal_biomarkers
+    domain: circulating and longitudinal biomarkers
+    lens: clinical-publication-first
+    objective: >
+      Find serial CA19-9, CEA, ctDNA, circulating tumor cell, cytokine, and other
+      blood biomarker datasets linked to treatment timing, radiographic response,
+      recurrence, or survival in PDAC. Seek exact schedules, censoring or assay
+      limits, and paired patient-level values where possible.
+    search_seeds:
+      - PDAC serial CA19-9 patient level data treatment response
+      - pancreatic cancer longitudinal ctDNA dataset survival
+      - PDAC circulating biomarker paired samples public data
+
+  - id: biomarker_repository
+    overlap_group: longitudinal_biomarkers
+    domain: circulating and longitudinal biomarkers
+    lens: repository-first
+    objective: >
+      Search public repositories and supplementary deposits for reusable serial
+      PDAC blood measurements and linked clinical annotations. Include negative
+      findings and controlled-access cohorts when they have unusually valuable
+      longitudinal structure.
+    search_seeds:
+      - pancreatic adenocarcinoma longitudinal plasma repository accession
+      - PDAC serial blood biomarker dataset accession
+      - pancreatic cancer ctDNA data repository clinical annotation
+
+  - id: microenvironment_literature
+    overlap_group: tumor_microenvironment
+    domain: tumor microenvironment and pathology
+    lens: publication-first
+    objective: >
+      Find human PDAC studies with quantitative immune, fibroblast, vascular,
+      extracellular-matrix, cytokine, necrosis, or spatial-neighborhood data.
+      Prioritize patient-resolved measurements, paired pre/post treatment tissue,
+      absolute densities, and denominators that can be mapped to QSP states.
+    search_seeds:
+      - PDAC multiplex immunohistochemistry patient level dataset
+      - pancreatic ductal adenocarcinoma spatial immune atlas data
+      - PDAC fibroblast extracellular matrix quantitative human cohort
+
+  - id: microenvironment_repository
+    overlap_group: tumor_microenvironment
+    domain: tumor microenvironment and pathology
+    lens: atlas-and-repository-first
+    objective: >
+      Search spatial, imaging, cytometry, and pathology repositories for human
+      PDAC datasets with donor-level cell composition, cell density, geometry,
+      or paired treatment annotations. Connect accessions back to the generating
+      cohort and identify donor imbalance or pseudoreplication risks.
+    search_seeds:
+      - PDAC spatial transcriptomics repository donor clinical data
+      - pancreatic cancer imaging mass cytometry public dataset
+      - PDAC CyTOF flow cytometry repository accession
+
+  - id: omics_repository
+    overlap_group: molecular_atlases
+    domain: molecular and cellular atlases
+    lens: repository-first
+    objective: >
+      Inventory public and controlled-access PDAC bulk, single-cell, proteomic,
+      phosphoproteomic, metabolomic, and multi-omic cohorts. Focus on resources
+      with patient-level clinical metadata, treatment context, tumor purity, or
+      matched normal/blood and on measurements that can constrain model modules.
+    search_seeds:
+      - PDAC single cell multiomics repository accession clinical metadata
+      - pancreatic ductal adenocarcinoma proteogenomic public dataset
+      - PDAC phosphoproteomics metabolomics dataset accession
+
+  - id: omics_mechanistic
+    overlap_group: molecular_atlases
+    domain: molecular and cellular atlases
+    lens: mechanism-first literature search
+    objective: >
+      Find PDAC human datasets that quantify mechanisms represented or plausibly
+      representable in the model: antigen presentation, T-cell dysfunction,
+      myeloid suppression, CAF states, cytokine signaling, angiogenesis, matrix
+      turnover, and treatment perturbation. Trace each result to deposited data.
+    search_seeds:
+      - human PDAC myeloid suppression single cell dataset
+      - PDAC CAF state treatment perturbation patient data
+      - pancreatic cancer antigen presentation T cell dysfunction dataset
+
+  - id: imaging_natural_history
+    overlap_group: disease_dynamics
+    domain: imaging and natural history
+    lens: longitudinal-cohort-first
+    objective: >
+      Find PDAC cohorts with serial CT/MRI/PET tumor measurements, primary and
+      metastatic lesion trajectories, untreated intervals, postoperative
+      recurrence timing, or growth-rate estimates. Capture image access as well
+      as derived measurements and distinguish PDAC from mixed pancreatic cancers.
+    search_seeds:
+      - PDAC serial CT imaging dataset tumor growth
+      - pancreatic ductal adenocarcinoma natural history imaging cohort
+      - PDAC radiomics public dataset longitudinal outcome
+
+  - id: pharmacology_response
+    overlap_group: disease_dynamics
+    domain: pharmacology and treatment response
+    lens: translational-data-first
+    objective: >
+      Find human PDAC PK, tumor drug exposure, pharmacodynamic biopsy, organoid,
+      patient-derived xenograft, and ex vivo response datasets that can connect
+      treatment exposure to model mechanisms. Keep human clinical observations
+      distinct from experimental model systems but retain both when linked.
+    search_seeds:
+      - PDAC gemcitabine pharmacokinetics tumor concentration human data
+      - pancreatic cancer paired biopsy pharmacodynamic dataset
+      - PDAC organoid patient clinical response public dataset

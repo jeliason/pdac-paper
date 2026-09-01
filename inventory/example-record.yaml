@@ -1,0 +1,72 @@
+# Illustrative shape only. Values are fictional placeholders, not evidence.
+source:
+  source_id: src_example_repository
+  source_type: data_repository
+  title: Example PDAC longitudinal dataset
+  identifiers:
+    accession: EXAMPLE0001
+  url: https://example.org/EXAMPLE0001
+  access_status: unclear
+  retrieved_at: '2026-08-31'
+
+study:
+  study_id: study_example
+  source_ids: [src_example_repository]
+  design: prospective observational cohort
+  disease_definition: histologically confirmed PDAC
+  time_origins: [diagnosis, treatment_start]
+  selection_process: to_be_verified
+
+cohort:
+  cohort_id: cohort_example_first_line
+  study_id: study_example
+  clinical_setting: metastatic
+  line_of_therapy: first_line
+  interventions: [example_regimen]
+  n_enrolled: null
+  n_evaluable: null
+  unit_of_independence: patient
+  overlap_relations: []
+
+data_asset:
+  asset_id: asset_example_serial_biomarker
+  cohort_id: cohort_example_first_line
+  source_id: src_example_repository
+  asset_type: file
+  format: csv
+  resolution: individual_patient
+  modalities: [clinical, circulating_biomarker]
+  variables: [patient_id, sample_day, biomarker_value, progression_time]
+  time_structure: longitudinal_with_event_history
+  acquisition_status: located
+
+estimand:
+  estimand_id: est_example_biomarker_trajectory
+  asset_id: asset_example_serial_biomarker
+  cohort_id: cohort_example_first_line
+  endpoint: serial biomarker concentration
+  population_scope: all eligible patients
+  time_origin: treatment_start
+  units:
+    reported: U/mL
+    canonical: U/mL
+  observation_family: continuous
+  error_model:
+    family: lognormal
+  censoring:
+    type: left
+    threshold: assay_specific
+  dependence_block: patient_id
+
+model_mapping:
+  mapping_id: map_example_biomarker_trajectory
+  estimand_id: est_example_biomarker_trajectory
+  model_id: pdac_model_commit_to_be_set
+  scenario_id: example_first_line
+  observable: to_be_defined
+  prediction_transform: compare_at_observed_sample_times
+  likelihood:
+    family: censored_lognormal_longitudinal
+  nuisance_parameters: [study_scale, assay_cv]
+  role: proposed
+  status: proposed

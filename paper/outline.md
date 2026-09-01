@@ -134,7 +134,26 @@ not the scientific subject.
 
 ## Methods
 
-- PDAC QSP model structure and biological scope.
+- Model lineage and reporting scope.
+  - Identify the systemic QSP model of Wang et al. (iScience, 2022) and the HCC
+    spQSP model of Zhang et al. (PNAS, 2026) as the cumulative foundation.
+  - State that the present work uses and extends the non-spatial ODE component;
+    it does not use the HCC agent-based spatial component.
+  - Summarize inherited compartments and modules and refer readers to the two
+    predecessor papers for their complete formulations.
+  - Give complete state definitions and equations for every new or materially
+    modified PDAC mechanism, including its coupling to inherited modules.
+- PDAC-specific and materially modified model components.
+  - PDAC tumor growth, vascular support, diagnosis-state initialization, and
+    tumor-volume accounting.
+  - Dendritic-cell lineage specialization and antigen-presentation routing.
+  - CD8 and CD4 T-cell state transitions, local cytokine niches, exhaustion,
+    and stromal regulation.
+  - PDAC stellate-cell/CAF subtype dynamics and extracellular-matrix mechanics.
+  - PDAC-specific cytokine and myeloid couplings.
+  - GVAX injection-site, antigen-transfer, and epitope-spreading mechanisms.
+  - Low-dose cyclophosphamide pharmacodynamics and nivolumab coupling.
+  - Aggregate observables used to map model states to reported measurements.
 - Treatment scenarios, dosing, and simulation protocol.
 - Literature search, evidence inclusion, and extraction.
 - Model-observable definitions, units, transformations, and cohort structure.

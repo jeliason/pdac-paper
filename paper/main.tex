@@ -1,0 +1,1430 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03B3}{\ensuremath{\gamma}}
+\DeclareUnicodeCharacter{00E6}{\ae}
+\DeclareUnicodeCharacter{00F8}{\o}
+\DeclareUnicodeCharacter{00F5}{\~o}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\title{A calibrated virtual population model of pancreatic cancer
+heterogeneity and neoadjuvant immunotherapy response}
+\author{Author list to be finalized}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Pancreatic ductal adenocarcinoma (PDAC) is characterized by marked stromal and
+immune heterogeneity and generally poor response to immunotherapy. We developed
+a mechanistic quantitative systems pharmacology model and a source-backed
+calibration corpus spanning untreated PDAC, tumor progression, GVAX, and GVAX
+combined with nivolumab. We calibrated a virtual population to represent
+between-patient biological heterogeneity. The principal calibration, biological,
+and treatment-response findings will be added after completion of the virtual
+population analysis.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+% TODO: Clinical problem, modeling gap, and study objective.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{A mechanistic PDAC model connects tumor, stroma, and immunity across
+treatment scenarios}
+
+% TODO: Model overview and scenario definitions.
+
+\subsection{A source-backed evidence corpus defines the calibratable population}
+
+% TODO: Evidence corpus and model-observable mappings.
+
+\subsection{The calibrated virtual population reproduces the retained PDAC
+evidence}
+
+% TODO: Posterior predictive checks.
+
+\subsection{Calibration changes specific features of the inferred PDAC
+population}
+
+% TODO: Prior-to-posterior changes.
+
+\subsection{The inferred population captures clinically relevant PDAC
+heterogeneity}
+
+% TODO: Population phenotypes and biological axes.
+
+\subsection{Paired virtual-patient simulations reveal heterogeneous
+immunotherapy responses}
+
+% TODO: Untreated versus GVAX and GVAX versus GVAX plus nivolumab.
+
+\section{Discussion}
+\label{sec:discussion}
+
+% TODO: Principal findings, interpretation, limitations, and future work.
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Model lineage and scope}
+\label{sec:model-lineage}
+
+We developed the pancreatic ductal adenocarcinoma (PDAC) model as a cumulative
+extension of the QSPIO immuno-oncology platform. The inherited systemic model is
+based principally on the ordinary differential equation (ODE) model used by
+\citet{wang2022macrophages} to represent tumor-associated macrophage dynamics in
+triple-negative breast cancer and the systemic component of the spatial QSP
+model used by \citet{zhang2026hcc} for hepatocellular carcinoma (HCC). The
+inherited framework accounts for tumor growth and antigen release, antigen
+processing and presentation, T-cell priming and trafficking, immune-mediated
+tumor-cell killing, regulatory and myeloid immune populations,
+immune-checkpoint binding, and monoclonal-antibody pharmacokinetics. We refer
+readers to those studies and their supplementary material for the complete
+mathematical formulation of mechanisms retained without substantive change.
+
+The HCC study also established the immediate fibroblast and extracellular
+matrix (ECM) modeling precedent: TGF-$\beta$-dependent stellate-cell activation,
+CAF production of ECM, and an ECM-dependent barrier to immune-cell movement.
+For PDAC, that stromal layer was substantially rebuilt rather than transferred
+by parameter substitution. The PDAC formulation resolves quiescent pancreatic
+stellate cells and three CAF phenotypes, introduces phenotype-specific cytokine
+and collagen functions, and couples collagen content to pore size, stiffness,
+immune access, T-cell exhaustion, and tumor carrying capacity. We therefore
+report the complete PDAC stromal formulation below while citing the HCC study
+for its conceptual and modeling precedent.
+
+The present study uses the non-spatial, whole-body ODE component of this model
+lineage; it does not include the agent-based spatial component of the HCC
+spatial QSP model. The physiological system comprises central, peripheral,
+tumor, and tumor-draining lymph-node compartments. An intradermal compartment
+was added to represent the GVAX injection site. Mechanistic microcompartments
+represent antigen processing and immune-cell synapses but do not encode
+tissue-scale spatial organization. The assembled PDAC implementation contains
+143 dynamic species and 267 reactions across 11 physiological and mechanistic
+compartments.
+
+\subsection{Pancreatic stellate-cell and CAF subtype dynamics}
+\label{sec:caf-dynamics}
+
+The PDAC stromal extension resolves quiescent pancreatic stellate cells (qPSCs)
+and inflammatory, myofibroblastic, and antigen-presenting cancer-associated
+fibroblasts (iCAFs, myCAFs, and apCAFs, respectively)
+\citep{ohlund2017fibroblasts,elyada2019apcaf,biffi2019caf}. Let $Q$, $I$, $M$,
+and $A$ denote their tumor-compartment cell counts; $C$ the total viable cancer
+cell count; and $V_T$ the tumor volume. We write the tumor concentrations of
+TGF-$\beta$, IL-1, and IL-6 as $T$, $L_1$, and $L_6$. TGF-$\beta$ drives the
+myCAF program, whereas tumor-derived IL-1 drives the iCAF program and IL-6
+provides positive feedback. These signals are represented by
+
+\begin{align}
+H_T & = \frac{T}{K_{T,\mathrm{CAF}}+T},
+\label{eq:caf-tgfb-gate}\\
+R_1 & = \frac{L_1}{K_1\left[1+E_{1R}
+  \dfrac{T}{K_{T,1R}+T}\right]},
+\label{eq:caf-il1-ratio}\\
+H_1 & = \frac{R_1^{n_1}}{1+R_1^{n_1}},
+\qquad
+H_6 = \frac{L_6}{K_{6,I}+L_6},
+\label{eq:caf-il1-il6-gates}\\
+B_I & = H_1\left(1+f_{6,I}H_6\right).
+\label{eq:caf-icaf-drive}
+\end{align}
+
+Thus, TGF-$\beta$ raises the myCAF drive directly and antagonizes the iCAF drive
+by increasing the effective IL-1 half-maximal concentration. The finite shift
+$E_{1R}$ prevents TGF-$\beta$ from abolishing IL-1 signaling completely.
+
+As tumor volume expands, resident qPSCs are encountered at flux
+
+\begin{equation}
+J_{\mathrm{enc}}
+=k_{\mathrm{enc}}V_T
+ \left(\frac{\rho_{Q,0}-Q/V_T}{\rho_{Q,0}}\right).
+\label{eq:qpsc-encounter}
+\end{equation}
+
+The phenotype-transition fluxes are
+
+\begin{align}
+J_{Q\rightarrow I} &= k_{QI}QB_I,
+&J_{Q\rightarrow M} &= k_{QM}QH_T,
+&J_{Q\rightarrow A} &= k_{QA}Q,
+\label{eq:caf-activation-fluxes}\\
+J_{I\rightarrow M} &= k_{IM}IH_T,
+&J_{M\rightarrow I} &= k_{MI}MB_I.
+\label{eq:caf-interconversion-fluxes}
+\end{align}
+
+The three activated phenotypes proliferate under subtype-specific partitions of
+a shared stromal capacity. Using a stick-breaking parameterization,
+
+\begin{align}
+s_A &= f_A,
+&s_I &= (1-f_A)f_I,
+\nonumber\\
+s_M &= (1-f_A)(1-f_I),
+&s_A+s_I+s_M &= 1,
+\label{eq:caf-capacity-shares}\\
+K_F &= f_{F,\max}C+K_{E,F}H_{E,F},
+\label{eq:caf-total-capacity}\\
+J_{\mathrm{pro},X}
+&= k_{\mathrm{pro},X}X
+ \left(1-\frac{X}{s_XK_F+\varepsilon_c}\right),
+\quad X\in\{I,M,A\},
+\label{eq:caf-proliferation}
+\end{align}
+
+where $H_{E,F}$ is the stiffness-dependent fibroblast-maintenance signal defined
+in Eq.~\eqref{eq:ecm-stiffness-gates}, and $\varepsilon_c$ is the one-cell
+regularizer used in the implementation. The stiffness term permits activated
+CAFs to persist in a fibrotic niche even when the cancer-cell contribution to
+$K_F$ is small.
+
+Clearance associated with tumor eradication is controlled by
+
+\begin{equation}
+G_C=\frac{K_{C,\mathrm{clr}}}{C^2+K_{C,\mathrm{clr}}}.
+\label{eq:caf-clearance-gate}
+\end{equation}
+
+For qPSCs the corresponding flux is $k_{\mathrm{clr}}QG_C$. For each activated
+phenotype it is $k_{\mathrm{clr}}XG_C(1-H_{E,F})$, allowing a stiff matrix to
+oppose clearance. Including constitutive death, the four state balances are
+
+\begin{align}
+\frac{\mathrm{d}Q}{\mathrm{d}t}
+ &=J_{\mathrm{enc}}-J_{Q\rightarrow I}-J_{Q\rightarrow M}
+   -J_{Q\rightarrow A}-k_{\mathrm{clr}}QG_C-k_{d,Q}Q,
+\label{eq:qpsc-balance}\\
+\frac{\mathrm{d}I}{\mathrm{d}t}
+ &=J_{Q\rightarrow I}+J_{M\rightarrow I}-J_{I\rightarrow M}
+   +J_{\mathrm{pro},I}
+   -k_{\mathrm{clr}}IG_C(1-H_{E,F})-k_{d,I}I,
+\label{eq:icaf-balance}\\
+\frac{\mathrm{d}M}{\mathrm{d}t}
+ &=J_{Q\rightarrow M}+J_{I\rightarrow M}-J_{M\rightarrow I}
+   +J_{\mathrm{pro},M}
+   -k_{\mathrm{clr}}MG_C(1-H_{E,F})-k_{d,M}M,
+\label{eq:mycaf-balance}\\
+\frac{\mathrm{d}A}{\mathrm{d}t}
+ &=J_{Q\rightarrow A}+J_{\mathrm{pro},A}
+   -k_{\mathrm{clr}}AG_C(1-H_{E,F})-k_{d,A}A.
+\label{eq:apcaf-balance}
+\end{align}
+
+\subsection{Collagen dynamics and ECM mechanics}
+\label{sec:ecm-mechanics}
+
+Let $L$ denote tumor collagen mass and $\rho_L$ its material density. The tumor
+volume is the sum of a minimum volume, cellular volumes corrected by the tumor
+cellular-volume fraction $V_e$, and collagen volume:
+
+\begin{align}
+V_{\mathrm{cell}}
+ &= (C_x+C)v_C+(E_x+E_p+T_{h,x}+T_{\mathrm{tot}})v_T
+    +N_Mv_M+Qv_Q+Iv_I+Mv_{M,F}+Av_A,
+\label{eq:tumor-cell-volume}\\
+V_T &= V_{T,\min}+\frac{V_{\mathrm{cell}}}{V_e}+\frac{L}{\rho_L},
+\label{eq:tumor-volume}\\
+\phi_L &=
+\frac{L/\rho_L}{L/\rho_L+V_{T,\min}+V_{\mathrm{cell}}/V_e}.
+\label{eq:collagen-volume-fraction}
+\end{align}
+
+Here $C_x$ denotes nonviable cancer cells; $E_x$ and $E_p$ are terminally and
+progenitor-exhausted CD8 T cells; $T_{h,x}$ is exhausted helper T cells;
+$T_{\mathrm{tot}}$ is the remaining tumor T-cell count; and $N_M$ is the total
+macrophage count. Collagen does not multiply the cellular term by an additional
+packing factor; this avoids a circular dependence between $V_T$ and $\phi_L$.
+
+Only myCAFs produce collagen in the retained model. Production contains a basal
+component, a TGF-$\beta$-responsive component, and a physical packing ceiling:
+
+\begin{align}
+H_{T,L} &= \frac{T}{K_{T,L}+T},
+\label{eq:collagen-tgfb-gate}\\
+J_{L,+} &= k_{L,M}M
+ \left(1-\frac{\phi_L}{\phi_{L,\max}}\right)
+ \left[f_{L,0}+(1-f_{L,0})H_{T,L}\right].
+\label{eq:collagen-production}
+\end{align}
+
+Collagen loss combines constitutive turnover with M2-like macrophage-mediated
+turnover \citep{madsen2013collagen,larue2022collagen}. Because cross-linked
+collagen is less susceptible to macrophage degradation, the susceptible
+fraction and degradation flux are
+
+\begin{align}
+f_{\mathrm{nas}} &=
+ \frac{\phi_{\mathrm{cross},50}}
+      {\phi_{\mathrm{cross},50}+\phi_L},
+\label{eq:nascent-collagen}\\
+J_{L,-} &=
+ \left(k_{L,0}+k_{L,M2}\frac{N_{M2}}{V_T}f_{\mathrm{nas}}\right)L,
+\label{eq:collagen-degradation}\\
+\frac{\mathrm{d}L}{\mathrm{d}t} &= J_{L,+}-J_{L,-}.
+\label{eq:collagen-balance}
+\end{align}
+
+Collagen fraction determines both inter-fiber pore size and matrix stiffness.
+The implemented relationships are
+
+\begin{align}
+d_{\mathrm{pore}}
+ &=d_{\mathrm{ref}}
+ \left(\frac{\phi_{\mathrm{ref}}}{\phi_L+10^{-6}}\right)^{1/2},
+\label{eq:ecm-pore-size}\\
+H_{\mathrm{pore},T}
+ &=\frac{1}{1+(d_{\mathrm{pore}}/d_{T})^{n_{\mathrm{pore}}}},
+&
+H_{\mathrm{pore},APC}
+ &=\frac{1}{1+(d_{\mathrm{pore}}/d_{APC})^{n_{\mathrm{pore}}}},
+\label{eq:ecm-pore-gates}\\
+E &=E_{\mathrm{ref}}
+ \left(\frac{\phi_L}{\phi_{\mathrm{ref}}}\right)^{n_E},
+\label{eq:ecm-stiffness}\\
+H_{E,T}
+ &=\frac{E^{n_{E,T}}}{E_{50,T}^{n_{E,T}}+E^{n_{E,T}}},
+&
+H_{E,F}
+ &=\frac{E^{n_{E,F}}}{E_{50,F}^{n_{E,F}}+E^{n_{E,F}}}.
+\label{eq:ecm-stiffness-gates}
+\end{align}
+
+The pore gates represent physical exclusion of T cells and antigen-presenting
+cells \citep{wolf2013migration}; $H_{E,T}$ supplies the matrix-driven CD8
+exhaustion signal, whereas $H_{E,F}$ sustains the CAF niche
+\citep{kuczek2019collagen,calvo2013mechanotransduction}.
+
+The inherited tumor-growth model uses a dynamic cancer-cell carrying capacity.
+For PDAC this capacity was replaced by a vascular-plus-stromal support term
+attenuated by collagen:
+
+\begin{equation}
+C_{\max}=
+\left[C_0+K_{\mathrm{vas}}+k_{S}
+ \left(w_MM+w_II+w_AA\right)\right]
+\left(1-\frac{\phi_L}{\phi_L+\phi_{L,50}^{C}}\right).
+\label{eq:pdac-cancer-capacity}
+\end{equation}
+
+Thus myCAFs, iCAFs, and apCAFs may contribute differently to structural tumor
+support, while high collagen fraction reduces the realizable cancer-cell
+capacity.
+
+\subsection{CAF-derived soluble mediators and immune coupling}
+\label{sec:caf-immune-coupling}
+
+The stromal module adds IL-1, IL-6, and CXCL12 balances. Let $S$ denote tumor
+CXCL12 concentration. Because these species are represented as concentrations
+in a time-varying tumor volume, their amount balances are
+
+\begin{align}
+\frac{\mathrm{d}(V_TL_1)}{\mathrm{d}t}
+ &=k_{1,C}C-k_{d,1}V_TL_1,
+\label{eq:il1-balance}\\
+\frac{\mathrm{d}(V_TL_6)}{\mathrm{d}t}
+ &=k_{6,I}I-k_{d,6}V_TL_6,
+\label{eq:il6-balance}\\
+\frac{\mathrm{d}(V_TS)}{\mathrm{d}t}
+ &=k_{S,I}I+k_{S,C}C-k_{d,S}V_TS.
+\label{eq:cxcl12-balance}
+\end{align}
+
+The retained IL-6 source is an effective iCAF-scaled source: cancer- and
+macrophage-derived IL-6 are acknowledged biologically but are not assigned
+separately because the available bulk IL-6 evidence does not identify their
+individual contributions. CXCL12 suppresses CD8 entry into the tumor region
+through
+
+\begin{equation}
+H_{S,T}=\frac{S}{K_{S,T}+S},
+\qquad
+J_{C\rightarrow T}^{CD8}
+=q_{T,\mathrm{in}}V_TN_C^{CD8}
+ \frac{C^2}{C^2+K_{C,\mathrm{rec}}}
+ (1-H_{S,T})H_{\mathrm{vas}},
+\label{eq:cxcl12-cd8-entry}
+\end{equation}
+
+where $H_{\mathrm{vas}}$ is the PDAC vascular-access gate defined with the
+tumor-growth equations. This representation is motivated by the CXCL12-mediated
+immune-exclusion axis in PDAC \citep{feig2013cxcl12}. The pore gate is not
+included in Eq.~\eqref{eq:cxcl12-cd8-entry}: tumor CD8 measurements include
+stromal CD8 cells, so $H_{\mathrm{pore},T}$ instead reduces access to cancer
+nests in the effective killing term, which will be defined with the CD8 module.
+
+IL-6 couples the stromal module to myeloid recruitment and polarization through
+
+\begin{equation}
+H_{6,MDSC}=\frac{L_6}{K_{6,MDSC}+L_6},
+\qquad
+H_{6,M2}=\frac{L_6}{K_{6,M2}+L_6}.
+\label{eq:il6-myeloid-gates}
+\end{equation}
+
+The complete MDSC and macrophage fluxes containing these factors are given with
+the corresponding myeloid equations. In addition, myCAFs add the following
+source fluxes to the inherited TGF-$\beta$ and angiogenic-factor balances:
+
+\begin{equation}
+J_{T,+}^{M}=f_{T,\mathrm{act}}k_{T,F}M,
+\qquad
+J_{\mathrm{vas},+}^{M}=k_{\mathrm{vas},M}M.
+\label{eq:mycaf-secreted-factors}
+\end{equation}
+
+Finally, apCAFs add an antigen-dependent route from conventional helper T cells
+to regulatory T cells. With $P_1$ denoting local tumor antigen and
+$F=I+M+A$, the existing TGF-$\beta$/arginase conversion flux is augmented to
+
+\begin{align}
+H_{P,A} &= \frac{P_1}{P_1+K_{P,A}},
+\label{eq:apcaf-antigen-gate}\\
+J_{Th\rightarrow Treg}
+&= k_{Th,Treg}N_{Th}H_{T,Th\rightarrow Treg}
+   \bigl(1+E_{\mathrm{Arg}}H_{\mathrm{Arg}}\bigr)
+ +k_{A,Treg}N_{Th}\frac{A}{F+\varepsilon_c}H_{P,A}.
+\label{eq:apcaf-treg-conversion}
+\end{align}
+
+The apCAF fraction represents encounter opportunity without adding a second
+absolute-cell-count saturation parameter, and antigen acts as a presentation
+gate rather than being consumed by this effective conversion flux.
+
+\subsection{Subtype-resolved dendritic-cell dynamics and antigen-presentation
+routing}
+\label{sec:cdc-dynamics}
+
+The cDC1/cDC2 formulation is an enhancement of the lumped APC/mature-APC
+(mAPC) module inherited from the earlier QSP models. The inherited module
+represented APC recruitment, maturation, migration from tumor to
+tumor-draining lymph node, turnover, antigen uptake, and T-cell priming using a
+single APC phenotype. We retained that compartmental structure but resolved
+the immature and mature populations into conventional dendritic-cell type 1
+(cDC1) and type 2 (cDC2) states. This distinction separates the cDC1
+cross-presentation route to CD8 T cells from the cDC2 MHC-II route to CD4 T
+cells, consistent with their established functional specialization
+\citep{wculek2020dendritic}. Tumor recruitment targets for the two populations
+were independently calibrated because subtype-resolved measurements in human
+PDAC do not support a fixed cDC1:cDC2 ratio \citep{plesca2022dendritic}.
+
+Let $D_{x,r}$ and $D^*_{x,r}$ denote immature and mature dendritic-cell counts,
+respectively, for subtype $x\in\{1,2\}$ in region
+$r\in\{T,LN\}$. The tumor maturation signal combines a damage-associated
+molecular pattern represented by HMGB1 release, IL-12 amplification, and
+inhibition by IL-10 and TGF-$\beta$:
+
+\begin{align}
+H_D &= \frac{R_{\mathrm{death}}}
+ {R_{\mathrm{death}}+K_D},
+&
+H_{12} &= \frac{L_{12}}{L_{12}+K_{12}},
+\label{eq:dc-pro-maturation-gates}\\
+H_{10}^{DC} &= \frac{L_{10}}{L_{10}+K_{10}^{DC}},
+&
+H_T^{DC} &= \frac{T}{T+K_T^{DC}},
+\label{eq:dc-anti-maturation-gates}\\
+\Phi_{\mathrm{mat}}
+ &=\left[1-(1-H_D)(1-H_{12})\right]
+   (1-H_{10}^{DC})(1-H_T^{DC}).
+\label{eq:dc-maturation-drive}
+\end{align}
+
+Here $R_{\mathrm{death}}$ is the total cancer-cell death flux and therefore a
+proxy for HMGB1 release; $L_{12}$, $L_{10}$, and $T$ are tumor IL-12, IL-10,
+and TGF-$\beta$ concentrations. The bracketed term implements OR logic between
+damage-mediated maturation and IL-12-mediated amplification, while IL-10 and
+TGF-$\beta$ independently suppress the resulting maturation drive.
+
+The subtype-specific fluxes are
+
+\begin{align}
+J_{\mathrm{rec},x}
+ &=k_D\bar d_{x,T}V_T(1-H_{\mathrm{pore},APC}),
+\label{eq:dc-recruitment}\\
+J_{\mathrm{mat},x}
+ &=k_{\mathrm{mat},x}D_{x,T}\Phi_{\mathrm{mat}},
+\label{eq:dc-maturation}\\
+J_{\mathrm{mig},x}
+ &=k_{\mathrm{mig}}D^*_{x,T}(1-H_{\mathrm{pore},APC}),
+\label{eq:dc-migration}
+\end{align}
+
+where $\bar d_{x,T}$ is the tumor recruitment-target density. Collagen-dependent
+physical exclusion therefore reduces both recruitment to the tumor and
+migration of mature cells out of the tumor, using the APC pore gate in
+Eq.~\eqref{eq:ecm-pore-gates}. Before addition of treatment-specific sources,
+the four balances for each subtype are
+
+\begin{align}
+\frac{\mathrm{d}D_{x,T}}{\mathrm{d}t}
+ &=J_{\mathrm{rec},x}-J_{\mathrm{mat},x}-k_DD_{x,T},
+\label{eq:dc-immature-tumor-balance}\\
+\frac{\mathrm{d}D^*_{x,T}}{\mathrm{d}t}
+ &=J_{\mathrm{mat},x}-J_{\mathrm{mig},x}-k_{D^*}D^*_{x,T},
+\label{eq:dc-mature-tumor-balance}\\
+\frac{\mathrm{d}D_{x,LN}}{\mathrm{d}t}
+ &=k_D\bar d_{x,LN}V_{LN}-k_DD_{x,LN},
+\label{eq:dc-immature-ln-balance}\\
+\frac{\mathrm{d}D^*_{x,LN}}{\mathrm{d}t}
+ &=J_{\mathrm{mig},x}-k_{D^*}D^*_{x,LN}.
+\label{eq:dc-mature-ln-balance}
+\end{align}
+
+The mature-cell death term in
+Eq.~\eqref{eq:dc-mature-tumor-balance} is distinct from migration; it prevents
+indefinite accumulation when dense ECM reduces the migratory sink. To preserve
+the interfaces of the inherited mAPC model, downstream mechanisms that do not
+require subtype identity use the aggregate assignments
+
+\begin{equation}
+D_T=\sum_{x=1}^{2}D_{x,T},\qquad
+D_T^*=\sum_{x=1}^{2}D^*_{x,T},\qquad
+D_{LN}^*=\sum_{x=1}^{2}D^*_{x,LN}.
+\label{eq:dc-aggregate-aliases}
+\end{equation}
+
+For example, inherited tumor-antigen uptake depends on $D_T$, whereas the
+IL-12 source formerly assigned to lumped mAPCs is restricted in the enhanced
+model to mature cDC1:
+
+\begin{equation}
+J_{12,+}^{DC}=k_{12,D}D^*_{1,T}.
+\label{eq:cdc1-il12-source}
+\end{equation}
+
+Subtype identity is retained for lymph-node priming. Let $P_e$ be the
+internalized endosomal tumor-antigen concentration. CD8 priming uses the
+inherited MHC-I cross-presentation gate $H_{P_1}^{I}$, whereas the new cDC2
+route uses a separate quasi-steady-state MHC-II gate:
+
+\begin{equation}
+H_{P_1}^{II}=\frac{P_e}{P_e+K_{P_1}^{II}}.
+\label{eq:mhcii-antigen-gate}
+\end{equation}
+
+CD4 helper cells license cDC1-mediated CD8 priming through a bounded CD40L-help
+factor with a nonzero innate-licensing floor \citep{schoenberger1998help}:
+
+\begin{equation}
+H_{\mathrm{help}}
+=f_{\mathrm{ind}}+(1-f_{\mathrm{ind}})
+ \frac{N_{Th,LN}}{N_{Th,LN}+K_{Th,\mathrm{help}}}.
+\label{eq:cd4-help-gate}
+\end{equation}
+
+The cDC1-to-CD8 and cDC2-to-helper commitment fluxes are then
+
+\begin{align}
+J_{8}
+ &=k_{T,D}D^*_{1,LN}H_{P_1}^{I}N_{n8,LN}H_{\mathrm{help}},
+\label{eq:cdc1-cd8-priming}\\
+J_{4}
+ &=k_{T,D}D^*_{2,LN}H_{P_1}^{II}N_{n4,LN}.
+\label{eq:cdc2-th-priming}
+\end{align}
+
+Each flux is removed from its corresponding naive pool. The activated CD8 and
+conventional helper pools receive $n_8J_8$ and $n_4J_4$, respectively, where
+$n_8$ and $n_4$ are the numbers of antigen-reactive clones represented by one
+naive-cell commitment event. Subsequent proliferative expansion remains the
+inherited division-cascade formulation, with the PDAC-specific cytokine niche
+and helper-licensing modifications specified below.
+
+The cDC2 branch also controls regulatory-T-cell commitment. Competition
+between the cDC2 interaction capacity and the shared naive-CD4 pool is
+represented by
+
+\begin{equation}
+H_{D,Treg}=
+\frac{n_{\mathrm{site}}D^*_{2,LN}}
+ {n_{\mathrm{site}}D^*_{2,LN}+n_4N_{n4,LN}+\varepsilon_c}.
+\label{eq:cdc2-treg-capacity}
+\end{equation}
+
+With $f_{nTreg}$ the naturally occurring Treg fraction and $H_{P_0}$ the
+inherited self-antigen gate, the induced and natural commitment fluxes are
+
+\begin{align}
+J_{iTreg}
+ &=(1-f_{nTreg})k_{Treg}H_{D,Treg}H_{P_0}N_{n4,LN},
+\label{eq:induced-treg-priming}\\
+J_{nTreg}
+ &=f_{nTreg}k_{Treg}H_{D,Treg}N_{n4,LN}.
+\label{eq:natural-treg-priming}
+\end{align}
+
+Their sum is removed from the naive-CD4 pool and
+$n_4(J_{iTreg}+J_{nTreg})$ enters the activated-Treg pool. Thus the enhanced
+module preserves the shared naive-CD4 competition of the inherited model while
+assigning both regulatory and conventional CD4 presentation specifically to
+cDC2. GVAX adds treatment-dependent dendritic-cell trafficking and antigen
+handoff to these baseline balances; those additive fluxes are defined with the
+vaccine module below.
+
+\subsection{T-cell expansion, tumor entry, and local homeostasis}
+\label{sec:tcell-homeostasis}
+
+The inherited model tracks naive, activated, and mature CD8, conventional CD4
+helper, and regulatory T cells across the central, peripheral, lymph-node, and
+tumor compartments. We retained those systemic trafficking balances but
+modified the lymph-node expansion niche and tumor-local homeostasis. Let
+$A_8$, $A_4$, and $R_{LN}$ denote activated CD8 cells, activated helper cells,
+and mature Tregs in the draining lymph node. The local IL-2 supply and demand
+are
+
+\begin{equation}
+S_2=w_{2,4}A_4+A_8,
+\qquad
+D_2=A_8+\kappa_{2,R}R_{LN}.
+\label{eq:il2-niche-supply-demand}
+\end{equation}
+
+Assuming rapid equilibration of IL-2 within a priming microvolume $V_2$, its
+quasi-steady-state concentration is
+
+\begin{equation}
+I_{2,\mathrm{niche}}=
+\frac{k_{2,\mathrm{sec}}S_2}
+{(k_{2,\mathrm{cons}}/K_{I2})D_2+k_{2,\mathrm{deg}}V_2}.
+\label{eq:il2-niche-qss}
+\end{equation}
+
+Thus activated helper and CD8 cells supply IL-2, whereas activated CD8 cells
+and CD25-high Tregs compete for it. This replaces a well-mixed lymph-node IL-2
+pool with a local diffusion--consumption niche
+\citep{busse2010il2,oyleryaniv2017cytokine}. The division destiny integrates
+TCR, costimulatory, and cytokine inputs additively
+\citep{marchingo2014signaling}. Defining
+
+\begin{equation}
+H_{\mathrm{div}}=
+\frac{N_{Th,LN}}{N_{Th,LN}+K_{Th,\mathrm{div}}},
+\label{eq:tcell-division-help}
+\end{equation}
+
+the numbers of divisions assigned to activated CD8 and helper cells are
+
+\begin{align}
+N_8&=N_{\mathrm{base}}
+ +N_{\mathrm{costim}}H_{CD28}H_{\mathrm{div}}
+ +N_{IL2,8}\frac{I_{2,\mathrm{niche}}}
+ {K_{I2}+I_{2,\mathrm{niche}}},
+\label{eq:cd8-division-destiny}\\
+N_4&=N_{\mathrm{base}}
+ +N_{\mathrm{costim}}H_{CD28}
+ +N_{IL2,4}\frac{I_{2,\mathrm{niche}}}
+ {K_{I2}+I_{2,\mathrm{niche}}}.
+\label{eq:cd4-division-destiny}
+\end{align}
+
+CD4 help therefore licenses the costimulatory contribution to CD8 division but
+does not multiply either the basal or IL-2 contribution. The division cascade
+removes activated cells and produces mature cells at
+
+\begin{align}
+J_{8,\mathrm{exp}}&=\frac{k_{8,\mathrm{pro}}}{N_8}2^{N_8}A_8,
+&
+J_{4,\mathrm{exp}}&=\frac{k_{4,\mathrm{pro}}}{N_4}2^{N_4}A_4.
+\label{eq:tcell-expansion-fluxes}
+\end{align}
+
+For the tumor equations, let $E$, $H$, and $R$ denote live CD8, conventional
+helper, and regulatory T-cell counts, respectively; $E_C$, $H_C$, and $R_C$
+denote their central-compartment counts; and $C$ denote total viable cancer
+cells. Vascular density controls access through
+
+\begin{equation}
+r_{\mathrm{vas}}=\frac{K_{\mathrm{vas}}/V_T}{K_{50,\mathrm{vas}}},
+\qquad
+H_{\mathrm{vas}}=\frac{r_{\mathrm{vas}}^{n_{\mathrm{vas}}}}
+{1+r_{\mathrm{vas}}^{n_{\mathrm{vas}}}}.
+\label{eq:vascular-access-gate}
+\end{equation}
+
+The tumor-entry fluxes are
+
+\begin{align}
+J_{E,\mathrm{in}}&=q_{8,T}V_TE_C
+ \frac{C^2}{C^2+K_{C2}}(1-H_{S,T})H_{\mathrm{vas}},
+\label{eq:cd8-tumor-entry-full}\\
+J_{H,\mathrm{in}}&=q_{4,T}V_TH_C
+ \frac{C^2}{C^2+K_{C2}}(1-H_{S,T})H_{\mathrm{vas}},
+\label{eq:th-tumor-entry}\\
+J_{R,\mathrm{in}}&=q_{R,T}V_TR_C
+ \frac{C^2}{C^2+K_{C2}}H_{\mathrm{vas}}.
+\label{eq:treg-tumor-entry}
+\end{align}
+
+Here $H_{S,T}$ is the CXCL12 exclusion gate in
+Eq.~\eqref{eq:cxcl12-cd8-entry}; Treg entry is not CXCL12-gated in the current
+model. The collagen pore gate is deliberately absent because tumor T-cell
+measurements include stromal cells. It acts later on contact with cancer nests.
+
+Tumor-local renewal is saturating rather than logistic, so these reactions
+remain nonnegative above their density scales. The renewal, death, and helper
+seeding fluxes are
+
+\begin{align}
+J_{E,+}^{0}&=k_{8,T}E
+ \left(1+\frac{E}{\rho_{8,50}V_T+\varepsilon_c}\right)^{-1},
+&
+J_{E,-}^{0}&=k_{8,d}E
+ \left(1+\frac{E}{\rho_{8,c}V_T+\varepsilon_c}\right),
+\label{eq:cd8-local-homeostasis}\\
+J_{H,+}^{0}&=k_{4,T}H
+ \left(1+\frac{H}{\rho_{4,50}V_T+\varepsilon_c}\right)^{-1},
+&
+J_{H,-}^{0}&=k_{4,d}H,
+\label{eq:th-local-homeostasis}\\
+J_{H,\mathrm{seed}}&=k_{H,\mathrm{seed}}V_T
+ \frac{C^2}{C^2+K_{C2}},
+\label{eq:th-seeding}\\
+J_{R,+}^{0}&=k_{R,T}R
+ \left(1+\frac{R}{\rho_{R,50}V_T+\varepsilon_c}\right)^{-1},
+&
+J_{R,-}^{0}&=k_{R,d}R.
+\label{eq:treg-local-homeostasis}
+\end{align}
+
+The CD8 death flux includes a density-dependent crowding term that bounds the
+high-density branch. Helper seeding prevents an artificial zero-cell absorbing
+state while switching off after tumor clearance. The Treg renewal flux in
+Eq.~\eqref{eq:treg-local-homeostasis} is subsequently multiplied by the
+cyclophosphamide gate defined in Eq.~\eqref{eq:cy-durable-gate}.
+
+\subsection{Progenitor and terminal T-cell exhaustion}
+\label{sec:tcell-exhaustion}
+
+The PDAC model resolves functional tumor CD8 cells ($E$),
+progenitor-exhausted cells ($P$), and terminally exhausted cells ($X$). The
+progenitor reservoir has the available-niche factor
+
+\begin{equation}
+G_P=1-\frac{P}{\rho_{P,\max}V_T+\varepsilon_c}.
+\label{eq:tpex-niche}
+\end{equation}
+
+Four routes send live CD8 cells into this reservoir: PD-L1-independent chronic
+antigen exposure, IL-10-dependent Treg suppression, PD-1/PD-L1-dependent
+cancer contact, and collagen stiffness. Their fluxes are
+
+\begin{align}
+J_{P,\mathrm{Ag}}&=k_{8,\mathrm{Ag}}E
+ \frac{C}{C+K_{C,\mathrm{exh}}+\varepsilon_c}
+ (1-H_{PD1})G_P,
+\label{eq:tpex-antigen-flux}\\
+J_{P,R}&=k_{R,8}E\frac{R}{E+R+\varepsilon_c}
+ H_{10,R}G_P,
+\label{eq:tpex-treg-flux}\\
+J_{P,PD1}&=k_{C,8}E\frac{C}{C+E+\varepsilon_c}
+ H_{PD1}G_P,
+\label{eq:tpex-pd1-flux}\\
+J_{P,\mathrm{ECM}}&=k_{S,8}E H_{\mathrm{stiff},8}G_P.
+\label{eq:tpex-ecm-flux}
+\end{align}
+
+Here $H_{10,R}=L_{10}/(L_{10}+K_{10,R})$ is the IL-10 gate on the
+Treg-specific route. The two antigen-driven terms partition the same chronic
+stimulus by $H_{PD1}$ and $1-H_{PD1}$ rather than adding two full-strength
+routes. When antigen is cleared, residual functional CD8 cells instead enter
+the terminal pool directly through
+
+\begin{equation}
+J_{X,\mathrm{clear}}=k_{\mathrm{clear}}E
+ \frac{K_{C2}}{C^2+K_{C2}}.
+\label{eq:cd8-antigen-clearance}
+\end{equation}
+
+Progenitor cells differentiate, die, or return to the functional pool. Only
+this progenitor compartment, not the terminal compartment, is reinvigorated by
+anti-PD-1, consistent with stem-like T-cell niches and differential checkpoint
+responsiveness \citep{miller2019exhausted,jansen2019niche,siddiqui2019tcf1}.
+With $\phi_{aPD1}$ denoting inherited anti-PD-1 occupancy, the balances are
+
+\begin{align}
+\frac{\mathrm{d}P}{\mathrm{d}t}
+ &=J_{P,\mathrm{Ag}}+J_{P,R}+J_{P,PD1}+J_{P,\mathrm{ECM}}
+ -\left(k_{P,X}+k_{P,d}+k_{P,E}+k_{\mathrm{reinv}}\phi_{aPD1}\right)P,
+\label{eq:tpex-balance}\\
+\frac{\mathrm{d}X}{\mathrm{d}t}
+ &=k_{P,X}P+J_{X,\mathrm{clear}}-k_{X,d}X,
+\label{eq:terminal-exhausted-balance}\\
+\frac{\mathrm{d}E}{\mathrm{d}t}
+ &=J_{E,\mathrm{in}}+J_{E,+}^{0}-J_{E,-}^{0}
+ -J_{P,\mathrm{Ag}}-J_{P,R}-J_{P,PD1}-J_{P,\mathrm{ECM}}
+ -J_{X,\mathrm{clear}}
+ +\left(k_{P,E}+k_{\mathrm{reinv}}\phi_{aPD1}\right)P.
+\label{eq:functional-cd8-balance}
+\end{align}
+
+Treatment-specific tumor-local proliferation adds to
+Eq.~\eqref{eq:functional-cd8-balance} as defined for GVAX below.
+
+Conventional helper cells use a separate reversible exhausted state $Z$ with
+$G_Z=1-Z/(\rho_{Z,\max}V_T+\varepsilon_c)$. Chronic antigen, TGF-$\beta$,
+and antigen-clearance fluxes are
+
+\begin{align}
+H_{T,4}&=\frac{T}{T+K_{T,4}},
+\label{eq:tgfb-th-exhaustion-gate}\\
+J_{Z,\mathrm{Ag}}&=k_{4,\mathrm{Ag}}H
+ \frac{C}{C+K_{C,\mathrm{exh}}+\varepsilon_c}G_Z,
+\label{eq:th-antigen-exhaustion}\\
+J_{Z,T}&=k_{T,4}H H_{T,4}G_Z,
+\label{eq:th-tgfb-exhaustion}\\
+J_{Z,\mathrm{clear}}&=k_{\mathrm{clear}}H
+ \frac{K_{C2}}{C^2+K_{C2}}G_Z.
+\label{eq:th-clearance-exhaustion}
+\end{align}
+
+The helper balances are therefore
+
+\begin{align}
+\frac{\mathrm{d}Z}{\mathrm{d}t}
+ &=J_{Z,\mathrm{Ag}}+J_{Z,T}+J_{Z,\mathrm{clear}}-k_{Z,H}Z,
+\label{eq:exhausted-th-balance}\\
+\frac{\mathrm{d}H}{\mathrm{d}t}
+ &=J_{H,\mathrm{in}}+J_{H,\mathrm{seed}}+J_{H,+}^{0}-J_{H,-}^{0}
+ -J_{Th\rightarrow Treg}-J_{Z,\mathrm{Ag}}-J_{Z,T}
+ -J_{Z,\mathrm{clear}}+k_{Z,H}Z.
+\label{eq:functional-th-balance}
+\end{align}
+
+The conversion flux $J_{Th\rightarrow Treg}$ is given in
+Eq.~\eqref{eq:apcaf-treg-conversion}. This helper-reservoir formulation permits
+partial recovery without introducing a second anti-PD-1 reinvigoration arm.
+
+Finally, tumor killing depends on the density of functional CD8 cells and on
+independent spatial and suppressive gates. Let
+
+\begin{equation}
+H_{T,8}=\frac{T}{T+K_{T,8}},
+\qquad
+H_M=1-(1-H_{NO})(1-H_{\mathrm{Arg}}),
+\label{eq:tcell-suppression-gates}
+\end{equation}
+
+where the myeloid NO and arginase gates are specified with the myeloid module.
+The effective first-order cancer-cell killing rate is
+
+\begin{align}
+k_{C,8}^{\mathrm{eff}}
+={}&p_{\mathrm{kill}}v_{\mathrm{search}}\frac{E}{V_T\varepsilon_c}
+ (1-H_{\mathrm{pore},T})
+ \frac{E}{E+K_{R,8}R+\varepsilon_c}
+ (1-H_{PD1})(1-H_M)
+ \left(1-E_{\max,T}H_{T,8}\right),
+\label{eq:effective-tcell-killing}\\
+J_{C,-}^{8}={}&k_{C,8}^{\mathrm{eff}}C.
+\label{eq:tcell-cancer-killing-flux}
+\end{align}
+
+Collagen pore exclusion therefore limits access to cancer nests rather than
+entry into the whole tumor region. Tregs, PD-1/PD-L1 engagement, myeloid
+suppression, and TGF-$\beta$ reduce function after entry; the TGF-$\beta$ term
+has a nonzero floor when $E_{\max,T}<1$.
+
+\subsection{Myeloid recruitment, macrophage polarization, and immune suppression}
+\label{sec:myeloid}
+
+The myeloid layer retains the macrophage and myeloid-derived suppressor cell
+(MDSC) populations of the antecedent model \citep{wang2022macrophages}, but
+revises their recruitment, polarization, mediator production, and stromal
+coupling for PDAC. Let $B$, $M_1$, and $M_2$ denote tumor MDSCs, M1-like
+macrophages, and M2-like macrophages, respectively; $Q$ denotes the tumor CCL2
+concentration. Viable cancer cells are the modeled CCL2 source, consistent with
+CCL2-dependent monocytic MDSC accumulation in PDAC
+\citep{huang2007ccl2,gu2021ccl2}:
+
+\begin{align}
+\frac{\mathrm{d}(V_TQ)}{\mathrm{d}t}
+ &=k_{Q,C}C-k_{Q,d}V_TQ,
+\label{eq:ccl2-balance}\\
+H_Q&=\frac{Q}{Q+K_Q},
+\qquad
+G_C=\frac{K_{C2}}{C^2+K_{C2}}.
+\label{eq:ccl2-and-clearance-gates}
+\end{align}
+
+MDSCs enter through CCL2-dependent, IL-6-amplified, vascularly accessible
+tumor regions. The IL-6 gate $H_{6,B}$ is defined by
+Eq.~\eqref{eq:il6-myeloid-gates}; its unit-amplitude additive form permits at
+most a twofold recruitment increase, consistent with the association between
+IL-6 and MDSC expansion in PDAC \citep{sharma2021il6}. Thus,
+
+\begin{align}
+J_{B,\mathrm{in}}
+ &=k_{B,\mathrm{in}}V_TH_Q(1+H_{6,B})H_{\mathrm{vas}},
+\label{eq:mdsc-recruitment}\\
+\frac{\mathrm{d}B}{\mathrm{d}t}
+ &=J_{B,\mathrm{in}}-\left(k_{B,d}+k_{\mathrm{clear}}G_C\right)B.
+\label{eq:mdsc-balance}
+\end{align}
+
+Macrophages share the CCL2 recruitment signal but are limited by a finite
+intratumoral niche. New cells enter the $M_1$ state and subsequently polarize;
+there is no direct $M_2$ recruitment flux. Defining
+
+\begin{align}
+G_M&=1-\frac{M_1+M_2}{\rho_{M,\max}V_T+\varepsilon_c},
+\label{eq:macrophage-capacity}\\
+J_{M,\mathrm{in}}&=k_{M,\mathrm{in}}V_TH_QH_{\mathrm{vas}}G_M,
+\label{eq:macrophage-recruitment}
+\end{align}
+
+the polarization gates are
+
+\begin{align}
+H_{T,M2}&=\frac{T}{T+K_{T,M2}},
+&H_{10,M2}&=\frac{L_{10}}{L_{10}+K_{10,M2}},
+\label{eq:m2-polarization-gates}\\
+\Phi_{M2}&=\frac{H_{T,M2}+H_{10,M2}+H_{6,M2}}{3},
+&J_{12}&=k_{M2,\mathrm{pol}}M_1\Phi_{M2},
+\label{eq:m1-to-m2-polarization}\\
+H_{12}&=\frac{L_{12}}{L_{12}+K_{12}},
+&\Phi_{M1}&=1-(1-H_{12})\max\!\left(0,1-k_{\gamma}L_{\gamma}\right),
+\label{eq:m1-polarization-gates}\\
+J_{21}&=k_{M1,\mathrm{pol}}M_2\Phi_{M1}.
+\label{eq:m2-to-m1-polarization}
+\end{align}
+
+Here $L_{10}$, $L_{12}$, and $L_{\gamma}$ are IL-10, IL-12, and IFN-$\gamma$.
+The arithmetic mean in $\Phi_{M2}$ treats TGF-$\beta$, IL-10, and IL-6 as
+parallel M2-polarizing contexts. The linear IFN-$\gamma$ factor in
+$\Phi_{M1}$ approximates the fraction of macrophages lying within spatially
+restricted cytokine niches, rather than a conventional concentration-response
+curve \citep{centofanti2023interferon}. The macrophage balances are
+
+\begin{align}
+\frac{\mathrm{d}M_1}{\mathrm{d}t}
+ &=J_{M,\mathrm{in}}-J_{12}+J_{21}
+   -\left(k_{M,d}+k_{\mathrm{clear}}G_C\right)M_1,
+\label{eq:m1-balance}\\
+\frac{\mathrm{d}M_2}{\mathrm{d}t}
+ &=J_{12}-J_{21}
+   -\left(k_{M,d}+k_{\mathrm{clear}}G_C\right)M_2.
+\label{eq:m2-balance}
+\end{align}
+
+M1 macrophages and mature tumor cDC1s supply IL-12, whereas M2 macrophages,
+Tregs, and MDSCs supply IL-10 \citep{pan2025immunosuppressive}. Their tumor
+amount balances are
+
+\begin{align}
+\frac{\mathrm{d}(V_TL_{12})}{\mathrm{d}t}
+ &=k_{12,D}D_{1,T}^{*}+k_{12,M}M_1-k_{12,d}V_TL_{12},
+\label{eq:il12-balance}\\
+\frac{\mathrm{d}(V_TL_{10})}{\mathrm{d}t}
+ &=k_{10,M}M_2+k_{10,R}R+k_{10,B}B-k_{10,d}V_TL_{10}.
+\label{eq:il10-balance}
+\end{align}
+
+The IL-10 concentration is shared, but each downstream mechanism has its own
+half-maximal scale,
+
+\begin{equation}
+H_{10,x}=\frac{L_{10}}{L_{10}+K_{10,x}},
+\qquad x\in\{M2,DC,R,\mathrm{phag}\},
+\label{eq:contextual-il10-gates}
+\end{equation}
+
+corresponding to macrophage polarization, cDC maturation, Treg-mediated CD8
+exhaustion, and macrophage phagocytosis. M2 macrophages also add active
+TGF-$\beta$ and VEGF source fluxes,
+
+\begin{equation}
+J_{T,+}^{M2}=f_{T,\mathrm{act}}k_{T,M2}M_2,
+\qquad
+J_{\mathrm{vas},+}^{M2}=k_{\mathrm{vas},M}M_2.
+\label{eq:m2-tgfb-vegf-sources}
+\end{equation}
+
+Their effect on collagen turnover is already included in
+Eq.~\eqref{eq:collagen-balance}.
+
+MDSCs produce nitric oxide and, together with M2 macrophages, arginase I. Let
+$N$ and $A_r$ denote their respective tumor concentrations. The balances and
+downstream gates are
+
+\begin{align}
+\frac{\mathrm{d}(V_TN)}{\mathrm{d}t}
+ &=k_{N,B}B-k_{N,d}V_TN,
+\label{eq:no-balance}\\
+\frac{\mathrm{d}(V_TA_r)}{\mathrm{d}t}
+ &=k_A(B+M_2)-k_{A,d}V_TA_r,
+\label{eq:arginase-balance}\\
+H_{NO}&=\frac{N}{N+K_{NO}},
+&H_{\mathrm{Arg}}&=\frac{A_r}{A_r+K_{\mathrm{Arg},8}},
+&H_{\mathrm{Arg},R}&=\frac{A_r}{A_r+K_{\mathrm{Arg},R}}.
+\label{eq:myeloid-suppression-gates}
+\end{align}
+
+The first two gates combine through the probabilistic OR expression $H_M$ in
+Eq.~\eqref{eq:tcell-suppression-gates}, so either mediator can suppress CD8
+killing without double counting their overlap. Arginase I also amplifies the
+helper-to-Treg conversion in Eq.~\eqref{eq:apcaf-treg-conversion} through
+$1+E_{\mathrm{Arg}}H_{\mathrm{Arg},R}$. This captures arginase-associated
+myeloid suppression with distinct sensitivities for cytotoxic dysfunction and
+Treg induction \citep{rodriguez2009arginase}.
+
+Finally, M1 macrophages kill cancer cells through an inherited
+checkpoint-regulated phagocytic synapse. The CD47--SIRP$\alpha$ and
+PD-L1--PD-1 binding equations are unchanged from the antecedent model and are
+not repeated here \citep{wang2022macrophages}. If $H_{\mathrm{SIRP}\alpha}$ and
+$H_{PD1,M}$ are their fractional inhibitory occupancies, then
+
+\begin{align}
+H_{\mathrm{Mac},C}
+ &=1-(1-H_{\mathrm{SIRP}\alpha})(1-H_{PD1,M}),
+\label{eq:macrophage-checkpoint-gate}\\
+J_{C,-}^{M}
+ &=k_{M1,\mathrm{ph}}C
+   \frac{M_1}{M_1+K_{M1}C+\varepsilon_c}
+   (1-H_{\mathrm{Mac},C})(1-H_{10,\mathrm{phag}}).
+\label{eq:m1-phagocytosis}
+\end{align}
+
+This cancer-death flux enters the same death accumulator used for antigen
+release and HMGB1-dependent cDC maturation, linking macrophage cytotoxicity to
+the cDC enhancement described in Section~\ref{sec:cdc-dynamics}.
+
+\subsection{Cross-compartment cytokine, checkpoint, and antigen-release coupling}
+\label{sec:cross-compartment-coupling}
+
+Several cross-cutting refinements connect the otherwise modular PDAC
+formulation. First, the tumor TGF-$\beta$ state $T$ represents a
+bioactive-equivalent concentration. A single factor $f_{T,\mathrm{act}}$
+therefore converts all secretion rates anchored to total TGF-$\beta$ into the
+modeled pool. Let $T_0$ denote the baseline total-TGF-$\beta$ set point and let
+$k_{T,R}$, $k_{T,F}$, and $k_{T,M2}$ denote secretion rates from Tregs, myCAFs,
+and M2 macrophages. Combining the cellular sources in
+Eqs.~\eqref{eq:mycaf-secreted-factors} and
+\eqref{eq:m2-tgfb-vegf-sources} gives
+
+\begin{equation}
+\frac{\mathrm{d}(V_TT)}{\mathrm{d}t}
+=k_{T,d}f_{T,\mathrm{act}}T_0V_T
++f_{T,\mathrm{act}}\left(k_{T,R}R+k_{T,F}M+k_{T,M2}M_2\right)
+-k_{T,d}V_TT.
+\label{eq:complete-tgfb-balance}
+\end{equation}
+
+The baseline source and first-order sink are written separately so that the
+source is never negative. In the absence of cellular secretion, the balance
+relaxes to $T=f_{T,\mathrm{act}}T_0$. Context-specific half-maximal constants
+then allow this common bioactive pool to regulate CAF activation, collagen
+production, macrophage polarization, T-cell function, and helper-cell
+exhaustion at different sensitivities.
+
+Second, IFN-$\gamma$ is resolved locally in tumor and tumor-draining lymph-node
+compartments. Let $L_{\gamma,T}$ and $L_{\gamma,LN}$ denote these
+concentrations, and let $E_{LN}$ and $H_{LN}$ denote mature CD8 and conventional
+helper cells in the lymph node. The balances are
+
+\begin{align}
+\frac{\mathrm{d}(V_TL_{\gamma,T})}{\mathrm{d}t}
+ &=k_{\gamma,8}E+k_{\gamma,4}H-k_{\gamma,d}V_TL_{\gamma,T},
+\label{eq:tumor-ifng-balance}\\
+\frac{\mathrm{d}(V_{LN}L_{\gamma,LN})}{\mathrm{d}t}
+ &=k_{\gamma,8}E_{LN}+k_{\gamma,4}H_{LN}
+   -k_{\gamma,d}V_{LN}L_{\gamma,LN}.
+\label{eq:ln-ifng-balance}
+\end{align}
+
+This separation prevents tumor inflammation from directly driving checkpoint
+ligand expression at a lymph-node priming synapse. For a synapse in context
+$x\in\{C,APC\}$, the local induction gate is
+
+\begin{equation}
+H_{\gamma,x}=\frac{L_{\gamma,x}}{L_{\gamma,x}+K_{\gamma}},
+\qquad
+L_{\gamma,C}=L_{\gamma,T},\quad L_{\gamma,APC}=L_{\gamma,LN}.
+\label{eq:local-ifng-checkpoint-gate}
+\end{equation}
+
+The mass-action PD-1, PD-L1, PD-L2, CD28, CD80, and CD86 binding reactions are
+inherited from the antecedent model \citep{wang2022macrophages}. The PDAC
+implementation modifies the upstream ligand regulation and geometry. Let
+$N_{\ell,x}^{0}$ be the baseline number of ligand molecules per presenting
+cell, with $\ell\in\{1,2\}$ denoting PD-L1 or PD-L2, and let $A_C=A_{\mathrm{cell}}$
+and $A_{APC}$ be the cancer-cell and APC surface areas. The baseline density and
+IFN-$\gamma$-dependent ceiling are
+
+\begin{equation}
+\Pi_{\ell,x}^{0}=\frac{N_{\ell,x}^{0}}{A_x},
+\qquad
+\Pi_{\ell,x}^{\max}=\Pi_{\ell,x}^{0}
+ \left[1+(r_{\gamma}-1)H_{\gamma,x}\right].
+\label{eq:pdl-induction-ceiling}
+\end{equation}
+
+Writing $r_{1,x}=1$ and $r_{2,x}=N_{2,x}^{0}/N_{1,x}^{0}$, the expression and
+baseline-recovery fluxes added to the inherited binding balances are
+
+\begin{align}
+J_{\ell,\mathrm{ind}}^{x}
+ &=k_{\ell,\mathrm{out}}r_{\ell,x}H_{\gamma,x}
+   \left(1-\frac{\Pi_{\ell,x}^{\mathrm{tot}}}
+                    {\Pi_{\ell,x}^{\max}}\right),
+\label{eq:pdl-induction-flux}\\
+J_{\ell,\mathrm{base}}^{x}
+ &=k_{\ell,\mathrm{in}}
+   \left(\Pi_{\ell,x}^{0}-\Pi_{\ell,x}^{\mathrm{tot}}\right).
+\label{eq:pdl-baseline-recovery}
+\end{align}
+
+Thus IFN-$\gamma$ controls both the induction rate and the attainable surface
+density. At zero IFN-$\gamma$, the ceiling is the baseline density; at a
+saturating signal it is $r_{\gamma}$ times baseline. APC ligand densities use
+$A_{APC}$ rather than the cancer-cell surface area.
+
+Finally, all modeled cancer-death routes feed one assembly-time accumulator.
+For the single antigen-bearing cancer clone used here,
+
+\begin{equation}
+R_{\mathrm{death}}
+=\left(k_{C,d}+k_{C,\mathrm{therapy}}\right)C
++J_{C,-}^{8}+J_{C,-}^{M},
+\label{eq:complete-cancer-death-accumulator}
+\end{equation}
+
+where the CD8 and macrophage fluxes are given by
+Eqs.~\eqref{eq:tcell-cancer-killing-flux} and
+\eqref{eq:m1-phagocytosis}. This same $R_{\mathrm{death}}$ drives the HMGB1
+maturation gate in Eq.~\eqref{eq:dc-maturation-drive} and tumor-antigen release.
+If $P_1$ is the free tumor-antigen concentration, $p_{1,C}$ is antigen content
+per cancer cell, $n_8$ is the modeled CD8-reactive clone count, and $D_T$ is the
+total immature tumor cDC count from Eq.~\eqref{eq:dc-aggregate-aliases}, then
+
+\begin{equation}
+\frac{\mathrm{d}(V_TP_1)}{\mathrm{d}t}
+=n_8p_{1,C}R_{\mathrm{death}}
+-k_{P,d}V_TP_1-k_{P,\mathrm{up}}D_TV_TP_1.
+\label{eq:tumor-antigen-release-balance}
+\end{equation}
+
+Using the common accumulator ensures that a macrophage-killed cancer cell
+releases both danger signal and antigen. Downstream endosomal processing and
+MHC loading retain the inherited formulation.
+
+\subsection{GVAX injection-site and vaccine-amplification mechanisms}
+\label{sec:gvax-mechanisms}
+
+GVAX is represented as irradiated, GM-CSF-secreting allogeneic PDAC cells
+administered to an intradermal injection-site compartment. This treatment
+creates a local antigen and adjuvant depot that recruits antigen-presenting
+cells, promotes danger-licensed maturation, and supplies antigen-loaded cells
+to the tumor-draining lymph node. The formulation is motivated by clinical
+evidence that pancreatic GVAX induces intratumoral immune aggregates and
+antigen-specific T-cell responses \citep{lutz2014gvax,thomas2004crosspriming}.
+
+Let $G$, $U$, $P_G$, $D_G$, and $D_G^*$ denote injection-site amounts of GVAX
+cells, GM-CSF, vaccine antigen, immature APCs, and mature APCs, respectively,
+and let $V_G$ denote the fixed injection-site volume. Vaccination is applied as
+an instantaneous cell-count increment,
+
+\begin{equation}
+G(t_i^+)=G(t_i^-)+N_G^{\mathrm{dose}}.
+\label{eq:gvax-dose-jump}
+\end{equation}
+
+For the neoadjuvant application studied here, a single
+$N_G^{\mathrm{dose}}=5\times10^8$-cell dose is administered on simulation day
+7, with tissue collection on day 21. Low-dose cyclophosphamide is administered
+one day before GVAX in both modeled treatment arms and is described separately
+below.
+
+The local concentrations of GM-CSF and vaccine antigen, and their corresponding
+recruitment and antigen gates, are
+
+\begin{equation}
+u=\frac{U}{V_G},\qquad p_G=\frac{P_G}{V_G},\qquad
+H_U=\frac{u}{K_U+u},\qquad
+H_G=\frac{p_G}{K_G+p_G}.
+\label{eq:gvax-concentration-gates}
+\end{equation}
+
+Death of irradiated GVAX cells supplies the representative HMGB1 danger signal.
+The implemented maturation-licensing gate is defined on the GVAX-cell death
+flux,
+
+\begin{equation}
+H_D^G=\frac{k_{G,d}G}{k_{G,d}G+K_D^G}.
+\label{eq:gvax-damp-gate}
+\end{equation}
+
+The injection-site recruitment, maturation, and migration fluxes are
+
+\begin{align}
+J_{G,\mathrm{rec}}
+ &=\left(k_{G,0}+k_{G,U}H_U\right)
+   \frac{K_{G,APC}}{K_{G,APC}+D_G+D_G^*},
+\label{eq:gvax-apc-recruitment}\\
+J_{G,\mathrm{mat}}
+ &=k_{G,\mathrm{mat}}H_D^G D_GH_G,
+\label{eq:gvax-apc-maturation}\\
+J_{G,\mathrm{mig}}
+ &=k_{G,\mathrm{mig}}D_G^*
+   \left(1+\frac{D_{2,LN}^*}{K_{G,\mathrm{mig}}}\right)^{-1}.
+\label{eq:gvax-apc-migration}
+\end{align}
+
+GM-CSF therefore recruits APCs but does not itself license maturation; productive
+maturation requires both vaccine antigen and the death-associated danger signal.
+The capacity factor in Eq.~\eqref{eq:gvax-apc-recruitment} prevents unbounded
+accumulation at the depot, whereas Eq.~\eqref{eq:gvax-apc-migration} limits
+delivery as the lymph-node cDC2 pool fills. The complete injection-site balances
+between doses are
+
+\begin{align}
+\frac{\mathrm{d}G}{\mathrm{d}t}
+ &=-k_{G,d}G,
+\label{eq:gvax-cell-balance}\\
+\frac{\mathrm{d}U}{\mathrm{d}t}
+ &=k_{U,G}G-k_{U,d}U,
+\label{eq:gvax-gmcsf-balance}\\
+\frac{\mathrm{d}P_G}{\mathrm{d}t}
+ &=y_Gk_{G,d}G-k_{P,G}P_G-\sigma_GJ_{G,\mathrm{mat}},
+\label{eq:gvax-antigen-balance}\\
+\frac{\mathrm{d}D_G}{\mathrm{d}t}
+ &=J_{G,\mathrm{rec}}-J_{G,\mathrm{mat}}-k_{D,G}D_G,
+\label{eq:gvax-immature-apc-balance}\\
+\frac{\mathrm{d}D_G^*}{\mathrm{d}t}
+ &=J_{G,\mathrm{mat}}-J_{G,\mathrm{mig}}-k_{D^*,G}D_G^*.
+\label{eq:gvax-mature-apc-balance}
+\end{align}
+
+Here $y_G$ is antigen yield per cleared vaccine cell and $\sigma_G$ is antigen
+consumed per maturation event. In parallel, vaccine antigen supplies the shared
+endosomal tumor-antigen pool used by the inherited MHC-I processing pathway and
+the MHC-II gate in Eq.~\eqref{eq:mhcii-antigen-gate}. The corresponding effective
+presentation flux is
+
+\begin{equation}
+J_{P_e,+}^{G}=k_{G,\mathrm{pres}}c_0p_GV_e,
+\label{eq:gvax-endosomal-presentation}
+\end{equation}
+
+where $c_0=1$ cell is the dimensional conversion factor used in the
+implementation and $V_e$ is the endosomal microcompartment volume. This flux is
+an effective presentation source and therefore is not an additional depletion
+term in Eq.~\eqref{eq:gvax-antigen-balance}.
+
+Depot-derived mature APCs enter the lymph node as mature cDC2-like cells. They
+do not directly enter the mature cDC1 pool. Instead, antigen-bearing cDC2 cells
+promote antigen handoff to resident cDC1, consistent with the dependence of
+GM-CSF-derived DC vaccines on host cDC1 \citep{ferris2022vaccines}. The handoff
+flux and the resulting additions to the baseline dendritic-cell balances are
+
+\begin{align}
+J_{G,1\leftarrow2}
+ &=k_{G,1\leftarrow2}D_{1,LN}D_{2,LN}^*,
+\label{eq:gvax-cdc-handoff}\\
+\left.\frac{\mathrm{d}D_{2,LN}^*}{\mathrm{d}t}\right|_G
+ &=J_{G,\mathrm{mig}},
+&
+\left.\frac{\mathrm{d}D_{1,LN}}{\mathrm{d}t}\right|_G
+ &=-J_{G,1\leftarrow2},
+&
+\left.\frac{\mathrm{d}D_{1,LN}^*}{\mathrm{d}t}\right|_G
+ &=J_{G,1\leftarrow2}.
+\label{eq:gvax-ln-dc-additions}
+\end{align}
+
+The mature cDC2 acts catalytically in the handoff reaction and is not consumed.
+Antigen load is represented separately through the shared presentation gates;
+the handoff flux therefore converts the count state of resident cDC1 without
+transferring a second explicit antigen species.
+
+GVAX amplifies the T-cell response through three additional routes. First, the
+vaccine-antigen gate $H_G$ broadens the effective recruited repertoire by the
+factor
+
+\begin{equation}
+B_G=1+f_{\mathrm{spread}}H_G.
+\label{eq:gvax-spreading-factor}
+\end{equation}
+
+The complete activated-cell commitment sources under vaccination are therefore
+
+\begin{equation}
+J_{a8,+}^{G}=n_8B_GJ_8,\qquad
+J_{a4,+}^{G}=n_4B_GJ_4,
+\label{eq:gvax-clonal-commitment}
+\end{equation}
+
+where $J_8$ and $J_4$ are the cDC1- and cDC2-mediated naive-cell commitment
+fluxes in Eqs.~\eqref{eq:cdc1-cd8-priming} and
+\eqref{eq:cdc2-th-priming}. The multiplier acts on activated-pool production,
+not on naive-cell depletion, and is unity when vaccine antigen is absent. A
+single shared $f_{\mathrm{spread}}$ is used because the treatment evidence does
+not identify independent CD4 and CD8 broadening amplitudes.
+
+Second, vaccine-expanded helper cells increase the licensing gate
+$H_{\mathrm{div}}$ in Eq.~\eqref{eq:tcell-division-help}. This increases CD8
+division destiny and mature-cell output through
+Eqs.~\eqref{eq:cd8-division-destiny} and
+\eqref{eq:tcell-expansion-fluxes}; no separate vaccine-only division equation
+is introduced.
+
+Third, GVAX adds an antigen-gated intratumoral proliferation source acting on
+the existing CD8 pool:
+
+\begin{equation}
+J_{8,T}^{G}=k_{8,T}^{G}N_{8,T}H_G
+ \left(1+\frac{N_{8,T}}{\rho_{8,\max}V_T+\varepsilon_c}\right)^{-1}.
+\label{eq:gvax-tumor-cd8-proliferation}
+\end{equation}
+
+This final route is zero in untreated simulations and saturates as tumor CD8
+density approaches its local capacity. Together, the depot, dendritic-cell
+handoff, repertoire-broadening, help-licensed division, and local-proliferation
+mechanisms connect a GVAX dose to both systemic priming and the observed tumor
+immune response.
+
+\subsection{Low-dose cyclophosphamide pharmacodynamics}
+\label{sec:cyclophosphamide}
+
+Low-dose cyclophosphamide is represented as an immunomodulatory pretreatment
+rather than as a tumor-directed cytotoxic therapy. Its modeled target is the
+tumor regulatory-T-cell (Treg) pool, consistent with its use before pancreatic
+GVAX to reduce immune regulation \citep{lutz2014gvax}. Let $Y$ denote the amount
+of parent cyclophosphamide in the central compartment and let $E_Y$ denote a
+durable, drug-induced effect state. For the neoadjuvant simulations, a single
+$D_Y=380$-mg dose (200 mg/m$^2$ for a 1.9-m$^2$ body-surface area) is given on
+day 6, one day before GVAX. Dosing is implemented as
+
+\begin{equation}
+Y(t_Y^+)=Y(t_Y^-)+D_Y.
+\label{eq:cy-dose-jump}
+\end{equation}
+
+The parent-drug exposure gate and the between-dose parent-drug balance are
+
+\begin{equation}
+H_Y=\frac{Y}{K_Y+Y},
+\qquad
+\frac{\mathrm{d}Y}{\mathrm{d}t}=-k_{Y,\mathrm{cl}}Y,
+\label{eq:cy-parent-pk}
+\end{equation}
+
+where $K_Y$ is the amount producing half-maximal Treg depletion and effect-state
+formation. Because parent cyclophosphamide clears much earlier than the day-21
+tumor collection, a slowly decaying indirect-response state carries the
+pharmacodynamic memory of the dose:
+
+\begin{equation}
+\frac{\mathrm{d}E_Y}{\mathrm{d}t}
+=k_{Y,\mathrm{on}}H_Y-k_{Y,E}E_Y.
+\label{eq:cy-effect-balance}
+\end{equation}
+
+Thus $E_Y$ accumulates only while parent drug is present and subsequently
+decays with first-order rate $k_{Y,E}$. The model separates two consequences of
+this exposure. First, parent drug acutely depletes tumor Tregs. If $R_T$ is the
+tumor Treg count, the depletion flux is
+
+\begin{equation}
+J_{R,-}^{Y}=k_{Y,R}R_TH_Y.
+\label{eq:cy-acute-treg-depletion}
+\end{equation}
+
+Second, the durable effect state suppresses tumor-local Treg reconstitution
+through the multiplicative gate
+
+\begin{equation}
+g_Y(E_Y)=1-E_{\max,Y}\frac{E_Y}{K_{E,Y}+E_Y},
+\label{eq:cy-durable-gate}
+\end{equation}
+
+where $0\leq E_{\max,Y}\leq1$ is the maximum fractional inhibition. In the
+absence of treatment, $Y=E_Y=0$ and $g_Y=1$. The current PDAC model uses a
+saturating tumor-Treg renewal flux, rather than a logistic source with a hard
+carrying capacity. Under cyclophosphamide the untreated source in
+Eq.~\eqref{eq:treg-local-homeostasis} becomes
+
+\begin{equation}
+J_{R,+}^{Y}=J_{R,+}^{0}g_Y(E_Y),
+\label{eq:cy-treg-renewal}
+\end{equation}
+
+In Eq.~\eqref{eq:treg-local-homeostasis}, $\rho_{R,50}V_T$ is the
+half-saturation scale for local renewal and
+$\varepsilon_c$ is the one-cell regularizer. The implementation retains the
+legacy parameter name \texttt{rho\_Treg\_max} for $\rho_{R,50}$, although the
+quantity is a half-saturation density rather than a hard maximum. This
+formulation remains a
+nonnegative source at all Treg densities; tumor-Treg homeostasis is bounded by
+the existing constitutive death term rather than by allowing the renewal
+reaction to become negative. If $\mathcal{F}_{R}^{\mathrm{other}}$ denotes all
+inherited Treg trafficking, differentiation, clearance, and death terms, the
+complete cyclophosphamide-modified tumor-Treg balance is
+
+\begin{equation}
+\frac{\mathrm{d}R_T}{\mathrm{d}t}
+=\mathcal{F}_{R}^{\mathrm{other}}+J_{R,+}^{Y}-J_{R,-}^{Y}.
+\label{eq:cy-treg-balance}
+\end{equation}
+
+The acute sink therefore captures depletion of cycling Tregs during the short
+parent-drug exposure, whereas the indirect-response gate prevents immediate
+reconstitution after the drug has cleared. The latter mechanism permits a
+single day-6 dose to influence the tumor immune composition measured at
+resection on day 21 without assigning cyclophosphamide a direct cancer-cell
+killing effect.
+
+\subsection{Nivolumab dosing and inherited checkpoint pharmacology}
+\label{sec:nivolumab}
+
+The combination-treatment scenario represents the neoadjuvant GVAX plus
+nivolumab arm used for the paired tumor-immune measurements
+\citep{li2022multiomic}. For a standardized 70-kg virtual patient, nivolumab is
+implemented as a single $D_N=3.43$-mg/kg dose on simulation day 7, equivalent
+to 240 mg, simultaneous with GVAX and one day after cyclophosphamide. If $A_C$
+denotes central nivolumab amount and $MW_N$ its molecular weight, dosing is the
+instantaneous increment
+
+\begin{equation}
+A_C(t_N^+)=A_C(t_N^-)+\frac{70D_N}{MW_N}.
+\label{eq:nivolumab-dose-jump}
+\end{equation}
+
+The four-compartment antibody pharmacokinetics and bivalent PD-1 binding are
+inherited unchanged from Wang et al. \citep{wang2022macrophages} and are not
+reproduced. Nivolumab affects the PDAC extension through two retained
+occupancy-dependent routes: relief of the $(1-H_{PD1})$ factor in
+Eq.~\eqref{eq:effective-tcell-killing} and reinvigoration of the progenitor
+exhausted pool through $\phi_{aPD1}$ in
+Eq.~\eqref{eq:tpex-balance}. The reduced model does not assign nivolumab a
+separate priming-side costimulation multiplier or a direct effect on GVAX-cell
+clearance, dendritic-cell recruitment, or tumor growth.
+
+\section*{Data and code availability}
+
+% TODO: Add archival repository identifiers and software versions.
+
+\section*{Acknowledgments}
+
+% TODO: Add funding, contributor, and computational-resource acknowledgments.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
