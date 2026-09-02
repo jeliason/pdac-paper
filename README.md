@@ -28,6 +28,14 @@ canonical `campaign/campaign.yaml`, `parameters/`, and `elicitation/` inputs.
 The simulator staging and reductions here supply the QSP data used to train the
 new emulator.
 
+**Planned `vpop2` cleanup:** load the whole-model corpus through this
+repository's canonical corpus loader, just as the prior is loaded here, instead
+of maintaining `vpop2/data/calibration_targets.csv` as a separate hardcoded
+table. Until that refactor is complete, the table is a temporary compatibility
+artifact and must be regenerated and parity-checked before a production fit,
+including target identifiers, statistic and cohort counts, observable mappings,
+and counted patient-sharing blocks.
+
 From sibling checkouts, the current pool build is:
 
 ```bash
