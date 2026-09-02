@@ -280,6 +280,48 @@ heterogeneity}
 \subsection{Paired virtual-patient simulations reveal heterogeneous
 immunotherapy responses}
 
+Treatment effects were evaluated using the prespecified pharmacodynamic and
+mechanistic endpoints in Table~\ref{tab:prespecified-endpoints}.
+
+\begin{table}[htbp]
+\centering
+\caption{Prespecified biological endpoints and reporting hierarchy. Primary
+immune endpoints are pharmacodynamic measures of tumor-microenvironment
+remodeling, not validated clinical-response surrogates. All treatment contrasts
+are paired within virtual patient.}
+\label{tab:prespecified-endpoints}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.39\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}@{}}
+\toprule
+Role & Endpoint & Definition & Scenario and time \\
+\midrule
+Primary observed family & Immune remodeling & $f_8$, $f_R$, and
+$f_{8,\mathrm{exh}}$ from Equation~\ref{eq:primary-immune-endpoints}; components
+are always shown separately & $G$ and $N$ at resection, day 21 \\
+Primary integrative summary & CD8/Treg balance & $B=N_8/N_R$ and the paired
+log$_2$ contrasts in Equation~\ref{eq:primary-paired-contrasts} & $G$ versus
+$U$, and $N$ versus $G$, day 21 \\
+Baseline descriptor & Population heterogeneity & CD8/Treg balance;
+progenitor- and terminal-exhausted fractions of total CD8; M1/M2 ratio; mature
+cDC fraction; collagen fraction; iCAF fraction of CAFs; untreated diameter
+growth & Diagnosis, day 0; growth from the untreated trajectory \\
+Secondary mechanism & Treatment mechanism & Paired changes in exhausted CD8
+composition, M1/M2 ratio, cDC abundance and maturation, collagen fraction, and
+CAF composition & $G$ versus $U$, and $N$ versus $G$, day 21 \\
+Exploratory tumor & Tumor burden & Paired log$_2$ tumor-volume change; reported
+as a model projection rather than clinical response & $G$ versus $U$, and $N$
+versus $G$, day 21 \\
+Exploratory association & Baseline-response relationship & Prespecified
+baseline panel associated with $\Delta_G$ and $\Delta_N$; interpreted as
+model-derived associations, not causal or predictive biomarkers & Baseline
+features versus paired day-21 effects \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
 % TODO: Untreated versus GVAX and GVAX versus GVAX plus nivolumab.
 
 \section{Discussion}
@@ -2221,6 +2263,65 @@ interpret the PDAC results.
 % Regenerate vpop2's locked calibration table from this canonical corpus: the
 % current table predates mdsc_density_baseline and the tumor-growth rename, and
 % the production export must preserve the two counted patient-sharing blocks.
+
+\subsection{Prespecified biological endpoints and paired treatment contrasts}
+\label{sec:prespecified-endpoints}
+
+We prespecified the biological endpoints and their reporting hierarchy before
+examining the production-fit treatment results (Table~\ref{tab:prespecified-endpoints}).
+Let $U$, $G$, and $N$ denote the untreated clinical-progression, GVAX plus
+low-dose cyclophosphamide, and GVAX plus low-dose cyclophosphamide plus
+nivolumab scenarios, respectively. The untreated comparator at day 21 is taken
+from the clinical-progression trajectory; the baseline scenario is reserved for
+the diagnosis state at day 0.
+
+The directly observed primary endpoint family comprises the tumor fractions of
+total CD8 T cells, Tregs, and exhausted CD8 T cells at resection. If $N_8$ is
+the sum of functional, progenitor-exhausted, and terminally exhausted CD8 cells,
+$N_R$ is the Treg count, $N_{8,p}$ and $N_{8,x}$ are the two exhausted CD8
+states, and $N_{\mathrm{nuc}}$ is the modeled nucleated-cell total, these
+fractions are
+
+\begin{equation}
+f_8=\frac{N_8}{N_{\mathrm{nuc}}},\qquad
+f_R=\frac{N_R}{N_{\mathrm{nuc}}},\qquad
+f_{8,\mathrm{exh}}=\frac{N_{8,p}+N_{8,x}}{N_{\mathrm{nuc}}}.
+\label{eq:primary-immune-endpoints}
+\end{equation}
+
+The headline integrative pharmacodynamic endpoint is the effector-regulatory
+balance $B=N_8/N_R=f_8/f_R$. For virtual patient $i$, the two primary paired
+contrasts are
+
+\begin{equation}
+\Delta_{G,i}=\log_2\!\left[\frac{B_{G,i}(21)}{B_{U,i}(21)}\right],
+\qquad
+\Delta_{N,i}=\log_2\!\left[\frac{B_{N,i}(21)}{B_{G,i}(21)}\right].
+\label{eq:primary-paired-contrasts}
+\end{equation}
+
+Because the treatment corpus reports marginal CD8 and Treg summaries rather
+than patient-level CD8/Treg ratios, the population distribution of $B$ is a
+model-derived quantity that depends partly on the inferred dependence
+structure. We therefore report $f_8$ and $f_R$ alongside every result for $B$;
+we also report $f_{8,\mathrm{exh}}$ so that accumulation of dysfunctional CD8
+cells is not interpreted automatically as favorable immune remodeling. The
+paired effects remain continuous primary outcomes. For descriptive summaries,
+a ratio fold change above 1.20 is classified as favorable, a fold change from
+0.80 through 1.20 as neutral, and a fold change below 0.80 as unfavorable. We
+will repeat this categorization with 10\% and 50\% practical-change thresholds
+as sensitivity analyses.
+
+For each posterior population draw, contrasts are computed within virtual
+patient before calculating the population median, interval, and fractions in
+the three descriptive response categories. Those draw-level summaries are then
+aggregated across the posterior. Virtual patients from different population
+draws are not pooled and treated as independent observations. Any additional
+endpoint search, multivariable response model, or unsupervised phenotype
+clustering will be labeled exploratory. Day-21 tumor-volume change is retained
+as a mechanistic projection, not a primary response, because the neoadjuvant
+corpus contains immune measurements at resection but no treated tumor-burden
+target and the interval is short relative to durable tumor control.
 
 \section*{Data and code availability}
 
