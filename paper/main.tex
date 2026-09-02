@@ -12,6 +12,7 @@
 \usepackage{microtype}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{graphicx}
 \usepackage{placeins}
 \usepackage{pdflscape}
@@ -43,7 +44,90 @@ population analysis.
 \section{Introduction}
 \label{sec:introduction}
 
-% TODO: Clinical problem, modeling gap, and study objective.
+Pancreatic ductal adenocarcinoma (PDAC) is unusually resistant to immune
+intervention. Its tumor microenvironment combines a dense, mechanically active
+stroma with limited productive T-cell immunity, suppressive myeloid
+populations, and multiple local cytokine and checkpoint programs
+\citep{pan2025immunosuppressive,feig2013cxcl12,gu2021ccl2,sharma2021il6}.
+Consequently, immune-checkpoint blockade has not produced the broad benefit in
+PDAC observed in several other solid tumors. This resistance is not adequately
+described by labeling PDAC as uniformly ``cold.'' Resected tumors differ in
+their immune-cell composition, antigen-presenting-cell abundance, stromal
+architecture, and degree of T-cell dysfunction, creating biologically distinct
+contexts in which the same intervention may act differently.
+
+The stromal and immune systems that shape this variation are themselves
+heterogeneous. Pancreatic tumors contain inflammatory, myofibroblastic, and
+antigen-presenting cancer-associated fibroblast states whose phenotypes and
+functions depend on competing cytokine signals
+\citep{ohlund2017fibroblasts,elyada2019apcaf,biffi2019caf}. Fibroblast-derived
+matrix and chemokine programs can restrict immune access, while collagen
+content and organization regulate immune-cell migration and activity
+\citep{feig2013cxcl12,wolf2013migration,kuczek2019collagen}. Conventional
+dendritic-cell abundance and state provide another potential bottleneck between
+tumor antigen release and effective T-cell priming
+\citep{wculek2020dendritic,plesca2022dendritic}. Within the CD8 compartment,
+functional, progenitor-exhausted, and terminally exhausted states have distinct
+capacities for tumor control and response to checkpoint blockade
+\citep{miller2019exhausted,jansen2019niche,siddiqui2019tcf1}. These interacting
+axes suggest that treatment response should be understood as an emergent
+property of the tumor, stroma, and immune system rather than a function of any
+single cell population.
+
+Neoadjuvant vaccination provides a clinically accessible perturbation of this
+system. GVAX, a granulocyte-macrophage colony-stimulating factor-secreting
+whole-cell vaccine, can induce tumor-antigen cross-priming and convert some PDAC
+tumors into immunogenic foci, while also exposing regulatory mechanisms that
+may constrain the resulting response
+\citep{thomas2004crosspriming,lutz2014gvax}. More recent studies have evaluated
+GVAX with low-dose cyclophosphamide and the addition of PD-1 blockade in
+resectable PDAC. Multi-omic analysis and the associated platform trial showed
+measurable remodeling of the tumor immune microenvironment, but also substantial
+variation across patients and treatment arms
+\citep{li2022multiomic,heumann2023platform}. These data create an opportunity to
+study treatment-induced immune changes in paired mechanistic simulations, while
+their small cohorts and endpoint-specific assays make direct empirical
+stratification difficult.
+
+A quantitative model can connect these measurements only if it represents both
+the relevant mechanisms and the heterogeneity of the patient population.
+Published PDAC data are distributed across studies, assays, tissue regions,
+clinical settings, and summary-statistic formats. Most measurements are
+cross-sectional cohort summaries rather than jointly observed patient-level
+trajectories. A single nominal parameter set can therefore reproduce a central
+tendency while failing to represent the observed population range or the
+co-occurrence of stromal, myeloid, dendritic-cell, and T-cell phenotypes.
+Conversely, fitting a high-dimensional population without biologically informed
+constraints can attribute sparse clinical evidence to many equally plausible
+parameter combinations. Population priors and source-specific observable
+definitions are thus central to the biological interpretation of a PDAC virtual
+population.
+
+The present model builds on a cumulative quantitative systems pharmacology
+(QSP) lineage. The systemic model of \citet{wang2022macrophages} linked tumor
+growth, antigen presentation, T-cell dynamics, macrophage polarization,
+checkpoint binding, and antibody pharmacokinetics. The subsequent spatial QSP
+model of \citet{zhang2026hcc} coupled that systemic framework to fibroblast and
+extracellular-matrix regulation in hepatocellular carcinoma. These studies
+provide a mechanistic foundation, but they do not by themselves represent the
+PDAC-specific stromal states, dendritic-cell specialization, local exhaustion
+niches, or neoadjuvant GVAX protocol needed here. Nor does calibration of a
+nominal patient answer the population-level question of how those mechanisms
+vary together and shape heterogeneous treatment response.
+
+In this study, we extended the inherited systemic QSP framework with
+PDAC-specific tumor, stellate-cell and fibroblast, extracellular-matrix,
+dendritic-cell, T-cell-state, myeloid, cytokine, and GVAX mechanisms. We then
+assembled a source-backed calibration corpus spanning untreated PDAC, clinical
+progression, GVAX with low-dose cyclophosphamide, and the addition of nivolumab.
+Because the clinical corpus is sparse relative to the number of varied
+mechanisms, we combined evidence-specific submodel priors with an explicitly
+structured population prior before calibrating the joint virtual population.
+Our objectives were to determine whether the calibrated population reproduces
+the retained clinical evidence, identify the biological dimensions of PDAC
+heterogeneity supported by those data, and use paired virtual-patient
+simulations to characterize heterogeneous responses to GVAX and incremental
+PD-1 blockade.
 
 \section{Results}
 \label{sec:results}
@@ -78,13 +162,16 @@ priming routes (Figure~\ref{fig:detailed-model-schematic}).
 
 We instantiated four simulation scenarios from the same model. The untreated
 baseline scenario represents the diagnosed PDAC state; the clinical-progression
-scenario follows untreated tumor growth; the GVAX scenario adds the vaccine
-injection site, antigen transfer, and vaccine-amplified priming; and the
-combination scenario adds low-dose cyclophosphamide and nivolumab to the GVAX
-protocol. A virtual patient's biological parameter vector is held fixed across
-scenarios. Consequently, differences between scenarios are paired
-counterfactual treatment contrasts rather than comparisons between separately
-sampled populations.
+scenario follows untreated tumor growth. Both neoadjuvant arms include low-dose
+cyclophosphamide on day 6 and GVAX on day 7; the combination arm adds nivolumab
+on day 6. Tumor immune composition is evaluated at surgical resection on day 21
+(Table~\ref{tab:scenario-summary}). A virtual patient's biological parameter
+vector is held fixed across scenarios. Consequently, differences between
+scenarios are paired counterfactual treatment contrasts rather than comparisons
+between separately sampled populations.
+
+\input{tables/scenario_summary.tex}
+\FloatBarrier
 
 \begin{figure}[htbp]
 \centering
@@ -128,7 +215,7 @@ species. It is rendered from the canonical D2 schematic maintained with the
 \subsection{A source-backed evidence corpus defines the calibratable population}
 
 The whole-model corpus contains 38 targets contributing 95 statistics from 22
-cohorts in 18 source studies (Figure~\ref{fig:model-workflow}B). Evidence was
+cohorts in 18 source studies (Figure~\ref{fig:evidence-corpus}). Evidence was
 most extensive for the untreated tumor microenvironment: 24 baseline targets
 contributed 54 statistics from 19 cohorts. Untreated clinical progression added
 two tumor-growth statistics. The neoadjuvant evidence comprised 18 statistics
@@ -160,6 +247,20 @@ In particular, the corpus is sparse relative to the 219 varied parameters and
 is unevenly distributed across scenarios and biological processes. The
 source-backed parameter and population priors are therefore integral to the
 analysis rather than weak initialization choices.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.99\linewidth}{!}{\input{figures/evidence_corpus.tex}}
+\caption{Structure of the whole-model calibration corpus. (A) Reported
+statistics, targets, and contributing cohorts by simulation scenario. (B)
+Targets by quantity type. (C) Targets by assay modality. (D) Calibration rows
+by the statistic reported in the source study. Counts are generated through the
+same validated corpus loader used by the fitting campaign; a target can
+contribute more than one reported statistic. Cy, cyclophosphamide; IF,
+immunofluorescence; IHC, immunohistochemistry; nivo, nivolumab.}
+\label{fig:evidence-corpus}
+\end{figure}
+\FloatBarrier
 
 \subsection{The calibrated virtual population reproduces the retained PDAC
 evidence}

@@ -13,12 +13,12 @@ SHELL      := /bin/bash
 MODEL_ROOT ?= ../qspio-pdac
 export MODEL_ROOT
 
-# The interpreter. The default is the model checkout's venv, which is where it
-# sits on a laptop; Rockfish keeps one venv for every project, so override:
+# The interpreter. The paper/campaign repository owns its local environment;
+# Rockfish keeps one shared venv for the QSP projects, so override there:
 #   make PY=~/qsp-projects/.venv/hpc-qsp-312/bin/python <target>
 # ?= rather than :=, so PY=... in the environment works as well as on the
 # command line. Found by running Phase 3 on the cluster, where := did not.
-PY         ?= $(MODEL_ROOT)/.venv/bin/python
+PY         ?= .venv/bin/python
 PYTEST     ?= $(PY) -m pytest
 
 OBSERVABLES := campaign/generated/observables.py
@@ -26,7 +26,7 @@ LIVE_ARMS   := baseline_no_treatment clinical_progression gvax_neoadjuvant \
                gvax_nivo_neoadjuvant
 LIVE_TARGETS := $(shell find $(addprefix corpus/,$(LIVE_ARMS)) -name '*.yaml' 2>/dev/null)
 
-.PHONY: help check-model-root check-priors-sync \
+.PHONY: help check-model-root check-priors-sync paper-evidence \
         refresh-observables check-observables-sync check-cpp-sync \
         test test-fast test-slow
 
@@ -36,6 +36,7 @@ help:
 	@echo "  make test                     -- the suite"
 	@echo "  make check-priors-sync        -- parameters_PDAC.m vs pdac_priors.csv"
 	@echo "  make check-cpp-sync           -- live priors vs param_all.xml"
+	@echo "  make paper-evidence           -- regenerate Figure 3 and Table 1"
 	@echo "  make refresh-observables      -- re-emit $(OBSERVABLES) from the SBML"
 	@echo "  make check-observables-sync   -- is $(OBSERVABLES) stale?"
 	@echo
@@ -61,6 +62,9 @@ check-priors-sync: check-model-root
 
 check-cpp-sync: check-model-root
 	$(PYTEST) tests/test_cpp_xml_sync.py -q
+
+paper-evidence: check-model-root
+	$(PY) paper/figures/build_evidence_corpus.py
 
 refresh-observables: $(OBSERVABLES)
 

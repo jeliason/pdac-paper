@@ -207,11 +207,12 @@ not the scientific subject.
   workflow.
 - **Figure 2:** Detailed compartment-resolved interaction map rendered from the
   canonical `qspio-pdac` D2 schematic.
-- **Figure 3:** Evidence corpus and posterior predictive checks.
-- **Figure 4:** Prior-to-posterior changes in the inferred population.
-- **Figure 5:** Baseline biological heterogeneity across posterior populations.
-- **Figure 6:** Paired GVAX and nivolumab response heterogeneity.
-- **Figure 7:** External predictive evaluation, if completed.
+- **Figure 3:** Structure of the whole-model evidence corpus.
+- **Figure 4:** Posterior predictive checks for the retained evidence.
+- **Figure 5:** Prior-to-posterior changes in the inferred population.
+- **Figure 6:** Baseline biological heterogeneity across posterior populations.
+- **Figure 7:** Paired GVAX and nivolumab response heterogeneity.
+- **Figure 8:** External predictive evaluation, if completed.
 
 ## Proposed tables
 
