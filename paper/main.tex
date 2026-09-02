@@ -14,12 +14,21 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\captionsetup[table]{skip=8pt}
 \usepackage{placeins}
 \usepackage{pdflscape}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc,fit}
 \usepackage[round,authoryear]{natbib}
-\usepackage[hidelinks]{hyperref}
+\definecolor{PaperLinkBlue}{HTML}{1769C2}
+\usepackage[
+  colorlinks=true,
+  linkcolor=PaperLinkBlue,
+  citecolor=PaperLinkBlue,
+  urlcolor=PaperLinkBlue
+]{hyperref}
 
 \title{A calibrated virtual population model of pancreatic cancer
 heterogeneity and neoadjuvant immunotherapy response}
