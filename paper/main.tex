@@ -250,14 +250,12 @@ analysis rather than weak initialization choices.
 
 \begin{figure}[htbp]
 \centering
-\resizebox{0.99\linewidth}{!}{\input{figures/evidence_corpus.tex}}
-\caption{Structure of the whole-model calibration corpus. (A) Reported
-statistics, targets, and contributing cohorts by simulation scenario. (B)
-Targets by quantity type. (C) Targets by assay modality. (D) Calibration rows
-by the statistic reported in the source study. Counts are generated through the
-same validated corpus loader used by the fitting campaign; a target can
-contribute more than one reported statistic. Cy, cyclophosphamide; IF,
-immunofluorescence; IHC, immunohistochemistry; nivo, nivolumab.}
+\includegraphics[width=0.99\linewidth]{figures/evidence_corpus.pdf}
+\caption{Composition of the whole-model calibration corpus. (A) Statistic rows
+by scenario. Targets by (B) quantity and (C) assay. (D) Reported summary types.
+Counts come from the validated fitting-campaign loader. Cy, cyclophosphamide;
+mIHC, multiplex immunohistochemistry; IQR, interquartile range; SD, standard
+deviation; SE, standard error.}
 \label{fig:evidence-corpus}
 \end{figure}
 \FloatBarrier

@@ -13,7 +13,20 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+os.environ.setdefault(
+    "MPLCONFIGDIR",
+    str(Path(__file__).resolve().parents[2] / "tmp" / "matplotlib"),
+)
+os.environ.setdefault(
+    "XDG_CACHE_HOME",
+    str(Path(__file__).resolve().parents[2] / "tmp" / "cache"),
+)
+
+import matplotlib
 import yaml
+
+matplotlib.use("pdf")
+import matplotlib.pyplot as plt  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -23,13 +36,13 @@ from campaign.config import load_config  # noqa: E402
 from campaign.stages.corpus import build  # noqa: E402
 
 
-FIGURE_PATH = ROOT / "paper" / "figures" / "evidence_corpus.tex"
+FIGURE_PATH = ROOT / "paper" / "figures" / "evidence_corpus.pdf"
 TABLE_PATH = ROOT / "paper" / "tables" / "scenario_summary.tex"
 
 SCENARIOS = (
     {
         "id": "baseline_no_treatment",
-        "label": "Untreated baseline",
+        "label": "Baseline",
         "table": "Baseline",
         "file": "baseline_no_treatment.yaml",
         "expected_drugs": set(),
@@ -37,7 +50,7 @@ SCENARIOS = (
     },
     {
         "id": "clinical_progression",
-        "label": "Untreated progression",
+        "label": "Progression",
         "table": "Progression",
         "file": "clinical_progression.yaml",
         "expected_drugs": set(),
@@ -53,7 +66,7 @@ SCENARIOS = (
     },
     {
         "id": "gvax_nivo_neoadjuvant",
-        "label": "GVAX + Cy + nivo",
+        "label": "+ nivolumab",
         "table": "GVAX + Cy + nivo",
         "file": "gvax_nivo_neoadjuvant_zheng2022.yaml",
         "expected_drugs": {"GVAX", "cyclophosphamide", "nivolumab"},
@@ -63,28 +76,28 @@ SCENARIOS = (
 
 QUANTITY_LABELS = {
     "fraction": "Fraction",
-    "density": "Cell density",
+    "density": "Density",
     "concentration": "Concentration",
-    "ratio": "Cellular ratio",
-    "rate": "Growth rate",
+    "ratio": "Ratio",
+    "rate": "Growth",
 }
 
 ASSAY_LABELS = {
-    "mihc": "Multiplex IHC",
+    "mihc": "mIHC",
     "flow_cytometry": "Flow cytometry",
-    "multiplex_immunoassay": "Multiplex immunoassay",
+    "multiplex_immunoassay": "Immunoassay",
     "mif": "Multiplex IF",
     "imaging": "Imaging",
-    "digital_histopathology": "Digital histopathology",
-    "multiphoton_microscopy": "Multiphoton microscopy",
+    "digital_histopathology": "Histopathology",
+    "multiphoton_microscopy": "Multiphoton",
 }
 
 STATISTIC_LABELS = {
     "quantile": "Quantile",
     "mean": "Mean",
-    "se": "Standard error",
-    "sd": "Standard deviation",
-    "iqr": "Interquartile range",
+    "se": "SE",
+    "sd": "SD",
+    "iqr": "IQR",
 }
 
 
@@ -134,37 +147,33 @@ def _scenario_counts(targets, cohorts):
     return result
 
 
-def _bar_panel(x, y, title, subtitle, rows, maximum, color, bar_start):
-    lines = [
-        rf"\begin{{scope}}[shift={{({x},{y})}}]",
-        r"  \fill[black!2,rounded corners=2pt] (0,0) rectangle (7.8,5.0);",
-        r"  \draw[black!14,rounded corners=2pt] (0,0) rectangle (7.8,5.0);",
-        rf"  \node[anchor=north west,font=\bfseries] at (0.28,4.72) {{{title}}};",
-        rf"  \node[anchor=north west,font=\scriptsize,text=black!60] at (0.28,4.31) {{{subtitle}}};",
-    ]
-    start_y = 3.70 if len(rows) <= 5 else 3.82
-    spacing = 0.70 if len(rows) <= 5 else 0.50
-    span = 6.85 - bar_start
-    for index, (label, value, annotation) in enumerate(rows):
-        row_y = start_y - index * spacing
-        width = span * value / maximum
-        lines.extend(
-            [
-                rf"  \node[anchor=east,font=\scriptsize] at ({bar_start - 0.16:.2f},{row_y:.2f}) {{{_tex(label)}}};",
-                rf"  \fill[black!7,rounded corners=1pt] ({bar_start:.2f},{row_y - 0.14:.2f}) rectangle (6.85,{row_y + 0.14:.2f});",
-                rf"  \fill[{color},rounded corners=1pt] ({bar_start:.2f},{row_y - 0.14:.2f}) rectangle ({bar_start + width:.3f},{row_y + 0.14:.2f});",
-                rf"  \node[anchor=west,font=\scriptsize\bfseries,text={color}] at (6.98,{row_y:.2f}) {{{value}}};",
-            ]
+def _draw_bar_panel(ax, title, rows, color):
+    labels = [label for label, _ in rows]
+    values = [value for _, value in rows]
+    positions = range(len(rows))
+
+    ax.barh(positions, values, height=0.56, color=color)
+    ax.set_yticks(list(positions), labels)
+    ax.invert_yaxis()
+    ax.set_xlim(0, max(values) * 1.18)
+    ax.set_title(title, loc="left", fontweight="bold", pad=8)
+    ax.tick_params(axis="y", length=0, pad=5)
+    ax.tick_params(axis="x", bottom=False, labelbottom=False)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    for position, value in zip(positions, values):
+        ax.text(
+            value + max(values) * 0.025,
+            position,
+            str(value),
+            va="center",
+            ha="left",
+            color=color,
+            fontweight="bold",
         )
-        if annotation:
-            lines.append(
-                rf"  \node[anchor=west,font=\tiny,text=black!60] at (0.36,{row_y - 0.30:.2f}) {{{_tex(annotation)}}};"
-            )
-    lines.append(r"\end{scope}")
-    return lines
 
 
-def _render_figure(targets, counts) -> str:
+def _render_figure(targets, counts) -> None:
     quantity_counts = Counter(target.quantity_kind for target in targets)
     assay_counts = Counter(target.assay_modality for target in targets)
     statistic_counts = Counter(
@@ -173,91 +182,42 @@ def _render_figure(targets, counts) -> str:
         for statistic in target.statistics
     )
 
-    scenario_rows = []
-    for spec in SCENARIOS:
-        values = counts[spec["id"]]
-        target_word = "target" if values["targets"] == 1 else "targets"
-        cohort_word = "cohort" if values["cohorts"] == 1 else "cohorts"
-        scenario_rows.append(
-            (
-                spec["label"],
-                values["statistics"],
-                f'{values["targets"]} {target_word} / '
-                f'{values["cohorts"]} {cohort_word}',
-            )
-        )
+    scenario_rows = [
+        (spec["label"], counts[spec["id"]]["statistics"])
+        for spec in SCENARIOS
+    ]
 
     quantity_rows = [
-        (QUANTITY_LABELS[key], value, "")
+        (QUANTITY_LABELS[key], value)
         for key, value in quantity_counts.most_common()
     ]
     assay_rows = [
-        (ASSAY_LABELS[key], value, "")
+        (ASSAY_LABELS[key], value)
         for key, value in assay_counts.most_common()
     ]
     statistic_rows = [
-        (STATISTIC_LABELS[key], value, "")
+        (STATISTIC_LABELS[key], value)
         for key, value in statistic_counts.most_common()
     ]
 
-    lines = [
-        "% Generated by paper/figures/build_evidence_corpus.py; do not edit by hand.",
-        r"\definecolor{CorpusBlue}{HTML}{24527A}",
-        r"\definecolor{CorpusTeal}{HTML}{2A8C82}",
-        r"\definecolor{CorpusGold}{HTML}{C78B2C}",
-        r"\definecolor{CorpusCoral}{HTML}{B95B5B}",
-        r"\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily]",
-    ]
-    lines.extend(
-        _bar_panel(
-            0,
-            5.35,
-            r"A\quad Evidence by scenario",
-            "Bar length = reported statistics",
-            scenario_rows,
-            max(value for _, value, _ in scenario_rows),
-            "CorpusBlue",
-            3.05,
-        )
+    plt.rcParams.update(
+        {
+            "font.family": "sans-serif",
+            "font.size": 8.5,
+            "axes.titlesize": 10,
+            "pdf.fonttype": 42,
+        }
     )
-    lines.extend(
-        _bar_panel(
-            8.15,
-            5.35,
-            r"B\quad Target quantity",
-            f"{len(targets)} model-linked targets",
-            quantity_rows,
-            max(value for _, value, _ in quantity_rows),
-            "CorpusTeal",
-            2.85,
-        )
+    figure, axes = plt.subplots(2, 2, figsize=(7.25, 4.75))
+    _draw_bar_panel(axes[0, 0], "A   Scenario", scenario_rows, "#24527A")
+    _draw_bar_panel(axes[0, 1], "B   Quantity", quantity_rows, "#2A8C82")
+    _draw_bar_panel(axes[1, 0], "C   Assay", assay_rows, "#C78B2C")
+    _draw_bar_panel(axes[1, 1], "D   Statistic", statistic_rows, "#B95B5B")
+    figure.subplots_adjust(
+        left=0.20, right=0.98, top=0.94, bottom=0.08, wspace=0.75, hspace=0.48
     )
-    lines.extend(
-        _bar_panel(
-            0,
-            0,
-            r"C\quad Assay modality",
-            "Targets retain source measurement definitions",
-            assay_rows,
-            max(value for _, value, _ in assay_rows),
-            "CorpusGold",
-            3.25,
-        )
-    )
-    lines.extend(
-        _bar_panel(
-            8.15,
-            0,
-            r"D\quad Reported statistic",
-            f"{sum(statistic_counts.values())} statistic rows used without Gaussianization",
-            statistic_rows,
-            max(value for _, value, _ in statistic_rows),
-            "CorpusCoral",
-            3.05,
-        )
-    )
-    lines.append(r"\end{tikzpicture}")
-    return "\n".join(lines) + "\n"
+    figure.savefig(FIGURE_PATH, bbox_inches="tight", pad_inches=0.03)
+    plt.close(figure)
 
 
 def _first_day(dosing, drug: str) -> int:
@@ -356,9 +316,7 @@ def main() -> None:
         os.environ.get("MODEL_ROOT", str(ROOT.parent / "qspio-pdac"))
     ).resolve()
 
-    FIGURE_PATH.write_text(
-        _render_figure(targets, counts), encoding="utf-8"
-    )
+    _render_figure(targets, counts)
     TABLE_PATH.parent.mkdir(parents=True, exist_ok=True)
     TABLE_PATH.write_text(
         _render_table(counts, model_root), encoding="utf-8"
