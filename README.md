@@ -47,6 +47,22 @@ Each stage fingerprints the files and configuration it reads. Generated pools,
 simulations, emulators, and fits are intentionally ignored by Git; active
 `vpop2` outputs belong under `../vpop2/artifacts/` and `../vpop2/data/`.
 
+## Submodel-prior fitting
+
+The source-backed submodel targets live in `corpus/submodel_targets/`, and the
+fitted aggregate is `parameters/submodel_priors.yaml`. Install the optional,
+pinned fitting environment and rebuild all components with:
+
+```bash
+uv pip install --python .venv/bin/python -r requirements-submodel.txt
+.venv/bin/python scripts/regen_submodel_priors.py --rebuild-all
+```
+
+The fit cache is written under `corpus/submodel_targets/.compare_cache/` and is
+ignored by Git. A warm cache can be re-aggregated by omitting arguments, or a
+subset can be refit with `--invalidate PARAM [PARAM ...]`. Add
+`--population-pass` only when regenerating the optional population-scale block.
+
 ## Model synchronization
 
 The sync checks compare this repository's inputs with the sibling model

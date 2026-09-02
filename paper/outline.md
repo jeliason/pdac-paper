@@ -157,7 +157,17 @@ not the scientific subject.
 - Treatment scenarios, dosing, and simulation protocol.
 - Literature search, evidence inclusion, and extraction.
 - Model-observable definitions, units, transformations, and cohort structure.
-- Construction of parameter marginals and the fixed correlation prior.
+- Evidence-specific submodel priors.
+  - Retained target corpus, source provenance, executable data derivations, and
+    typed forward models.
+  - Bootstrap observation models and explicit translation uncertainty for
+    species, indication, assay, and experimental-system mismatch.
+  - Evidence-connected inference components, partial pooling, cascade cuts,
+    NUTS/NPE diagnostics, and posterior predictive checks.
+  - Empirical log-marginals, the block-diagonal epistemic copula, structural
+    derived priors, and freshness hashes.
+  - Explicit separation of uncertainty in the population center from
+    between-patient widths and correlations.
 - Virtual population calibration with vpop2, referring methodological validation
   to the separate methods paper.
 - Emulator and dimension-reduction implementation details needed to reproduce
