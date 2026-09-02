@@ -70,6 +70,9 @@ figures/
 # cannot reach inside an excluded directory, so the directory itself has to be
 # re-included first; `paper/figures/out/` below then excludes only the output.
 !paper/figures/
+# Canonical vector export of the qspio-pdac D2 model schematic. Unlike the
+# disposable files under paper/figures/out/, this is a manuscript source asset.
+!paper/figures/qsp_schematic.pdf
 
 # Working and scratch directories
 scratch

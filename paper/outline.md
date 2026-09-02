@@ -205,11 +205,13 @@ not the scientific subject.
 
 - **Figure 1:** PDAC model, treatment scenarios, and evidence-to-population
   workflow.
-- **Figure 2:** Evidence corpus and posterior predictive checks.
-- **Figure 3:** Prior-to-posterior changes in the inferred population.
-- **Figure 4:** Baseline biological heterogeneity across posterior populations.
-- **Figure 5:** Paired GVAX and nivolumab response heterogeneity.
-- **Figure 6:** External predictive evaluation, if completed.
+- **Figure 2:** Detailed compartment-resolved interaction map rendered from the
+  canonical `qspio-pdac` D2 schematic.
+- **Figure 3:** Evidence corpus and posterior predictive checks.
+- **Figure 4:** Prior-to-posterior changes in the inferred population.
+- **Figure 5:** Baseline biological heterogeneity across posterior populations.
+- **Figure 6:** Paired GVAX and nivolumab response heterogeneity.
+- **Figure 7:** External predictive evaluation, if completed.
 
 ## Proposed tables
 

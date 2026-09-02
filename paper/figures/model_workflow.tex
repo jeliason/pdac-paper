@@ -1,0 +1,65 @@
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  >={Latex[length=2mm]},
+  module/.style={draw=black!65, rounded corners=2pt, minimum height=1.05cm,
+    align=center, inner sep=5pt, line width=0.45pt},
+  core/.style={module, fill=blue!12, text width=3.25cm},
+  stroma/.style={module, fill=green!13, text width=3.25cm},
+  immune/.style={module, fill=orange!15, text width=3.25cm},
+  myeloid/.style={module, fill=violet!11, text width=3.25cm},
+  treatment/.style={module, fill=red!8, text width=2.65cm, minimum height=0.82cm},
+  flowbox/.style={module, fill=black!3, text width=2.25cm, minimum height=1.15cm},
+  priorbox/.style={module, fill=green!10, text width=2.35cm, minimum height=1.15cm},
+  fitbox/.style={module, fill=blue!10, text width=2.25cm, minimum height=1.15cm},
+  arrow/.style={-{Latex[length=2mm]}, line width=0.55pt, draw=black!70},
+  biarrow/.style={{Latex[length=2mm]}-{Latex[length=2mm]}, line width=0.55pt,
+    draw=black!70},
+  treatmentarrow/.style={-{Latex[length=2mm]}, line width=0.55pt, draw=red!65!black}
+]
+
+% Panel A: mechanistic organization.
+\node[anchor=west, font=\sffamily\bfseries\small] at (-7.9,5.25) {(A) Mechanistic PDAC model};
+
+\node[core] (tumor) at (0,1.95) {PDAC tumor\\growth, vasculature,\\death and antigen release};
+\node[stroma] (caf) at (-5.35,1.95) {qPSC, iCAF, myCAF, apCAF\\collagen, stiffness, pore size\\and immune exclusion};
+\node[immune] (dc) at (0,4.35) {cDC1 and cDC2 lineages\\recruitment, maturation,\\migration and presentation};
+\node[immune] (tcell) at (5.35,1.95) {CD8, CD4 and Treg states\\priming, trafficking, niches,\\killing and exhaustion};
+\node[myeloid] (myeloid) at (0,-0.45) {M1, M2 and MDSC states\\cytokines, phagocytosis,\\suppression and checkpoints};
+
+\draw[biarrow] (caf.east) -- node[above, align=center] {matrix and\\mediator coupling} (tumor.west);
+\draw[arrow] (tumor.north) -- node[right, align=left] {antigen and\\danger signals} (dc.south);
+\draw[arrow] (dc.east) to[bend left=12] node[above, align=center] {priming and\\costimulation} (tcell.north);
+\draw[biarrow] (tumor.east) -- node[above, align=center] {immune access\\and killing} (tcell.west);
+\draw[biarrow] (tumor.south) -- node[right, align=left] {recruitment, cytokines,\\phagocytosis} (myeloid.north);
+\draw[arrow] (caf.north east) to[bend left=10] node[above, sloped] {stromal regulation} (dc.west);
+\draw[arrow] (caf.south east) to[bend right=9] node[below, sloped] {polarization} (myeloid.west);
+\draw[arrow] (myeloid.east) to[bend right=9] node[below, sloped] {suppression} (tcell.south west);
+
+\node[treatment] (gvax) at (-4.55,-2.35) {GVAX injection site\\antigen transfer and priming};
+\node[treatment] (cy) at (0,-2.35) {Cyclophosphamide\\acute and durable Treg effects};
+\node[treatment] (nivo) at (4.55,-2.35) {Nivolumab\\PD-1 blockade and reinvigoration};
+\draw[treatmentarrow] (gvax.north) to[bend left=17] (dc.south west);
+\draw[treatmentarrow] (cy.north east) to[bend right=12] (tcell.south west);
+\draw[treatmentarrow] (nivo.north) to[bend left=12] (tcell.south east);
+
+\draw[black!25, line width=0.45pt] (-8.0,-3.25) -- (8.0,-3.25);
+
+% Panel B: evidence-to-population workflow.
+\node[anchor=west, font=\sffamily\bfseries\small] at (-8.0,-3.72) {(B) Evidence-to-population workflow};
+
+\node[priorbox, text width=2.5cm] (submodel) at (-6.65,-5.25) {Submodel evidence\\134 targets\\152 prior marginals};
+\node[flowbox, text width=2.5cm] (clinical) at (-6.65,-7.25) {Clinical PDAC evidence\\18 studies, 22 cohorts\\38 targets, 95 statistics};
+\node[priorbox, text width=2.7cm] (prior) at (-2.95,-6.25) {Population prior\\219 varied parameters\\correlated centers, widths, axes};
+\node[flowbox] (scenarios) at (0.35,-6.25) {Four QSP scenarios\\baseline, progression,\\GVAX, GVAX + nivolumab};
+\node[fitbox] (fit) at (3.45,-6.25) {\texttt{vpop2} calibration\\emulator and reduced\\population coordinates};
+\node[fitbox, text width=2.55cm] (posterior) at (6.55,-6.25) {Posterior virtual patients\\predictive checks\\paired treatment contrasts};
+
+\draw[arrow] (submodel.east) -- (prior.north west);
+\draw[arrow] (clinical.east) -- (prior.south west);
+\draw[arrow] (prior.east) -- (scenarios.west);
+\draw[arrow] (scenarios.east) -- (fit.west);
+\draw[arrow] (fit.east) -- (posterior.west);
+\draw[arrow, dashed] (clinical.north east) to[bend left=22]
+  node[above, sloped] {calibration summaries} (fit.north west);
+
+\end{tikzpicture}

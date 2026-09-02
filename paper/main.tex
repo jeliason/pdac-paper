@@ -14,6 +14,9 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{placeins}
+\usepackage{pdflscape}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
 \usepackage[round,authoryear]{natbib}
 \usepackage[hidelinks]{hyperref}
 
@@ -48,11 +51,115 @@ population analysis.
 \subsection{A mechanistic PDAC model connects tumor, stroma, and immunity across
 treatment scenarios}
 
-% TODO: Model overview and scenario definitions.
+The assembled model provides a common mechanistic representation of untreated
+PDAC and the immune perturbations produced by neoadjuvant GVAX and nivolumab
+(Figure~\ref{fig:model-workflow}A). It contains 143 dynamic species and 267
+reactions distributed across 11 physiological and mechanistic compartments.
+The inherited systemic framework links tumor growth and antigen release to
+lymph-node priming, immune-cell trafficking, tumor-cell killing, checkpoint
+binding, and antibody pharmacokinetics. The PDAC extension retains this
+whole-body structure while resolving processes that are especially prominent
+in the pancreatic tumor microenvironment.
+
+The new stromal layer distinguishes quiescent pancreatic stellate cells from
+iCAF, myCAF, and apCAF states and links these phenotypes to soluble mediators,
+collagen accumulation, tissue mechanics, immune exclusion, and local carrying
+capacity. The previous aggregate antigen-presenting-cell module is expanded
+into cDC1 and cDC2 lineages with distinct recruitment, maturation, migration,
+and antigen-presentation routes. T-cell dynamics distinguish functional,
+progenitor-exhausted, and terminally exhausted CD8 states and include local
+cytokine niches, stromal entry barriers, regulatory T-cell homeostasis, and
+myeloid suppression. These modules create reciprocal coupling: tumor and
+stromal states shape immune access and function, while dendritic-cell priming,
+T-cell killing, and macrophage phagocytosis alter tumor burden and antigen
+availability. The compartment-resolved interaction map makes explicit how these
+PDAC-specific extensions sit within the inherited systemic trafficking and
+priming routes (Figure~\ref{fig:detailed-model-schematic}).
+
+We instantiated four simulation scenarios from the same model. The untreated
+baseline scenario represents the diagnosed PDAC state; the clinical-progression
+scenario follows untreated tumor growth; the GVAX scenario adds the vaccine
+injection site, antigen transfer, and vaccine-amplified priming; and the
+combination scenario adds low-dose cyclophosphamide and nivolumab to the GVAX
+protocol. A virtual patient's biological parameter vector is held fixed across
+scenarios. Consequently, differences between scenarios are paired
+counterfactual treatment contrasts rather than comparisons between separately
+sampled populations.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.985\linewidth}{!}{\input{figures/model_workflow.tex}}
+\caption{PDAC model and evidence-to-population workflow. (A) The cumulative QSP
+model couples PDAC tumor dynamics to stromal and ECM remodeling,
+subtype-resolved dendritic cells, adaptive immunity and exhaustion, and myeloid
+and soluble-mediator regulation. Treatment modules enter through the GVAX
+injection site, cyclophosphamide-dependent Treg perturbation, and nivolumab
+checkpoint blockade. (B) Source-backed submodel evidence defines parameter
+priors, while clinical PDAC cohorts define whole-model observables. These inputs
+are combined in a correlated 219-parameter population prior, evaluated under
+four scenarios, and calibrated with \texttt{vpop2}; posterior virtual patients
+are then simulated in paired treatment scenarios.}
+\label{fig:model-workflow}
+\end{figure}
+\FloatBarrier
+
+% Generated from qspio-pdac/core/visualization/qsp_schematic.d2 with the
+% repository's custom ELK renderer.
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.99\linewidth]{figures/qsp_schematic.pdf}
+\caption{Detailed compartmental interaction map of the cumulative PDAC QSP
+model. The schematic resolves the intradermal GVAX injection site, primary
+draining lymph nodes (dLNs), blood, and primary tumor. Rectangles denote cell
+populations, cellular states, or administered agents, whereas circles denote
+soluble mediators or aggregate capacities. Blue solid arrows denote production,
+differentiation, migration, or transport; red tee-ended links denote inhibition;
+teal dashed links denote modulation or gating; and purple bidirectional links
+denote reversible phenotypic transitions. The diagram emphasizes the
+PDAC-relevant cellular and signaling network rather than every pharmacokinetic
+species. It is rendered from the canonical D2 schematic maintained with the
+\texttt{qspio-pdac} model.}
+\label{fig:detailed-model-schematic}
+\end{figure}
+\end{landscape}
+\FloatBarrier
 
 \subsection{A source-backed evidence corpus defines the calibratable population}
 
-% TODO: Evidence corpus and model-observable mappings.
+The whole-model corpus contains 38 targets contributing 95 statistics from 22
+cohorts in 18 source studies (Figure~\ref{fig:model-workflow}B). Evidence was
+most extensive for the untreated tumor microenvironment: 24 baseline targets
+contributed 54 statistics from 19 cohorts. Untreated clinical progression added
+two tumor-growth statistics. The neoadjuvant evidence comprised 18 statistics
+from the GVAX arm and 21 from the GVAX plus nivolumab arm of the same randomized
+platform study. Thus baseline calibration draws on multiple independent studies,
+whereas treatment calibration is concentrated in one small clinical trial and
+must be interpreted accordingly.
+
+The corpus spans immune composition, stromal composition, collagen, soluble
+mediators, circulating CD8 abundance, and tumor growth. Fractions were the most
+common target type (22 of 38), followed by cell densities (9), concentrations
+(3), cellular ratios (3), and a signed diameter-growth rate (1). Multiplex
+immunohistochemistry supplied 23 targets, flow cytometry supplied six, multiplex
+immunoassays and multiplex immunofluorescence supplied three each, and imaging,
+digital histopathology, and multiphoton microscopy supplied one each. The model
+therefore had to reproduce measurements with different denominators, units,
+sampling regions, and assay definitions rather than a single standardized
+phenotyping panel.
+
+Published evidence also differed in how population variation was reported.
+Seventy-one of the 95 calibration rows were quantiles; the remainder comprised
+means, standard errors, standard deviations, and interquartile ranges. Each row
+was matched to the same statistic computed from the corresponding virtual
+cohort, and all rows from a cohort were resampled jointly. Executable observable
+definitions mapped model states to the reported denominator, units, scenario,
+and time point. This design preserves the empirical information actually
+reported by each source while making the limitations of the evidence explicit.
+In particular, the corpus is sparse relative to the 219 varied parameters and
+is unevenly distributed across scenarios and biological processes. The
+source-backed parameter and population priors are therefore integral to the
+analysis rather than weak initialization choices.
 
 \subsection{The calibrated virtual population reproduces the retained PDAC
 evidence}
