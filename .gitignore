@@ -48,6 +48,8 @@ corpus/submodel_targets/compare_inference_results.yaml
 
 # LaTeX intermediates
 *.aux
+*.bbl
+*.blg
 *.log
 *.out
 *.toc
@@ -79,6 +81,7 @@ scratch
 batch_jobs
 cache
 work/
+tmp/
 jobs
 to-review
 results/

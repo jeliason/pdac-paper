@@ -139,6 +139,23 @@ ARGS="--pool-root $POOLS --tag vpop_2026_08 \
 `--pool-dir` from stage 2. Getting it wrong fails loudly (`no chunks under ...`),
 which is the one mercy here.
 
+### Auxiliary diagnosis bounds
+
+This preprocessing run is separate from the fitted arms. A small pilot uses
+4,096 design rows and 1,024 independent scoring rows:
+
+```bash
+python reduce/submit_bounds.py --pool-dir $POOL --tag bounds_pilot --n 4096
+python reduce/submit_bounds.py --pool-dir $POOL --tag bounds_pilot \
+  --start-offset 131072 --n 1024
+
+python -m reduce.reduce_bounds --pool-root $POOLS --tag bounds_pilot \
+  --out $VPOP2/data/rockfish/diagnosis_bounds.parquet
+```
+
+The run uses the same parameter pool but is not listed in the campaign's
+scenario map, emulator arms, or likelihood.
+
 `--pool-meta` makes it check the row count against `n_total` rather than infer it.
 A gap here means draws went missing, not that the pool was smaller.
 
