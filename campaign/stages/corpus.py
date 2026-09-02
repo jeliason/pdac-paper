@@ -235,6 +235,7 @@ def run(cfg: Config) -> Path:
         {"readouts": readouts, "auxiliary": aux}, indent=2))
 
     rows = corpus.rows
+    contributing_cohorts = {t.cohort_id for t in corpus.targets}
     stats: dict[str, int] = {}
     for r in rows:
         stats[r.stat.value] = stats.get(r.stat.value, 0) + 1
@@ -250,7 +251,11 @@ def run(cfg: Config) -> Path:
                      for k in ("targets_dir", "cohorts", "auxiliary_config")},
                   "config:corpus": sha256_config(cfg, "corpus")},
         "n_targets": len(corpus.targets), "n_rows": len(rows),
-        "n_cohorts": len(corpus.cohorts.cohorts),
+        # A registry may retain cohort descriptions after their last target is
+        # retired.  The paper count is cohorts that contribute at least one row;
+        # keep the registry size separately so the distinction stays visible.
+        "n_cohorts": len(contributing_cohorts),
+        "n_registered_cohorts": len(corpus.cohorts.cohorts),
         "excluded_targets": sorted(excluded),
         "scenarios": scenarios,
         "statistics": stats,
@@ -260,7 +265,8 @@ def run(cfg: Config) -> Path:
     })
 
     print(f"corpus         {len(corpus.targets)} targets, {len(rows)} rows, "
-          f"{len(corpus.cohorts.cohorts)} cohorts")
+          f"{len(contributing_cohorts)} contributing cohorts "
+          f"({len(corpus.cohorts.cohorts)} registered)")
     if excluded:
         print(f"  excluded     {sorted(excluded)}")
     print("  statistics   " + ", ".join(f"{k} {v}" for k, v in sorted(stats.items())))

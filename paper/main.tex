@@ -13,6 +13,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage{placeins}
 \usepackage[round,authoryear]{natbib}
 \usepackage[hidelinks]{hyperref}
 
@@ -1420,6 +1421,143 @@ Eq.~\eqref{eq:tpex-balance}. The reduced model does not assign nivolumab a
 separate priming-side costimulation multiplier or a direct effect on GVAX-cell
 clearance, dendritic-cell recruitment, or tumor growth.
 
+\subsection{Whole-model calibration corpus and model-observable mapping}
+\label{sec:calibration-corpus}
+
+The whole-model calibration corpus was restricted to quantitative summaries
+from human PDAC cohorts that could be assigned to a defined simulation
+scenario, cohort size, observation time, and model readout. Evidence from
+perturbation experiments or proxy systems that constrained an individual
+mechanism but did not describe a clinical PDAC population was reserved for the
+submodel priors in Section~\ref{sec:submodel-priors}. Records awaiting review,
+records without a resolvable cohort, and explicitly excluded records were not
+available to the whole-model likelihood. No target-level sensitivity exclusion
+was applied in the primary corpus.
+
+Each retained target is a machine-readable extraction record containing the
+source and location of the reported values, units, cohort identifier,
+experimental context, assumptions and limitations, the reported summary
+statistics or executable derivation of them, and an executable definition of
+the corresponding model observable. The active corpus contains 38 targets and
+95 reported statistics from 22 contributing cohorts in 18 source studies
+(Table~\ref{tab:whole-model-corpus}). Six additional entries in the cohort
+registry have no retained target and therefore contribute no likelihood row.
+The 38 targets comprise 22 fractions, nine densities, three concentrations,
+three ratios, and one signed tumor-growth rate.
+
+\begin{table}[htbp]
+\centering
+\caption{Composition of the whole-model calibration corpus. A statistic is one
+reported scalar entering the observation vector; several statistics can
+describe one target.}
+\label{tab:whole-model-corpus}
+\begin{tabular}{lrrr}
+\toprule
+Simulation scenario & Targets & Statistics & Contributing cohorts \\
+\midrule
+Untreated baseline & 24 & 54 & 19 \\
+Untreated clinical progression & 1 & 2 & 1 \\
+Neoadjuvant GVAX & 6 & 18 & 1 \\
+Neoadjuvant GVAX plus nivolumab & 7 & 21 & 1 \\
+\midrule
+Total & 38 & 95 & 22 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Executable observable definitions}
+
+Let $\boldsymbol{y}^{(a)}(t;\boldsymbol{\theta}_n)$ denote the simulated state
+of virtual patient $n$ under scenario $a$. Target $q$ defines a deterministic
+readout $g_q$ from the required states and constants to the measurement's
+natural units:
+
+\begin{equation}
+x_{nq}=g_q\!\left[
+\boldsymbol{y}^{(a_q)}(t_q;\boldsymbol{\theta}_n),
+\boldsymbol{c}_q
+\right].
+\label{eq:calibration-observable-map}
+\end{equation}
+
+The readout definitions make experimental denominators explicit. For example,
+immune-cell fractions measured by multiplex immunohistochemistry are computed
+relative to the modeled nucleated-cell total, lineage fractions are computed
+from the corresponding modeled parent population, and cell densities use the
+modeled tumor volume. Cytokine concentrations, collagen content, and cellular
+ratios are likewise constructed in the units printed by their sources. This
+prevents a reported percentage, concentration, or density from being matched
+directly to a state variable with a different denominator or unit convention.
+The source code for every active $g_q$, together with its required species,
+constants, units, and time point, is generated and checked against the QSP model
+before simulation.
+
+Twenty-four baseline targets are evaluated at the diagnosis state. Thirteen
+treatment targets are evaluated at day 21 under the protocol assigned to their
+trial arm. The clinical-progression target is a precomposed signed annualized
+diameter-growth rate: tumor volume is converted to the equivalent spherical
+diameter, and the first and last available simulated observations through day
+90 are used to match the serial-imaging definition. Thus negative growth
+remains representable rather than being converted to a singular reciprocal
+doubling time.
+
+\subsubsection{Reported statistics, comparison scales, and cohort dependence}
+
+The calibration does not impose one parametric distribution on every measured
+quantity. If row $r$ records statistic $S_r$ for target $q(r)$ in a cohort of
+size $n_r$, the observed and model quantities are
+
+\begin{equation}
+\widehat T_r=S_r(\text{reported cohort}),
+\qquad
+T_r(\boldsymbol{\mu},\boldsymbol{\omega})
+=S_r\!\left(x_{1q(r)},\ldots,x_{n_rq(r)}\right),
+\label{eq:calibration-row-functional}
+\end{equation}
+
+where the same estimator is applied to a virtual cohort drawn from the
+candidate population. The observation vector contains 71 quantiles, 11 means,
+seven standard errors, four standard deviations, and two interquartile ranges.
+Standard errors remain standard-error functionals rather than being converted
+to standard deviations by assuming an unreported estimator. None of the source
+papers stated its sample-quantile convention; type-7 interpolation was therefore
+prespecified for all 71 quantile rows.
+
+Residuals are evaluated on a scale determined by the biological support of the
+quantity rather than chosen separately for each row. Define
+
+\begin{equation}
+\phi_r(x)=
+\begin{cases}
+\operatorname{logit}(x), & \text{location statistic of a fraction},\\
+\operatorname{asinh}(x), & \text{location statistic of a positive or signed
+nonfraction quantity},\\
+\log x, & \text{SD, SE, or IQR}.
+\end{cases}
+\label{eq:calibration-row-transform}
+\end{equation}
+
+The logit respects the upper and lower bounds of a fraction, while the inverse
+hyperbolic sine is defined at zero and for the negative tail of tumor growth but
+is approximately logarithmic at larger magnitudes. Spread statistics are
+positive and are compared on the log scale. This gives 54 logit-scale, 28
+inverse-hyperbolic-sine-scale, and 13 log-scale rows in the active corpus.
+
+Rows from the same cohort are not treated as independent merely because a paper
+reported several cell types or several summaries of one target. One set of
+virtual-patient indices is shared by all rows in a cohort, and repeated
+resampling of that cohort estimates the joint sampling covariance of its row
+statistics. The cohort registry additionally records two counted patient-sharing
+blocks: the overlapping terminal and progenitor-like CD8 measurements of
+Freed-Pastor et al., and the baseline and two randomized treatment-arm cohorts
+of Li et al. \citep{li2022multiomic}. Shared patients are drawn once within
+these blocks and each cohort's statistics are evaluated on its declared
+members. This preserves identifiable within-study dependence without requiring
+unavailable patient identities. Cohorts with no declared sharing are treated as
+independent sampling blocks. Source, assay modality, specimen material,
+preservation, and measurement context remain attached to every target for
+auditing and prespecified sensitivity analyses.
+
 \subsection{Submodel-informed construction of parameter priors}
 \label{sec:submodel-priors}
 
@@ -1622,6 +1760,259 @@ submodel copula represents parameters jointly constrained by the same evidence
 and is therefore epistemic. It is not used as the correlation of parameters
 across virtual patients. Between-patient widths and correlations are specified
 separately in the population prior described below.
+
+\subsection{Construction of the virtual-population prior}
+\label{sec:population-prior}
+
+The population prior is a consequential part of the PDAC analysis rather than
+a diffuse initialization for whole-model fitting. The retained calibration
+corpus contains 38 empirical targets contributing 95 reported statistics from
+22 contributing cohorts, whereas the population model contains 219 varying
+parameters.
+Several statistics also arise from the same cohorts or describe related
+quantities and therefore do not constitute independent information about 219
+parameter directions. We consequently use the source-backed parameter priors
+to regularize directions that the whole-model corpus cannot identify and
+interpret the calibrated population as a posterior conditional on these
+biological assumptions. Parameters or parameter combinations that do not move
+away from their prior are not described as having been learned from the
+whole-model calibration data.
+
+Let $h_j$ denote the population coordinate for parameter $j$:
+
+\begin{equation}
+h_j(\theta)=
+\begin{cases}
+\log\theta, & \theta>0,\\
+\operatorname{logit}(\theta), & 0<\theta<1
+  \text{ and the parameter is intrinsically bounded}.
+\end{cases}
+\label{eq:population-margin-map}
+\end{equation}
+
+For virtual patient $n$, the complete parameter vector is generated by
+
+\begin{align}
+\boldsymbol{z}_n&\sim\mathcal{N}(\boldsymbol{0},\boldsymbol{I}),
+\label{eq:population-base-draw}\\
+\boldsymbol{\eta}_n
+&=\boldsymbol{\mu}
+ +\operatorname{diag}(\boldsymbol{\omega})
+  \boldsymbol{L}_{R}\boldsymbol{z}_n,
+\qquad
+\boldsymbol{R}_{\mathrm{BP}}
+ =\boldsymbol{L}_{R}\boldsymbol{L}_{R}^{\mathsf T},
+\label{eq:population-correlated-draw}\\
+\theta_{nj}&=h_j^{-1}(\eta_{nj}).
+\label{eq:population-natural-parameter}
+\end{align}
+
+Here $\boldsymbol{\mu}$ is the vector of population medians in transformed
+coordinates, $\omega_j$ is the between-patient standard deviation on that
+coordinate, and $\boldsymbol{R}_{\mathrm{BP}}$ is the between-patient
+correlation matrix. Equation~\eqref{eq:population-natural-parameter} gives a
+lognormal patient distribution for ordinary positive parameters and a
+logit-normal distribution for bounded fractions. The same transformation and
+correlation factor are used to construct the QSP simulation pool and the
+patient cloud evaluated during calibration.
+
+The population-center prior in Eq.~\eqref{eq:vpop-center-prior} can equivalently
+be written
+
+\begin{equation}
+\boldsymbol{\mu}=\boldsymbol{\mu}_0+
+\boldsymbol{L}_{\mu}\boldsymbol{\xi},
+\qquad
+\boldsymbol{\xi}\sim\mathcal{N}(\boldsymbol{0},\boldsymbol{I}).
+\label{eq:population-center-noncentered}
+\end{equation}
+
+The 219-dimensional center is assembled in the fixed parameter order of the
+QSP model. The empirical submodel aggregate supplies 152 marginals. Parameters
+without a retained submodel posterior receive their independently elicited
+CSV marginal, and the structural child in
+Eq.~\eqref{eq:derived-parameter-prior} replaces its otherwise independent CSV
+entry. The submodel copula supplies the nonzero blocks of the epistemic
+correlation used in $\boldsymbol{L}_{\mu}$; all other center correlations are
+zero unless induced by the structural child. Thus a relationship inferred
+because the same experiment constrained two parameters is retained as
+uncertainty about the population center but is not mistaken for biological
+covariation across patients.
+
+For the three intrinsically bounded parameters in the current prior, the
+center and uncertainty are moved from log coordinates to logit coordinates.
+If $m_j$ is the elicited median and $s_j$ its log-space standard deviation, the
+first-order conversion is
+
+\begin{equation}
+\mu_{0j}=\operatorname{logit}(m_j),
+\qquad
+s_{j,\mathrm{logit}}\simeq\frac{s_j}{1-m_j}.
+\label{eq:log-to-logit-prior-conversion}
+\end{equation}
+
+This preserves the median while ensuring that every population-center and
+patient draw respects the unit-interval support. One additional parameter,
+initial tumor diameter, is treated as an asserted presentation variable rather
+than a learned biological mechanism: its median is 3.2 cm, center uncertainty
+is 0.31 on the log scale, and between-patient width is 0.40. Because the model
+integrates each patient until this diameter is reached, allowing the same
+calibration data to freely estimate its center or width would confound
+biological heterogeneity with diagnosis-time ascertainment.
+
+\subsubsection{Prior widths for between-patient variability}
+
+Between-patient widths are not copied from the marginal uncertainty of the
+submodel posterior. The latter describes how uncertain the population center
+is, whereas $\omega_j$ describes how much patients differ around one fixed
+center. In particular, a tightly measured rate may vary substantially across
+patients, and a poorly known material constant need not. Each parameter is
+therefore assigned a biological role that determines its initial width
+$\omega_{0j}$. Table~\ref{tab:omega-roles} gives the current rubric. For an
+ordinary lognormal margin, the corresponding coefficient of variation is
+$\sqrt{\exp(\omega_{0j}^2)-1}$; the six role widths correspond to coefficients
+of variation of approximately 0.80, 0.53, 0.36, 0.15, 0.10, and 0.05,
+respectively.
+
+\begin{table}[htbp]
+\centering
+\caption{Role-based prior widths for between-patient variability. Role counts
+cover 218 parameters; the 219th, initial tumor diameter, is separately asserted
+at $\omega_0=0.40$.}
+\label{tab:omega-roles}
+\begin{tabular}{l@{\hspace{1em}}rrp{7.2cm}}
+\toprule
+Role & Count & $\omega_0$ & Interpretation \\
+\midrule
+Patient trait & 15 & 0.70 & Clinically or histologically heterogeneous
+features expected to differ substantially among patients. \\
+Lumped mechanism & 37 & 0.50 & Effective parameters that absorb unresolved
+spatial, cellular, or biochemical structure. \\
+Default biological & 138 & 0.35 & Biological parameters for which no stronger
+claim about patient variability was supported. \\
+Packing limit & 12 & 0.15 & Cell-size or geometric capacity constraints. \\
+Material constant & 4 & 0.10 & Physical or product properties expected to
+vary little between patients. \\
+Structural parameter & 12 & 0.05 & Numerical gates or response-shape parameters
+that do not represent an independently varying patient property. \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+For a logit-normal margin, $\omega_0$ is instead a log-odds standard deviation and the
+coefficient-of-variation interpretation does not apply. The full role table
+records a rationale for every nondefault assignment. In the current prior, no
+retained submodel population-scale estimate with a resolvable biological sample
+size was used to replace these widths. This is deliberate: sampling uncertainty
+in a reported mean, proxy-system variation, and between-patient PDAC variation
+are not interchangeable evidence.
+
+Where a future target supplies an across-patient log-scale width
+$\widehat\omega_j$ from $n_j$ biological units, the implemented rule shrinks
+that estimate toward its role prior rather than substituting a small-sample
+standard deviation directly:
+
+\begin{equation}
+\log\omega_{0j}^{*}=
+\frac{2(n_j-1)\log\widehat\omega_j
+      +\tau_{\mathrm{role}}^{-2}\log\omega_{\mathrm{role},j}}
+     {2(n_j-1)+\tau_{\mathrm{role}}^{-2}},
+\qquad \tau_{\mathrm{role}}=0.5.
+\label{eq:omega-data-shrinkage}
+\end{equation}
+
+This layer is part of the prespecified prior construction but does not alter any
+width in the present analysis.
+
+\subsubsection{Between-patient correlation}
+
+Pairwise elicitation of a 219-by-219 correlation matrix is neither practical
+nor guaranteed to produce a positive-definite matrix. We instead elicited eight
+latent patient axes: myCAF desmoplasia, iCAF chemokine exclusion, suppressive
+myeloid biology, Treg/apCAF tolerance, effector-T-cell inflammation,
+growth/angiogenesis, antigenicity/priming, and exhaustion/checkpoint biology.
+For patient $n$, the standardized deviation of parameter $j$ is represented as
+
+\begin{align}
+r_{nj}&=\sum_{k=1}^{8}\lambda_{jk}f_{nk}+\psi_j\epsilon_{nj},
+\qquad f_{nk},\epsilon_{nj}\overset{\mathrm{iid}}{\sim}\mathcal{N}(0,1),
+\label{eq:patient-axis-factor-model}\\
+\psi_j^2&=1-\sum_{k=1}^{8}\lambda_{jk}^2,
+\label{eq:patient-axis-uniqueness}\\
+\boldsymbol{R}_{\mathrm{BP}}
+&=\boldsymbol{\Lambda}\boldsymbol{\Lambda}^{\mathsf T}
+ +\operatorname{diag}(\boldsymbol{\psi}^2).
+\label{eq:patient-axis-correlation}
+\end{align}
+
+Loadings were recorded as signed primary, secondary, or weak relationships,
+mapped to magnitudes 0.8, 0.5, and 0.3. A parameter's total communality was
+capped at 0.81, leaving at least 19\% idiosyncratic variance and ensuring a
+strictly positive-definite correlation matrix. Five domain-specific elicitor
+perspectives proposed and reviewed the axes and individual loadings; their
+votes and rationales are retained with the input files. The final map contains
+88 loading assignments across 83 parameters. The other 136 parameters remain
+independent across patients, which is the default when no biological
+correlation was justified.
+
+Finally, whole-model calibration can update the overall magnitude and relative
+pattern of the role-based widths while shrinking weakly informed directions
+toward the prior. Before sensitivity-based dimension reduction, this layer is
+
+\begin{align}
+s&\sim\mathcal{N}(0,\tau_s^2),
+&u_j&\sim\mathcal{N}(0,\tau_u^2),
+\qquad \tau_s=\tau_u=0.30,
+\label{eq:omega-hyperpriors}\\
+\omega_j&=\omega_{0j}
+ \exp\!\left(s+u_j-\overline{u}\right).
+\label{eq:omega-calibration-map}
+\end{align}
+
+Centering $u_j$ makes $s$ the unique global width level, while $u_j$ changes
+the relative width profile. The presentation-size parameter is excluded from
+both updates. The subsequent sensitivity reduction restricts the estimated
+center and width changes to directions that the 95-statistic corpus can
+meaningfully constrain; that calibration parameterization is described in the
+following subsection.
+
+\subsection{Virtual-population calibration with vpop2}
+\label{sec:vpop-calibration}
+
+We used \texttt{vpop2} as the inference engine for the PDAC application. A
+training design was sampled from the population prior in
+Section~\ref{sec:population-prior} and evaluated with the QSP model under four
+scenarios: untreated baseline, untreated clinical progression, neoadjuvant
+GVAX, and neoadjuvant GVAX plus nivolumab. Scenario-specific neural-network
+emulators mapped the 219 patient parameters to the model readouts required by
+the calibration corpus. A separately held-out portion of the simulation design
+was used to quantify prediction error before whole-model fitting.
+
+The fit estimated changes in the population center and between-patient widths
+relative to their priors. These changes were represented in sensitivity-based
+reduced coordinates so that the calibration did not attempt to identify
+arbitrary directions in the 219-parameter space from 95 reported statistics.
+For each candidate population, a fixed cloud of correlated virtual patients
+was propagated through the emulators and reduced to the same cohort-level
+summary statistics as the empirical corpus. The likelihood included reported
+sampling uncertainty and the additional uncertainty attributable to finite
+virtual-patient clouds, emulator prediction, and omitted parameter directions.
+Posterior draws were converted to fresh virtual populations for posterior
+predictive checks and paired comparisons among treatment scenarios.
+
+Algorithm derivation, benchmark validation, and general convergence assessment
+of \texttt{vpop2} are reported separately. Here we report only the
+application-specific design, emulator accuracy, retained dimensions, sampling
+settings, fit diagnostics, and posterior predictive adequacy needed to
+interpret the PDAC results.
+
+% TODO after the production rerun: insert final design/score sizes, emulator
+% held-out metrics, retained center/width ranks, cloud size, chains,
+% warmup/samples, seeds, software revisions, and concise fit diagnostics.
+% Regenerate vpop2's locked calibration table from this canonical corpus: the
+% current table predates mdsc_density_baseline and the tumor-growth rename, and
+% the production export must preserve the two counted patient-sharing blocks.
 
 \section*{Data and code availability}
 

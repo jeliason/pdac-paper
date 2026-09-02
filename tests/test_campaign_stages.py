@@ -226,6 +226,8 @@ def test_sensitivity_exclusion_is_written_to_corpus_metadata(tmp_path):
     assert meta["excluded_targets"] == ["mdsc_density_baseline"]
     assert meta["n_targets"] == 37
     assert meta["n_rows"] == 93
+    assert meta["n_cohorts"] == 21
+    assert meta["n_registered_cohorts"] == 28
 
 
 def test_diagnosed_fit_submission_builds_one_shared_metric_first(tmp_path):

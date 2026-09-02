@@ -155,8 +155,17 @@ not the scientific subject.
   - Low-dose cyclophosphamide pharmacodynamics and nivolumab coupling.
   - Aggregate observables used to map model states to reported measurements.
 - Treatment scenarios, dosing, and simulation protocol.
-- Literature search, evidence inclusion, and extraction.
-- Model-observable definitions, units, transformations, and cohort structure.
+- Whole-model calibration corpus and model-observable mapping.
+  - Human-PDAC inclusion rule and separation of clinical population targets
+    from proxy-system evidence used only in submodel priors.
+  - Thirty-eight targets and 95 statistics from 22 contributing cohorts in 18
+    source studies, summarized across the four simulation scenarios.
+  - Executable readout definitions with explicit units, denominators, scenario,
+    and time point.
+  - Statistic-preserving comparison of quantiles, means, SEs, SDs, and IQRs on
+    logit, asinh, or log scales fixed by quantity support.
+  - Joint cohort resampling and counted patient-sharing blocks to retain
+    dependence without double-counting reported summaries.
 - Evidence-specific submodel priors.
   - Retained target corpus, source provenance, executable data derivations, and
     typed forward models.
@@ -168,10 +177,25 @@ not the scientific subject.
     derived priors, and freshness hashes.
   - Explicit separation of uncertainty in the population center from
     between-patient widths and correlations.
-- Virtual population calibration with vpop2, referring methodological validation
-  to the separate methods paper.
-- Emulator and dimension-reduction implementation details needed to reproduce
-  this application.
+- Population-prior construction as a primary methodological component, because
+  the whole-model corpus is sparse relative to the parameter dimension.
+  - The 219-parameter patient law, with lognormal and bounded logit-normal
+    margins and a distinct epistemic prior on the population center.
+  - Composition of 152 submodel-informed marginals with independent elicited
+    fallbacks, the structural derived prior, and the asserted presentation-size
+    marginal.
+  - Role-based between-patient widths, their biological rationales, and the
+    explicit statement that no current width is inferred by reinterpreting
+    sampling error as patient heterogeneity.
+  - Eight elicited biological axes, the positive-definite factor correlation,
+    and independence as the default when no correlation was justified.
+  - Global and relative-width hyperpriors, followed by sensitivity-based
+    restriction to directions supported by the limited calibration corpus.
+- Brief PDAC-specific application of vpop2: the four simulated scenarios,
+  training and held-out designs, emulator adequacy, retained center/width
+  dimensions, fitting settings, and production-fit quality checks.
+- Explicitly refer the vpop2 derivation, benchmark studies, general convergence
+  assessment, and dimension-reduction validation to its separate methods paper.
 - Posterior predictive checks and biological population summaries.
 - Paired treatment contrasts.
 - External holdout or predictive evaluation, if used.
