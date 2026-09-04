@@ -1,11 +1,13 @@
 # PDAC paper workspace
 
-[`main.tex`](main.tex) contains the complete manuscript, and
+[`main.tex`](main.tex) contains the manuscript, [`supplement.tex`](supplement.tex)
+contains the independent Supplementary Information document, and
 [`references.bib`](references.bib) contains the bibliography. From this
-directory, compile with:
+directory, compile both documents with:
 
 ```bash
 latexmk -pdf main.tex
+latexmk -pdf supplement.tex
 ```
 
 [`outline.md`](outline.md) remains the working outline for the PDAC virtual

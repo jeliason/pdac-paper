@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{caption}
+\captionsetup[table]{skip=8pt}
+\usepackage{pdflscape}
+\definecolor{PaperLinkBlue}{HTML}{1769C2}
+\usepackage[
+  colorlinks=true,
+  linkcolor=PaperLinkBlue,
+  urlcolor=PaperLinkBlue
+]{hyperref}
+
+\begin{document}
+
+\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{table}{0}
+
+\begin{landscape}
+\begin{center}
+{\LARGE\bfseries Supplementary Information\par}
+\vspace{6pt}
+{\large A calibrated virtual population model of pancreatic cancer
+heterogeneity and neoadjuvant immunotherapy response\par}
+\end{center}
+
+\noindent The complete source-annotated records underlying this table are
+available in the
+\href{https://github.com/jeliason/pdac-paper/tree/main/corpus}{\texttt{pdac-paper}
+GitHub repository}.
+
+\input{tables/full_evidence_corpus.tex}
+\end{landscape}
+
+\end{document}

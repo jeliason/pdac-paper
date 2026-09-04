@@ -157,9 +157,10 @@ whole-body structure while resolving processes that are especially prominent
 in the pancreatic tumor microenvironment.
 
 The new stromal layer distinguishes quiescent pancreatic stellate cells from
-iCAF, myCAF, and apCAF states and links these phenotypes to soluble mediators,
-collagen accumulation, tissue mechanics, immune exclusion, and local carrying
-capacity. The previous aggregate antigen-presenting-cell module is expanded
+iCAF, myCAF, and apCAF states and links these phenotypes to soluble mediators
+(such as IL-6 and CXCL12), collagen accumulation, tissue mechanics, immune
+exclusion, and local carrying capacity. The previous aggregate
+antigen-presenting-cell module is expanded
 into cDC1 and cDC2 lineages with distinct recruitment, maturation, migration,
 and antigen-presentation routes. T-cell dynamics distinguish functional,
 progenitor-exhausted, and terminally exhausted CD8 states and include local
@@ -216,8 +217,7 @@ differentiation, migration, or transport; red tee-ended links denote inhibition;
 teal dashed links denote modulation or gating; and purple bidirectional links
 denote reversible phenotypic transitions. The diagram emphasizes the
 PDAC-relevant cellular and signaling network rather than every pharmacokinetic
-species. It is rendered from the canonical D2 schematic maintained with the
-\texttt{qspio-pdac} model.}
+species.}
 \label{fig:detailed-model-schematic}
 \end{figure}
 \end{landscape}
@@ -258,6 +258,12 @@ In particular, the corpus is sparse relative to the 219 varied parameters and
 is unevenly distributed across scenarios and biological processes. The
 source-backed parameter and population priors are therefore integral to the
 analysis rather than weak initialization choices.
+
+A row-level listing is provided in Supplementary Table~S1. The complete
+source-annotated published-evidence corpus underlying these summaries can be
+viewed in the
+\href{https://github.com/jeliason/pdac-paper/tree/main/corpus}{\texttt{pdac-paper}
+GitHub repository}.
 
 \begin{figure}[htbp]
 \centering

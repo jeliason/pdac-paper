@@ -36,7 +36,7 @@ help:
 	@echo "  make test                     -- the suite"
 	@echo "  make check-priors-sync        -- parameters_PDAC.m vs pdac_priors.csv"
 	@echo "  make check-cpp-sync           -- live priors vs param_all.xml"
-	@echo "  make paper-evidence           -- regenerate Figure 3 and Table 1"
+	@echo "  make paper-evidence           -- regenerate Figure 3 and evidence tables"
 	@echo "  make refresh-observables      -- re-emit $(OBSERVABLES) from the SBML"
 	@echo "  make check-observables-sync   -- is $(OBSERVABLES) stale?"
 	@echo
