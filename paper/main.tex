@@ -90,7 +90,7 @@ tumors into immunogenic foci, while also exposing regulatory mechanisms that
 may constrain the resulting response
 \citep{thomas2004crosspriming,lutz2014gvax}. More recent studies have evaluated
 GVAX with low-dose cyclophosphamide and the addition of PD-1 blockade in
-resectable PDAC. Multi-omic analysis and the associated platform trial showed
+resectable PDAC. Multi-omic analysis and an associated platform trial showed
 measurable remodeling of the tumor immune microenvironment, but also substantial
 variation across patients and treatment arms
 \citep{li2022multiomic,heumann2023platform}. These data create an opportunity to
@@ -100,17 +100,18 @@ stratification difficult.
 
 A quantitative model can connect these measurements only if it represents both
 the relevant mechanisms and the heterogeneity of the patient population.
-Published PDAC data are distributed across studies, assays, tissue regions,
-clinical settings, and summary-statistic formats. Most measurements are
-cross-sectional cohort summaries rather than jointly observed patient-level
-trajectories. A single nominal parameter set can therefore reproduce a central
-tendency while failing to represent the observed population range or the
+Published PDAC data are fragmented across studies, assays, tissue regions, and
+clinical settings, and few biological features are measured jointly in the
+same patients. Most measurements provide cross-sectional cohort summaries
+rather than patient-level trajectories. A single nominal parameter set can
+therefore reproduce a central tendency while failing to represent the observed
+population range or the
 co-occurrence of stromal, myeloid, dendritic-cell, and T-cell phenotypes.
 Conversely, fitting a high-dimensional population without biologically informed
 constraints can attribute sparse clinical evidence to many equally plausible
 parameter combinations. Population priors and source-specific observable
-definitions are thus central to the biological interpretation of a PDAC virtual
-population.
+definitions are thus central to the biological interpretation of the virtual
+population generated from a mechanistic model.
 
 The present model builds on a cumulative quantitative systems pharmacology
 (QSP) lineage. The systemic model of \citet{wang2022macrophages} linked tumor
@@ -121,7 +122,7 @@ extracellular-matrix regulation in hepatocellular carcinoma. These studies
 provide a mechanistic foundation, but they do not by themselves represent the
 PDAC-specific stromal states, dendritic-cell specialization, local exhaustion
 niches, or neoadjuvant GVAX protocol needed here. Nor does calibration of a
-nominal patient answer the population-level question of how those mechanisms
+nominal median patient answer the population-level question of how those mechanisms
 vary together and shape heterogeneous treatment response.
 
 In this study, we extended the inherited systemic QSP framework with
@@ -130,8 +131,9 @@ dendritic-cell, T-cell-state, myeloid, cytokine, and GVAX mechanisms. We then
 assembled a source-backed calibration corpus spanning untreated PDAC, clinical
 progression, GVAX with low-dose cyclophosphamide, and the addition of nivolumab.
 Because the clinical corpus is sparse relative to the number of varied
-mechanisms, we combined evidence-specific submodel priors with an explicitly
-structured population prior before calibrating the joint virtual population.
+mechanisms, we used targeted experimental evidence to constrain individual
+parameter values and separately specified the plausible structure of
+between-patient variation before calibrating the joint virtual population.
 Our objectives were to determine whether the calibrated population reproduces
 the retained clinical evidence, identify the biological dimensions of PDAC
 heterogeneity supported by those data, and use paired virtual-patient
@@ -1685,8 +1687,9 @@ The whole-model calibration corpus was restricted to quantitative summaries
 from human PDAC cohorts that could be assigned to a defined simulation
 scenario, cohort size, observation time, and model readout. Evidence from
 perturbation experiments or proxy systems that constrained an individual
-mechanism but did not describe a clinical PDAC population was reserved for the
-submodel priors in Section~\ref{sec:submodel-priors}. Records awaiting review,
+mechanism but did not describe a clinical PDAC population was used only to
+construct parameter priors as described in
+Section~\ref{sec:submodel-priors}. Records awaiting review,
 records without a resolvable cohort, and explicitly excluded records were not
 available to the whole-model likelihood. No target-level sensitivity exclusion
 was applied in the primary corpus.
@@ -1815,7 +1818,7 @@ independent sampling blocks. Source, assay modality, specimen material,
 preservation, and measurement context remain attached to every target for
 auditing and prespecified sensitivity analyses.
 
-\subsection{Submodel-informed construction of parameter priors}
+\subsection{Literature-informed construction of parameter priors}
 \label{sec:submodel-priors}
 
 Parameter values were constrained before whole-model virtual-population fitting
@@ -1824,6 +1827,18 @@ from fitting the full PDAC model to population-level baseline and treatment
 targets. Its purpose is to translate heterogeneous experimental and clinical
 measurements into biologically supported prior distributions for individual
 QSP parameters and small, jointly identifiable parameter groups.
+
+Literature evidence was identified and codified using MAPLE (Model-Aware
+Parameterization from Literature Evidence) \citep{eliason2026maple}. Its
+model-aware, LLM-assisted workflow supported literature search, paper
+assessment, and structured extraction into machine-readable submodel-target
+records. Extracted values were linked to source locations or text excerpts and
+were subjected to automated schema, unit, provenance, and executable-code
+checks. Modelers then reviewed the source fidelity, mechanistic mapping,
+assumptions, and uncertainty model. MAPLE was used to construct and validate
+the evidence records; Bayesian parameter inference and posterior aggregation
+were performed subsequently with \texttt{qsp-submodel}
+\citep{eliason2026qspsubmodel} as described below.
 
 The retained library contains 134 submodel targets from 121 primary source
 records. Together, these targets define 374 observation terms and directly
