@@ -9,10 +9,13 @@ qspio-pdac scenario files rather than a second paper-only transcription.
 from __future__ import annotations
 
 import argparse
+import csv
+import math
 import os
 import sys
 from collections import Counter
 from pathlib import Path
+from statistics import NormalDist
 
 os.environ.setdefault(
     "MPLCONFIGDIR",
@@ -24,6 +27,7 @@ os.environ.setdefault(
 )
 
 import matplotlib
+import numpy as np
 import yaml
 
 matplotlib.use("pdf")
@@ -40,6 +44,15 @@ from campaign.stages.corpus import build  # noqa: E402
 FIGURE_PATH = ROOT / "paper" / "figures" / "evidence_corpus.pdf"
 TABLE_PATH = ROOT / "paper" / "tables" / "scenario_summary.tex"
 SUPPLEMENT_TABLE_PATH = ROOT / "paper" / "tables" / "full_evidence_corpus.tex"
+SUBMODEL_PRIOR_TABLE_PATH = (
+    ROOT / "paper" / "tables" / "submodel_prior_inventory.tex"
+)
+SUBMODEL_PRIORS_PATH = ROOT / "parameters" / "submodel_priors.yaml"
+SUBMODEL_GRID_PATH = ROOT / "parameters" / "submodel_priors.npz"
+PARAMETER_PRIORS_PATH = ROOT / "parameters" / "pdac_priors.csv"
+SUBMODEL_CONFIG_PATH = (
+    ROOT / "corpus" / "submodel_targets" / "submodel_config.yaml"
+)
 
 SCENARIOS = (
     {
@@ -111,6 +124,57 @@ UNIT_LABELS = {
     "nanomolar": r"nM",
     "picogram/milligram": r"pg/mg",
 }
+
+PRIOR_UNIT_LABELS = {
+    "1/(cell*day)": r"cell$^{-1}$ day$^{-1}$",
+    "1/(centimeter^3*minute)": r"cm$^{-3}$ min$^{-1}$",
+    "1/(day*cell)": r"cell$^{-1}$ day$^{-1}$",
+    "1/day": r"day$^{-1}$",
+    "1/day/cell": r"cell$^{-1}$ day$^{-1}$",
+    "1/minute": r"min$^{-1}$",
+    "cell": r"cells",
+    "cell/(milliliter*day)": r"cells mL$^{-1}$ day$^{-1}$",
+    "cell/day": r"cells day$^{-1}$",
+    "cell/milliliter": r"cells mL$^{-1}$",
+    "dimensionless": r"--",
+    "gram/milliliter": r"g mL$^{-1}$",
+    "micrometer": r"$\mu$m",
+    "milligram/(cell*day)": r"mg cell$^{-1}$ day$^{-1}$",
+    "milliliter": r"mL",
+    "milliliter/(cell*day)": r"mL cell$^{-1}$ day$^{-1}$",
+    "molecule/micrometer^2": r"molecules $\mu$m$^{-2}$",
+    "nanomolarity": r"nM",
+    "nanomolarity*liter/(cell*day)": r"nM L cell$^{-1}$ day$^{-1}$",
+    "nanomolarity/cell/day": r"nM cell$^{-1}$ day$^{-1}$",
+    "nanomole/(cell*day)": r"nmol cell$^{-1}$ day$^{-1}$",
+    "nanomole/cell": r"nmol cell$^{-1}$",
+    "nanomole/cell/day": r"nmol cell$^{-1}$ day$^{-1}$",
+    "nanomole/cell/hour": r"nmol cell$^{-1}$ h$^{-1}$",
+    "picogram/(cell*day)": r"pg cell$^{-1}$ day$^{-1}$",
+    "picogram/cell/day": r"pg cell$^{-1}$ day$^{-1}$",
+    "picogram/milliliter": r"pg mL$^{-1}$",
+    "picomolarity": r"pM",
+}
+
+SUBMODEL_GROUP_LABELS = {
+    "CAF_death_rates": "CAF death rates",
+    "TGFb_EC50_immune": r"immune TGF-$\beta$ EC50s",
+    "IL6_EC50s": "myeloid IL-6 EC50s",
+    "naive_T_death_rates": "naive-T-cell death rates",
+    "CXCL12_secretion_rates": "CXCL12 secretion rates",
+    "IL10_secretion_rates": "IL-10 secretion rates",
+}
+
+DOMAIN_ORDER = (
+    "Tumor growth, antigen, and vasculature",
+    "CAF, ECM, and mechanics",
+    "Soluble mediators",
+    "Dendritic cells, antigen presentation, and GVAX",
+    "T-cell priming, homeostasis, and trafficking",
+    "T-cell dysfunction and checkpoint control",
+    "Treg biology and cyclophosphamide",
+    "Macrophage and MDSC biology",
+)
 
 
 def _tex(text: object) -> str:
@@ -444,6 +508,278 @@ def _render_supplement_table(cohorts, targets) -> str:
     )
 
 
+def _submodel_domain(name: str) -> str:
+    if (
+        any(token in name for token in ("Treg", "_Cy_", "k_Cy"))
+        or name.startswith(("ArgI_", "Emax_ArgI"))
+    ):
+        return "Treg biology and cyclophosphamide"
+    if any(
+        token in name
+        for token in ("APC", "cDC", "GMCSF", "GVAX", "k_P1", "f_help_indep")
+    ):
+        return "Dendritic cells, antigen presentation, and GVAX"
+    if any(
+        token in name
+        for token in (
+            "CCL2",
+            "CXCL12",
+            "IFNg",
+            "IL1",
+            "IL2",
+            "IL6",
+            "IL10",
+            "IL12",
+            "TGFb",
+        )
+    ):
+        return "Soluble mediators"
+    if (
+        any(
+            token in name
+            for token in (
+                "CAF",
+                "PSC",
+                "qpsc",
+                "iCAF",
+                "myCAF",
+                "apCAF",
+                "collagen",
+                "_col",
+                "stiff",
+                "pore",
+                "E_ref",
+                "E_50_fib",
+                "n_fib",
+                "f_stroma",
+                "stroma_support",
+                "Ve_T",
+            )
+        )
+        or name == "d_crit_T"
+    ):
+        return "CAF, ECM, and mechanics"
+    if any(
+        token in name
+        for token in (
+            "Mac",
+            "MDSC",
+            "M1_",
+            "M2_",
+            "M1pol",
+            "M2pol",
+            "K_M1",
+            "k_MMP_M2",
+        )
+    ):
+        return "Macrophage and MDSC biology"
+    if any(
+        token in name for token in ("exh", "Texh", "PD1", "reinvig", "pex_diff")
+    ):
+        return "T-cell dysfunction and checkpoint control"
+    if any(
+        token in name
+        for token in (
+            "CD8",
+            "CD4",
+            "_Th",
+            "nT",
+            "N_div",
+            "q_n",
+            "rho_Th",
+            "V_niche",
+        )
+    ):
+        return "T-cell priming, homeostasis, and trafficking"
+    return "Tumor growth, antigen, and vasculature"
+
+
+def _prior_value(value: float) -> str:
+    if value == 0:
+        return r"\(0\)"
+    exponent = math.floor(math.log10(abs(value)))
+    if exponent < -3 or exponent >= 3:
+        mantissa = value / (10**exponent)
+        return rf"\({mantissa:.3g}\mathbin{{\times}}10^{{{exponent}}}\)"
+    return rf"\({value:.3g}\)"
+
+
+def _copula_blocks(copula) -> dict[str, tuple[str, int]]:
+    names = list(copula["parameters"])
+    correlation = np.asarray(copula["correlation"], dtype=float)
+    if correlation.shape != (len(names), len(names)):
+        raise ValueError("submodel copula dimensions do not match its parameter list")
+
+    remaining = set(range(len(names)))
+    components = []
+    while remaining:
+        root = remaining.pop()
+        component = {root}
+        frontier = [root]
+        while frontier:
+            current = frontier.pop()
+            neighbors = {
+                index
+                for index in remaining
+                if abs(correlation[current, index]) > 1e-12
+            }
+            remaining.difference_update(neighbors)
+            component.update(neighbors)
+            frontier.extend(neighbors)
+        if len(component) > 1:
+            components.append(sorted(names[index] for index in component))
+
+    components.sort(key=lambda component: min(name.casefold() for name in component))
+    result = {}
+    for block_index, component in enumerate(components, start=1):
+        label = f"C{block_index:02d}"
+        for name in component:
+            result[name] = (label, len(component))
+    if len(result) != 56:
+        raise ValueError(f"expected 56 retained copula parameters, found {len(result)}")
+    return result
+
+
+def _render_submodel_prior_inventory() -> str:
+    with SUBMODEL_PRIORS_PATH.open(encoding="utf-8") as handle:
+        aggregate = yaml.safe_load(handle)
+    with SUBMODEL_CONFIG_PATH.open(encoding="utf-8") as handle:
+        submodel_config = yaml.safe_load(handle)
+    with PARAMETER_PRIORS_PATH.open(encoding="utf-8", newline="") as handle:
+        units = {row["name"]: row["units"] for row in csv.DictReader(handle)}
+    with np.load(SUBMODEL_GRID_PATH, allow_pickle=True) as grid:
+        z_grid = np.asarray(grid["z"], dtype=float)
+        q_grid = np.asarray(grid["q"], dtype=float)
+        grid_names = [str(name) for name in grid["names"]]
+
+    parameters = aggregate["parameters"]
+    if len(parameters) != 152:
+        raise ValueError(f"expected 152 submodel marginals, found {len(parameters)}")
+    configured_groups = {
+        group["group_id"]: {member["name"] for member in group["members"]}
+        for group in submodel_config["groups"]
+    }
+    parameter_group = {
+        name: group_id
+        for group_id, members in configured_groups.items()
+        for name in members
+    }
+    copula_blocks = _copula_blocks(aggregate["copula"])
+    normal = NormalDist()
+    z_lower = normal.inv_cdf(0.025)
+    z_upper = normal.inv_cdf(0.975)
+
+    grouped = {domain: [] for domain in DOMAIN_ORDER}
+    for parameter in parameters:
+        name = parameter["name"]
+        marginal = parameter["marginal"]
+        index = int(marginal["index"])
+        if marginal["distribution"] != "empirical_log":
+            raise ValueError(f"{name}: expected empirical_log marginal")
+        if grid_names[index] != name:
+            raise ValueError(
+                f"{name}: grid index {index} contains {grid_names[index]}"
+            )
+        median = math.exp(float(np.interp(0.0, z_grid, q_grid[index])))
+        if not math.isclose(median, float(marginal["median"]), rel_tol=2e-5):
+            raise ValueError(f"{name}: YAML median does not match the quantile grid")
+        lower = math.exp(float(np.interp(z_lower, z_grid, q_grid[index])))
+        upper = math.exp(float(np.interp(z_upper, z_grid, q_grid[index])))
+        source_targets = parameter.get("source_targets", [])
+        targets = (
+            ", ".join(_tex_identifier(target) for target in source_targets)
+            if source_targets
+            else r"\textit{pool only}"
+        )
+        group_id = parameter_group.get(name)
+        block = copula_blocks.get(name)
+        if group_id:
+            structure = "partially pooled"
+            group_label = SUBMODEL_GROUP_LABELS[group_id]
+            structure += rf" ({group_label})"
+        elif block:
+            structure = "joint"
+        else:
+            structure = "direct"
+        dependence = rf"{block[0]} ($n={block[1]}$)" if block else "ind."
+        unit = units.get(name)
+        if unit not in PRIOR_UNIT_LABELS:
+            raise ValueError(f"{name}: no table label for unit {unit!r}")
+        grouped[_submodel_domain(name)].append(
+            {
+                "name": name,
+                "unit": PRIOR_UNIT_LABELS[unit],
+                "median": _prior_value(median),
+                "interval": f"{_prior_value(lower)}--{_prior_value(upper)}",
+                "cv": _prior_value(float(marginal["cv"])),
+                "targets": targets,
+                "structure": f"{structure}; {dependence}",
+            }
+        )
+
+    rows = []
+    row_number = 0
+    for domain in DOMAIN_ORDER:
+        entries = sorted(grouped[domain], key=lambda row: row["name"].casefold())
+        rows.append(
+            rf"\addlinespace[3pt]\multicolumn{{8}}{{@{{}}l}}{{\textbf{{{domain}}} ($n={len(entries)}$)}} \\*"
+        )
+        for entry in entries:
+            row_number += 1
+            rows.append(
+                " & ".join(
+                    [
+                        str(row_number),
+                        _tex_identifier(entry["name"]),
+                        entry["unit"],
+                        entry["median"],
+                        entry["interval"],
+                        entry["cv"],
+                        entry["targets"],
+                        entry["structure"],
+                    ]
+                )
+                + r" \\"
+            )
+    if row_number != 152:
+        raise ValueError(f"expected 152 inventory rows, generated {row_number}")
+
+    return "\n".join(
+        [
+            "% Generated by paper/figures/build_evidence_corpus.py; do not edit by hand.",
+            r"\begingroup",
+            r"\hbadness=10000",
+            r"\hfuzz=700pt",
+            r"\setlength{\LTleft}{0pt}",
+            r"\setlength{\LTright}{0pt}",
+            r"\setlength{\tabcolsep}{3pt}",
+            r"\scriptsize",
+            r"\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{0.145\linewidth}>{\raggedright\arraybackslash}p{0.095\linewidth}>{\raggedleft\arraybackslash}p{0.065\linewidth}>{\raggedright\arraybackslash}p{0.135\linewidth}>{\raggedleft\arraybackslash}p{0.05\linewidth}>{\raggedright\arraybackslash}p{0.255\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}@{}}",
+            r"\caption{Inventory of evidence-derived parameter priors. Each row is one of the 152 empirical log-marginals passed from the evidence-specific mechanistic analyses to whole-model calibration. The interval is the 2.5th--97.5th percentile range interpolated from the stored quantile grid; CV is the marginal coefficient of variation. Evidence targets identify the quantitative records informing the parameter; \textit{pool only} denotes a family member informed through partial pooling without a direct quantitative target. Direct denotes separate marginal inference, joint denotes inference in an evidence-connected component, and partially pooled denotes hierarchical family inference. C01--C23 identify retained nonzero Gaussian-copula blocks and give their sizes; ind. denotes independence in the aggregate.}\label{tab:submodel-prior-inventory}\\",
+            r"\toprule",
+            r"\# & Parameter & Units & Median & 95\% interval & CV & Evidence target(s) & Structure; dependence \\ ",
+            r"\midrule",
+            r"\endfirsthead",
+            r"\caption[]{Inventory of evidence-derived parameter priors (continued).}\\",
+            r"\toprule",
+            r"\# & Parameter & Units & Median & 95\% interval & CV & Evidence target(s) & Structure; dependence \\ ",
+            r"\midrule",
+            r"\endhead",
+            r"\midrule",
+            r"\multicolumn{8}{r}{Continued on next page}\\",
+            r"\endfoot",
+            r"\bottomrule",
+            r"\endlastfoot",
+            *rows,
+            r"\end{longtable}",
+            r"\noindent\textit{Structural prior outside this inventory:} "
+            r"\texttt{k\_CD8\_T\_vac\_pro} is applied downstream as a noisy, mechanistically linked child of the constitutive intratumoral CD8 proliferation rate; it is not one of the 152 empirical submodel marginals.",
+            r"\endgroup",
+            "",
+        ]
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -462,6 +798,9 @@ def main() -> None:
     SUPPLEMENT_TABLE_PATH.write_text(
         _render_supplement_table(cohorts, targets), encoding="utf-8"
     )
+    SUBMODEL_PRIOR_TABLE_PATH.write_text(
+        _render_submodel_prior_inventory(), encoding="utf-8"
+    )
 
     if not args.supplement_only:
         _render_figure(targets, counts)
@@ -474,7 +813,7 @@ def main() -> None:
     contributing_sources = {
         cohorts[target.cohort_id].source_tag for target in targets
     }
-    outputs = [SUPPLEMENT_TABLE_PATH]
+    outputs = [SUPPLEMENT_TABLE_PATH, SUBMODEL_PRIOR_TABLE_PATH]
     if not args.supplement_only:
         outputs = [FIGURE_PATH, TABLE_PATH, *outputs]
     print(
