@@ -1,7 +1,7 @@
 # PDAC paper workspace
 
 [`main.tex`](main.tex) contains the manuscript, [`supplement.tex`](supplement.tex)
-contains the independent Supplementary Information document, and
+contains the independent detailed Methods and Supplementary Information, and
 [`references.bib`](references.bib) contains the bibliography. From this
 directory, compile both documents with:
 
