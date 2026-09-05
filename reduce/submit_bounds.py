@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Submit the auxiliary natural-history run used to learn diagnosis bounds."""
+"""Submit diagnostic evolve-to-diagnosis runs for emulator bounds."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from qsp_hpc.batch.hpc_job_manager import HPCJobManager
 
 MODEL = Path(__file__).resolve().parents[2] / "qspio-pdac"
 ARM = "diagnosis_bounds"
-CADENCE_DAYS = 20.0
+SCENARIO = "baseline_no_treatment"
 
 
 def main() -> None:
@@ -31,7 +31,7 @@ def main() -> None:
     args = ap.parse_args()
 
     model = args.model_root.resolve()
-    scenario = model / "scenarios" / f"{ARM}.yaml"
+    scenario = model / "scenarios" / f"{SCENARIO}.yaml"
     drug = model / "resources/cpp/drug_metadata.yaml"
     healthy = model / "resources/cpp/healthy_state.yaml"
     for path in (scenario, drug, healthy):
@@ -48,13 +48,12 @@ def main() -> None:
             raise SystemExit(out)
         n = int(json.loads(out)["n_total"]) - args.start_offset
 
-    print(f"{ARM}: {n} draws from offset {args.start_offset}, "
-          f"{CADENCE_DAYS:g}-day cadence")
+    print(f"{ARM}: {n} draws from offset {args.start_offset}")
     if args.dry_run:
         return
 
     config = yaml.safe_load(healthy.read_text())
-    config["evolve"]["healthy_state_only"] = True
+    config["evolve"]["diagnostic_bounds"] = True
     with tempfile.TemporaryDirectory() as tmp:
         healthy_bounds = Path(tmp) / "healthy_state_bounds.yaml"
         healthy_bounds.write_text(yaml.safe_dump(config, sort_keys=False))
@@ -70,7 +69,7 @@ def main() -> None:
         scenario=ARM, scenario_yaml_remote=scenario_remote,
         drug_metadata_yaml_remote=drug_remote,
         healthy_state_yaml_remote=healthy_remote,
-        t_end_days=7300.0, min_cadence_hours=24.0 * CADENCE_DAYS,
+        t_end_days=1.0, min_cadence_hours=24.0,
         jobs_per_chunk=args.jobs_per_chunk, per_sim_timeout_s=900.0,
         samples_start_offset=args.start_offset, evolve_cache=False,
     )

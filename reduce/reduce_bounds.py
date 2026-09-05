@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Reduce the auxiliary natural-history trajectories to diagnosis bounds."""
+"""Collect bounds emitted by diagnostic evolve-to-diagnosis runs."""
 
 from __future__ import annotations
 
@@ -8,48 +8,23 @@ import glob
 import json
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
-
-MIN_DAYS = 120.0
-MAX_DAYS = 7300.0
-
-
-def diameter_cm(volume_ml):
-    return 2.0 * np.cbrt(3.0 * np.asarray(volume_ml) / (4.0 * np.pi))
-
-
-def trajectory_bounds(time, volume):
-    time = np.asarray(time, dtype=float)
-    volume = np.asarray(volume, dtype=float)
-    keep = np.isfinite(time) & np.isfinite(volume) & (volume > 0)
-    time, volume = time[keep], volume[keep]
-    if not len(time) or time.max() < MAX_DAYS - 1.0:
-        return np.nan, np.nan
-    order = np.argsort(time)
-    time, volume = time[order], volume[order]
-    diameter = diameter_cm(volume)
-    at_min = np.interp(MIN_DAYS, time, diameter)
-    before_min = diameter[time < MIN_DAYS]
-    lower = max(at_min, before_min.max(initial=-np.inf))
-    return lower, diameter[time <= MAX_DAYS].max()
+def first(values):
+    return [x[0] if len(x) else float("nan") for x in values]
 
 
 def reduce(chunks):
     frames = []
     for path in sorted(chunks):
-        df = pd.read_parquet(path, columns=["sample_index", "status", "time", "V_T"])
-        lower, upper, status = [], [], df["status"].to_numpy().copy()
-        for i, (t, v) in enumerate(zip(df["time"], df["V_T"])):
-            lo, hi = trajectory_bounds(t, v) if status[i] == 0 else (np.nan, np.nan)
-            if status[i] == 0 and not np.isfinite(lo + hi):
-                status[i] = 1
-            lower.append(lo)
-            upper.append(hi)
-        frames.append(pd.DataFrame({"sample_index": df["sample_index"],
-                                    "status": status, "lower_cm": lower,
-                                    "upper_cm": upper}))
+        df = pd.read_parquet(path, columns=[
+            "sample_index", "status", "diagnosis_lower_cm", "diagnosis_upper_cm"
+        ])
+        frames.append(pd.DataFrame({
+            "sample_index": df["sample_index"], "status": df["status"],
+            "lower_cm": first(df["diagnosis_lower_cm"]),
+            "upper_cm": first(df["diagnosis_upper_cm"]),
+        }))
     return pd.concat(frames, ignore_index=True).sort_values("sample_index")
 
 
