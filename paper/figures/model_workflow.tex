@@ -7,27 +7,27 @@
   stroma/.style={module, fill=green!13, text width=3.25cm},
   immune/.style={module, fill=orange!15, text width=3.25cm},
   myeloid/.style={module, fill=violet!11, text width=3.25cm},
-  treatment/.style={module, fill=red!8, text width=2.65cm, minimum height=0.82cm},
+  treatment/.style={module, fill=red!8, text width=2.45cm, minimum height=0.82cm},
   flowbox/.style={module, fill=black!3, text width=2.25cm, minimum height=1.15cm},
   priorbox/.style={module, fill=green!10, text width=2.35cm, minimum height=1.15cm},
   fitbox/.style={module, fill=blue!10, text width=2.25cm, minimum height=1.15cm},
   arrow/.style={-{Latex[length=2mm]}, line width=0.55pt, draw=black!70},
   biarrow/.style={{Latex[length=2mm]}-{Latex[length=2mm]}, line width=0.55pt,
     draw=black!70},
-  edgelabel/.style={fill=white, fill opacity=0.94, text opacity=1,
-    inner sep=1.4pt, rounded corners=1pt, align=center},
+  edgelabel/.style={fill=white, inner sep=1.3pt, rounded corners=1pt,
+    align=center},
   treatmentarrow/.style={-{Latex[length=2mm]}, line width=0.6pt,
     draw=red!65!black, preaction={draw=white, line width=2.2pt, -}}
 ]
 
 % Panel A: mechanistic organization.
-\node[anchor=west, font=\sffamily\bfseries\small] at (-7.9,5.25) {(A) Mechanistic PDAC model};
+\node[anchor=west, font=\sffamily\bfseries\small] at (-7.9,5.55) {(A) Mechanistic PDAC model};
 
-\node[core] (tumor) at (0,1.95) {PDAC tumor growth\\vasculature and death\\antigen release};
-\node[stroma] (caf) at (-5.35,1.95) {qPSC, iCAF,\\myCAF and apCAF\\collagen mechanics\\immune exclusion};
-\node[immune] (dc) at (0,4.35) {cDC1 and cDC2\\recruitment and maturation\\migration and presentation};
-\node[immune] (tcell) at (5.35,1.95) {CD8, CD4 and Treg\\priming and trafficking\\niches, killing, exhaustion};
-\node[myeloid] (myeloid) at (0,-0.45) {M1, M2 and MDSC states\\cytokines and phagocytosis\\suppression and checkpoints};
+\node[core] (tumor) at (0,2.10) {PDAC tumor growth\\vasculature and death\\antigen release};
+\node[stroma] (caf) at (-5.75,2.10) {qPSC, iCAF,\\myCAF and apCAF\\collagen mechanics\\immune exclusion};
+\node[immune] (dc) at (0,4.70) {cDC1 and cDC2\\recruitment and maturation\\migration and presentation};
+\node[immune] (tcell) at (5.75,2.10) {CD8, CD4 and Treg\\priming and trafficking\\niches, killing, exhaustion};
+\node[myeloid] (myeloid) at (0,-0.70) {M1, M2 and MDSC states\\cytokines and phagocytosis\\suppression and checkpoints};
 
 % Draw the interaction lines first. Their opaque labels are added after the
 % treatment arrows so red routes always pass underneath the label text.
@@ -40,21 +40,22 @@
 \draw[arrow] (caf.south east) to[bend right=9] (myeloid.west);
 \draw[arrow] (myeloid.east) to[bend right=9] (tcell.south west);
 
-\node[treatment] (gvax) at (-4.55,-2.35) {GVAX injection site\\antigen transfer and priming};
-\node[treatment] (cy) at (2.55,-2.35) {Cyclophosphamide\\acute and durable Treg effects};
-\node[treatment] (nivo) at (5.65,-2.35) {Nivolumab\\PD-1 blockade and reinvigoration};
+\node[treatment, text width=2.65cm] (gvax) at (-4.90,-2.45)
+  {GVAX injection site\\antigen transfer and priming};
+\node[treatment] (cy) at (3.30,-2.45) {Cyclophosphamide\\acute and durable Treg effects};
+\node[treatment] (nivo) at (6.30,-2.45) {Nivolumab\\PD-1 blockade and reinvigoration};
 \coordinate (dc-gvax) at ($(dc.south west)!0.28!(dc.north west)$);
 \coordinate (tcell-cy) at ($(tcell.south west)!0.34!(tcell.south east)$);
 \coordinate (tcell-nivo) at ($(tcell.south west)!0.76!(tcell.south east)$);
 \draw[treatmentarrow, rounded corners=4pt]
-  (gvax.north east) -- (-3.05,-1.55) -- (-3.05,3.95) -- (dc-gvax);
+  (gvax.north east) -- (-3.15,-1.55) -- (-3.15,4.25) -- (dc-gvax);
 \draw[treatmentarrow, rounded corners=4pt]
-  (cy.north) -- (2.55,-1.55) -- (tcell-cy);
+  (cy.north) -- (3.30,-1.55) -- (tcell-cy);
 \draw[treatmentarrow] (nivo.north) -- (tcell-nivo);
 
 % Foreground interaction labels mask every underlying line, including the red
 % treatment routes where those paths cross.
-\path (caf.east) -- node[edgelabel, above, pos=0.68]
+\path (caf.east) -- node[edgelabel, above, pos=0.50]
   {matrix and\\mediators} (tumor.west);
 \path (tumor.north) -- node[edgelabel, right] {antigen and danger} (dc.south);
 \path (dc.east) to[bend left=12]
@@ -63,16 +64,16 @@
 \path (tumor.south) -- node[edgelabel, right]
   {cytokines and\\phagocytosis} (myeloid.north);
 \path (caf.north east) to[bend left=10]
-  node[edgelabel, above, sloped, pos=0.28] {stromal regulation} (dc.west);
+  node[edgelabel, above, sloped, pos=0.55] {stromal regulation} (dc.west);
 \path (caf.south east) to[bend right=9]
   node[edgelabel, below, sloped] {polarization} (myeloid.west);
 \path (myeloid.east) to[bend right=9]
   node[edgelabel, below, sloped] {suppression} (tcell.south west);
 
-\draw[black!25, line width=0.45pt] (-8.0,-3.25) -- (8.0,-3.25);
+\draw[black!25, line width=0.45pt] (-8.0,-3.35) -- (8.0,-3.35);
 
 % Panel B: evidence-to-population workflow.
-\node[anchor=west, font=\sffamily\bfseries\small] at (-8.0,-3.72) {(B) Evidence-to-population workflow};
+\node[anchor=west, font=\sffamily\bfseries\small] at (-8.0,-3.85) {(B) Evidence-to-population workflow};
 
 \node[priorbox, text width=2.5cm] (submodel) at (-6.65,-5.25) {Submodel evidence\\134 targets\\152 prior marginals};
 \node[flowbox, text width=2.5cm] (clinical) at (-6.65,-7.25) {Clinical PDAC evidence\\18 studies, 22 cohorts\\38 targets, 95 statistics};
@@ -86,7 +87,7 @@
 \draw[arrow] (prior.east) -- (scenarios.west);
 \draw[arrow] (scenarios.east) -- (fit.west);
 \draw[arrow] (fit.east) -- (posterior.west);
-\draw[arrow, dashed] (clinical.north east) to[bend left=22]
-  node[above, sloped] {calibration summaries} (fit.north west);
+\draw[arrow, dashed] (clinical.south east) to[bend right=18]
+  node[below, sloped] {calibration summaries} (fit.south west);
 
 \end{tikzpicture}
