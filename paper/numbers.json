@@ -4,8 +4,8 @@
   "fit_tag": "eligibility_weighted_delta_4k2k_slim",
   "source": {
     "vpop2": {
-      "commit": "0c91456d813312a8684b2b83ca5ba6b0013a98bd",
-      "dirty": true
+      "commit": "4603130c8a8ea129c8fcdb53191f31d0c395ed2f",
+      "dirty": false
     },
     "pdac_numpy_sha256": "991b6ebfae2565df178e37b51382c8f8ea4b3bd1f2d94e55e1bf20661725a83c",
     "artifacts": {
@@ -555,6 +555,163 @@
       "covered": 83,
       "total": 93
     }
+  },
+  "parameter_learning": {
+    "parameters_estimated": 218,
+    "selection_score": "absolute posterior mean shift plus nonnegative variance contraction",
+    "center_shift_counts": {
+      "at_least_1_prior_sd": 16,
+      "0.5_to_1_prior_sd": 27,
+      "less_than_0.5_prior_sd": 175
+    },
+    "width_shift_counts": {
+      "at_least_1_prior_sd": 5,
+      "0.5_to_1_prior_sd": 194,
+      "less_than_0.5_prior_sd": 19
+    },
+    "median_center_variance_contraction": 0.08918597256353966,
+    "median_width_variance_contraction": 0.4827260665953039,
+    "width_factor_across_parameters": {
+      "q05": 1.2030997401497436,
+      "median": 1.312778042273111,
+      "q95": 1.4219293609450325
+    },
+    "top_center_updates": [
+      {
+        "parameter": "rho_pex_max",
+        "standardized_shift": -3.2280655735631765,
+        "variance_contraction": 0.7876712126334714
+      },
+      {
+        "parameter": "k_CD8_exh_death",
+        "standardized_shift": -1.877696086124533,
+        "variance_contraction": 0.7181385645466576
+      },
+      {
+        "parameter": "N_IL2_CD4",
+        "standardized_shift": -1.7679231638629183,
+        "variance_contraction": 0.8113333967983465
+      },
+      {
+        "parameter": "Ve_T",
+        "standardized_shift": -1.7634986977731872,
+        "variance_contraction": 0.5796966263963228
+      },
+      {
+        "parameter": "k_pex_diff",
+        "standardized_shift": 1.967219534577069,
+        "variance_contraction": 0.32996926925043113
+      },
+      {
+        "parameter": "k_C1_growth",
+        "standardized_shift": 1.4719496865368993,
+        "variance_contraction": 0.6357153168736385
+      },
+      {
+        "parameter": "cDC1_recruit_target_T",
+        "standardized_shift": 1.3900775450514526,
+        "variance_contraction": 0.6458023910045231
+      },
+      {
+        "parameter": "k_CD8_T_pro",
+        "standardized_shift": -1.2526889515610096,
+        "variance_contraction": 0.7649615761822346
+      },
+      {
+        "parameter": "rho_Treg_max",
+        "standardized_shift": -1.1895349586673118,
+        "variance_contraction": 0.7961141485499158
+      },
+      {
+        "parameter": "k_cell_clear",
+        "standardized_shift": -1.0022127186679501,
+        "variance_contraction": 0.8547237670452036
+      },
+      {
+        "parameter": "cDC2_recruit_target_T",
+        "standardized_shift": -1.249393056639314,
+        "variance_contraction": 0.5756288086498449
+      },
+      {
+        "parameter": "q_nCD8_P_out",
+        "standardized_shift": -1.183060493202066,
+        "variance_contraction": 0.5156332077446669
+      }
+    ],
+    "top_width_updates": [
+      {
+        "parameter": "k_Mac_rec",
+        "standardized_shift": 2.1422717200690804,
+        "width_factor_median": 2.509362075136207,
+        "variance_contraction": 0.869977491996474
+      },
+      {
+        "parameter": "q_nCD8_P_out",
+        "standardized_shift": 1.3553110542645501,
+        "width_factor_median": 1.7733589214588572,
+        "variance_contraction": 0.7806922523304316
+      },
+      {
+        "parameter": "k_M2_pol",
+        "standardized_shift": 1.480739913894082,
+        "width_factor_median": 1.877571566257338,
+        "variance_contraction": 0.6441395973665942
+      },
+      {
+        "parameter": "k_M1_pol",
+        "standardized_shift": 1.3076041644018626,
+        "width_factor_median": 1.748202572806353,
+        "variance_contraction": 0.6821173118773757
+      },
+      {
+        "parameter": "k_pex_diff",
+        "standardized_shift": 1.0245772905601673,
+        "width_factor_median": 1.5371420130169908,
+        "variance_contraction": 0.5714979115909533
+      },
+      {
+        "parameter": "cDC2_recruit_target_T",
+        "standardized_shift": 0.9485193068959739,
+        "width_factor_median": 1.5097683757670262,
+        "variance_contraction": 0.5962140514505547
+      },
+      {
+        "parameter": "k_CD8_T_vac_pro",
+        "standardized_shift": 0.8392504929726994,
+        "width_factor_median": 1.4234523187139447,
+        "variance_contraction": 0.6199946281148497
+      },
+      {
+        "parameter": "k_CD8_basal_exh",
+        "standardized_shift": 0.8116491996522712,
+        "width_factor_median": 1.382367055852377,
+        "variance_contraction": 0.6086957197763421
+      },
+      {
+        "parameter": "k_vas_deg",
+        "standardized_shift": 0.8627747202870788,
+        "width_factor_median": 1.4113530018981415,
+        "variance_contraction": 0.5487192434331654
+      },
+      {
+        "parameter": "k_IL10_sec_MDSC",
+        "standardized_shift": 0.7721326943017136,
+        "width_factor_median": 1.3839832995778942,
+        "variance_contraction": 0.6196367239246013
+      },
+      {
+        "parameter": "k_IFNg_Tsec",
+        "standardized_shift": 0.8361307234840573,
+        "width_factor_median": 1.4662514398586595,
+        "variance_contraction": 0.5383268012411204
+      },
+      {
+        "parameter": "k_IL10_deg",
+        "standardized_shift": 0.7128844660941429,
+        "width_factor_median": 1.3848860758886254,
+        "variance_contraction": 0.660879014319025
+      }
+    ]
   },
   "baseline_patient_quantiles": {
     "CD8/Treg balance": {

@@ -1482,8 +1482,8 @@ T_r(\boldsymbol{\mu},\boldsymbol{\omega})
 \end{equation}
 
 where the same estimator is applied to a virtual cohort drawn from the
-candidate population. The observation vector contains 71 quantiles, 11 means,
-seven standard errors, four standard deviations, and two interquartile ranges.
+candidate population. The observation vector contains 71 quantiles, 10 means,
+six standard errors, four standard deviations, and two interquartile ranges.
 Standard errors remain standard-error functionals rather than being converted
 to standard deviations by assuming an unreported estimator. None of the source
 papers stated its sample-quantile convention; type-7 interpolation was therefore
@@ -1506,8 +1506,9 @@ nonfraction quantity},\\
 The logit respects the upper and lower bounds of a fraction, while the inverse
 hyperbolic sine is defined at zero and for the negative tail of tumor growth but
 is approximately logarithmic at larger magnitudes. Spread statistics are
-positive and are compared on the log scale. This gives 54 logit-scale, 28
-inverse-hyperbolic-sine-scale, and 13 log-scale rows in the active corpus.
+positive and are compared on the log scale. This gives 54 logit-scale, 26
+inverse-hyperbolic-sine-scale, 12 log-scale, and one identity-scale row in the
+active corpus.
 
 Rows from the same cohort are not treated as independent merely because a paper
 reported several cell types or several summaries of one target. One set of
@@ -1992,6 +1993,56 @@ application-specific design, emulator accuracy, retained dimensions, sampling
 settings, fit diagnostics, and posterior predictive adequacy needed to
 interpret the PDAC results.
 
+\subsection{Posterior reconstruction and parameter-learning summaries}
+\label{sec:posterior-learning-methods}
+
+The posterior archives retain the 20 center and 12 log-width coordinates in
+the sensitivity bases. For each reported posterior state, omitted coordinates
+were sampled and conditioned on the observed summary vector under the same
+linear approximation used to propagate omitted-direction uncertainty in the
+likelihood. Let $\boldsymbol B_\mu$ and $\boldsymbol B_\omega$ denote the two
+retained bases, $\boldsymbol P_\mu=\boldsymbol I-\boldsymbol B_\mu
+\boldsymbol B_\mu^{\mathsf T}$ and $\boldsymbol P_\omega$ the corresponding
+orthogonal projector, and $\boldsymbol J$ the standardized Jacobian of the 93
+calibration statistics. An independent standard-normal omitted draw was
+projected through $\operatorname{blockdiag}(\boldsymbol P_\mu,
+\boldsymbol P_\omega)$ and updated by the linear-Gaussian conditional using the
+finite-cohort covariance. This reconstruction propagates uncertainty outside
+the retained sensitivity subspace rather than setting every omitted coordinate
+to its prior mean.
+
+For each nonasserted parameter $j$, center and log-width coordinates were
+standardized by their marginal priors,
+
+\begin{align}
+d_{\mu j}&=\frac{\mu_j-\mu_{0j}}{\sqrt{\Sigma_{\mu,jj}}},
+&d_{\omega j}&=\frac{\log\omega_j-\log\omega_{0j}}
+{\sqrt{\Sigma_{\omega,jj}}},
+\label{eq:supp-standardized-learning}\\
+C_{\mu j}&=1-\operatorname{Var}_{\mathrm{post}}(d_{\mu j}),
+&C_{\omega j}&=1-\operatorname{Var}_{\mathrm{post}}(d_{\omega j}).
+\label{eq:supp-variance-contraction}
+\end{align}
+
+Because each standardized marginal prior variance is one, $C$ is the
+fractional variance contraction; $C<0$ denotes posterior expansion. The more
+directly interpretable width factor is
+
+\begin{equation}
+F_{\omega j}=\frac{\omega_j}{\omega_{0j}}
+=\exp(\log\omega_j-\log\omega_{0j}).
+\label{eq:supp-width-factor}
+\end{equation}
+
+The analysis used 25 deterministically spaced retained states from each of the
+four ensembles and one reproducibly seeded omitted-coordinate reconstruction
+per state. The main-text figure selects the ten center and ten width
+coordinates with the largest
+$|\operatorname{E}_{\mathrm{post}}d|+\max(C,0)$ only to keep the display
+legible. Supplementary Table~\ref{tab:posterior-parameter-learning} reports all
+218 estimated parameters; asserted initial tumor diameter is omitted because
+neither its center nor width was fitted.
+
 % Regenerate vpop2's locked calibration table from this canonical corpus in a
 % future production rerun, preserving the two counted patient-sharing blocks.
 
@@ -2001,6 +2052,9 @@ interpret the PDAC results.
 
 \clearpage
 \input{tables/submodel_prior_inventory.tex}
+
+\clearpage
+\input{tables/posterior_parameter_learning.tex}
 
 \clearpage
 \begin{table}[htbp]

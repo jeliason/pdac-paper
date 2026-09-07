@@ -80,6 +80,41 @@ TREATMENT_ENDPOINTS = (
     {"label": "Exhausted CD8 fraction", "gvax": 27, "nivo": 33},
 )
 
+PARAMETER_LABELS = {
+    "rho_pex_max": "Progenitor-exhausted CD8 niche",
+    "k_CD8_exh_death": "Terminally exhausted CD8 loss",
+    "N_IL2_CD4": "IL-2-driven CD4 divisions",
+    "Ve_T": "Tumor extracellular volume fraction",
+    "k_pex_diff": "Progenitor-to-terminal exhaustion",
+    "k_C1_growth": "Tumor-cell growth",
+    "cDC1_recruit_target_T": "Tumor cDC1 recruitment set point",
+    "k_CD8_T_pro": "Tumor-local CD8 proliferation",
+    "rho_Treg_max": "Tumor Treg niche capacity",
+    "k_cell_clear": "Generic cellular clearance",
+    "cDC2_recruit_target_T": "Tumor cDC2 recruitment set point",
+    "q_nCD8_P_out": "Naive-CD8 peripheral egress",
+    "q_nCD8_LN_in": "Naive-CD8 lymph-node entry",
+    "k_IL6_sec_iCAF": "iCAF IL-6 secretion",
+    "rho_CD8_max": "Tumor CD8 niche capacity",
+    "k_Mac_rec": "Macrophage recruitment",
+    "k_M2_pol": "M2 polarization",
+    "k_M1_pol": "M1 polarization",
+    "k_CD8_T_vac_pro": "Vaccine-dependent CD8 proliferation",
+    "k_CD8_basal_exh": "Basal CD8 exhaustion",
+    "k_vas_deg": "Vascular degradation",
+    "k_IL10_sec_MDSC": "MDSC IL-10 secretion",
+    "k_IFNg_Tsec": "T-cell IFN-gamma secretion",
+    "k_IL10_deg": "IL-10 degradation",
+    "k_nCD8_death": "Naive-CD8 loss",
+    "k_IL2_cons": "IL-2 consumption",
+    "y_Ag_per_cell": "Antigen yield per tumor cell",
+    "k_IL1_sec": "Tumor IL-1 secretion",
+    "V_niche": "Local cytokine-niche volume",
+    "q_Treg_P_in": "Treg tumor trafficking",
+    "k_stiff_CD8_exh": "Stiffness-driven CD8 exhaustion",
+    "k_apCAF_death": "apCAF loss",
+}
+
 POPULATION_QUANTILES = np.asarray((0.10, 0.50, 0.90))
 POSTERIOR_INTERVAL = np.asarray((0.05, 0.50, 0.95))
 
@@ -96,6 +131,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--predictive-draws", type=int, default=100)
     parser.add_argument("--output-dir", type=Path, default=PAPER / "figures")
     parser.add_argument("--summary", type=Path, default=PAPER / "numbers.json")
+    parser.add_argument(
+        "--learning-csv",
+        type=Path,
+        default=PAPER / "tables" / "posterior_parameter_learning.csv",
+    )
+    parser.add_argument(
+        "--learning-table",
+        type=Path,
+        default=PAPER / "tables" / "posterior_parameter_learning.tex",
+    )
     return parser.parse_args()
 
 
@@ -235,13 +280,123 @@ def reconstructed_populations(post, draws):
     uniforms = (np.arange(post.N_PATIENTS) + 0.5) / post.N_PATIENTS
     rng = np.random.default_rng(20260906)
     populations = []
+    recovered = []
     for number, draw in enumerate(draws, 1):
         z_mu, z_w = post.recover(*draw, rng)
+        recovered.append((z_mu, z_w))
         candidates, indices = post.outputs_from_z(z_mu, z_w, residuals, uniforms)
         populations.append(candidates[indices])
         if number % 10 == 0:
             print(f"reconstructed populations: {number}/{len(draws)}", flush=True)
-    return populations
+    return populations, recovered
+
+
+def parameter_learning(post, recovered):
+    mu, log_omega = zip(
+        *(post.parameters_from_z(z_mu, z_w) for z_mu, z_w in recovered)
+    )
+    mu = np.asarray(mu)
+    log_omega = np.asarray(log_omega)
+    prior_sd = {
+        "center": np.sqrt(np.diag(post.SIGMA_MU)),
+        "width": np.sqrt(np.diag(post.SIGMA_W)),
+    }
+    held = set(post.HELD)
+    rows = []
+    for index, name in enumerate(post.PARAM_NAMES):
+        if index in held:
+            continue
+        center = (mu[:, index] - post.MU0[index]) / prior_sd["center"][index]
+        width = (
+            (log_omega[:, index] - post.LOG_OMEGA0[index])
+            / prior_sd["width"][index]
+        )
+        width_factor = np.exp(log_omega[:, index] - post.LOG_OMEGA0[index])
+        center_interval = np.quantile(center, POSTERIOR_INTERVAL)
+        width_interval = np.quantile(width, POSTERIOR_INTERVAL)
+        factor_interval = np.quantile(width_factor, POSTERIOR_INTERVAL)
+        center_shift = float(center.mean())
+        width_shift = float(width.mean())
+        center_contraction = float(1.0 - center.var(ddof=1))
+        width_contraction = float(1.0 - width.var(ddof=1))
+        rows.append(
+            {
+                "parameter": name,
+                "center_shift": center_shift,
+                "center_q05": float(center_interval[0]),
+                "center_median": float(center_interval[1]),
+                "center_q95": float(center_interval[2]),
+                "center_contraction": center_contraction,
+                "width_shift": width_shift,
+                "width_q05": float(width_interval[0]),
+                "width_median": float(width_interval[1]),
+                "width_q95": float(width_interval[2]),
+                "width_contraction": width_contraction,
+                "width_factor_q05": float(factor_interval[0]),
+                "width_factor_median": float(factor_interval[1]),
+                "width_factor_q95": float(factor_interval[2]),
+                "center_score": abs(center_shift) + max(center_contraction, 0.0),
+                "width_score": abs(width_shift) + max(width_contraction, 0.0),
+            }
+        )
+    return rows
+
+
+def write_learning_csv(rows, path: Path):
+    fields = [key for key in rows[0] if not key.endswith("_score")]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows({key: row[key] for key in fields} for row in rows)
+
+
+def tex_parameter(name: str) -> str:
+    return r"\texttt{" + name.replace("_", r"\_\allowbreak{}") + "}"
+
+
+def signed(value: float) -> str:
+    return f"{value:+.2f}"
+
+
+def write_learning_table(rows, path: Path):
+    ordered = sorted(rows, key=lambda row: row["parameter"].lower())
+    lines = [
+        r"\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{0.20\linewidth}rrrrrr@{}}",
+        r"\caption{Complete prior-to-posterior population-parameter learning inventory. Center shifts and 90\% intervals are in marginal prior standard-deviation units on the modeled log or logit coordinate. Variance contraction is $1-\operatorname{Var}_{\mathrm{post}}/\operatorname{Var}_{\mathrm{prior}}$; negative values indicate expansion. Width factors are posterior-to-prior ratios of the between-patient standard deviation $\omega_j$. The asserted initial tumor diameter is not estimated and is omitted.}",
+        r"\label{tab:posterior-parameter-learning}\\",
+        r"\toprule",
+        r"\# & Parameter & \multicolumn{3}{c}{Population center} & \multicolumn{3}{c}{Between-patient width} \\",
+        r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}",
+        r"& & Shift & 90\% interval & Var. contr. & Factor & 90\% interval & Var. contr. \\",
+        r"\midrule",
+        r"\endfirsthead",
+        r"\multicolumn{8}{l}{\tablename\ \thetable{} (continued)}\\",
+        r"\toprule",
+        r"\# & Parameter & \multicolumn{3}{c}{Population center} & \multicolumn{3}{c}{Between-patient width} \\",
+        r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}",
+        r"& & Shift & 90\% interval & Var. contr. & Factor & 90\% interval & Var. contr. \\",
+        r"\midrule",
+        r"\endhead",
+        r"\midrule",
+        r"\multicolumn{8}{r}{Continued on next page}\\",
+        r"\endfoot",
+        r"\bottomrule",
+        r"\endlastfoot",
+    ]
+    for number, row in enumerate(ordered, 1):
+        lines.append(
+            f"{number} & {tex_parameter(row['parameter'])} & "
+            f"{signed(row['center_shift'])} & "
+            f"{signed(row['center_q05'])}--{signed(row['center_q95'])} & "
+            f"{signed(row['center_contraction'])} & "
+            f"{row['width_factor_median']:.2f} & "
+            f"{row['width_factor_q05']:.2f}--{row['width_factor_q95']:.2f} & "
+            f"{signed(row['width_contraction'])} \\\\"
+        )
+    lines.append(r"\end{longtable}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n")
 
 
 def interval_summary(values: np.ndarray) -> dict:
@@ -405,6 +560,85 @@ def figure_ppc(rows, output: Path):
     )
 
     fig.subplots_adjust(left=0.09, right=0.975, bottom=0.16, top=0.80)
+    fig.savefig(output)
+    plt.close(fig)
+
+
+def figure_parameter_learning(rows, output: Path):
+    fig, axes = plt.subplots(2, 1, figsize=(7.2, 7.1), sharex=True)
+    specifications = (
+        (
+            "center",
+            "Population centers",
+            BLUE,
+            "center_median",
+            "center_q05",
+            "center_q95",
+            "center_score",
+        ),
+        (
+            "width",
+            "Between-patient widths",
+            ORANGE,
+            "width_median",
+            "width_q05",
+            "width_q95",
+            "width_score",
+        ),
+    )
+    for number, (ax, spec) in enumerate(zip(axes, specifications)):
+        _, title, color, median_key, low_key, high_key, score_key = spec
+        selected = sorted(rows, key=lambda row: row[score_key], reverse=True)[:10]
+        selected.reverse()
+        y = np.arange(len(selected))
+        medians = np.asarray([row[median_key] for row in selected])
+        lows = np.asarray([row[low_key] for row in selected])
+        highs = np.asarray([row[high_key] for row in selected])
+        errors = np.vstack((medians - lows, highs - medians))
+        ax.axvspan(-1.645, 1.645, color="#EFF1F3", zorder=0)
+        ax.axvline(0.0, color=GRAY, linewidth=0.9, zorder=1)
+        ax.errorbar(
+            medians,
+            y,
+            xerr=errors,
+            fmt="o",
+            color=color,
+            markersize=4.2,
+            linewidth=1.5,
+            capsize=0,
+            zorder=3,
+        )
+        ax.set_yticks(
+            y,
+            [
+                PARAMETER_LABELS.get(
+                    row["parameter"], row["parameter"].replace("_", " ")
+                )
+                for row in selected
+            ],
+        )
+        ax.tick_params(axis="y", length=0)
+        ax.set_title(title, loc="left", pad=5)
+        if number == 1:
+            ax.set_xlabel("Posterior coordinate (prior SD)")
+        ax.text(
+            -0.09,
+            1.02,
+            "AB"[number],
+            transform=ax.transAxes,
+            fontweight="bold",
+            fontsize=10,
+        )
+        clean_axis(ax, grid_axis="x")
+    axes[0].set_xlim(-4.15, 3.05)
+    fig.text(
+        0.5,
+        0.018,
+        "Points and bars: posterior median and 90% interval; gray band: marginal prior 90% interval",
+        ha="center",
+        fontsize=8,
+    )
+    fig.subplots_adjust(left=0.39, right=0.985, bottom=0.105, top=0.97, hspace=0.28)
     fig.savefig(output)
     plt.close(fig)
 
@@ -575,6 +809,7 @@ def build_summary(
     treatment,
     delta_quantiles,
     categories,
+    learning,
 ):
     coverage = {}
     for key, _ in SCENARIOS:
@@ -587,6 +822,21 @@ def build_summary(
 
     category_intervals = np.quantile(categories, POSTERIOR_INTERVAL, axis=0)
     category_labels = ("unfavorable", "neutral", "favorable")
+
+    def shift_counts(key):
+        magnitudes = np.abs([row[key] for row in learning])
+        return {
+            "at_least_1_prior_sd": int(np.sum(magnitudes >= 1.0)),
+            "0.5_to_1_prior_sd": int(np.sum((magnitudes >= 0.5) & (magnitudes < 1.0))),
+            "less_than_0.5_prior_sd": int(np.sum(magnitudes < 0.5)),
+        }
+
+    top_center = sorted(
+        learning, key=lambda row: row["center_score"], reverse=True
+    )[:12]
+    top_width = sorted(
+        learning, key=lambda row: row["width_score"], reverse=True
+    )[:12]
     return {
         "schema_version": 1,
         "status": "production_93-statistic_fit",
@@ -608,6 +858,47 @@ def build_summary(
             },
         },
         "posterior_predictive_coverage_90pct": coverage,
+        "parameter_learning": {
+            "parameters_estimated": len(learning),
+            "selection_score": "absolute posterior mean shift plus nonnegative variance contraction",
+            "center_shift_counts": shift_counts("center_shift"),
+            "width_shift_counts": shift_counts("width_shift"),
+            "median_center_variance_contraction": float(
+                np.median([row["center_contraction"] for row in learning])
+            ),
+            "median_width_variance_contraction": float(
+                np.median([row["width_contraction"] for row in learning])
+            ),
+            "width_factor_across_parameters": dict(
+                zip(
+                    ("q05", "median", "q95"),
+                    map(
+                        float,
+                        np.quantile(
+                            [row["width_factor_median"] for row in learning],
+                            POSTERIOR_INTERVAL,
+                        ),
+                    ),
+                )
+            ),
+            "top_center_updates": [
+                {
+                    "parameter": row["parameter"],
+                    "standardized_shift": row["center_shift"],
+                    "variance_contraction": row["center_contraction"],
+                }
+                for row in top_center
+            ],
+            "top_width_updates": [
+                {
+                    "parameter": row["parameter"],
+                    "standardized_shift": row["width_shift"],
+                    "width_factor_median": row["width_factor_median"],
+                    "variance_contraction": row["width_contraction"],
+                }
+                for row in top_width
+            ],
+        },
         "baseline_patient_quantiles": {
             label: interval_summary(values) for label, values in baseline.items()
         },
@@ -648,7 +939,8 @@ def main():
     print(f"loaded {len(draws)} balanced posterior states from four chains", flush=True)
 
     ppc_rows = posterior_predictive(post, draws, args.predictive_draws)
-    populations = reconstructed_populations(post, draws)
+    populations, recovered = reconstructed_populations(post, draws)
+    learning = parameter_learning(post, recovered)
     baseline, treatment, deltas, delta_quantiles, categories = population_results(
         populations
     )
@@ -657,12 +949,16 @@ def main():
     args.output_dir.mkdir(parents=True, exist_ok=True)
     outputs = (
         args.output_dir / "posterior_predictive_check.pdf",
+        args.output_dir / "parameter_learning.pdf",
         args.output_dir / "baseline_heterogeneity.pdf",
         args.output_dir / "treatment_response.pdf",
     )
     figure_ppc(ppc_rows, outputs[0])
-    figure_baseline(baseline, outputs[1])
-    figure_treatment(treatment, deltas, categories, outputs[2])
+    figure_parameter_learning(learning, outputs[1])
+    figure_baseline(baseline, outputs[2])
+    figure_treatment(treatment, deltas, categories, outputs[3])
+    write_learning_csv(learning, args.learning_csv)
+    write_learning_table(learning, args.learning_table)
 
     summary = build_summary(
         post,
@@ -674,11 +970,21 @@ def main():
         treatment,
         delta_quantiles,
         categories,
+        learning,
     )
     args.summary.parent.mkdir(parents=True, exist_ok=True)
     args.summary.write_text(json.dumps(summary, indent=2) + "\n")
     print(
-        "saved:\n  " + "\n  ".join(str(path) for path in (*outputs, args.summary)),
+        "saved:\n  "
+        + "\n  ".join(
+            str(path)
+            for path in (
+                *outputs,
+                args.learning_csv,
+                args.learning_table,
+                args.summary,
+            )
+        ),
         flush=True,
     )
 

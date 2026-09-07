@@ -177,7 +177,6 @@ myeloid suppression. These modules create reciprocal coupling: tumor and
 stromal states shape immune access and function, while dendritic-cell priming,
 T-cell killing, and macrophage phagocytosis alter tumor burden and antigen
 availability. The compartment-resolved interaction map makes explicit how these
-PDAC-specific extensions sit within the inherited systemic trafficking and
 priming routes (Figure~\ref{fig:detailed-model-schematic}).
 
 We instantiated four simulation scenarios from the same model. The untreated
@@ -317,6 +316,61 @@ the dashed line marks the nominal 90\% level. Cy, cyclophosphamide.}
 \end{figure}
 \FloatBarrier
 
+\subsection{Calibration selectively updates biological centers while broadly
+increasing inferred patient variation}
+
+The whole-model evidence did not move all parameters uniformly away from their
+literature-informed priors (Figure~\ref{fig:parameter-learning}). Of the 218
+estimated population centers, 16 shifted by at least one marginal prior
+standard deviation, 27 shifted by 0.5--1 prior standard deviation, and 175
+shifted by less than 0.5 prior standard deviation. The median variance
+contraction across center coordinates was only 0.089. Thus most population
+centers remained substantially regularized by their source-backed priors,
+whereas a smaller set of mechanisms was materially revised by the whole-model
+PDAC corpus.
+
+The largest center updates were concentrated in connected immune and growth
+mechanisms rather than one isolated module. The progenitor-exhausted CD8 niche
+capacity shifted downward by 3.23 prior standard deviations, while the
+progenitor-to-terminal exhaustion rate shifted upward by 1.97. The
+terminally-exhausted CD8 loss rate and IL-2 contribution to CD4 division both
+shifted downward by approximately 1.8 prior standard deviations. Tumor-cell
+growth and the tumor cDC1 recruitment set point shifted upward by 1.47 and
+1.39 prior standard deviations, respectively, whereas tumor-local CD8
+proliferation, the Treg niche capacity, and the tumor cDC2 recruitment set
+point shifted downward by 1.19--1.25. These coordinated changes should be
+interpreted as an identified parameter combination that reconciles the
+cross-sectional readouts, not as independent measurements of every rate.
+
+Calibration learned a different pattern for between-patient variation. The
+median posterior width across parameters was 1.31 times its prior value, and
+the central 90\% of parameter-specific median width factors ranged from 1.20 to
+1.42. Width variance contracted by a median of 0.483. The strongest specific
+increase was macrophage recruitment, whose posterior median width was 2.51
+times its prior value; M1 and M2 polarization widths increased 1.75- and
+1.88-fold. Naive-CD8 egress, progenitor-exhaustion differentiation, cDC2
+recruitment, and vaccine-dependent CD8 proliferation also showed prominent
+width increases. The aggregate result is that the clinical corpus primarily
+required broader coordinated patient heterogeneity while preserving many
+literature-supported population centers. A complete inventory is provided in
+Supplementary Table~S3.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.99\linewidth]{figures/parameter_learning.pdf}
+\caption{Prior-to-posterior learning in the calibrated population. The ten
+most informative coordinates are shown separately for (A) population centers
+and (B) between-patient log widths, ranked within each panel by the absolute
+posterior mean shift plus nonnegative variance contraction. Coordinates are
+centered and scaled by their marginal prior standard deviations. Points and
+bars show posterior medians and 90\% intervals; the gray band is the marginal
+prior 90\% interval and the vertical line is the prior mean. Selection is for
+display rather than an inferential threshold; all 218 estimated parameters are
+reported in Supplementary Table~S3.}
+\label{fig:parameter-learning}
+\end{figure}
+\FloatBarrier
+
 \subsection{The inferred population captures clinically relevant PDAC
 heterogeneity}
 
@@ -442,7 +496,84 @@ prespecified 0.8- and 1.2-fold response thresholds.}
 \section{Discussion}
 \label{sec:discussion}
 
-% TODO: Principal findings, interpretation, limitations, and future work.
+This study develops a population-level mechanistic account of PDAC in which
+tumor growth, stromal remodeling, antigen presentation, T-cell state, and
+myeloid regulation vary jointly across patients. Three findings emerge. First,
+the calibrated population reproduced 83 of 93 retained clinical statistics
+within 90\% posterior predictive intervals despite their origin in multiple
+studies, assays, and measurement scales. Second, calibration preserved most
+literature-informed population centers but increased patient-level variation
+across many mechanisms, with the strongest width changes in macrophage,
+T-cell-trafficking, exhaustion, and dendritic-cell processes. Third, adding
+nivolumab to GVAX plus low-dose cyclophosphamide did not move all simulated
+patients toward a more favorable CD8/Treg balance. These results support a view
+of PDAC as a set of interacting stromal and immune states rather than one
+uniformly immune-cold phenotype.
+
+The modeled heterogeneity is mechanistically structured. Wide distributions of
+CD8/Treg balance and T-cell exhaustion coexist with variation in macrophage
+polarization, dendritic-cell maturation, collagen, CAF composition, and tumor
+growth. The largest center updates further connect these observable phenotypes:
+the fitted population jointly revised progenitor and terminal CD8-exhaustion
+dynamics, local T-cell capacities, cDC recruitment, and tumor growth. This
+coupling is a useful feature of a mechanistic population model because the
+published evidence measures these processes in different cohorts. It is also a
+reason for caution. A shifted parameter is not itself a directly observed
+biological discovery; it is one element of a posterior combination that makes
+the modeled system consistent with the available evidence.
+
+The prior-to-posterior comparison demonstrates why evidence-derived priors are
+central to this application. Ninety-three population statistics cannot identify
+arbitrary changes in 219 biological parameters, particularly when many rows
+are correlated summaries from the same cohorts. Submodel evidence and
+biological role assignments therefore define what remains plausible when the
+whole-model corpus is silent. Most center coordinates moved less than half a
+prior standard deviation, while a relatively small group was materially
+updated. In contrast, the clinical corpus supported a broad increase in
+between-patient widths. The inference therefore adds patient heterogeneity to
+the literature-derived mechanistic baseline rather than replacing that baseline
+with an unconstrained fit. This distinction also prevents uncertainty about a
+population mean from being mistaken for biological variation among patients.
+
+The incremental nivolumab simulations argue against interpreting checkpoint
+blockade as a uniform amplification of the vaccine response. Although a subset
+of virtual patients showed a favorable increase in CD8/Treg balance, the
+posterior-median patient response was slightly unfavorable and uncertainty
+included no average change. The separate CD8 and Treg components likewise
+changed modestly, and the exhausted-CD8 fraction was nearly unchanged at the
+population median. These are pharmacodynamic predictions at the modeled
+resection time, not claims about recurrence or survival. They are nevertheless
+consistent with a setting in which PD-1 blockade acts through a state-dependent
+immune network: the same receptor-level intervention can produce different
+system-level outcomes depending on antigen presentation, local T-cell state,
+myeloid suppression, and stromal access.
+
+Several limitations define the appropriate interpretation. Calibration uses
+aggregate, mostly cross-sectional measurements assembled across studies rather
+than longitudinal multivariate patient profiles. Assay denominators, tissue
+regions, preservation, and phenotyping differ among sources even when their
+biological labels appear similar. The between-patient correlation structure is
+fixed from elicited latent biological axes because the available studies do not
+identify a 219-dimensional patient covariance matrix. Structural uncertainty,
+including omitted spatial organization and biology absent from the ODE model,
+is not eliminated by posterior calibration. Neural-network emulators and the
+sensitivity reduction introduce additional approximations, although both were
+checked on held-out simulations and omitted-coordinate uncertainty was
+propagated. Finally, the current production emulator lacks untreated day-21
+immune composition, so the incremental effect of GVAX relative to untreated
+progression cannot yet be evaluated without conflating treatment with time from
+diagnosis.
+
+The most informative next data would measure stromal architecture, myeloid and
+dendritic-cell phenotypes, T-cell states, and treatment response jointly in the
+same patients and with harmonized spatial sampling. Paired pretreatment and
+post-treatment tissue would be especially valuable for separating baseline
+heterogeneity from biological response. Until such data are available, the
+present virtual population is best used to make uncertainty-aware mechanistic
+projections, prioritize measurements, and test internally paired hypotheses---
+not to assign clinical outcomes to individual patients. Within that scope, the
+model provides a reproducible bridge from fragmented PDAC evidence to a
+population-level account of neoadjuvant immune remodeling.
 
 \section{Methods}
 
@@ -751,6 +882,27 @@ of \texttt{vpop2} are reported in its separate methods paper. The present study
 reports the application-specific design and diagnostics needed to interpret the
 PDAC results. Additional implementation detail is retained in Supplementary
 Methods.
+
+Prior-to-posterior learning was summarized on the transformed population
+coordinates. For parameter $j$, we calculated
+
+\begin{equation}
+d_{\mu j}=\frac{\mu_j-\mu_{0j}}{\sqrt{\Sigma_{\mu,jj}}},\qquad
+d_{\omega j}=\frac{\log\omega_j-\log\omega_{0j}}
+{\sqrt{\Sigma_{\omega,jj}}},\qquad
+C_j=1-\frac{\operatorname{Var}_{\mathrm{post}}}
+{\operatorname{Var}_{\mathrm{prior}}},
+\label{eq:parameter-learning-summary}
+\end{equation}
+
+where $d$ is a marginal-prior-standardized shift and $C$ is variance
+contraction. Negative $C$ denotes posterior variance expansion. Omitted
+coordinates were drawn conditionally under the same linearized approximation
+used in the reduced likelihood. Summaries used 100 posterior states balanced
+across the four ensembles; the initial tumor diameter was held fixed and
+excluded. Main-text display coordinates were ranked by
+$|\operatorname{E}_{\mathrm{post}}d|+\max(C,0)$, while the complete inventory
+was retained without thresholding.
 
 % Regenerate vpop2's locked calibration table from this canonical corpus in a
 % future production rerun, preserving the two counted patient-sharing blocks.
