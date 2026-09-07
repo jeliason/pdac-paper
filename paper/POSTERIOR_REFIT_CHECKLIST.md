@@ -34,6 +34,8 @@ posterior-independent manuscript content remain usable.
 - [ ] Submit a small smoke campaign with `reduce/submit.py`; confirm that
       `submit_cpp_fused_jobs` shares initialization and branches into untreated,
       GVAX, and GVAX-plus-nivolumab trajectories.
+- [ ] Reduce the smoke campaign with the matching `--expected` count and verify
+      simulator status, endpoint completeness, and sample-index uniqueness.
 - [ ] Submit the full fused campaign on Rockfish and retain the job metadata.
 - [ ] Reduce diagnosis and day-21 endpoints with
       `reduce.reduce_exact_treatment`, then copy the compact results and summary

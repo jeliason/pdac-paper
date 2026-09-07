@@ -76,7 +76,10 @@ using the baseline, clinical-progression, GVAX, and GVAX-plus-nivolumab arms.
 After the fused simulations finish, run `reduce.reduce_exact_treatment` on a
 compute node. The reducer evaluates diagnosis and day-21 endpoints using the
 same generated model aggregates as the calibration corpus and retains the
-sample index needed to restore posterior-population and patient pairing.
+sample index needed to restore posterior-population and patient pairing. Its
+summary records the input-pool hash, fit provenance, campaign tag, row counts,
+solver failures, endpoint completeness, and reduced-output hashes. For a smoke
+campaign submitted with `--n N`, pass `--expected N` to the reducer.
 
 ## Submodel-prior fitting
 

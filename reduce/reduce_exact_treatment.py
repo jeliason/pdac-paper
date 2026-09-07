@@ -91,12 +91,24 @@ def main() -> None:
     parser.add_argument("--tag", required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--pool-meta", type=Path, required=True)
+    parser.add_argument(
+        "--expected",
+        type=int,
+        default=None,
+        help="expected rows per arm; overrides pool metadata for a smoke run",
+    )
     parser.add_argument("--allow-incomplete", action="store_true")
     args = parser.parse_args()
 
-    expected = int(json.loads(args.pool_meta.read_text())["n_total"])
+    pool_meta = json.loads(args.pool_meta.read_text())
+    pool_total = int(pool_meta["n_total"])
+    expected = pool_total if args.expected is None else args.expected
+    if expected <= 0 or expected > pool_total:
+        raise SystemExit(
+            f"expected rows must be in [1, {pool_total:,}], got {expected:,}"
+        )
     args.out.mkdir(parents=True, exist_ok=True)
-    summary = {}
+    arm_summary = {}
     for arm, times in ARM_TIMES.items():
         pool = f"{args.pool_root}/{args.tag}_{arm}"
         chunks = glob.glob(f"{pool}/batch_*/chunk_*.parquet")
@@ -104,6 +116,8 @@ def main() -> None:
         if not chunks:
             raise SystemExit(f"no chunks under {pool}")
         reduced = reduce_arm(chunks, list(times), emit_growth=False)
+        if reduced["sample_index"].duplicated().any():
+            raise SystemExit(f"duplicate sample indices in reduced {arm} pool")
         check_complete(
             arm,
             reduced["sample_index"],
@@ -130,9 +144,11 @@ def main() -> None:
         usable = (table["status"] == 0) & np.isfinite(
             table[finite].to_numpy(dtype=float)
         ).all(axis=1)
-        summary[arm] = {
+        status_ok = table["status"] == 0
+        arm_summary[arm] = {
             "rows": len(table),
-            "status_ok": int((table["status"] == 0).sum()),
+            "status_ok": int(status_ok.sum()),
+            "status_failed": int((~status_ok).sum()),
             "complete_endpoint_rows": int(usable.sum()),
             "sha256": sha256(path),
             "path": str(path),
@@ -143,6 +159,19 @@ def main() -> None:
             flush=True,
         )
 
+    summary = {
+        "schema_version": 1,
+        "purpose": "exact paired QSP treatment analysis",
+        "campaign_tag": args.tag,
+        "pool_root": args.pool_root,
+        "expected_rows_per_arm": expected,
+        "pool_total_rows": pool_total,
+        "pool_meta_sha256": sha256(args.pool_meta),
+        "pool_fit_tag": pool_meta.get("fit_tag"),
+        "pool_source": pool_meta.get("source"),
+        "allow_incomplete": args.allow_incomplete,
+        "arms": arm_summary,
+    }
     (args.out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 
 
