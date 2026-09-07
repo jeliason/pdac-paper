@@ -55,6 +55,23 @@ Each stage fingerprints the files and configuration it reads. Generated pools,
 simulations, emulators, and fits are intentionally ignored by Git; active
 `vpop2` outputs belong under `../vpop2/artifacts/` and `../vpop2/data/`.
 
+## Exact posterior treatment simulations
+
+The manuscript treatment analysis can be recalculated with the mechanistic QSP
+simulator rather than the emulator. `make exact-treatment-pool` reconstructs the
+same 100 posterior populations and 2,000 eligibility-weighted patients per
+population used by the paper analysis. It writes natural-unit simulator inputs
+under `artifacts/exact_treatment_pool/`. Duplicate selections within a
+population are simulated once; `patient_index.csv` preserves the complete
+200,000-row paired population for analysis.
+
+Submit the resulting pool with `reduce/submit.py` from the `qspio-pdac` checkout
+using the baseline, clinical-progression, GVAX, and GVAX-plus-nivolumab arms.
+After the fused simulations finish, run `reduce.reduce_exact_treatment` on a
+compute node. The reducer evaluates diagnosis and day-21 endpoints using the
+same generated model aggregates as the calibration corpus and retains the
+sample index needed to restore posterior-population and patient pairing.
+
 ## Submodel-prior fitting
 
 The source-backed submodel targets live in `corpus/submodel_targets/`, and the
