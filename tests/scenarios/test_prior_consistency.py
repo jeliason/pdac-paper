@@ -84,7 +84,8 @@ class TestPriorConsistency:
     """Test that prior CSV files have internally consistent values."""
 
     @pytest.fixture(scope="class", params=PRIORS_FILES, ids=lambda p: p.name)
-    def priors_df(self, request) -> pd.DataFrame:
+    @classmethod
+    def priors_df(cls, request) -> pd.DataFrame:
         """Load each priors CSV file."""
         priors_file = request.param
         if not priors_file.exists():
