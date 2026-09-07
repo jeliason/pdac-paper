@@ -7,6 +7,12 @@ from paper.figures.exact_treatment_analysis import (
     convergence_record,
     summarize_population_prefix,
 )
+from paper.figures.build_exact_treatment_results import (
+    build_record,
+    figure_treatment,
+    write_endpoint_table,
+    write_sensitivity_table,
+)
 
 
 def synthetic_exact_frame() -> pd.DataFrame:
@@ -59,3 +65,30 @@ def test_convergence_record_is_json_ready():
     assert isinstance(
         record["2"]["minimum_complete_patients"]["tumor_volume_ml"], int
     )
+
+
+def test_exact_outputs_are_generated_from_summary(tmp_path):
+    summary = summarize_population_prefix(synthetic_exact_frame(), 4)
+    convergence = convergence_record({4: summary})
+    record = build_record(
+        summary,
+        convergence,
+        {"pool_meta": {"fit_tag": "corrected"}},
+        {"status": "ready", "fit_tag": "corrected"},
+    )
+    assert record["status"] == "exact_qsp_treatment_analysis"
+    assert (
+        record["paired_cd8_treg_log2_fold_change"]["nivo_vs_gvax"]
+        ["patient_quantiles"]["median"]["posterior_median"]
+        == 1.0
+    )
+
+    figure = tmp_path / "treatment.pdf"
+    endpoint_table = tmp_path / "endpoints.tex"
+    sensitivity_table = tmp_path / "sensitivity.tex"
+    figure_treatment(summary, figure)
+    write_endpoint_table(summary, endpoint_table)
+    write_sensitivity_table(summary, sensitivity_table)
+    assert figure.stat().st_size > 1_000
+    assert "GVAX vs untreated" in sensitivity_table.read_text()
+    assert "Tumor CD8 fraction" in endpoint_table.read_text()

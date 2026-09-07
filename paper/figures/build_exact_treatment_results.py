@@ -1,0 +1,365 @@
+#!/usr/bin/env python3
+"""Build the treatment figure and tables from exact paired QSP simulations."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from pathlib import Path
+import sys
+
+import numpy as np
+
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+os.environ.setdefault("MPLCONFIGDIR", str(ROOT / "tmp" / "matplotlib"))
+os.environ.setdefault("XDG_CACHE_HOME", str(ROOT / "tmp" / "cache"))
+
+import matplotlib  # noqa: E402
+
+matplotlib.use("pdf")
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.ticker import PercentFormatter  # noqa: E402
+
+from paper.figures.exact_treatment_analysis import (  # noqa: E402
+    ARM_LABELS,
+    ARM_SCENARIOS,
+    CONVERGENCE_SIZES,
+    ENDPOINTS,
+    POSTERIOR_INTERVAL,
+    convergence_record,
+    load_campaign,
+    posterior_interval,
+    summarize_population_prefix,
+)
+from scripts.check_posterior_status import require_ready  # noqa: E402
+
+
+PAPER = ROOT / "paper"
+BLUE = "#1769C2"
+ORANGE = "#E67E22"
+GREEN = "#16856B"
+GRAY = "#6E7781"
+ARM_COLORS = {"untreated": GRAY, "gvax": BLUE, "nivo": ORANGE}
+ENDPOINT_LABELS = {
+    "tumor_volume_ml": "Tumor volume (mL)",
+    "cd8_fraction": "Tumor CD8 fraction",
+    "treg_fraction": "Tumor Treg fraction",
+    "exhausted_cd8_fraction": "Exhausted CD8 fraction",
+    "cd8_treg_ratio": "CD8/Treg balance",
+    "progenitor_exhausted_fraction_of_cd8": "Progenitor-exhausted fraction of CD8",
+    "terminally_exhausted_fraction_of_cd8": "Terminally exhausted fraction of CD8",
+    "m1_m2_ratio": "M1/M2 ratio",
+    "cdc_density_cells_per_ml": "cDC density (cells/mL)",
+    "mature_cdc_fraction": "Mature cDC fraction",
+    "collagen_volume_fraction": "Collagen volume fraction",
+    "icaf_fraction_of_caf": "iCAF fraction of CAFs",
+}
+PRIMARY_ENDPOINTS = (
+    "cd8_fraction",
+    "treg_fraction",
+    "exhausted_cd8_fraction",
+)
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--patient-index",
+        type=Path,
+        default=ROOT / "artifacts" / "exact_treatment_pool" / "patient_index.csv",
+    )
+    parser.add_argument(
+        "--pool-meta",
+        type=Path,
+        default=ROOT / "artifacts" / "exact_treatment_pool" / "pool_meta.json",
+    )
+    parser.add_argument(
+        "--reduced-dir",
+        type=Path,
+        default=ROOT / "artifacts" / "exact_treatment_reduced",
+    )
+    parser.add_argument(
+        "--figure",
+        type=Path,
+        default=PAPER / "figures" / "treatment_response.pdf",
+    )
+    parser.add_argument(
+        "--numbers",
+        type=Path,
+        default=PAPER / "exact_treatment_numbers.json",
+    )
+    parser.add_argument(
+        "--endpoint-table",
+        type=Path,
+        default=PAPER / "tables" / "exact_treatment_summary.tex",
+    )
+    parser.add_argument(
+        "--sensitivity-table",
+        type=Path,
+        default=PAPER / "tables" / "response_threshold_sensitivity.tex",
+    )
+    return parser.parse_args()
+
+
+def interval_record(values: np.ndarray) -> dict[str, float]:
+    interval = posterior_interval(values)
+    return dict(zip(("posterior_q05", "posterior_median", "posterior_q95"), map(float, interval)))
+
+
+def build_record(
+    summary: dict[str, object],
+    convergence: dict[str, object],
+    provenance: dict[str, object],
+    release: dict[str, object],
+) -> dict[str, object]:
+    endpoint_record = {}
+    for endpoint, arms in summary["endpoints"].items():
+        endpoint_record[endpoint] = {
+            arm: {
+                label: interval_record(values[:, index])
+                for index, label in enumerate(("q10", "median", "q90"))
+            }
+            for arm, values in arms.items()
+        }
+    contrast_record = {}
+    for contrast, values in summary["contrast_quantiles"].items():
+        contrast_record[contrast] = {
+            "patient_quantiles": {
+                label: interval_record(values[:, index])
+                for index, label in enumerate(("q10", "median", "q90"))
+            },
+            "response_categories": {
+                threshold: {
+                    label: interval_record(categories[:, index])
+                    for index, label in enumerate(
+                        ("unfavorable", "neutral", "favorable")
+                    )
+                }
+                for threshold, categories in summary["response_categories"][contrast].items()
+            },
+        }
+    return {
+        "schema_version": 1,
+        "status": "exact_qsp_treatment_analysis",
+        "posterior_release": release,
+        "population_size_per_draw": int(summary["population_size"]),
+        "n_posterior_populations": len(summary["population_ids"]),
+        "provenance": provenance,
+        "endpoint_patient_quantiles": endpoint_record,
+        "paired_cd8_treg_log2_fold_change": contrast_record,
+        "convergence": convergence,
+    }
+
+
+def set_style() -> None:
+    plt.rcParams.update(
+        {
+            "font.family": "sans-serif",
+            "font.size": 8.5,
+            "axes.titlesize": 9.5,
+            "axes.labelsize": 8.5,
+            "xtick.labelsize": 7.5,
+            "ytick.labelsize": 7.5,
+            "legend.fontsize": 7.2,
+            "axes.linewidth": 0.7,
+            "pdf.fonttype": 42,
+        }
+    )
+
+
+def clean_axis(ax, grid_axis="x") -> None:
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(axis=grid_axis, color="#E8EBEF", linewidth=0.7, zorder=0)
+    ax.tick_params(width=0.7)
+
+
+def draw_arm_intervals(ax, arms: dict[str, np.ndarray]) -> None:
+    offsets = {"untreated": 0.18, "gvax": 0.0, "nivo": -0.18}
+    y = np.arange(3)[::-1]
+    for arm in ARM_SCENARIOS:
+        interval = posterior_interval(arms[arm])
+        errors = np.vstack((interval[1] - interval[0], interval[2] - interval[1]))
+        ax.errorbar(
+            interval[1],
+            y + offsets[arm],
+            xerr=errors,
+            fmt="o",
+            markersize=3.8,
+            linewidth=1.4,
+            color=ARM_COLORS[arm],
+            label=ARM_LABELS[arm],
+            zorder=3,
+        )
+
+
+def figure_treatment(summary: dict[str, object], output: Path) -> None:
+    output = Path(output)
+    set_style()
+    fig, axes = plt.subplots(2, 2, figsize=(7.2, 6.1))
+    for number, (ax, endpoint) in enumerate(zip(axes.flat[:3], PRIMARY_ENDPOINTS)):
+        draw_arm_intervals(ax, summary["endpoints"][endpoint])
+        ax.set_yticks((2, 1, 0), ("q10", "median", "q90"))
+        ax.set_ylim(-0.45, 2.45)
+        ax.xaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+        ax.tick_params(axis="y", length=0)
+        ax.set_title(ENDPOINT_LABELS[endpoint], loc="left", pad=3)
+        ax.text(-0.11, 1.02, "ABC"[number], transform=ax.transAxes, fontweight="bold", fontsize=10)
+        clean_axis(ax)
+    axes[0, 0].legend(frameon=False, loc="upper right", handletextpad=0.35)
+
+    ax = axes[1, 1]
+    contrasts = summary["contrasts"]
+    pooled = np.concatenate([delta for rows in contrasts.values() for delta in rows])
+    low, high = np.quantile(pooled, (0.0025, 0.9975))
+    padding = max(0.05, 0.08 * (high - low))
+    grid = np.linspace(low - padding, high + padding, 350)
+    for contrast, color, label in (
+        ("gvax_vs_untreated", GREEN, "GVAX vs untreated"),
+        ("nivo_vs_gvax", BLUE, "Nivolumab vs GVAX"),
+    ):
+        cdfs = np.asarray(
+            [
+                np.searchsorted(np.sort(delta), grid, side="right") / len(delta)
+                for delta in contrasts[contrast]
+            ]
+        )
+        interval = posterior_interval(cdfs)
+        ax.fill_between(grid, interval[0], interval[2], color=color, alpha=0.15)
+        ax.plot(grid, interval[1], color=color, linewidth=1.7, label=label)
+    for fold in (0.8, 1.2):
+        ax.axvline(np.log2(fold), color=GRAY, linewidth=0.8, linestyle="--")
+    ax.set_ylim(0, 1)
+    ax.set_xlim(grid[0], grid[-1])
+    ax.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+    ax.set_xlabel(r"Paired $\log_2$ fold change in CD8/Treg")
+    ax.set_ylabel("Cumulative patient fraction")
+    ax.set_title("Paired immune-balance contrasts", loc="left", pad=3)
+    ax.legend(frameon=False, loc="lower right")
+    ax.text(-0.11, 1.02, "D", transform=ax.transAxes, fontweight="bold", fontsize=10)
+    clean_axis(ax, "both")
+
+    fig.text(
+        0.5,
+        0.018,
+        "A-C: within-population patient quantiles; points are posterior medians and bars are 90% intervals",
+        ha="center",
+        fontsize=8,
+    )
+    fig.subplots_adjust(left=0.105, right=0.985, bottom=0.09, top=0.955, hspace=0.60, wspace=0.34)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output)
+    plt.close(fig)
+
+
+def format_interval(values: np.ndarray, percent: bool = False) -> str:
+    interval = posterior_interval(values)
+    factor = 100 if percent else 1
+    precision = ".1f" if percent else ".3g"
+    return (
+        f"{factor * interval[1]:{precision}} "
+        f"({factor * interval[0]:{precision}}--{factor * interval[2]:{precision}})"
+    )
+
+
+def write_endpoint_table(summary: dict[str, object], path: Path) -> None:
+    percentage = {
+        "cd8_fraction",
+        "treg_fraction",
+        "exhausted_cd8_fraction",
+        "progenitor_exhausted_fraction_of_cd8",
+        "terminally_exhausted_fraction_of_cd8",
+        "mature_cdc_fraction",
+        "collagen_volume_fraction",
+        "icaf_fraction_of_caf",
+    }
+    lines = [
+        r"\begin{longtable}{p{4.9cm}lll}",
+        r"\caption{Exact-simulation day-21 treatment endpoint inventory. Entries are posterior medians (90\% intervals) of the within-population patient median.}\label{tab:exact-treatment-summary}\\",
+        r"\toprule",
+        r"Endpoint & Untreated & GVAX + Cy & + nivolumab \\",
+        r"\midrule",
+        r"\endfirsthead",
+        r"\toprule",
+        r"Endpoint & Untreated & GVAX + Cy & + nivolumab \\",
+        r"\midrule",
+        r"\endhead",
+    ]
+    for endpoint in ENDPOINTS:
+        arms = summary["endpoints"][endpoint]
+        values = [
+            format_interval(arms[arm][:, 1], endpoint in percentage)
+            for arm in ARM_SCENARIOS
+        ]
+        label = ENDPOINT_LABELS[endpoint].replace("%", r"\%")
+        lines.append(f"{label} & " + " & ".join(values) + r" \\")
+    lines.extend((r"\bottomrule", r"\end{longtable}"))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n")
+
+
+def write_sensitivity_table(summary: dict[str, object], path: Path) -> None:
+    lines = [
+        r"\begin{table}[htbp]",
+        r"\centering",
+        r"\caption{Sensitivity of paired CD8/Treg response categories to the practical-change threshold. Entries are posterior medians of the patient fraction with 90\% posterior intervals.}",
+        r"\label{tab:response-threshold-sensitivity}",
+        r"\begin{tabular}{llrrr}",
+        r"\toprule",
+        r"Contrast & Threshold & Unfavorable & Neutral & Favorable \\",
+        r"\midrule",
+    ]
+    contrast_labels = {
+        "gvax_vs_untreated": "GVAX vs untreated",
+        "nivo_vs_gvax": "Nivolumab vs GVAX",
+    }
+    for contrast, categories in summary["response_categories"].items():
+        for threshold in ("10pct", "20pct", "50pct"):
+            values = categories[threshold]
+            cells = [format_interval(values[:, index], percent=True) for index in range(3)]
+            lines.append(
+                f"{contrast_labels[contrast]} & {threshold[:-3]}\\% & "
+                + " & ".join(cells)
+                + r" \\"
+            )
+    lines.extend((r"\bottomrule", r"\end{tabular}", r"\end{table}"))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n")
+
+
+def main() -> None:
+    release = require_ready()
+    args = parse_args()
+    frame, provenance = load_campaign(
+        args.patient_index, args.reduced_dir, args.pool_meta
+    )
+    pool_fit_tag = provenance["pool_meta"].get("fit_tag")
+    if pool_fit_tag != release["fit_tag"]:
+        raise SystemExit(
+            f"exact pool fit tag {pool_fit_tag!r} does not match released posterior "
+            f"{release['fit_tag']!r}"
+        )
+    sizes = tuple(provenance["pool_meta"].get("nested_convergence_sizes", CONVERGENCE_SIZES))
+    summaries = {size: summarize_population_prefix(frame, size) for size in sizes}
+    final_size = max(sizes)
+    final = summaries[final_size]
+    convergence = convergence_record(summaries)
+
+    figure_treatment(final, args.figure)
+    write_endpoint_table(final, args.endpoint_table)
+    write_sensitivity_table(final, args.sensitivity_table)
+    record = build_record(final, convergence, provenance, release)
+    args.numbers.parent.mkdir(parents=True, exist_ok=True)
+    args.numbers.write_text(json.dumps(record, indent=2) + "\n")
+    print(
+        "saved exact treatment outputs:\n  "
+        + "\n  ".join(
+            map(str, (args.figure, args.endpoint_table, args.sensitivity_table, args.numbers))
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()

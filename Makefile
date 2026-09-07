@@ -27,7 +27,7 @@ LIVE_ARMS   := baseline_no_treatment clinical_progression gvax_neoadjuvant \
 LIVE_TARGETS := $(shell find $(addprefix corpus/,$(LIVE_ARMS)) -name '*.yaml' 2>/dev/null)
 
 .PHONY: help check-model-root check-priors-sync check-posterior-ready \
-        paper-evidence paper-results \
+        paper-evidence paper-results paper-exact-treatment \
         exact-treatment-pool \
         refresh-observables check-observables-sync check-cpp-sync \
         test test-fast test-slow
@@ -40,6 +40,7 @@ help:
 	@echo "  make check-cpp-sync           -- live priors vs param_all.xml"
 	@echo "  make paper-evidence           -- regenerate Figure 3 and evidence tables"
 	@echo "  make paper-results            -- regenerate posterior result figures/numbers"
+	@echo "  make paper-exact-treatment    -- analyze reduced exact paired treatment runs"
 	@echo "  make exact-treatment-pool     -- emit deduplicated posterior patients for exact QSP runs"
 	@echo "  make refresh-observables      -- re-emit $(OBSERVABLES) from the SBML"
 	@echo "  make check-observables-sync   -- is $(OBSERVABLES) stale?"
@@ -75,6 +76,9 @@ check-posterior-ready:
 
 paper-results: check-posterior-ready
 	$(PY) paper/figures/build_posterior_results.py
+
+paper-exact-treatment: check-posterior-ready
+	$(PY) paper/figures/build_exact_treatment_results.py
 
 exact-treatment-pool: check-posterior-ready
 	$(PY) scripts/build_exact_treatment_pool.py

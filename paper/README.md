@@ -17,6 +17,12 @@ summary. Regenerate the corpus figure and tables from the repository root with
 external-cohort table, and response-threshold sensitivity table with
 `make paper-results`.
 
+After the fused Rockfish treatment campaign has been reduced and copied to
+`artifacts/exact_treatment_reduced/`, run `make paper-exact-treatment`. This
+validates campaign provenance, restores the patient mapping, evaluates the
+125/250/500 convergence ladder, and generates the exact treatment figure,
+endpoint inventory, response-threshold table, and numerical record.
+
 Posterior-dependent regeneration is currently held because the previous fit was
 superseded after discovery of a sampler bug. The status gate is recorded in
 [`posterior_status.json`](posterior_status.json), and the complete release and
