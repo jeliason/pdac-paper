@@ -1153,6 +1153,7 @@ def git_state(path: Path) -> dict:
 
 def build_summary(
     post,
+    posterior_release,
     artifact_hashes,
     vpop2_root,
     locations,
@@ -1205,7 +1206,9 @@ def build_summary(
     return {
         "schema_version": 1,
         "status": "production_93-statistic_fit",
+        "valid_for_inference": True,
         "fit_tag": FIT_TAG,
+        "posterior_release": posterior_release,
         "source": {
             "vpop2": git_state(vpop2_root),
             "pdac_numpy_sha256": sha256(vpop2_root / "tools" / "pdac_numpy.py"),
@@ -1339,7 +1342,7 @@ def build_summary(
 
 
 def main():
-    require_ready()
+    posterior_release = require_ready()
     args = parse_args()
     vpop2_root = args.vpop2_root.resolve()
     hashes = require_inputs(vpop2_root)
@@ -1379,6 +1382,7 @@ def main():
 
     summary = build_summary(
         post,
+        posterior_release,
         hashes,
         vpop2_root,
         locations,

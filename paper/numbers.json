@@ -1,6 +1,9 @@
 {
   "schema_version": 1,
-  "status": "production_93-statistic_fit",
+  "status": "superseded_sampler_bug_refit_required",
+  "valid_for_inference": false,
+  "superseded_at": "2026-09-07",
+  "superseded_reason": "The posterior must be refitted after discovery of a sampler bug. Values below are retained only as an invalidated provenance record and must not be reported.",
   "fit_tag": "eligibility_weighted_delta_4k2k_slim",
   "source": {
     "vpop2": {
