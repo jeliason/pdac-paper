@@ -36,6 +36,11 @@ from matplotlib.ticker import PercentFormatter  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from scripts.check_posterior_status import require_ready  # noqa: E402
+
+
 PAPER = ROOT / "paper"
 LOCAL_ARTIFACTS = ROOT / "artifacts"
 FIT_TAG = "eligibility_weighted_delta_4k2k_slim"
@@ -1334,6 +1339,7 @@ def build_summary(
 
 
 def main():
+    require_ready()
     args = parse_args()
     vpop2_root = args.vpop2_root.resolve()
     hashes = require_inputs(vpop2_root)

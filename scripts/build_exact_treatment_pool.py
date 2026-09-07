@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from paper.figures import build_posterior_results as results
+from scripts.check_posterior_status import require_ready
 
 
 FIT_TAG = results.FIT_TAG
@@ -85,6 +86,7 @@ def natural_parameters(latent: np.ndarray, logit: np.ndarray) -> np.ndarray:
 
 
 def main() -> None:
+    require_ready()
     args = parse_args()
     if args.patients_per_population <= 0:
         raise ValueError("patients-per-population must be positive")
