@@ -80,6 +80,7 @@ figures/
 !paper/figures/parameter_learning.pdf
 !paper/figures/baseline_heterogeneity.pdf
 !paper/figures/treatment_response.pdf
+!paper/figures/external_sivakumar.pdf
 
 # Working and scratch directories
 scratch

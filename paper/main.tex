@@ -50,12 +50,25 @@ heterogeneity and neoadjuvant immunotherapy response}
 \begin{abstract}
 Pancreatic ductal adenocarcinoma (PDAC) is characterized by marked stromal and
 immune heterogeneity and generally poor response to immunotherapy. We developed
-a mechanistic quantitative systems pharmacology model and a source-backed
-calibration corpus spanning untreated PDAC, tumor progression, GVAX, and GVAX
-combined with nivolumab. We calibrated a virtual population to represent
-between-patient biological heterogeneity. The principal calibration, biological,
-and treatment-response findings will be added after completion of the virtual
-population analysis.
+a mechanistic quantitative systems pharmacology model of PDAC and calibrated a
+virtual population using a source-backed corpus of 93 clinical statistics
+spanning diagnosis, untreated progression, neoadjuvant GVAX, and GVAX combined
+with nivolumab. Literature-derived parameter priors and an elicited correlation
+structure regularized 219 dimensions of between-patient biology. The fitted
+population reproduced 83 of 93 statistics within 90\% posterior-predictive
+intervals. Most population centers remained close to their mechanistic priors,
+whereas inferred between-patient widths increased broadly, with prominent
+updates in macrophage, T-cell-trafficking, exhaustion, and dendritic-cell
+processes. Paired simulations predicted heterogeneous incremental effects of
+nivolumab at resection: using a prespecified 20\% practical-change threshold,
+posterior-median patient fractions were 46\% unfavorable, 33\% neutral, and 18\%
+favorable for CD8/Treg balance. In an independent publication-level assessment,
+mean CD8 density transferred to a large resected-PDAC cohort, but the model
+underpredicted central CD8 and macrophage densities and did not reproduce their
+positive cross-patient association. These results provide an uncertainty-aware
+mechanistic representation of PDAC heterogeneity while identifying macrophage
+abundance, immune-cell covariance, and assay alignment as priorities for model
+refinement.
 \end{abstract}
 
 \section{Introduction}
@@ -176,8 +189,9 @@ cytokine niches, stromal entry barriers, regulatory T-cell homeostasis, and
 myeloid suppression. These modules create reciprocal coupling: tumor and
 stromal states shape immune access and function, while dendritic-cell priming,
 T-cell killing, and macrophage phagocytosis alter tumor burden and antigen
-availability. The compartment-resolved interaction map makes explicit how these
-priming routes (Figure~\ref{fig:detailed-model-schematic}).
+availability. The compartment-resolved interaction map makes these reciprocal
+couplings and treatment routes explicit
+(Figure~\ref{fig:detailed-model-schematic}).
 
 We instantiated four simulation scenarios from the same model. The untreated
 baseline scenario represents the diagnosed PDAC state; the clinical-progression
@@ -470,14 +484,19 @@ the patient-median tumor CD8 fraction were 5.17\% with GVAX and 4.25\% with
 the addition of nivolumab, whereas the corresponding Treg fractions were
 0.912\% and 0.872\%. The patient-median exhausted-CD8 fraction was nearly
 unchanged at 0.626\% and 0.627\%, although its upper patient tail increased.
+The category proportions varied as expected with the practical-change
+threshold, but the imbalance between favorable and unfavorable tails persisted:
+at 10\%, the posterior-median fractions were 58\% unfavorable and 24\%
+favorable, whereas at 50\% they were 11\% and 8\%, respectively
+(Supplementary Table~S7).
 
 These results characterize the incremental nivolumab contrast supported by
 the current production emulator. That emulator retained diagnosis-time
 observables, untreated growth, and both treated day-21 arms, but not untreated
 day-21 immune composition. We therefore do not approximate the prespecified
-$\Delta_G$ contrast by comparing day-21 GVAX with the diagnosis state; it will
-be evaluated after the untreated day-21 immune readouts are added to the
-analysis output.
+$\Delta_G$ contrast by comparing day-21 GVAX with the diagnosis state. The
+present treatment analysis is consequently restricted to the incremental
+nivolumab contrast $\Delta_N$.
 
 \begin{figure}[htbp]
 \centering
@@ -490,6 +509,57 @@ and 90\% posterior band for the within-population cumulative distribution of
 the paired log$_2$ fold change in CD8/Treg balance. Dashed lines mark the
 prespecified 0.8- and 1.2-fold response thresholds.}
 \label{fig:treatment-response}
+\end{figure}
+\FloatBarrier
+
+\subsection{An independent cohort reveals an assay-sensitive macrophage
+mismatch}
+
+We next compared the diagnosed virtual population with an independent,
+treatment-naive resection cohort that was not used for calibration.
+\citet{sivakumar2025immune} reported paired CD8-positive and CD163-positive cell
+densities for 486 quality-controlled tumors from the APACT trial. Digitization
+of Figure~6a recovered 451 paired points and is therefore treated as an
+approximate publication-level assessment (Figure~\ref{fig:external-sivakumar}).
+
+The external CD8 mean was consistent with the calibrated population, but its
+distributional shape was only partly reproduced. The digitized mean was
+259~cells/mm$^2$, compared with a posterior-predictive median of
+244~cells/mm$^2$ (90\% interval, 93--733). The observed standard deviation of
+229~cells/mm$^2$ was at the lower edge of the predictive distribution
+(229--2,234), whereas the observed median of 188~cells/mm$^2$ was just above
+the predictive interval of 9.5--162. Thus the model recovered the mean CD8
+density while producing a more strongly right-skewed population.
+
+The macrophage comparison showed a clear scale discrepancy. Observed CD163
+quartiles were 256, 399, and 589~cells/mm$^2$, whereas posterior-median M2
+quartiles were 18, 42, and 90~cells/mm$^2$. Comparing CD163 directly with total
+modeled TAM density increased the corresponding predictions to 38, 78, and
+151~cells/mm$^2$ but did not resolve the mismatch. The observed Pearson
+correlation between log CD8 and log CD163 density was 0.496; posterior
+predictive cohorts were centered near zero (median $-0.038$; 90\% interval,
+$-0.187$ to 0.233). This external check therefore supports the scale of mean
+CD8 infiltration but not the CD163 density, CD8 distributional shape, or their
+cross-patient association. The macrophage result is assay-sensitive: the
+calibration source used hierarchical lineage phenotyping, whereas the external
+study classified marker-positive cells in registered serial sections using a
+separate HALO pipeline.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.99\linewidth]{figures/external_sivakumar.pdf}
+\caption{Independent assessment against digitized data from
+\citet{sivakumar2025immune}. (A) Paired CD8-positive and CD163-positive
+densities digitized from their Figure~6a. (B) One representative
+posterior-predictive cohort of the same size; modeled M2 density is reconstructed
+from total TAM and the M1/M2 ratio. (C) Observed summaries (black diamonds) and
+90\% posterior-predictive intervals (blue points and bars). Green intervals
+compare observed CD163 with total modeled TAM as a sensitivity mapping.
+(D) Posterior-predictive distribution of the cross-patient Pearson correlation
+between log densities and the digitized observed value. The digitization
+recovered 451 pairs and its summaries are approximate. Scatter axes show the
+central 99\% of the pooled observed and simulated values.}
+\label{fig:external-sivakumar}
 \end{figure}
 \FloatBarrier
 
@@ -547,6 +617,20 @@ consistent with a setting in which PD-1 blockade acts through a state-dependent
 immune network: the same receptor-level intervention can produce different
 system-level outcomes depending on antigen presentation, local T-cell state,
 myeloid suppression, and stromal access.
+
+The independent Sivakumar comparison further illustrates the value of
+evaluating individual observables rather than assigning one validation label to
+the model. Mean CD8 density transferred reasonably to a large external cohort,
+but its central distribution was too low and too right-skewed. CD163 density
+remained substantially underpredicted even when total TAM replaced modeled M2,
+and the positive cross-patient CD8--CD163 association was absent. The latter
+result may reflect missing biological covariance, the fixed patient-axis
+structure, or study-specific spatial sampling. The magnitude discrepancy is
+also inseparable from phenotype and image-analysis definitions: marker
+positivity in registered serial sections is not the same observable as a
+hierarchically classified macrophage lineage in a different ROI scheme. The
+failed components are therefore informative both about model refinement and
+about the need for assay-matched external targets.
 
 Several limitations define the appropriate interpretation. Calibration uses
 aggregate, mostly cross-sectional measurements assembled across studies rather
@@ -904,9 +988,6 @@ excluded. Main-text display coordinates were ranked by
 $|\operatorname{E}_{\mathrm{post}}d|+\max(C,0)$, while the complete inventory
 was retained without thresholding.
 
-% Regenerate vpop2's locked calibration table from this canonical corpus in a
-% future production rerun, preserving the two counted patient-sharing blocks.
-
 \subsection{Prespecified biological endpoints and paired treatment contrasts}
 \label{sec:prespecified-endpoints}
 
@@ -952,8 +1033,8 @@ cells is not interpreted automatically as favorable immune remodeling. The
 paired effects remain continuous primary outcomes. For descriptive summaries,
 a ratio fold change above 1.20 is classified as favorable, a fold change from
 0.80 through 1.20 as neutral, and a fold change below 0.80 as unfavorable. We
-will repeat this categorization with 10\% and 50\% practical-change thresholds
-as sensitivity analyses.
+repeat this categorization with 10\% and 50\% practical-change thresholds as
+sensitivity analyses (Supplementary Table~S7).
 
 For each posterior population draw, contrasts are computed within virtual
 patient before calculating the population median, interval, and fractions in
@@ -961,10 +1042,40 @@ the three descriptive response categories. Those draw-level summaries are then
 aggregated across the posterior. Virtual patients from different population
 draws are not pooled and treated as independent observations. Any additional
 endpoint search, multivariable response model, or unsupervised phenotype
-clustering will be labeled exploratory. Day-21 tumor-volume change is retained
+clustering is considered exploratory. Day-21 tumor-volume change is retained
 as a mechanistic projection, not a primary response, because the neoadjuvant
 corpus contains immune measurements at resection but no treated tumor-burden
 target and the interval is short relative to durable tumor control.
+
+\subsection{Independent publication-level assessment}
+\label{sec:external-assessment-methods}
+
+The external assessment used Figure~6a of \citet{sivakumar2025immune}, which
+reports paired CD8-positive and CD163-positive densities in treatment-naive,
+resected primary PDAC. This study and figure were not included in the
+whole-model calibration corpus. Digitization recovered 451 paired points on
+the printed log$_{10}$ density axes. Because image extraction does not recover
+every plotted point exactly, all derived statistics are reported as
+approximate.
+
+For each of the 100 balanced posterior states, we generated a fresh diagnosed
+virtual cohort of size 451 using eligibility-proportional sampling. Model CD8
+density was compared directly with the CD8-positive density. The primary
+macrophage mapping reconstructed M2 density from total TAM density $N_M$ and
+the modeled M1/M2 ratio $R_{12}$,
+
+\begin{equation}
+N_{M2}=\frac{N_M}{1+R_{12}}.
+\label{eq:external-m2-map}
+\end{equation}
+
+Because CD163 positivity need not equal the model's M2 lineage definition, we
+also compared CD163 with total TAM as a sensitivity mapping. Assessment
+statistics were the CD8 mean, standard deviation, and median; the CD163 first
+quartile, median, and third quartile; and the Pearson correlation of paired
+log$_{10}$ densities. Posterior predictive intervals summarize these
+statistics across posterior population draws and fresh finite cohorts; they do
+not reuse the calibration likelihood or refit the population.
 
 \section*{Data availability}
 
@@ -974,11 +1085,10 @@ obtained from published studies. Machine-readable evidence records---including
 source identifiers and locations, extracted values, analysis cohorts,
 transformations, model mappings, and review annotations---are available in the
 \href{https://github.com/jeliason/pdac-paper/tree/main/corpus}{\texttt{corpus/}
-directory of the \texttt{pdac-paper} repository}. The complete evidence and
-submodel-prior inventories are also reproduced in Supplementary Tables S1 and
-S2. Following the production calibration, the analysis manifest and derived
-results needed to reproduce the reported figures and tables will be deposited
-with the versioned manuscript release.
+directory of the \texttt{pdac-paper} repository}. The complete evidence,
+submodel-prior, and posterior-learning inventories are reproduced in
+Supplementary Tables S1--S3. Generated numerical summaries and the external
+assessment statistics are distributed with the versioned manuscript source.
 
 \section*{Code availability}
 
@@ -990,13 +1100,9 @@ manuscript sources, and figure and table generation code are available in
 submodel-fitting software is available in
 \href{https://github.com/popellab/qsp-submodel}{\texttt{qsp-submodel}}, and the
 virtual-population inference software is available in
-\href{https://github.com/jeliason/vpop2}{\texttt{vpop2}}. The exact software
-versions used for the final analysis, together with immutable archival
-identifiers, will be reported with the versioned manuscript release.
-
-\section*{Acknowledgments}
-
-% TODO: Add funding, contributor, and computational-resource acknowledgments.
+\href{https://github.com/jeliason/vpop2}{\texttt{vpop2}}. The generated analysis
+record stores the source revisions and cryptographic hashes of the frozen
+artifacts used for every reported posterior result.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

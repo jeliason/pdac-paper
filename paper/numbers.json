@@ -5,9 +5,10 @@
   "source": {
     "vpop2": {
       "commit": "4603130c8a8ea129c8fcdb53191f31d0c395ed2f",
-      "dirty": false
+      "dirty": true
     },
     "pdac_numpy_sha256": "991b6ebfae2565df178e37b51382c8f8ea4b3bd1f2d94e55e1bf20661725a83c",
+    "external_sivakumar_digitization_sha256": "b121177d6710652557f4bf585d588a76d141f6903cc89d885537b23dbee1763d",
     "artifacts": {
       "prior.npz": "baea3797ff5773f3b0a33ce8e6a0085014babb598bc125f409f42b6f04d3a3f5",
       "reduction_basis.npz": "58a762fb225ec48c3617158220748c54af3874361079b11506ba59e60bc3360f",
@@ -556,6 +557,71 @@
       "total": 93
     }
   },
+  "external_sivakumar_assessment": {
+    "digitized_paired_points": 451,
+    "density_metrics": {
+      "CD8_mean": {
+        "observed": 258.60633735321386,
+        "posterior_q05": 92.91632023933249,
+        "posterior_median": 243.62170230449215,
+        "posterior_q95": 733.0969159615296
+      },
+      "CD8_SD": {
+        "observed": 228.6093609660024,
+        "posterior_q05": 229.31069256635908,
+        "posterior_median": 709.6062334093963,
+        "posterior_q95": 2233.8967392087393
+      },
+      "CD8_median": {
+        "observed": 188.251071938661,
+        "posterior_q05": 9.495222169156849,
+        "posterior_median": 44.18009380229965,
+        "posterior_q95": 161.81459190649016
+      },
+      "CD163_q25": {
+        "observed": 255.83252996776972,
+        "posterior_q05": 9.803734924736009,
+        "posterior_median": 18.47094973668262,
+        "posterior_q95": 29.199789144680402
+      },
+      "CD163_median": {
+        "observed": 398.98649358796274,
+        "posterior_q05": 26.29654802340111,
+        "posterior_median": 41.95016060529957,
+        "posterior_q95": 62.78130743680837
+      },
+      "CD163_q75": {
+        "observed": 588.7393482762151,
+        "posterior_q05": 58.107773140736995,
+        "posterior_median": 89.70430254686246,
+        "posterior_q95": 139.31150268538084
+      }
+    },
+    "total_TAM_sensitivity_for_CD163": {
+      "q25": {
+        "posterior_q05": 21.147014747629594,
+        "posterior_median": 37.53500536710513,
+        "posterior_q95": 58.251510019129064
+      },
+      "median": {
+        "posterior_q05": 54.02505119728089,
+        "posterior_median": 78.39495185372019,
+        "posterior_q95": 113.41627636364011
+      },
+      "q75": {
+        "posterior_q05": 103.45036156656853,
+        "posterior_median": 151.39218597208622,
+        "posterior_q95": 226.17421908064472
+      }
+    },
+    "log_density_correlation": {
+      "observed": 0.49640148750876545,
+      "posterior_q05": -0.18728498340682082,
+      "posterior_median": -0.03772932618303064,
+      "posterior_q95": 0.23304372275184151
+    },
+    "qualification": "Figure 6a was digitized; summaries are approximate and the external CD163 assay is not identical to the fitted macrophage phenotype."
+  },
   "parameter_learning": {
     "parameters_estimated": 218,
     "selection_score": "absolute posterior mean shift plus nonnegative variance contraction",
@@ -980,20 +1046,56 @@
       }
     },
     "response_categories": {
-      "unfavorable": {
-        "posterior_q05": 0.234925,
-        "posterior_median": 0.45625000000000004,
-        "posterior_q95": 0.6229750000000001
+      "10pct": {
+        "unfavorable": {
+          "posterior_q05": 0.32685000000000003,
+          "posterior_median": 0.57975,
+          "posterior_q95": 0.7246750000000001
+        },
+        "neutral": {
+          "posterior_q05": 0.128725,
+          "posterior_median": 0.16525,
+          "posterior_q95": 0.21274999999999997
+        },
+        "favorable": {
+          "posterior_q05": 0.1356,
+          "posterior_median": 0.24325,
+          "posterior_q95": 0.5036999999999999
+        }
       },
-      "neutral": {
-        "posterior_q05": 0.257175,
-        "posterior_median": 0.331,
-        "posterior_q95": 0.4182249999999999
+      "20pct": {
+        "unfavorable": {
+          "posterior_q05": 0.234925,
+          "posterior_median": 0.45625000000000004,
+          "posterior_q95": 0.6229750000000001
+        },
+        "neutral": {
+          "posterior_q05": 0.257175,
+          "posterior_median": 0.331,
+          "posterior_q95": 0.4182249999999999
+        },
+        "favorable": {
+          "posterior_q05": 0.08589999999999999,
+          "posterior_median": 0.182,
+          "posterior_q95": 0.4405
+        }
       },
-      "favorable": {
-        "posterior_q05": 0.08589999999999999,
-        "posterior_median": 0.182,
-        "posterior_q95": 0.4405
+      "50pct": {
+        "unfavorable": {
+          "posterior_q05": 0.020975,
+          "posterior_median": 0.10725,
+          "posterior_q95": 0.218325
+        },
+        "neutral": {
+          "posterior_q05": 0.6219750000000001,
+          "posterior_median": 0.78525,
+          "posterior_q95": 0.88215
+        },
+        "favorable": {
+          "posterior_q05": 0.025974999999999998,
+          "posterior_median": 0.0785,
+          "posterior_q95": 0.31127499999999997
+        }
       }
     },
     "thresholds": {

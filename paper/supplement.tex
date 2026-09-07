@@ -352,7 +352,7 @@ tumor-growth equations. This representation is motivated by the CXCL12-mediated
 immune-exclusion axis in PDAC \citep{feig2013cxcl12}. The pore gate is not
 included in Eq.~\eqref{eq:cxcl12-cd8-entry}: tumor CD8 measurements include
 stromal CD8 cells, so $H_{\mathrm{pore},T}$ instead reduces access to cancer
-nests in the effective killing term, which will be defined with the CD8 module.
+nests in the effective killing term, defined below with the CD8 module.
 
 IL-6 couples the stromal module to myeloid recruitment and polarization through
 
@@ -2043,9 +2043,6 @@ legible. Supplementary Table~\ref{tab:posterior-parameter-learning} reports all
 218 estimated parameters; asserted initial tumor diameter is omitted because
 neither its center nor width was fitted.
 
-% Regenerate vpop2's locked calibration table from this canonical corpus in a
-% future production rerun, preserving the two counted patient-sharing blocks.
-
 \clearpage
 \begin{landscape}
 \input{tables/full_evidence_corpus.tex}
@@ -2104,6 +2101,12 @@ that do not represent an independently varying patient property. \\
 \end{table}
 \end{landscape}
 
+\clearpage
+\input{tables/external_sivakumar.tex}
+
+\clearpage
+\input{tables/response_threshold_sensitivity.tex}
+
 \section*{Data availability}
 
 No new primary human-participant data were generated in this study. The
@@ -2112,11 +2115,10 @@ obtained from published studies. Machine-readable evidence records---including
 source identifiers and locations, extracted values, analysis cohorts,
 transformations, model mappings, and review annotations---are available in the
 \href{https://github.com/jeliason/pdac-paper/tree/main/corpus}{\texttt{corpus/}
-directory of the \texttt{pdac-paper} repository}. The complete evidence and
-submodel-prior inventories are reproduced here as Supplementary Tables S1 and
-S2. Following the production calibration, the analysis manifest and derived
-results needed to reproduce the reported figures and tables will be deposited
-with the versioned manuscript release.
+directory of the \texttt{pdac-paper} repository}. The complete evidence,
+submodel-prior, and posterior-learning inventories are reproduced here as
+Supplementary Tables S1--S3. The generated analysis summary and the external
+assessment statistics are distributed with the versioned manuscript source.
 
 \section*{Code availability}
 
@@ -2128,9 +2130,9 @@ manuscript sources, and figure and table generation code are available in
 submodel-fitting software is available in
 \href{https://github.com/popellab/qsp-submodel}{\texttt{qsp-submodel}}, and the
 virtual-population inference software is available in
-\href{https://github.com/jeliason/vpop2}{\texttt{vpop2}}. The exact software
-versions used for the final analysis, together with immutable archival
-identifiers, will be reported with the versioned manuscript release.
+\href{https://github.com/jeliason/vpop2}{\texttt{vpop2}}. The generated analysis
+record stores the source revisions and cryptographic hashes of the frozen
+artifacts used for every reported posterior result.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

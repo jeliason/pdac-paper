@@ -117,6 +117,7 @@ PARAMETER_LABELS = {
 
 POPULATION_QUANTILES = np.asarray((0.10, 0.50, 0.90))
 POSTERIOR_INTERVAL = np.asarray((0.05, 0.50, 0.95))
+EXTERNAL_QUANTILES = np.asarray((0.25, 0.50, 0.75))
 
 
 def parse_args() -> argparse.Namespace:
@@ -140,6 +141,21 @@ def parse_args() -> argparse.Namespace:
         "--learning-table",
         type=Path,
         default=PAPER / "tables" / "posterior_parameter_learning.tex",
+    )
+    parser.add_argument(
+        "--external-table",
+        type=Path,
+        default=PAPER / "tables" / "external_sivakumar.csv",
+    )
+    parser.add_argument(
+        "--external-tex",
+        type=Path,
+        default=PAPER / "tables" / "external_sivakumar.tex",
+    )
+    parser.add_argument(
+        "--response-sensitivity-table",
+        type=Path,
+        default=PAPER / "tables" / "response_threshold_sensitivity.tex",
     )
     return parser.parse_args()
 
@@ -399,6 +415,209 @@ def write_learning_table(rows, path: Path):
     path.write_text("\n".join(lines) + "\n")
 
 
+def external_validation(post, recovered, source: Path):
+    observed_log = np.loadtxt(source, delimiter=",")
+    if observed_log.ndim != 2 or observed_log.shape[1] != 2:
+        raise ValueError(f"expected paired log10 CD8/CD163 points in {source}")
+    observed = 10.0**observed_log
+    observed_density = np.asarray(
+        (
+            observed[:, 0].mean(),
+            observed[:, 0].std(ddof=1),
+            np.median(observed[:, 0]),
+            *np.quantile(observed[:, 1], EXTERNAL_QUANTILES),
+        )
+    )
+    observed_correlation = float(np.corrcoef(observed_log.T)[0, 1])
+
+    rng = np.random.default_rng(20260907)
+    cohorts = []
+    density_statistics = []
+    total_tam_statistics = []
+    correlations = []
+    for z_mu, z_w in recovered:
+        residuals = rng.normal(size=(post.N_PATIENTS, post.P)) @ post.L_R.T
+        outputs, indices = post.outputs_from_z(
+            z_mu, z_w, residuals, rng.random(len(observed))
+        )
+        outputs = outputs[indices]
+        cd8 = outputs[:, 2]
+        total_tam = outputs[:, 18]
+        m2 = total_tam / (1.0 + outputs[:, 14])
+        cohort = np.column_stack((cd8, m2, total_tam))
+        cohorts.append(cohort)
+        density_statistics.append(
+            np.asarray(
+                (
+                    cd8.mean(),
+                    cd8.std(ddof=1),
+                    np.median(cd8),
+                    *np.quantile(m2, EXTERNAL_QUANTILES),
+                )
+            )
+        )
+        total_tam_statistics.append(
+            np.quantile(total_tam, EXTERNAL_QUANTILES)
+        )
+        correlations.append(np.corrcoef(np.log10(cohort[:, :2]).T)[0, 1])
+
+    density_statistics = np.asarray(density_statistics)
+    total_tam_statistics = np.asarray(total_tam_statistics)
+    correlations = np.asarray(correlations)
+    combined = np.column_stack((np.log10(density_statistics), correlations))
+    center = np.median(combined, axis=0)
+    scale = np.maximum(np.std(combined, axis=0, ddof=1), 1e-12)
+    representative = int(np.argmin(np.sum(((combined - center) / scale) ** 2, axis=1)))
+    return {
+        "observed_log": observed_log,
+        "observed_density": observed_density,
+        "observed_correlation": observed_correlation,
+        "posterior_density": density_statistics,
+        "posterior_total_tam": total_tam_statistics,
+        "posterior_correlation": correlations,
+        "representative_cohort": cohorts[representative],
+        "digitized_points": len(observed),
+    }
+
+
+def write_external_table(external, path: Path):
+    labels = (
+        "CD8 mean",
+        "CD8 SD",
+        "CD8 median",
+        "CD163 q25",
+        "CD163 median",
+        "CD163 q75",
+    )
+    posterior = np.quantile(
+        external["posterior_density"], POSTERIOR_INTERVAL, axis=0
+    )
+    total_tam = np.quantile(
+        external["posterior_total_tam"], POSTERIOR_INTERVAL, axis=0
+    )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(
+            (
+                "metric",
+                "observed",
+                "posterior_q05",
+                "posterior_median",
+                "posterior_q95",
+                "total_tam_sensitivity_q05",
+                "total_tam_sensitivity_median",
+                "total_tam_sensitivity_q95",
+            )
+        )
+        for index, label in enumerate(labels):
+            sensitivity = total_tam[:, index - 3] if index >= 3 else ("", "", "")
+            writer.writerow(
+                (
+                    label,
+                    external["observed_density"][index],
+                    posterior[0, index],
+                    posterior[1, index],
+                    posterior[2, index],
+                    *sensitivity,
+                )
+            )
+        correlation = np.quantile(
+            external["posterior_correlation"], POSTERIOR_INTERVAL
+        )
+        writer.writerow(
+            (
+                "log-density correlation",
+                external["observed_correlation"],
+                correlation[0],
+                correlation[1],
+                correlation[2],
+                "",
+                "",
+                "",
+            )
+        )
+
+
+def write_external_tex(external, path: Path):
+    labels = (
+        r"CD8 mean (cells/mm$^2$)",
+        r"CD8 SD (cells/mm$^2$)",
+        r"CD8 median (cells/mm$^2$)",
+        r"CD163 Q1 (cells/mm$^2$)",
+        r"CD163 median (cells/mm$^2$)",
+        r"CD163 Q3 (cells/mm$^2$)",
+    )
+    posterior = np.quantile(
+        external["posterior_density"], POSTERIOR_INTERVAL, axis=0
+    )
+    total_tam = np.quantile(
+        external["posterior_total_tam"], POSTERIOR_INTERVAL, axis=0
+    )
+    lines = [
+        r"\begin{table}[htbp]",
+        r"\centering",
+        r"\caption{Independent assessment against the digitized Sivakumar et al. Figure 6a cohort. Predictive entries are posterior medians with 90\% posterior-predictive intervals. Total TAM is a sensitivity mapping for the three CD163 rows.}",
+        r"\label{tab:external-sivakumar}",
+        r"\begin{tabular}{lrrr}",
+        r"\toprule",
+        r"Statistic & Observed & Model CD8/M2 & Total-TAM sensitivity \\",
+        r"\midrule",
+    ]
+    for index, label in enumerate(labels):
+        model = f"{posterior[1, index]:.1f} ({posterior[0, index]:.1f}--{posterior[2, index]:.1f})"
+        sensitivity = "--"
+        if index >= 3:
+            j = index - 3
+            sensitivity = (
+                f"{total_tam[1, j]:.1f} "
+                f"({total_tam[0, j]:.1f}--{total_tam[2, j]:.1f})"
+            )
+        lines.append(
+            f"{label} & {external['observed_density'][index]:.1f} & "
+            f"{model} & {sensitivity} \\\\"
+        )
+    correlation = np.quantile(
+        external["posterior_correlation"], POSTERIOR_INTERVAL
+    )
+    lines.extend(
+        (
+            r"\midrule",
+            "Log-density correlation & "
+            f"{external['observed_correlation']:.3f} & "
+            f"{correlation[1]:.3f} ({correlation[0]:.3f}--{correlation[2]:.3f}) & -- \\\\",
+            r"\bottomrule",
+            r"\end{tabular}",
+            r"\end{table}",
+        )
+    )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n")
+
+
+def write_response_sensitivity(categories, path: Path):
+    lines = [
+        r"\begin{table}[htbp]",
+        r"\centering",
+        r"\caption{Sensitivity of descriptive incremental-nivolumab response categories to the practical-change threshold. Entries are posterior medians of the patient fraction with 90\% posterior intervals.}",
+        r"\label{tab:response-threshold-sensitivity}",
+        r"\begin{tabular}{rrrr}",
+        r"\toprule",
+        r"Threshold & Unfavorable & Neutral & Favorable \\",
+        r"\midrule",
+    ]
+    for key, label in (("10pct", "10"), ("20pct", "20"), ("50pct", "50")):
+        interval = 100.0 * np.quantile(categories[key], POSTERIOR_INTERVAL, axis=0)
+        cells = [
+            f"{interval[1, i]:.1f}\\% ({interval[0, i]:.1f}--{interval[2, i]:.1f}\\%)"
+            for i in range(3)
+        ]
+        lines.append(f"{label}\\% & {cells[0]} & {cells[1]} & {cells[2]} \\\\")
+    lines.extend((r"\bottomrule", r"\end{tabular}", r"\end{table}"))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n")
+
+
 def interval_summary(values: np.ndarray) -> dict:
     summaries = np.quantile(values, POSTERIOR_INTERVAL, axis=0)
     labels = ("q10", "median", "q90")
@@ -450,17 +669,19 @@ def population_results(populations):
     delta_quantiles = np.asarray(
         [np.quantile(delta, POPULATION_QUANTILES) for delta in deltas]
     )
-    lower, upper = np.log2(0.8), np.log2(1.2)
-    categories = np.asarray(
-        [
-            (
-                np.mean(delta < lower),
-                np.mean((delta >= lower) & (delta <= upper)),
-                np.mean(delta > upper),
-            )
-            for delta in deltas
-        ]
-    )
+    categories = {}
+    for threshold in (0.10, 0.20, 0.50):
+        lower, upper = np.log2(1.0 - threshold), np.log2(1.0 + threshold)
+        categories[f"{int(100 * threshold)}pct"] = np.asarray(
+            [
+                (
+                    np.mean(delta < lower),
+                    np.mean((delta >= lower) & (delta <= upper)),
+                    np.mean(delta > upper),
+                )
+                for delta in deltas
+            ]
+        )
     return baseline, treatment, deltas, delta_quantiles, categories
 
 
@@ -643,6 +864,130 @@ def figure_parameter_learning(rows, output: Path):
     plt.close(fig)
 
 
+def figure_external_validation(external, output: Path):
+    fig = plt.figure(figsize=(7.2, 5.7))
+    grid = fig.add_gridspec(
+        2, 2, height_ratios=(1.0, 1.05), hspace=0.48, wspace=0.34
+    )
+    scatter_axes = (fig.add_subplot(grid[0, 0]), fig.add_subplot(grid[0, 1]))
+    observed_log = external["observed_log"]
+    representative_log = np.log10(external["representative_cohort"][:, :2])
+    pooled_x = np.concatenate((observed_log[:, 0], representative_log[:, 0]))
+    pooled_y = np.concatenate((observed_log[:, 1], representative_log[:, 1]))
+    x_limits = tuple(np.quantile(pooled_x, (0.005, 0.995)) + (-0.08, 0.08))
+    y_limits = tuple(np.quantile(pooled_y, (0.005, 0.995)) + (-0.08, 0.08))
+    scatter_specs = (
+        (observed_log, "Digitized external cohort", BLUE),
+        (representative_log, "Representative prediction", ORANGE),
+    )
+    for number, (ax, (points, title, color)) in enumerate(
+        zip(scatter_axes, scatter_specs)
+    ):
+        ax.scatter(points[:, 0], points[:, 1], s=7, alpha=0.42, color=color)
+        ax.set_xlim(x_limits)
+        ax.set_ylim(y_limits)
+        ax.set_xlabel(r"$\log_{10}$ CD8 cells/mm$^2$")
+        ax.set_ylabel(r"$\log_{10}$ CD163 or M2 cells/mm$^2$")
+        ax.set_title(title, loc="left", pad=4)
+        ax.text(
+            0.04,
+            0.94,
+            f"r = {np.corrcoef(points.T)[0, 1]:.2f}",
+            transform=ax.transAxes,
+            va="top",
+            fontsize=8,
+            bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.0},
+        )
+        ax.text(
+            -0.13,
+            1.02,
+            "AB"[number],
+            transform=ax.transAxes,
+            fontweight="bold",
+            fontsize=10,
+        )
+        clean_axis(ax, grid_axis="both")
+
+    ax = fig.add_subplot(grid[1, 0])
+    labels = ("CD8 mean", "CD8 SD", "CD8 median", "CD163 Q1", "CD163 median", "CD163 Q3")
+    y = np.arange(len(labels))[::-1]
+    posterior = np.quantile(
+        external["posterior_density"], POSTERIOR_INTERVAL, axis=0
+    )
+    errors = np.vstack((posterior[1] - posterior[0], posterior[2] - posterior[1]))
+    ax.errorbar(
+        posterior[1],
+        y,
+        xerr=errors,
+        fmt="o",
+        color=BLUE,
+        linewidth=1.5,
+        markersize=4,
+        label="Model CD8/M2",
+        zorder=3,
+    )
+    total_tam = np.quantile(
+        external["posterior_total_tam"], POSTERIOR_INTERVAL, axis=0
+    )
+    total_errors = np.vstack((total_tam[1] - total_tam[0], total_tam[2] - total_tam[1]))
+    ax.errorbar(
+        total_tam[1],
+        y[3:] - 0.16,
+        xerr=total_errors,
+        fmt="o",
+        color=GREEN,
+        linewidth=1.5,
+        markersize=4,
+        label="Total-TAM sensitivity",
+        zorder=3,
+    )
+    ax.plot(
+        external["observed_density"],
+        y + 0.13,
+        "D",
+        color="#202124",
+        markersize=3.8,
+        label="Observed",
+        zorder=4,
+    )
+    ax.set_xscale("log")
+    ax.set_yticks(y, labels)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlabel(r"Cell density (cells/mm$^2$)")
+    ax.set_title("External density summaries", loc="left", pad=4)
+    ax.text(-0.13, 1.02, "C", transform=ax.transAxes, fontweight="bold", fontsize=10)
+    clean_axis(ax, grid_axis="x")
+
+    ax = fig.add_subplot(grid[1, 1])
+    correlations = external["posterior_correlation"]
+    ax.hist(
+        correlations,
+        bins=14,
+        density=True,
+        color=LIGHT_BLUE,
+        edgecolor="white",
+        linewidth=0.5,
+    )
+    ax.axvline(np.median(correlations), color=BLUE, linewidth=1.7, label="Posterior median")
+    ax.axvline(
+        external["observed_correlation"],
+        color="#202124",
+        linewidth=1.5,
+        linestyle="--",
+        label="Observed",
+    )
+    ax.set_xlabel("Pearson correlation of log densities")
+    ax.set_ylabel("Posterior density")
+    ax.set_title("CD8-CD163 association", loc="left", pad=4)
+    ax.legend(frameon=False, fontsize=7)
+    ax.text(-0.13, 1.02, "D", transform=ax.transAxes, fontweight="bold", fontsize=10)
+    clean_axis(ax, grid_axis="x")
+
+    fig.subplots_adjust(left=0.125, right=0.985, bottom=0.09, top=0.965)
+    fig.savefig(output)
+    plt.close(fig)
+
+
 def draw_quantile_intervals(ax, values, color=BLUE, offset=0.0, label=None):
     intervals = np.quantile(values, POSTERIOR_INTERVAL, axis=0)
     y = np.arange(3)[::-1] + offset
@@ -757,7 +1102,9 @@ def figure_treatment(treatment, deltas, categories, output: Path):
     clean_axis(ax, grid_axis="both")
     ax.text(-0.11, 1.02, "D", transform=ax.transAxes, fontweight="bold", fontsize=10)
 
-    category_intervals = np.quantile(categories, POSTERIOR_INTERVAL, axis=0)
+    category_intervals = np.quantile(
+        categories["20pct"], POSTERIOR_INTERVAL, axis=0
+    )
     category_text = []
     for label, index in (("Unfavorable", 0), ("Neutral", 1), ("Favorable", 2)):
         category_text.append(
@@ -810,6 +1157,7 @@ def build_summary(
     delta_quantiles,
     categories,
     learning,
+    external,
 ):
     coverage = {}
     for key, _ in SCENARIOS:
@@ -820,8 +1168,11 @@ def build_summary(
         "total": len(ppc_rows),
     }
 
-    category_intervals = np.quantile(categories, POSTERIOR_INTERVAL, axis=0)
     category_labels = ("unfavorable", "neutral", "favorable")
+    category_intervals = {
+        threshold: np.quantile(values, POSTERIOR_INTERVAL, axis=0)
+        for threshold, values in categories.items()
+    }
 
     def shift_counts(key):
         magnitudes = np.abs([row[key] for row in learning])
@@ -837,6 +1188,15 @@ def build_summary(
     top_width = sorted(
         learning, key=lambda row: row["width_score"], reverse=True
     )[:12]
+    external_density = np.quantile(
+        external["posterior_density"], POSTERIOR_INTERVAL, axis=0
+    )
+    external_total_tam = np.quantile(
+        external["posterior_total_tam"], POSTERIOR_INTERVAL, axis=0
+    )
+    external_correlation = np.quantile(
+        external["posterior_correlation"], POSTERIOR_INTERVAL
+    )
     return {
         "schema_version": 1,
         "status": "production_93-statistic_fit",
@@ -844,6 +1204,9 @@ def build_summary(
         "source": {
             "vpop2": git_state(vpop2_root),
             "pdac_numpy_sha256": sha256(vpop2_root / "tools" / "pdac_numpy.py"),
+            "external_sivakumar_digitization_sha256": sha256(
+                vpop2_root / "data" / "fig6_savikumar.csv"
+            ),
             "artifacts": artifact_hashes,
         },
         "posterior_evaluation": {
@@ -858,6 +1221,42 @@ def build_summary(
             },
         },
         "posterior_predictive_coverage_90pct": coverage,
+        "external_sivakumar_assessment": {
+            "digitized_paired_points": external["digitized_points"],
+            "density_metrics": {
+                label: {
+                    "observed": float(external["observed_density"][index]),
+                    "posterior_q05": float(external_density[0, index]),
+                    "posterior_median": float(external_density[1, index]),
+                    "posterior_q95": float(external_density[2, index]),
+                }
+                for index, label in enumerate(
+                    (
+                        "CD8_mean",
+                        "CD8_SD",
+                        "CD8_median",
+                        "CD163_q25",
+                        "CD163_median",
+                        "CD163_q75",
+                    )
+                )
+            },
+            "total_TAM_sensitivity_for_CD163": {
+                label: {
+                    "posterior_q05": float(external_total_tam[0, index]),
+                    "posterior_median": float(external_total_tam[1, index]),
+                    "posterior_q95": float(external_total_tam[2, index]),
+                }
+                for index, label in enumerate(("q25", "median", "q75"))
+            },
+            "log_density_correlation": {
+                "observed": external["observed_correlation"],
+                "posterior_q05": float(external_correlation[0]),
+                "posterior_median": float(external_correlation[1]),
+                "posterior_q95": float(external_correlation[2]),
+            },
+            "qualification": "Figure 6a was digitized; summaries are approximate and the external CD163 assay is not identical to the fitted macrophage phenotype.",
+        },
         "parameter_learning": {
             "parameters_estimated": len(learning),
             "selection_score": "absolute posterior mean shift plus nonnegative variance contraction",
@@ -909,12 +1308,15 @@ def build_summary(
         "incremental_nivolumab_cd8_treg_log2_fold_change": {
             "patient_quantiles": interval_summary(delta_quantiles),
             "response_categories": {
-                label: {
-                    "posterior_q05": float(category_intervals[0, index]),
-                    "posterior_median": float(category_intervals[1, index]),
-                    "posterior_q95": float(category_intervals[2, index]),
+                threshold: {
+                    label: {
+                        "posterior_q05": float(interval[0, index]),
+                        "posterior_median": float(interval[1, index]),
+                        "posterior_q95": float(interval[2, index]),
+                    }
+                    for index, label in enumerate(category_labels)
                 }
-                for index, label in enumerate(category_labels)
+                for threshold, interval in category_intervals.items()
             },
             "thresholds": {
                 "unfavorable": "fold change < 0.8",
@@ -941,6 +1343,9 @@ def main():
     ppc_rows = posterior_predictive(post, draws, args.predictive_draws)
     populations, recovered = reconstructed_populations(post, draws)
     learning = parameter_learning(post, recovered)
+    external = external_validation(
+        post, recovered, vpop2_root / "data" / "fig6_savikumar.csv"
+    )
     baseline, treatment, deltas, delta_quantiles, categories = population_results(
         populations
     )
@@ -952,13 +1357,18 @@ def main():
         args.output_dir / "parameter_learning.pdf",
         args.output_dir / "baseline_heterogeneity.pdf",
         args.output_dir / "treatment_response.pdf",
+        args.output_dir / "external_sivakumar.pdf",
     )
     figure_ppc(ppc_rows, outputs[0])
     figure_parameter_learning(learning, outputs[1])
     figure_baseline(baseline, outputs[2])
     figure_treatment(treatment, deltas, categories, outputs[3])
+    figure_external_validation(external, outputs[4])
     write_learning_csv(learning, args.learning_csv)
     write_learning_table(learning, args.learning_table)
+    write_external_table(external, args.external_table)
+    write_external_tex(external, args.external_tex)
+    write_response_sensitivity(categories, args.response_sensitivity_table)
 
     summary = build_summary(
         post,
@@ -971,6 +1381,7 @@ def main():
         delta_quantiles,
         categories,
         learning,
+        external,
     )
     args.summary.parent.mkdir(parents=True, exist_ok=True)
     args.summary.write_text(json.dumps(summary, indent=2) + "\n")
@@ -982,6 +1393,9 @@ def main():
                 *outputs,
                 args.learning_csv,
                 args.learning_table,
+                args.external_table,
+                args.external_tex,
+                args.response_sensitivity_table,
                 args.summary,
             )
         ),
