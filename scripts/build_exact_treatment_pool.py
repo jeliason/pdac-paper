@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Emit the fitted posterior patients for exact paired QSP simulations.
 
-The manuscript analysis represents 100 posterior populations with 2,000
+The exact treatment analysis represents 100 posterior populations with 500
 eligibility-weighted patients each. Weighted systematic resampling can select
 the same candidate more than once, so this writer simulates each distinct
 parameter vector once and stores the complete patient-to-simulation mapping in
-``patient_index.csv``. Expanding through that mapping exactly reconstructs the
-manuscript populations without paying repeatedly for identical QSP solves.
+``patient_index.csv``. The systematic sample is deterministically shuffled
+within each population so prefixes of 125, 250, and 500 patients provide nested
+Monte Carlo convergence checks.
 """
 
 from __future__ import annotations
@@ -17,16 +18,20 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
 
 import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
 from paper.figures import build_posterior_results as results
 
 
-ROOT = Path(__file__).resolve().parents[1]
 FIT_TAG = results.FIT_TAG
 RECOVERY_SEED = 20260906
 PATIENT_SEED = 20260906
+PATIENT_ORDER_SEED = 20260907
 
 
 def parse_args() -> argparse.Namespace:
@@ -43,7 +48,7 @@ def parse_args() -> argparse.Namespace:
         "--model-root", type=Path, default=ROOT.parent / "qspio-pdac"
     )
     parser.add_argument("--draws-per-chain", type=int, default=25)
-    parser.add_argument("--patients-per-population", type=int, default=2000)
+    parser.add_argument("--patients-per-population", type=int, default=500)
     return parser.parse_args()
 
 
@@ -89,17 +94,20 @@ def main() -> None:
     artifact_hashes = results.require_inputs(vpop2_root)
     post = results.import_vpop2(vpop2_root)
     draws, locations = results.posterior_draws(post, args.draws_per_chain)
-    if args.patients_per_population != post.N_PATIENTS:
+    if args.patients_per_population > post.N_PATIENTS:
         raise ValueError(
-            f"this fit uses {post.N_PATIENTS} candidate patients per population; "
-            "changing the requested count would change the analysis population"
+            f"requested {args.patients_per_population} patients from only "
+            f"{post.N_PATIENTS} fixed candidate patients"
         )
 
     with np.load(ROOT / "artifacts" / "prior.npz") as prior:
         logit = prior["logit"].astype(bool)
     residuals = post.patient_residuals(seed=PATIENT_SEED)
-    uniforms = (np.arange(post.N_PATIENTS) + 0.5) / post.N_PATIENTS
+    uniforms = (
+        np.arange(args.patients_per_population) + 0.5
+    ) / args.patients_per_population
     recovery_rng = np.random.default_rng(RECOVERY_SEED)
+    order_rng = np.random.default_rng(PATIENT_ORDER_SEED)
 
     args.out.mkdir(parents=True, exist_ok=True)
     theta_path = args.out / "theta.csv"
@@ -132,6 +140,9 @@ def main() -> None:
                 np.searchsorted(np.cumsum(weights), uniforms * weights.sum()),
                 len(candidates) - 1,
             )
+            # Systematic resampling returns candidates in weight-CDF order.
+            # Shuffle that order so prefixes are representative nested subsets.
+            selected = selected[order_rng.permutation(len(selected))]
             unique, inverse = np.unique(selected, return_inverse=True)
             sample_indices = sample_offset + np.arange(len(unique))
             natural = natural_parameters(candidates[unique], logit)
@@ -171,18 +182,23 @@ def main() -> None:
         "n_design": sample_offset,
         "n_score": 0,
         "n_populations": len(draws),
-        "n_patients_per_population": post.N_PATIENTS,
-        "n_patient_rows": len(draws) * post.N_PATIENTS,
+        "n_candidate_patients_per_population": post.N_PATIENTS,
+        "n_patients_per_population": args.patients_per_population,
+        "n_patient_rows": len(draws) * args.patients_per_population,
+        "nested_convergence_sizes": [125, 250, 500],
         "n_unique_per_population": unique_counts,
         "parameter_names": post.PARAM_NAMES,
         "posterior_draw_locations": locations,
         "seeds": {
             "omitted_coordinate_recovery": RECOVERY_SEED,
             "patient_residuals": PATIENT_SEED,
+            "within_population_patient_order": PATIENT_ORDER_SEED,
         },
         "selection": (
-            "eligibility-proportional systematic resampling; distinct selected "
-            "parameter vectors simulated once and expanded by patient_index.csv"
+            "eligibility-proportional systematic resampling, followed by a "
+            "deterministic within-population shuffle for nested-prefix convergence; "
+            "distinct selected parameter vectors simulated once and expanded by "
+            "patient_index.csv"
         ),
         "source": {
             "pdac_paper": git_state(ROOT),
@@ -205,7 +221,7 @@ def main() -> None:
     manifest_path = args.out / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
     print(
-        f"saved {len(draws)} x {post.N_PATIENTS:,} patient rows as "
+        f"saved {len(draws)} x {args.patients_per_population:,} patient rows as "
         f"{sample_offset:,} unique exact simulations in {args.out}"
     )
 

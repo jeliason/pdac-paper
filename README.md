@@ -59,11 +59,12 @@ simulations, emulators, and fits are intentionally ignored by Git; active
 
 The manuscript treatment analysis can be recalculated with the mechanistic QSP
 simulator rather than the emulator. `make exact-treatment-pool` reconstructs the
-same 100 posterior populations and 2,000 eligibility-weighted patients per
-population used by the paper analysis. It writes natural-unit simulator inputs
-under `artifacts/exact_treatment_pool/`. Duplicate selections within a
-population are simulated once; `patient_index.csv` preserves the complete
-200,000-row paired population for analysis.
+same 100 posterior populations and 500 eligibility-weighted patients per
+population. It writes natural-unit simulator inputs under
+`artifacts/exact_treatment_pool/`. Duplicate selections within a population are
+simulated once; `patient_index.csv` preserves the complete 50,000-row paired
+population for analysis. A deterministic within-population ordering makes the
+first 125, 250, and 500 patients nested Monte Carlo convergence subsets.
 
 Submit the resulting pool with `reduce/submit.py` from the `qspio-pdac` checkout
 using the baseline, clinical-progression, GVAX, and GVAX-plus-nivolumab arms.
