@@ -17,6 +17,12 @@ summary. Regenerate the corpus figure and tables from the repository root with
 external-cohort table, and response-threshold sensitivity table with
 `make paper-results`.
 
+Posterior-dependent regeneration is currently held because the previous fit was
+superseded after discovery of a sampler bug. The status gate is recorded in
+[`posterior_status.json`](posterior_status.json), and the complete release and
+regeneration procedure is in
+[`POSTERIOR_REFIT_CHECKLIST.md`](POSTERIOR_REFIT_CHECKLIST.md).
+
 `make paper-results` reads the copied, Git-ignored posterior and reconstruction
 inputs under `../artifacts/`. It verifies the supporting reconstruction inputs
 against the active `vpop2` copies and records hashes for every frozen input,

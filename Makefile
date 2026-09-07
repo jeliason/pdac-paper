@@ -26,7 +26,8 @@ LIVE_ARMS   := baseline_no_treatment clinical_progression gvax_neoadjuvant \
                gvax_nivo_neoadjuvant
 LIVE_TARGETS := $(shell find $(addprefix corpus/,$(LIVE_ARMS)) -name '*.yaml' 2>/dev/null)
 
-.PHONY: help check-model-root check-priors-sync paper-evidence paper-results \
+.PHONY: help check-model-root check-priors-sync check-posterior-ready \
+        paper-evidence paper-results \
         exact-treatment-pool \
         refresh-observables check-observables-sync check-cpp-sync \
         test test-fast test-slow
@@ -69,10 +70,13 @@ check-cpp-sync: check-model-root
 paper-evidence: check-model-root
 	$(PY) paper/figures/build_evidence_corpus.py
 
-paper-results:
+check-posterior-ready:
+	$(PY) scripts/check_posterior_status.py
+
+paper-results: check-posterior-ready
 	$(PY) paper/figures/build_posterior_results.py
 
-exact-treatment-pool:
+exact-treatment-pool: check-posterior-ready
 	$(PY) scripts/build_exact_treatment_pool.py
 
 refresh-observables: $(OBSERVABLES)

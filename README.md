@@ -57,6 +57,11 @@ simulations, emulators, and fits are intentionally ignored by Git; active
 
 ## Exact posterior treatment simulations
 
+Posterior-dependent targets are currently held pending a corrected fit; see
+`paper/posterior_status.json` and `paper/POSTERIOR_REFIT_CHECKLIST.md`. The Make
+targets below fail closed until the corrected artifacts and diagnostics are
+reviewed and the status is explicitly released.
+
 The manuscript treatment analysis can be recalculated with the mechanistic QSP
 simulator rather than the emulator. `make exact-treatment-pool` reconstructs the
 same 100 posterior populations and 500 eligibility-weighted patients per

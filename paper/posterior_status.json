@@ -1,0 +1,10 @@
+{
+  "status": "refit_required",
+  "recorded_at": "2026-09-07",
+  "reason": "The current posterior was superseded after a sampler bug was identified.",
+  "blocked_targets": [
+    "paper-results",
+    "exact-treatment-pool"
+  ],
+  "release_condition": "Set status to ready only after the corrected posterior artifacts and fit diagnostics have been copied, reviewed, and recorded."
+}
