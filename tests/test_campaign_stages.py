@@ -169,8 +169,8 @@ def test_the_paper_measurement_design_is_declared_and_audited():
     )
     audit = audit_gamma_design(build_gamma_design(corpus.targets, spec))
 
-    assert len(corpus.targets) == 38
-    assert len(corpus.rows) == 95
+    assert len(corpus.targets) == 37
+    assert len(corpus.rows) == 93
     assert audit["n_columns"] == 12
     assert audit["rank"] == 8
     assert audit["reference_support"] == {
@@ -218,16 +218,16 @@ def test_sensitivity_exclusion_is_written_to_corpus_metadata(tmp_path):
     cfg = replace(
         cfg,
         out=tmp_path / "audit",
-        corpus={**cfg.corpus, "exclude_targets": ["mdsc_density_baseline"]},
+        corpus={**cfg.corpus, "exclude_targets": ["stromal_fraction"]},
     )
     corpus_stage.run(cfg)
 
     meta = json.loads((cfg.out / "corpus" / "meta.json").read_text())
-    assert meta["excluded_targets"] == ["mdsc_density_baseline"]
-    assert meta["n_targets"] == 37
-    assert meta["n_rows"] == 93
-    assert meta["n_cohorts"] == 21
-    assert meta["n_registered_cohorts"] == 28
+    assert meta["excluded_targets"] == ["stromal_fraction"]
+    assert meta["n_targets"] == 36
+    assert meta["n_rows"] == 92
+    assert meta["n_cohorts"] == 20
+    assert meta["n_registered_cohorts"] == 27
 
 
 def test_diagnosed_fit_submission_builds_one_shared_metric_first(tmp_path):

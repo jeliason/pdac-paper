@@ -471,8 +471,8 @@ def _render_supplement_table(cohorts, targets) -> str:
                 + r" \\"
             )
 
-    if row_number != 95:
-        raise ValueError(f"expected 95 evidence rows, generated {row_number}")
+    if row_number != 93:
+        raise ValueError(f"expected 93 evidence rows, generated {row_number}")
 
     return "\n".join(
         [

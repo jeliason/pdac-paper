@@ -1,0 +1,853 @@
+{
+  "schema_version": 1,
+  "status": "production_93-statistic_fit",
+  "fit_tag": "eligibility_weighted_delta_4k2k_slim",
+  "source": {
+    "vpop2": {
+      "commit": "0c91456d813312a8684b2b83ca5ba6b0013a98bd",
+      "dirty": true
+    },
+    "pdac_numpy_sha256": "991b6ebfae2565df178e37b51382c8f8ea4b3bd1f2d94e55e1bf20661725a83c",
+    "artifacts": {
+      "prior.npz": "baea3797ff5773f3b0a33ce8e6a0085014babb598bc125f409f42b6f04d3a3f5",
+      "reduction_basis.npz": "58a762fb225ec48c3617158220748c54af3874361079b11506ba59e60bc3360f",
+      "reduced_random_numbers.npz": "1c33a4836b36944faf154742c6f7e735996551be04b4b7d92f58182a8bd21c78",
+      "emulator_shared.npz": "a33e65c78acac6f16e4de6552318385715329f2375a118b7d56da49cc5ee1153",
+      "emulator_diagnosis_screen.npz": "53da2e580735e62f2911716985fa9e301c693e3f3224084b83d0df15a16df1bb",
+      "calibration_targets.csv": "e78456235cbc7636b29ce1766c441007fd06ac50ea9b26e80a1360fdce25d079",
+      "posterior_eligibility_weighted_delta_4k2k_slim_chain0.npz": "d6de8ed82df83e288251f97457b20c2277cc948e2ed36999ef7ab44798fada94",
+      "posterior_eligibility_weighted_delta_4k2k_slim_chain1.npz": "451b7714d52e410c7e3deb67ad25095c20c8f17745a6fdbc50e0ef0fd49f1f8f",
+      "posterior_eligibility_weighted_delta_4k2k_slim_chain2.npz": "a34ce1219a20b95d83a2e0a57b57fbca97bf705e3bb1e5185d7e1a25d1ffd0b9",
+      "posterior_eligibility_weighted_delta_4k2k_slim_chain3.npz": "13ee80dbf17c75d3ee91c0a0256f0d91195e02519e576943958d7cbb4260cebf",
+      "posterior_eligibility_weighted_delta_4k2k_summary.json": "ae98d809d4588ad9bafc72583cd72f73f2bfceab7d92feca12127e31413f5959"
+    }
+  },
+  "posterior_evaluation": {
+    "chains": 4,
+    "draws_per_chain": 25,
+    "population_size_per_draw": 2000,
+    "posterior_draw_locations": [
+      {
+        "chain": 0,
+        "walker": 0,
+        "iteration": 0
+      },
+      {
+        "chain": 0,
+        "walker": 2,
+        "iteration": 1333
+      },
+      {
+        "chain": 0,
+        "walker": 5,
+        "iteration": 666
+      },
+      {
+        "chain": 0,
+        "walker": 7,
+        "iteration": 1999
+      },
+      {
+        "chain": 0,
+        "walker": 10,
+        "iteration": 1333
+      },
+      {
+        "chain": 0,
+        "walker": 13,
+        "iteration": 666
+      },
+      {
+        "chain": 0,
+        "walker": 15,
+        "iteration": 1999
+      },
+      {
+        "chain": 0,
+        "walker": 18,
+        "iteration": 1333
+      },
+      {
+        "chain": 0,
+        "walker": 21,
+        "iteration": 666
+      },
+      {
+        "chain": 0,
+        "walker": 23,
+        "iteration": 1999
+      },
+      {
+        "chain": 0,
+        "walker": 26,
+        "iteration": 1332
+      },
+      {
+        "chain": 0,
+        "walker": 29,
+        "iteration": 666
+      },
+      {
+        "chain": 0,
+        "walker": 31,
+        "iteration": 1999
+      },
+      {
+        "chain": 0,
+        "walker": 34,
+        "iteration": 1332
+      },
+      {
+        "chain": 0,
+        "walker": 37,
+        "iteration": 666
+      },
+      {
+        "chain": 0,
+        "walker": 39,
+        "iteration": 1999
+      },
+      {
+        "chain": 0,
+        "walker": 42,
+        "iteration": 1332
+      },
+      {
+        "chain": 0,
+        "walker": 45,
+        "iteration": 665
+      },
+      {
+        "chain": 0,
+        "walker": 47,
+        "iteration": 1999
+      },
+      {
+        "chain": 0,
+        "walker": 50,
+        "iteration": 1332
+      },
+      {
+        "chain": 0,
+        "walker": 53,
+        "iteration": 665
+      },
+      {
+        "chain": 0,
+        "walker": 55,
+        "iteration": 1999
+      },
+      {
+        "chain": 0,
+        "walker": 58,
+        "iteration": 1332
+      },
+      {
+        "chain": 0,
+        "walker": 61,
+        "iteration": 665
+      },
+      {
+        "chain": 0,
+        "walker": 63,
+        "iteration": 1999
+      },
+      {
+        "chain": 1,
+        "walker": 0,
+        "iteration": 0
+      },
+      {
+        "chain": 1,
+        "walker": 2,
+        "iteration": 1333
+      },
+      {
+        "chain": 1,
+        "walker": 5,
+        "iteration": 666
+      },
+      {
+        "chain": 1,
+        "walker": 7,
+        "iteration": 1999
+      },
+      {
+        "chain": 1,
+        "walker": 10,
+        "iteration": 1333
+      },
+      {
+        "chain": 1,
+        "walker": 13,
+        "iteration": 666
+      },
+      {
+        "chain": 1,
+        "walker": 15,
+        "iteration": 1999
+      },
+      {
+        "chain": 1,
+        "walker": 18,
+        "iteration": 1333
+      },
+      {
+        "chain": 1,
+        "walker": 21,
+        "iteration": 666
+      },
+      {
+        "chain": 1,
+        "walker": 23,
+        "iteration": 1999
+      },
+      {
+        "chain": 1,
+        "walker": 26,
+        "iteration": 1332
+      },
+      {
+        "chain": 1,
+        "walker": 29,
+        "iteration": 666
+      },
+      {
+        "chain": 1,
+        "walker": 31,
+        "iteration": 1999
+      },
+      {
+        "chain": 1,
+        "walker": 34,
+        "iteration": 1332
+      },
+      {
+        "chain": 1,
+        "walker": 37,
+        "iteration": 666
+      },
+      {
+        "chain": 1,
+        "walker": 39,
+        "iteration": 1999
+      },
+      {
+        "chain": 1,
+        "walker": 42,
+        "iteration": 1332
+      },
+      {
+        "chain": 1,
+        "walker": 45,
+        "iteration": 665
+      },
+      {
+        "chain": 1,
+        "walker": 47,
+        "iteration": 1999
+      },
+      {
+        "chain": 1,
+        "walker": 50,
+        "iteration": 1332
+      },
+      {
+        "chain": 1,
+        "walker": 53,
+        "iteration": 665
+      },
+      {
+        "chain": 1,
+        "walker": 55,
+        "iteration": 1999
+      },
+      {
+        "chain": 1,
+        "walker": 58,
+        "iteration": 1332
+      },
+      {
+        "chain": 1,
+        "walker": 61,
+        "iteration": 665
+      },
+      {
+        "chain": 1,
+        "walker": 63,
+        "iteration": 1999
+      },
+      {
+        "chain": 2,
+        "walker": 0,
+        "iteration": 0
+      },
+      {
+        "chain": 2,
+        "walker": 2,
+        "iteration": 1333
+      },
+      {
+        "chain": 2,
+        "walker": 5,
+        "iteration": 666
+      },
+      {
+        "chain": 2,
+        "walker": 7,
+        "iteration": 1999
+      },
+      {
+        "chain": 2,
+        "walker": 10,
+        "iteration": 1333
+      },
+      {
+        "chain": 2,
+        "walker": 13,
+        "iteration": 666
+      },
+      {
+        "chain": 2,
+        "walker": 15,
+        "iteration": 1999
+      },
+      {
+        "chain": 2,
+        "walker": 18,
+        "iteration": 1333
+      },
+      {
+        "chain": 2,
+        "walker": 21,
+        "iteration": 666
+      },
+      {
+        "chain": 2,
+        "walker": 23,
+        "iteration": 1999
+      },
+      {
+        "chain": 2,
+        "walker": 26,
+        "iteration": 1332
+      },
+      {
+        "chain": 2,
+        "walker": 29,
+        "iteration": 666
+      },
+      {
+        "chain": 2,
+        "walker": 31,
+        "iteration": 1999
+      },
+      {
+        "chain": 2,
+        "walker": 34,
+        "iteration": 1332
+      },
+      {
+        "chain": 2,
+        "walker": 37,
+        "iteration": 666
+      },
+      {
+        "chain": 2,
+        "walker": 39,
+        "iteration": 1999
+      },
+      {
+        "chain": 2,
+        "walker": 42,
+        "iteration": 1332
+      },
+      {
+        "chain": 2,
+        "walker": 45,
+        "iteration": 665
+      },
+      {
+        "chain": 2,
+        "walker": 47,
+        "iteration": 1999
+      },
+      {
+        "chain": 2,
+        "walker": 50,
+        "iteration": 1332
+      },
+      {
+        "chain": 2,
+        "walker": 53,
+        "iteration": 665
+      },
+      {
+        "chain": 2,
+        "walker": 55,
+        "iteration": 1999
+      },
+      {
+        "chain": 2,
+        "walker": 58,
+        "iteration": 1332
+      },
+      {
+        "chain": 2,
+        "walker": 61,
+        "iteration": 665
+      },
+      {
+        "chain": 2,
+        "walker": 63,
+        "iteration": 1999
+      },
+      {
+        "chain": 3,
+        "walker": 0,
+        "iteration": 0
+      },
+      {
+        "chain": 3,
+        "walker": 2,
+        "iteration": 1333
+      },
+      {
+        "chain": 3,
+        "walker": 5,
+        "iteration": 666
+      },
+      {
+        "chain": 3,
+        "walker": 7,
+        "iteration": 1999
+      },
+      {
+        "chain": 3,
+        "walker": 10,
+        "iteration": 1333
+      },
+      {
+        "chain": 3,
+        "walker": 13,
+        "iteration": 666
+      },
+      {
+        "chain": 3,
+        "walker": 15,
+        "iteration": 1999
+      },
+      {
+        "chain": 3,
+        "walker": 18,
+        "iteration": 1333
+      },
+      {
+        "chain": 3,
+        "walker": 21,
+        "iteration": 666
+      },
+      {
+        "chain": 3,
+        "walker": 23,
+        "iteration": 1999
+      },
+      {
+        "chain": 3,
+        "walker": 26,
+        "iteration": 1332
+      },
+      {
+        "chain": 3,
+        "walker": 29,
+        "iteration": 666
+      },
+      {
+        "chain": 3,
+        "walker": 31,
+        "iteration": 1999
+      },
+      {
+        "chain": 3,
+        "walker": 34,
+        "iteration": 1332
+      },
+      {
+        "chain": 3,
+        "walker": 37,
+        "iteration": 666
+      },
+      {
+        "chain": 3,
+        "walker": 39,
+        "iteration": 1999
+      },
+      {
+        "chain": 3,
+        "walker": 42,
+        "iteration": 1332
+      },
+      {
+        "chain": 3,
+        "walker": 45,
+        "iteration": 665
+      },
+      {
+        "chain": 3,
+        "walker": 47,
+        "iteration": 1999
+      },
+      {
+        "chain": 3,
+        "walker": 50,
+        "iteration": 1332
+      },
+      {
+        "chain": 3,
+        "walker": 53,
+        "iteration": 665
+      },
+      {
+        "chain": 3,
+        "walker": 55,
+        "iteration": 1999
+      },
+      {
+        "chain": 3,
+        "walker": 58,
+        "iteration": 1332
+      },
+      {
+        "chain": 3,
+        "walker": 61,
+        "iteration": 665
+      },
+      {
+        "chain": 3,
+        "walker": 63,
+        "iteration": 1999
+      }
+    ],
+    "seeds": {
+      "posterior_predictive": 20260828,
+      "patient_residuals": 20260906,
+      "omitted_coordinate_recovery": 20260906
+    }
+  },
+  "posterior_predictive_coverage_90pct": {
+    "baseline_no_treatment": {
+      "covered": 43,
+      "total": 52
+    },
+    "clinical_progression": {
+      "covered": 2,
+      "total": 2
+    },
+    "gvax_neoadjuvant": {
+      "covered": 18,
+      "total": 18
+    },
+    "gvax_nivo_neoadjuvant": {
+      "covered": 20,
+      "total": 21
+    },
+    "overall": {
+      "covered": 83,
+      "total": 93
+    }
+  },
+  "baseline_patient_quantiles": {
+    "CD8/Treg balance": {
+      "q10": {
+        "posterior_q05": 0.0015309366162426573,
+        "posterior_median": 0.058259491853252285,
+        "posterior_q95": 0.5076047503351693
+      },
+      "median": {
+        "posterior_q05": 0.30501882895342286,
+        "posterior_median": 1.9214026222741813,
+        "posterior_q95": 8.557378824840276
+      },
+      "q90": {
+        "posterior_q05": 7.84951263632261,
+        "posterior_median": 27.18818963756076,
+        "posterior_q95": 85.73604434299949
+      }
+    },
+    "Terminally exhausted CD8": {
+      "q10": {
+        "posterior_q05": 0.05497021809642778,
+        "posterior_median": 0.09731914318889526,
+        "posterior_q95": 0.14475063913481728
+      },
+      "median": {
+        "posterior_q05": 0.1713443037477763,
+        "posterior_median": 0.25332878098670897,
+        "posterior_q95": 0.3597127140884236
+      },
+      "q90": {
+        "posterior_q05": 0.42889805783125784,
+        "posterior_median": 0.5317160742020617,
+        "posterior_q95": 0.6740544350217036
+      }
+    },
+    "Progenitor-exhausted CD8": {
+      "q10": {
+        "posterior_q05": 0.009202844255426237,
+        "posterior_median": 0.014839309480190795,
+        "posterior_q95": 0.02416925790610764
+      },
+      "median": {
+        "posterior_q05": 0.025754189539058246,
+        "posterior_median": 0.03600446026841804,
+        "posterior_q95": 0.05814600742772068
+      },
+      "q90": {
+        "posterior_q05": 0.05506980120694931,
+        "posterior_median": 0.08532915294041192,
+        "posterior_q95": 0.13155126507369524
+      }
+    },
+    "M1/M2 ratio": {
+      "q10": {
+        "posterior_q05": 0.08808979298212045,
+        "posterior_median": 0.1479292520541811,
+        "posterior_q95": 0.23322981791339983
+      },
+      "median": {
+        "posterior_q05": 0.4228070485508211,
+        "posterior_median": 0.6076533549008345,
+        "posterior_q95": 0.8799691065708642
+      },
+      "q90": {
+        "posterior_q05": 1.6455436102417444,
+        "posterior_median": 2.507891945710088,
+        "posterior_q95": 4.032738304108069
+      }
+    },
+    "Mature cDC fraction": {
+      "q10": {
+        "posterior_q05": 0.0005955603541503983,
+        "posterior_median": 0.0017540919269551747,
+        "posterior_q95": 0.004427145931632799
+      },
+      "median": {
+        "posterior_q05": 0.005483064299674101,
+        "posterior_median": 0.01208239648381919,
+        "posterior_q95": 0.024242440969579823
+      },
+      "q90": {
+        "posterior_q05": 0.032152223718951635,
+        "posterior_median": 0.062370186733475365,
+        "posterior_q95": 0.12194978716257505
+      }
+    },
+    "Collagen volume fraction": {
+      "q10": {
+        "posterior_q05": 0.011940954104674372,
+        "posterior_median": 0.04128181134845729,
+        "posterior_q95": 0.08284525245879867
+      },
+      "median": {
+        "posterior_q05": 0.09247261479936747,
+        "posterior_median": 0.16933555415085155,
+        "posterior_q95": 0.2524806841957082
+      },
+      "q90": {
+        "posterior_q05": 0.27922414981404725,
+        "posterior_median": 0.3888630471837498,
+        "posterior_q95": 0.4802059624716908
+      }
+    },
+    "iCAF fraction of CAFs": {
+      "q10": {
+        "posterior_q05": 0.0931092111831508,
+        "posterior_median": 0.14270478216264376,
+        "posterior_q95": 0.1931953867617335
+      },
+      "median": {
+        "posterior_q05": 0.2251623661043118,
+        "posterior_median": 0.27960772854010774,
+        "posterior_q95": 0.34220293821995146
+      },
+      "q90": {
+        "posterior_q05": 0.40850612928230495,
+        "posterior_median": 0.5144808661392752,
+        "posterior_q95": 0.6597382108346614
+      }
+    },
+    "Diameter growth (cm/year)": {
+      "q10": {
+        "posterior_q05": -0.35201925816298146,
+        "posterior_median": 0.692666955410407,
+        "posterior_q95": 1.5679577561194158
+      },
+      "median": {
+        "posterior_q05": 1.9375642944874547,
+        "posterior_median": 3.1848546225711982,
+        "posterior_q95": 4.661966392661808
+      },
+      "q90": {
+        "posterior_q05": 5.992029590530775,
+        "posterior_median": 9.46360751518322,
+        "posterior_q95": 19.39071889839696
+      }
+    }
+  },
+  "treated_patient_quantiles": {
+    "Tumor CD8 fraction": {
+      "gvax": {
+        "q10": {
+          "posterior_q05": 0.00047827849149532784,
+          "posterior_median": 0.003595675725953867,
+          "posterior_q95": 0.013785466054893133
+        },
+        "median": {
+          "posterior_q05": 0.016775754916744014,
+          "posterior_median": 0.05169834652552338,
+          "posterior_q95": 0.1190879192862323
+        },
+        "q90": {
+          "posterior_q05": 0.1468802535338042,
+          "posterior_median": 0.28660900802282196,
+          "posterior_q95": 0.4995602686028874
+        }
+      },
+      "nivo": {
+        "q10": {
+          "posterior_q05": 0.00034990534884399304,
+          "posterior_median": 0.0027435525363827184,
+          "posterior_q95": 0.012023908096233916
+        },
+        "median": {
+          "posterior_q05": 0.015117487200715343,
+          "posterior_median": 0.0424756409032266,
+          "posterior_q95": 0.09675756501016634
+        },
+        "q90": {
+          "posterior_q05": 0.13264517791537278,
+          "posterior_median": 0.25351663068543145,
+          "posterior_q95": 0.43730310579069054
+        }
+      }
+    },
+    "Tumor Treg fraction": {
+      "gvax": {
+        "q10": {
+          "posterior_q05": 0.0004955890078166568,
+          "posterior_median": 0.0014354366765385242,
+          "posterior_q95": 0.0031342957059271935
+        },
+        "median": {
+          "posterior_q05": 0.003469506011512789,
+          "posterior_median": 0.009118974971819236,
+          "posterior_q95": 0.01964422718824698
+        },
+        "q90": {
+          "posterior_q05": 0.02425074580434452,
+          "posterior_median": 0.04682520937975138,
+          "posterior_q95": 0.08286254464233399
+        }
+      },
+      "nivo": {
+        "q10": {
+          "posterior_q05": 0.00042391589995569945,
+          "posterior_median": 0.0012958936558306539,
+          "posterior_q95": 0.003118503593247447
+        },
+        "median": {
+          "posterior_q05": 0.0030368124777872645,
+          "posterior_median": 0.008719956224775404,
+          "posterior_q95": 0.018400382309920128
+        },
+        "q90": {
+          "posterior_q05": 0.02267713355794778,
+          "posterior_median": 0.049557094477044754,
+          "posterior_q95": 0.09021535843824238
+        }
+      }
+    },
+    "Exhausted CD8 fraction": {
+      "gvax": {
+        "q10": {
+          "posterior_q05": 0.000160517051470875,
+          "posterior_median": 0.0008283150296414402,
+          "posterior_q95": 0.0023209421560737883
+        },
+        "median": {
+          "posterior_q05": 0.002886958061621562,
+          "posterior_median": 0.006261392491137248,
+          "posterior_q95": 0.011314712284034883
+        },
+        "q90": {
+          "posterior_q05": 0.012229660488365168,
+          "posterior_median": 0.02104619954377224,
+          "posterior_q95": 0.02796831104085059
+        }
+      },
+      "nivo": {
+        "q10": {
+          "posterior_q05": 0.00011852987289933719,
+          "posterior_median": 0.0006704057333867248,
+          "posterior_q95": 0.0023709363308334263
+        },
+        "median": {
+          "posterior_q05": 0.0026983935000703865,
+          "posterior_median": 0.006271256176102219,
+          "posterior_q95": 0.01166175960945906
+        },
+        "q90": {
+          "posterior_q05": 0.01480759030399393,
+          "posterior_median": 0.02495282734358268,
+          "posterior_q95": 0.03972218371320311
+        }
+      }
+    }
+  },
+  "incremental_nivolumab_cd8_treg_log2_fold_change": {
+    "patient_quantiles": {
+      "q10": {
+        "posterior_q05": -1.3261936221240882,
+        "posterior_median": -1.0315520493460342,
+        "posterior_q95": -0.6137755576235117
+      },
+      "median": {
+        "posterior_q05": -0.5222167438224226,
+        "posterior_median": -0.2578703920886688,
+        "posterior_q95": 0.14601942504135887
+      },
+      "q90": {
+        "posterior_q05": 0.24437078761283643,
+        "posterior_median": 0.5097869669598987,
+        "posterior_q95": 1.2926198762240875
+      }
+    },
+    "response_categories": {
+      "unfavorable": {
+        "posterior_q05": 0.234925,
+        "posterior_median": 0.45625000000000004,
+        "posterior_q95": 0.6229750000000001
+      },
+      "neutral": {
+        "posterior_q05": 0.257175,
+        "posterior_median": 0.331,
+        "posterior_q95": 0.4182249999999999
+      },
+      "favorable": {
+        "posterior_q05": 0.08589999999999999,
+        "posterior_median": 0.182,
+        "posterior_q95": 0.4405
+      }
+    },
+    "thresholds": {
+      "unfavorable": "fold change < 0.8",
+      "neutral": "0.8 <= fold change <= 1.2",
+      "favorable": "fold change > 1.2"
+    }
+  },
+  "limitations": [
+    "The production fit and current canonical corpus both contain 93 statistics after exclusion of the baseline MDSC target.",
+    "The emulator does not contain untreated day-21 immune readouts, so the prespecified GVAX-versus-untreated day-21 immune contrast cannot be calculated from this fit.",
+    "Patient-level values are summarized within each posterior population; patients from different posterior populations are not pooled for inference."
+  ]
+}

@@ -158,7 +158,7 @@ not the scientific subject.
 - Whole-model calibration corpus and model-observable mapping.
   - Human-PDAC inclusion rule and separation of clinical population targets
     from proxy-system evidence used only in submodel priors.
-  - Thirty-eight targets and 95 statistics from 22 contributing cohorts in 18
+  - Thirty-seven targets and 93 statistics from 21 contributing cohorts in 17
     source studies, summarized across the four simulation scenarios.
   - Executable readout definitions with explicit units, denominators, scenario,
     and time point.

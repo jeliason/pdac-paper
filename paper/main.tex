@@ -233,10 +233,10 @@ species.}
 
 \subsection{A source-backed evidence corpus defines the calibratable population}
 
-The whole-model corpus contains 38 targets contributing 95 statistics from 22
-cohorts in 18 source studies (Figure~\ref{fig:evidence-corpus}). Evidence was
-most extensive for the untreated tumor microenvironment: 24 baseline targets
-contributed 54 statistics from 19 cohorts. Untreated clinical progression added
+The whole-model corpus contains 37 targets contributing 93 statistics from 21
+cohorts in 17 source studies (Figure~\ref{fig:evidence-corpus}). Evidence was
+most extensive for the untreated tumor microenvironment: 23 baseline targets
+contributed 52 statistics from 18 cohorts. Untreated clinical progression added
 two tumor-growth statistics. The neoadjuvant evidence comprised 18 statistics
 from the GVAX arm and 21 from the GVAX plus nivolumab arm of the same randomized
 platform study. Thus baseline calibration draws on multiple independent studies,
@@ -245,9 +245,9 @@ must be interpreted accordingly.
 
 The corpus spans immune composition, stromal composition, collagen, soluble
 mediators, circulating CD8 abundance, and tumor growth. Fractions were the most
-common target type (22 of 38), followed by cell densities (9), concentrations
+common target type (22 of 37), followed by cell densities (8), concentrations
 (3), cellular ratios (3), and a signed diameter-growth rate (1). Multiplex
-immunohistochemistry supplied 23 targets, flow cytometry supplied six, multiplex
+immunohistochemistry supplied 23 targets, flow cytometry supplied five, multiplex
 immunoassays and multiplex immunofluorescence supplied three each, and imaging,
 digital histopathology, and multiphoton microscopy supplied one each. The model
 therefore had to reproduce measurements with different denominators, units,
@@ -255,7 +255,7 @@ sampling regions, and assay definitions rather than a single standardized
 phenotyping panel.
 
 Published evidence also differed in how population variation was reported.
-Seventy-one of the 95 calibration rows were quantiles; the remainder comprised
+Seventy-one of the 93 calibration rows were quantiles; the remainder comprised
 means, standard errors, standard deviations, and interquartile ranges. Each row
 was matched to the same statistic computed from the corresponding virtual
 cohort, and all rows from a cohort were resampled jointly. Executable observable
@@ -288,17 +288,73 @@ deviation; SE, standard error.}
 \subsection{The calibrated virtual population reproduces the retained PDAC
 evidence}
 
-% TODO: Posterior predictive checks.
+Posterior predictive assessment reproduced the statistic type, cohort size,
+transformation, and within-cohort dependence used for each calibration target.
+Across 100 posterior population draws sampled evenly from the four fitted
+ensembles, 83 of 93 reported statistics (89\%) fell within their 90\%
+posterior predictive intervals (Figure~\ref{fig:posterior-predictive-check}).
+Coverage was 43 of 52 diagnosis-time statistics, both untreated-progression
+statistics, all 18 GVAX statistics, and 20 of 21 GVAX plus nivolumab
+statistics. Nine of the ten misses were in the heterogeneous multi-study
+baseline corpus; the remaining miss was in the combination arm.
 
-\subsection{Calibration changes specific features of the inferred PDAC
-population}
+The observed values occupied a broad range of their predictive distributions
+rather than clustering at a common percentile. This is consistent with a
+population fit that represents both left and right tails across distinct
+readouts, although fitted-data coverage is an adequacy check rather than an
+external validation.
 
-% TODO: Prior-to-posterior changes.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.99\linewidth]{figures/posterior_predictive_check.pdf}
+\caption{Posterior predictive adequacy for the whole-model calibration corpus.
+(A) Each point represents one reported statistic, ordered by scenario. The
+vertical coordinate is the percentile of the observed value in its posterior
+predictive distribution; the shaded region denotes the central 90\% interval.
+Red points fall outside that interval. (B) Coverage by scenario and overall;
+the dashed line marks the nominal 90\% level. Cy, cyclophosphamide.}
+\label{fig:posterior-predictive-check}
+\end{figure}
+\FloatBarrier
 
 \subsection{The inferred population captures clinically relevant PDAC
 heterogeneity}
 
-% TODO: Population phenotypes and biological axes.
+The calibrated population retained substantial patient heterogeneity along
+immune, myeloid, stromal, and growth dimensions
+(Figure~\ref{fig:baseline-heterogeneity}). For a typical posterior population,
+the patient-level 10th percentile, median, and 90th percentile of the CD8/Treg
+ratio were 0.058, 1.92, and 27.2, respectively. Uncertainty about these
+population features also remained appreciable: the 90\% posterior interval was
+0.0015--0.51 for the patient 10th percentile, 0.31--8.56 for the population
+median, and 7.85--85.7 for the patient 90th percentile. Thus neither one
+representative ratio nor one fixed empirical virtual population adequately
+describes the inferred effector--regulatory balance.
+
+The inferred heterogeneity was coordinated across additional mechanisms.
+Posterior-median patient 10th, 50th, and 90th percentiles were 9.7\%, 25.3\%,
+and 53.2\% for the terminally exhausted fraction of CD8 cells and 1.5\%,
+3.6\%, and 8.5\% for the progenitor-exhausted fraction. The corresponding
+M1/M2 ratios were 0.15, 0.61, and 2.51; collagen volume fractions were 4.1\%,
+16.9\%, and 38.9\%; and iCAF fractions of total CAFs were 14.3\%, 28.0\%,
+and 51.4\%. Signed annualized diameter growth likewise ranged from a
+posterior-median patient 10th percentile of 0.69~cm/year to a 90th percentile
+of 9.46~cm/year. These distributions describe variation within a posterior
+population, whereas the horizontal intervals in the figure describe
+uncertainty across posterior populations.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.99\linewidth]{figures/baseline_heterogeneity.pdf}
+\caption{Biological heterogeneity in the diagnosed PDAC population. Each row
+is a patient-level quantile within a posterior population. Points show the
+posterior median of that population quantile, and horizontal bars show its
+90\% posterior interval across population draws. Patients are summarized
+within each population draw and are not pooled across posterior populations.
+cDC, conventional dendritic cell; CAF, cancer-associated fibroblast.}
+\label{fig:baseline-heterogeneity}
+\end{figure}
+\FloatBarrier
 
 \subsection{Paired virtual-patient simulations reveal heterogeneous
 immunotherapy responses}
@@ -345,7 +401,43 @@ features versus paired day-21 effects \\
 \end{table}
 \FloatBarrier
 
-% TODO: Untreated versus GVAX and GVAX versus GVAX plus nivolumab.
+The addition of nivolumab did not shift all virtual patients in the same
+direction (Figure~\ref{fig:treatment-response}). Across posterior populations,
+the posterior median of the patient-median CD8/Treg contrast
+$\Delta_N$ was $-0.258$ log$_2$ units, with a 90\% posterior interval from
+$-0.522$ to $0.146$. Within a typical posterior population, however, the 10th
+and 90th percentiles of $\Delta_N$ were $-1.03$ and $0.510$, respectively.
+Using the prespecified 20\% practical-change threshold, the posterior-median
+population fractions were 46\% unfavorable, 33\% neutral, and 18\% favorable;
+their respective 90\% posterior intervals were 23--62\%, 26--42\%, and
+9--44\%. The component distributions show why the balance should not be
+interpreted without its numerator and denominator: the posterior medians of
+the patient-median tumor CD8 fraction were 5.17\% with GVAX and 4.25\% with
+the addition of nivolumab, whereas the corresponding Treg fractions were
+0.912\% and 0.872\%. The patient-median exhausted-CD8 fraction was nearly
+unchanged at 0.626\% and 0.627\%, although its upper patient tail increased.
+
+These results characterize the incremental nivolumab contrast supported by
+the current production emulator. That emulator retained diagnosis-time
+observables, untreated growth, and both treated day-21 arms, but not untreated
+day-21 immune composition. We therefore do not approximate the prespecified
+$\Delta_G$ contrast by comparing day-21 GVAX with the diagnosis state; it will
+be evaluated after the untreated day-21 immune readouts are added to the
+analysis output.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.99\linewidth]{figures/treatment_response.pdf}
+\caption{Heterogeneous incremental effects of nivolumab at day 21. (A--C)
+Patient-level quantiles of tumor CD8, Treg, and exhausted-CD8 fractions under
+GVAX plus cyclophosphamide and after addition of nivolumab. Points are
+posterior medians and bars are 90\% posterior intervals. (D) Posterior median
+and 90\% posterior band for the within-population cumulative distribution of
+the paired log$_2$ fold change in CD8/Treg balance. Dashed lines mark the
+prespecified 0.8- and 1.2-fold response thresholds.}
+\label{fig:treatment-response}
+\end{figure}
+\FloatBarrier
 
 \section{Discussion}
 \label{sec:discussion}
@@ -523,8 +615,8 @@ recruitment, or tumor growth was introduced.
 
 The whole-model corpus was restricted to quantitative human-PDAC summaries
 that could be assigned to a scenario, cohort size, observation time, and model
-readout. It contains 38 targets contributing 95 statistics from 22 cohorts in
-18 studies: 54 baseline, two untreated-progression, 18 GVAX, and 21 GVAX plus
+readout. It contains 37 targets contributing 93 statistics from 21 cohorts in
+17 studies: 52 baseline, two untreated-progression, 18 GVAX, and 21 GVAX plus
 nivolumab rows. Each target defines an executable mapping from simulated state
 to the source measurement,
 
@@ -548,7 +640,7 @@ Methods and Supplementary Table~S1.
 \subsection{Evidence-derived parameter and population priors}
 \label{sec:submodel-priors}
 
-Because 95 population statistics cannot identify arbitrary directions in 219
+Because 93 population statistics cannot identify arbitrary directions in 219
 varying parameters, parameter priors are an integral part of the analysis.
 Literature evidence was identified and codified with MAPLE
 \citep{eliason2026maple}; modelers reviewed source fidelity, mechanistic
@@ -629,28 +721,39 @@ We used \texttt{vpop2} to fit the PDAC population under untreated baseline,
 untreated progression, GVAX, and GVAX plus nivolumab scenarios. Scenario-specific
 neural-network emulators mapped the 219 patient parameters to the model readouts
 required by the corpus and were evaluated on held-out simulations. Population
-center and width changes were represented in sensitivity-based reduced
-coordinates. For each candidate population, a fixed correlated virtual-patient
-cloud was propagated through the emulators and reduced to the same
-cohort-level statistics as the evidence. The likelihood accounts for reported
-sampling uncertainty together with uncertainty from finite virtual-patient
-clouds, emulator prediction, and omitted parameter directions. Posterior draws
-produce fresh virtual populations for posterior predictive checks and paired
-treatment comparisons.
+center and width changes were represented by 20 and 12 sensitivity-based
+reduced coordinates, respectively. For each proposed population, 2,000 fixed
+correlated candidate-patient draws were propagated through the emulators.
+Patients entered the finite-cohort calculation in proportion to the probability
+that a fixed diagnosis classifier assigned them to the diagnosed population.
+The same candidate draws and resampling uniforms were used at every proposal.
+This eligibility-proportional construction conditions the fit on diagnosis
+without a discontinuous accept/reject gate.
+
+The likelihood compared the resulting 1,000 bootstrap replicates of each
+cohort with the reported transformed statistics and propagated finite-cohort
+and omitted-coordinate uncertainty. Emulator error was assessed on held-out
+simulations rather than introduced as a separate discrepancy parameter.
+Posterior sampling used four independent affine-invariant ensemble-sampling
+(AIES) runs, each with 64 walkers, 4,000 warm-up iterations, and 2,000 retained
+iterations per walker. Mean acceptance was 0.241. The maximum rank
+$\widehat R$ calculated across corresponding independent walkers was 1.011,
+and independent ensemble means differed by no more than 0.24 pooled posterior
+standard deviations. The more conservative diagnostic calculated after
+averaging the dependent walkers within each ensemble reached
+$\widehat R=1.30$; we report both because the latter is sensitive to
+between-ensemble mean differences but does not treat the ensemble walkers as
+independent chains. Posterior draws generate fresh virtual populations for
+posterior predictive checks and paired treatment comparisons.
 
 Algorithm derivation, benchmark validation, and general convergence assessment
 of \texttt{vpop2} are reported in its separate methods paper. The present study
-will report only the application-specific design, held-out emulator accuracy,
-retained dimensions, sampling settings, fit diagnostics, and posterior
-predictive adequacy needed to interpret the PDAC results. Additional
-implementation detail is retained in Supplementary Methods.
+reports the application-specific design and diagnostics needed to interpret the
+PDAC results. Additional implementation detail is retained in Supplementary
+Methods.
 
-% TODO after the production rerun: insert final design/score sizes, emulator
-% held-out metrics, retained center/width ranks, cloud size, chains,
-% warmup/samples, seeds, software revisions, and concise fit diagnostics.
-% Regenerate vpop2's locked calibration table from this canonical corpus: the
-% current table predates mdsc_density_baseline and the tumor-growth rename, and
-% the production export must preserve the two counted patient-sharing blocks.
+% Regenerate vpop2's locked calibration table from this canonical corpus in a
+% future production rerun, preserving the two counted patient-sharing blocks.
 
 \subsection{Prespecified biological endpoints and paired treatment contrasts}
 \label{sec:prespecified-endpoints}

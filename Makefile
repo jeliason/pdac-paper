@@ -26,7 +26,7 @@ LIVE_ARMS   := baseline_no_treatment clinical_progression gvax_neoadjuvant \
                gvax_nivo_neoadjuvant
 LIVE_TARGETS := $(shell find $(addprefix corpus/,$(LIVE_ARMS)) -name '*.yaml' 2>/dev/null)
 
-.PHONY: help check-model-root check-priors-sync paper-evidence \
+.PHONY: help check-model-root check-priors-sync paper-evidence paper-results \
         refresh-observables check-observables-sync check-cpp-sync \
         test test-fast test-slow
 
@@ -37,6 +37,7 @@ help:
 	@echo "  make check-priors-sync        -- parameters_PDAC.m vs pdac_priors.csv"
 	@echo "  make check-cpp-sync           -- live priors vs param_all.xml"
 	@echo "  make paper-evidence           -- regenerate Figure 3 and evidence tables"
+	@echo "  make paper-results            -- regenerate posterior result figures/numbers"
 	@echo "  make refresh-observables      -- re-emit $(OBSERVABLES) from the SBML"
 	@echo "  make check-observables-sync   -- is $(OBSERVABLES) stale?"
 	@echo
@@ -65,6 +66,9 @@ check-cpp-sync: check-model-root
 
 paper-evidence: check-model-root
 	$(PY) paper/figures/build_evidence_corpus.py
+
+paper-results:
+	$(PY) paper/figures/build_posterior_results.py
 
 refresh-observables: $(OBSERVABLES)
 
