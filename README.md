@@ -18,7 +18,7 @@ preserved.
 | `campaign/` | The content-fingerprinted preparation and legacy end-to-end ladder |
 | `reduce/` | QSP submission and simulation-output reduction |
 | `scripts/` | Prior/model synchronization and observable generation |
-| `paper/` | Analysis plan, scope decisions, checks, and figure code |
+| `paper/` | Manuscript, independent supplement, references, generated results, and figure code |
 
 ## The `vpop2` boundary
 

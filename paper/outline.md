@@ -1,4 +1,4 @@
-# PDAC virtual population paper — working outline
+# PDAC virtual population paper — manuscript map
 
 This is the PDAC application paper. The statistical validation and benchmarking
 of vpop2 belong in the separate methods paper. Here, vpop2 is the fitting engine,
@@ -22,10 +22,14 @@ not the scientific subject.
 - We constructed a mechanistic QSP model and a source-backed calibration corpus
   spanning untreated PDAC, tumor progression, GVAX, and GVAX plus nivolumab.
 - We calibrated a virtual population rather than a single nominal patient.
-- Summarize how well the fitted population reproduces the evidence.
-- State the principal biological finding about population heterogeneity or
-  treatment response once the analysis is complete.
-- State the predictive or held-out result, if one is included.
+- The fitted population reproduces 83 of 93 statistics within 90% posterior-
+  predictive intervals.
+- Calibration preserves most literature-informed centers while broadly
+  increasing inferred between-patient variation.
+- Incremental nivolumab produces heterogeneous CD8/Treg changes rather than a
+  uniform favorable shift.
+- An independent resected-PDAC cohort supports mean CD8 density but exposes
+  macrophage-scale, distribution-shape, and cross-patient-covariance mismatches.
 - Close with the intended use and the limits of the model.
 
 ## Introduction
@@ -70,7 +74,7 @@ not the scientific subject.
 
 ### 3. The calibrated virtual population reproduces the retained PDAC evidence
 
-- Present prior and posterior predictive checks for every fitted target.
+- Present posterior predictive checks for every fitted target.
 - Show performance by scenario and biological subsystem.
 - Identify systematic successes and remaining mismatches.
 - Distinguish calibration performance from external prediction.
@@ -97,23 +101,25 @@ not the scientific subject.
 
 ### 6. Paired virtual-patient simulations reveal heterogeneous immunotherapy responses
 
-- Compare untreated versus GVAX in the same virtual patients.
 - Compare GVAX versus GVAX plus nivolumab in the same virtual patients.
 - Define response using prespecified biological or tumor endpoints.
 - Quantify the fraction and range of patients with favorable, neutral, and
   unfavorable responses.
 - Relate baseline biological features to treatment response without claiming
   causal biomarkers unless the analysis supports that interpretation.
+- State explicitly that untreated day-21 immune outputs were not retained by
+  the production emulator, so GVAX versus untreated is not approximated by a
+  diagnosis-time comparison.
 
 ### 7. Predictive evaluation tests the population outside its calibration data
 
-- Use a prospectively selected publication-level holdout or another clearly
-  external target set.
+- Use the Sivakumar et al. publication-level cohort, which was not part of the
+  whole-model calibration corpus.
 - State exactly what was withheld and why it is informative.
 - Compare predicted cohort summaries with withheld observations.
 - Describe the result as a limited predictive test, not broad clinical
   validation.
-- Omit this section if a defensible external test is not completed.
+- Report the CD8 successes and the macrophage/covariance failures separately.
 
 ## Discussion
 
@@ -198,10 +204,10 @@ not the scientific subject.
   assessment, and dimension-reduction validation to its separate methods paper.
 - Posterior predictive checks and biological population summaries.
 - Paired treatment contrasts.
-- External holdout or predictive evaluation, if used.
+- Independent Sivakumar publication-level assessment.
 - Sensitivity analyses and reproducibility.
 
-## Proposed main figures
+## Main figures
 
 - **Figure 1:** PDAC model, treatment scenarios, and evidence-to-population
   workflow.
@@ -212,12 +218,12 @@ not the scientific subject.
 - **Figure 5:** Prior-to-posterior changes in the inferred population.
 - **Figure 6:** Baseline biological heterogeneity across posterior populations.
 - **Figure 7:** Paired GVAX and nivolumab response heterogeneity.
-- **Figure 8:** External predictive evaluation, if completed.
+- **Figure 8:** Independent Sivakumar cohort assessment.
 
-## Proposed tables
+## Tables
 
 - **Table 1:** Model scope, scenarios, and calibration evidence.
 - **Table 2:** Primary biological population and treatment-response endpoints.
-- **Supplement:** full corpus, model equations/parameters, prior provenance,
-  posterior parameter summaries, complete predictive checks, and sensitivity
-  analyses.
+- **Supplementary Tables S1--S7:** full evidence corpus, submodel-prior
+  inventory, posterior parameter learning, corpus composition, width-role
+  inventory, independent-cohort statistics, and response-threshold sensitivity.

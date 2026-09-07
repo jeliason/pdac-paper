@@ -10,17 +10,28 @@ latexmk -pdf main.tex
 latexmk -pdf supplement.tex
 ```
 
-Supplementary Tables S1 and S2 are generated from the machine-readable
-evidence corpus and submodel-prior aggregate. Regenerate them (and Figure 3 and
-Table 1) from the repository root with `make paper-evidence`.
+Supplementary Tables S1--S3 are generated inventories of the machine-readable
+evidence corpus, submodel-prior aggregate, and posterior parameter-learning
+summary. Regenerate the corpus figure and tables from the repository root with
+`make paper-evidence`; regenerate the posterior figures, numerical record,
+external-cohort table, and response-threshold sensitivity table with
+`make paper-results`.
 
-[`outline.md`](outline.md) remains the working outline for the PDAC virtual
-population application paper. The model description treats the Wang et al.
+`make paper-results` reads the copied, Git-ignored posterior and reconstruction
+inputs under `../artifacts/`. It verifies the supporting reconstruction inputs
+against the active `vpop2` copies and records hashes for every frozen input,
+posterior draw locations, random seeds, and the source revision in
+[`numbers.json`](numbers.json).
+The independent Sivakumar comparison and response-threshold analysis appear as
+Supplementary Tables S6 and S7.
+
+[`outline.md`](outline.md) records the structure of the PDAC virtual-population
+application paper. The model description treats the Wang et al.
 (iScience, 2022) and Zhang et al. (PNAS, 2026) models as the cumulative
 foundation and reserves full mathematical exposition for new or materially
 modified PDAC mechanisms.
 
 The vpop2 methods paper is separate. Its synthetic benchmarks, likelihood
-comparisons, and computational validation are intentionally not part of this
-outline. A detailed PDAC-paper checklist will be created only after this outline
-and the paper's central biological question are agreed.
+comparisons, and general computational validation are intentionally not part of
+this manuscript; only the PDAC application design and diagnostics are reported
+here.

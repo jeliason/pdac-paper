@@ -1218,6 +1218,7 @@ def build_summary(
                 "posterior_predictive": 20260828,
                 "patient_residuals": 20260906,
                 "omitted_coordinate_recovery": 20260906,
+                "external_validation_cohort": 20260907,
             },
         },
         "posterior_predictive_coverage_90pct": coverage,
