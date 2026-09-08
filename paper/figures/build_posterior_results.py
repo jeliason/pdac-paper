@@ -43,7 +43,7 @@ from scripts.check_posterior_status import require_ready  # noqa: E402
 
 PAPER = ROOT / "paper"
 LOCAL_ARTIFACTS = ROOT / "artifacts"
-FIT_TAG = "eligibility_weighted_delta_4k2k_slim"
+FIT_TAG = "eligibility_weighted_delta_corrected_de_4k20k_slim"
 CHAIN_COUNT = 4
 SUPPORT_ARTIFACTS = (
     "prior.npz",
@@ -53,6 +53,7 @@ SUPPORT_ARTIFACTS = (
     "emulator_diagnosis_screen.npz",
 )
 CALIBRATION_TABLE = "calibration_targets.csv"
+OUTPUT_DIAGNOSTICS = f"posterior_{FIT_TAG}_output_diagnostics.json"
 
 SCENARIOS = (
     ("baseline_no_treatment", "Diagnosis"),
@@ -181,7 +182,10 @@ def require_inputs(vpop2_root: Path) -> dict[str, str]:
         else f"posterior_{FIT_TAG}_chain{chain}.npz"
         for chain in range(CHAIN_COUNT)
     ]
-    required += [f"posterior_{FIT_TAG.replace('_slim', '')}_summary.json"]
+    required += [
+        f"posterior_{FIT_TAG.replace('_slim', '')}_summary.json",
+        OUTPUT_DIAGNOSTICS,
+    ]
 
     missing = [name for name in required if not (LOCAL_ARTIFACTS / name).exists()]
     if missing:

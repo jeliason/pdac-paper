@@ -1,10 +1,19 @@
 {
-  "status": "refit_required",
-  "recorded_at": "2026-09-07",
-  "reason": "The current posterior was superseded after a sampler bug was identified.",
-  "blocked_targets": [
-    "paper-results",
-    "exact-treatment-pool"
-  ],
-  "release_condition": "Set status to ready only after the corrected posterior artifacts and fit diagnostics have been copied, reviewed, and recorded."
+  "status": "ready",
+  "reviewed_at": "2026-09-07",
+  "fit_tag": "eligibility_weighted_delta_corrected_de_4k20k_slim",
+  "source_revision": "2d220da025eb48236e3b6decdea9ba3e70fbb526",
+  "sampler_revision": "2fc2fa2924d319eeb5b9f2ffff35686441547a12",
+  "artifact_hashes": {
+    "posterior_eligibility_weighted_delta_corrected_de_4k20k_slim_chain0.npz": "b19ac56fe59c755510a07ff37728c96280a5b1a2ec3e774b6f888e411ead09be",
+    "posterior_eligibility_weighted_delta_corrected_de_4k20k_slim_chain1.npz": "a9fd406703c841175af6a00a3e6cf5b76e56709a019493cb1b92999dc8cd2c03",
+    "posterior_eligibility_weighted_delta_corrected_de_4k20k_slim_chain2.npz": "871a0dff60d46111925699a5654218f239b25e333b70740054263e0825c2468b",
+    "posterior_eligibility_weighted_delta_corrected_de_4k20k_slim_chain3.npz": "6719add6bb2eb1c55831e2522abab6b6442494439102c8d84cee44d30cb9b849",
+    "posterior_eligibility_weighted_delta_corrected_de_4k20k_summary.json": "1d9d721f0d05aa3d13c71b94e502ed8d16f493865924b512a80add0dc821378e",
+    "posterior_eligibility_weighted_delta_corrected_de_4k20k_slim_output_diagnostics.json": "63cc270dd7acfc124866461d09ccaced2c18d0f583841deb0edbb8a5a9dcd953"
+  },
+  "diagnostic_assessment": {
+    "parameter_level": "Accepted with weak-direction mixing limitation: maximum ensemble-summary R-hat 1.33 and minimum estimated total effective ensemble iterations 70.9.",
+    "reported_outputs": "Stable across ensembles: maximum output R-hat 1.007, maximum mean range 0.187 posterior SD, and minimum pairwise 90% interval overlap 0.924."
+  }
 }

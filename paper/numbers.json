@@ -1,14 +1,31 @@
 {
   "schema_version": 1,
-  "status": "superseded_sampler_bug_refit_required",
-  "valid_for_inference": false,
-  "superseded_at": "2026-09-07",
-  "superseded_reason": "The posterior must be refitted after discovery of a sampler bug. Values below are retained only as an invalidated provenance record and must not be reported.",
-  "fit_tag": "eligibility_weighted_delta_4k2k_slim",
+  "status": "production_93-statistic_fit",
+  "valid_for_inference": true,
+  "fit_tag": "eligibility_weighted_delta_corrected_de_4k20k_slim",
+  "posterior_release": {
+    "status": "ready",
+    "reviewed_at": "2026-09-07",
+    "fit_tag": "eligibility_weighted_delta_corrected_de_4k20k_slim",
+    "source_revision": "2d220da025eb48236e3b6decdea9ba3e70fbb526",
+    "sampler_revision": "2fc2fa2924d319eeb5b9f2ffff35686441547a12",
+    "artifact_hashes": {
+      "posterior_eligibility_weighted_delta_corrected_de_4k20k_slim_chain0.npz": "b19ac56fe59c755510a07ff37728c96280a5b1a2ec3e774b6f888e411ead09be",
+      "posterior_eligibility_weighted_delta_corrected_de_4k20k_slim_chain1.npz": "a9fd406703c841175af6a00a3e6cf5b76e56709a019493cb1b92999dc8cd2c03",
+      "posterior_eligibility_weighted_delta_corrected_de_4k20k_slim_chain2.npz": "871a0dff60d46111925699a5654218f239b25e333b70740054263e0825c2468b",
+      "posterior_eligibility_weighted_delta_corrected_de_4k20k_slim_chain3.npz": "6719add6bb2eb1c55831e2522abab6b6442494439102c8d84cee44d30cb9b849",
+      "posterior_eligibility_weighted_delta_corrected_de_4k20k_summary.json": "1d9d721f0d05aa3d13c71b94e502ed8d16f493865924b512a80add0dc821378e",
+      "posterior_eligibility_weighted_delta_corrected_de_4k20k_slim_output_diagnostics.json": "63cc270dd7acfc124866461d09ccaced2c18d0f583841deb0edbb8a5a9dcd953"
+    },
+    "diagnostic_assessment": {
+      "parameter_level": "Accepted with weak-direction mixing limitation: maximum ensemble-summary R-hat 1.33 and minimum estimated total effective ensemble iterations 70.9.",
+      "reported_outputs": "Stable across ensembles: maximum output R-hat 1.007, maximum mean range 0.187 posterior SD, and minimum pairwise 90% interval overlap 0.924."
+    }
+  },
   "source": {
     "vpop2": {
-      "commit": "4603130c8a8ea129c8fcdb53191f31d0c395ed2f",
-      "dirty": true
+      "commit": "2d220da025eb48236e3b6decdea9ba3e70fbb526",
+      "dirty": false
     },
     "pdac_numpy_sha256": "991b6ebfae2565df178e37b51382c8f8ea4b3bd1f2d94e55e1bf20661725a83c",
     "external_sivakumar_digitization_sha256": "b121177d6710652557f4bf585d588a76d141f6903cc89d885537b23dbee1763d",
@@ -19,11 +36,12 @@
       "emulator_shared.npz": "a33e65c78acac6f16e4de6552318385715329f2375a118b7d56da49cc5ee1153",
       "emulator_diagnosis_screen.npz": "53da2e580735e62f2911716985fa9e301c693e3f3224084b83d0df15a16df1bb",
       "calibration_targets.csv": "e78456235cbc7636b29ce1766c441007fd06ac50ea9b26e80a1360fdce25d079",
-      "posterior_eligibility_weighted_delta_4k2k_slim_chain0.npz": "d6de8ed82df83e288251f97457b20c2277cc948e2ed36999ef7ab44798fada94",
-      "posterior_eligibility_weighted_delta_4k2k_slim_chain1.npz": "451b7714d52e410c7e3deb67ad25095c20c8f17745a6fdbc50e0ef0fd49f1f8f",
-      "posterior_eligibility_weighted_delta_4k2k_slim_chain2.npz": "a34ce1219a20b95d83a2e0a57b57fbca97bf705e3bb1e5185d7e1a25d1ffd0b9",
-      "posterior_eligibility_weighted_delta_4k2k_slim_chain3.npz": "13ee80dbf17c75d3ee91c0a0256f0d91195e02519e576943958d7cbb4260cebf",
-      "posterior_eligibility_weighted_delta_4k2k_summary.json": "ae98d809d4588ad9bafc72583cd72f73f2bfceab7d92feca12127e31413f5959"
+      "posterior_eligibility_weighted_delta_corrected_de_4k20k_slim_chain0.npz": "b19ac56fe59c755510a07ff37728c96280a5b1a2ec3e774b6f888e411ead09be",
+      "posterior_eligibility_weighted_delta_corrected_de_4k20k_slim_chain1.npz": "a9fd406703c841175af6a00a3e6cf5b76e56709a019493cb1b92999dc8cd2c03",
+      "posterior_eligibility_weighted_delta_corrected_de_4k20k_slim_chain2.npz": "871a0dff60d46111925699a5654218f239b25e333b70740054263e0825c2468b",
+      "posterior_eligibility_weighted_delta_corrected_de_4k20k_slim_chain3.npz": "6719add6bb2eb1c55831e2522abab6b6442494439102c8d84cee44d30cb9b849",
+      "posterior_eligibility_weighted_delta_corrected_de_4k20k_summary.json": "1d9d721f0d05aa3d13c71b94e502ed8d16f493865924b512a80add0dc821378e",
+      "posterior_eligibility_weighted_delta_corrected_de_4k20k_slim_output_diagnostics.json": "63cc270dd7acfc124866461d09ccaced2c18d0f583841deb0edbb8a5a9dcd953"
     }
   },
   "posterior_evaluation": {
@@ -541,7 +559,7 @@
   },
   "posterior_predictive_coverage_90pct": {
     "baseline_no_treatment": {
-      "covered": 43,
+      "covered": 44,
       "total": 52
     },
     "clinical_progression": {
@@ -557,7 +575,7 @@
       "total": 21
     },
     "overall": {
-      "covered": 83,
+      "covered": 84,
       "total": 93
     }
   },
@@ -566,63 +584,63 @@
     "density_metrics": {
       "CD8_mean": {
         "observed": 258.60633735321386,
-        "posterior_q05": 92.91632023933249,
-        "posterior_median": 243.62170230449215,
-        "posterior_q95": 733.0969159615296
+        "posterior_q05": 94.86122997579542,
+        "posterior_median": 280.8623205384547,
+        "posterior_q95": 626.1804719648633
       },
       "CD8_SD": {
         "observed": 228.6093609660024,
-        "posterior_q05": 229.31069256635908,
-        "posterior_median": 709.6062334093963,
-        "posterior_q95": 2233.8967392087393
+        "posterior_q05": 275.89411095131885,
+        "posterior_median": 718.0921740330949,
+        "posterior_q95": 3441.3061420293293
       },
       "CD8_median": {
         "observed": 188.251071938661,
-        "posterior_q05": 9.495222169156849,
-        "posterior_median": 44.18009380229965,
-        "posterior_q95": 161.81459190649016
+        "posterior_q05": 10.499535531790821,
+        "posterior_median": 54.481187191810164,
+        "posterior_q95": 139.20942738878588
       },
       "CD163_q25": {
         "observed": 255.83252996776972,
-        "posterior_q05": 9.803734924736009,
-        "posterior_median": 18.47094973668262,
-        "posterior_q95": 29.199789144680402
+        "posterior_q05": 9.212155204910923,
+        "posterior_median": 16.983937289169642,
+        "posterior_q95": 27.23844152957778
       },
       "CD163_median": {
         "observed": 398.98649358796274,
-        "posterior_q05": 26.29654802340111,
-        "posterior_median": 41.95016060529957,
-        "posterior_q95": 62.78130743680837
+        "posterior_q05": 24.13995849708897,
+        "posterior_median": 42.458388348727595,
+        "posterior_q95": 63.9879924523676
       },
       "CD163_q75": {
         "observed": 588.7393482762151,
-        "posterior_q05": 58.107773140736995,
-        "posterior_median": 89.70430254686246,
-        "posterior_q95": 139.31150268538084
+        "posterior_q05": 53.34499532144019,
+        "posterior_median": 97.11300138542728,
+        "posterior_q95": 132.9125624486189
       }
     },
     "total_TAM_sensitivity_for_CD163": {
       "q25": {
-        "posterior_q05": 21.147014747629594,
-        "posterior_median": 37.53500536710513,
-        "posterior_q95": 58.251510019129064
+        "posterior_q05": 20.19738134364922,
+        "posterior_median": 36.47396868403523,
+        "posterior_q95": 53.13910662467081
       },
       "median": {
-        "posterior_q05": 54.02505119728089,
-        "posterior_median": 78.39495185372019,
-        "posterior_q95": 113.41627636364011
+        "posterior_q05": 50.04710276151712,
+        "posterior_median": 82.75081646136178,
+        "posterior_q95": 122.23802572505451
       },
       "q75": {
-        "posterior_q05": 103.45036156656853,
-        "posterior_median": 151.39218597208622,
-        "posterior_q95": 226.17421908064472
+        "posterior_q05": 102.64116193605031,
+        "posterior_median": 158.99524684511027,
+        "posterior_q95": 241.00415562149203
       }
     },
     "log_density_correlation": {
       "observed": 0.49640148750876545,
-      "posterior_q05": -0.18728498340682082,
-      "posterior_median": -0.03772932618303064,
-      "posterior_q95": 0.23304372275184151
+      "posterior_q05": -0.15868392373507859,
+      "posterior_median": -0.0023731062934055206,
+      "posterior_q95": 0.1913109218996086
     },
     "qualification": "Figure 6a was digitized; summaries are approximate and the external CD163 assay is not identical to the fitted macrophage phenotype."
   },
@@ -630,294 +648,294 @@
     "parameters_estimated": 218,
     "selection_score": "absolute posterior mean shift plus nonnegative variance contraction",
     "center_shift_counts": {
-      "at_least_1_prior_sd": 16,
-      "0.5_to_1_prior_sd": 27,
-      "less_than_0.5_prior_sd": 175
+      "at_least_1_prior_sd": 14,
+      "0.5_to_1_prior_sd": 31,
+      "less_than_0.5_prior_sd": 173
     },
     "width_shift_counts": {
-      "at_least_1_prior_sd": 5,
-      "0.5_to_1_prior_sd": 194,
-      "less_than_0.5_prior_sd": 19
+      "at_least_1_prior_sd": 8,
+      "0.5_to_1_prior_sd": 201,
+      "less_than_0.5_prior_sd": 9
     },
-    "median_center_variance_contraction": 0.08918597256353966,
-    "median_width_variance_contraction": 0.4827260665953039,
+    "median_center_variance_contraction": 0.0784995664705167,
+    "median_width_variance_contraction": 0.45301692835089447,
     "width_factor_across_parameters": {
-      "q05": 1.2030997401497436,
-      "median": 1.312778042273111,
-      "q95": 1.4219293609450325
+      "q05": 1.2463777055594205,
+      "median": 1.3719145858802704,
+      "q95": 1.4986573074255316
     },
     "top_center_updates": [
       {
         "parameter": "rho_pex_max",
-        "standardized_shift": -3.2280655735631765,
-        "variance_contraction": 0.7876712126334714
+        "standardized_shift": -2.824015016442321,
+        "variance_contraction": 0.360091726482469
       },
       {
         "parameter": "k_CD8_exh_death",
-        "standardized_shift": -1.877696086124533,
-        "variance_contraction": 0.7181385645466576
+        "standardized_shift": -1.8848237784576798,
+        "variance_contraction": 0.6813901351797226
       },
       {
         "parameter": "N_IL2_CD4",
-        "standardized_shift": -1.7679231638629183,
-        "variance_contraction": 0.8113333967983465
-      },
-      {
-        "parameter": "Ve_T",
-        "standardized_shift": -1.7634986977731872,
-        "variance_contraction": 0.5796966263963228
+        "standardized_shift": -1.9176125132912103,
+        "variance_contraction": 0.5686203310839782
       },
       {
         "parameter": "k_pex_diff",
-        "standardized_shift": 1.967219534577069,
-        "variance_contraction": 0.32996926925043113
+        "standardized_shift": 2.0293074523160333,
+        "variance_contraction": 0.32759858538078623
       },
       {
-        "parameter": "k_C1_growth",
-        "standardized_shift": 1.4719496865368993,
-        "variance_contraction": 0.6357153168736385
+        "parameter": "Ve_T",
+        "standardized_shift": -1.7673591641900777,
+        "variance_contraction": 0.519983203931146
       },
       {
         "parameter": "cDC1_recruit_target_T",
-        "standardized_shift": 1.3900775450514526,
-        "variance_contraction": 0.6458023910045231
+        "standardized_shift": 1.3006020159483576,
+        "variance_contraction": 0.6504151252239545
       },
       {
-        "parameter": "k_CD8_T_pro",
-        "standardized_shift": -1.2526889515610096,
-        "variance_contraction": 0.7649615761822346
+        "parameter": "k_C1_growth",
+        "standardized_shift": 1.4305739186694268,
+        "variance_contraction": 0.4353433172979244
       },
       {
         "parameter": "rho_Treg_max",
-        "standardized_shift": -1.1895349586673118,
-        "variance_contraction": 0.7961141485499158
+        "standardized_shift": -1.127049997570261,
+        "variance_contraction": 0.7124565004205942
       },
       {
         "parameter": "k_cell_clear",
-        "standardized_shift": -1.0022127186679501,
-        "variance_contraction": 0.8547237670452036
+        "standardized_shift": -0.9812748441308621,
+        "variance_contraction": 0.8327000719441234
       },
       {
         "parameter": "cDC2_recruit_target_T",
-        "standardized_shift": -1.249393056639314,
-        "variance_contraction": 0.5756288086498449
+        "standardized_shift": -1.0894551425425636,
+        "variance_contraction": 0.595020014140051
       },
       {
         "parameter": "q_nCD8_P_out",
-        "standardized_shift": -1.183060493202066,
-        "variance_contraction": 0.5156332077446669
+        "standardized_shift": -1.1791907623753095,
+        "variance_contraction": 0.42350388463996924
+      },
+      {
+        "parameter": "k_CD8_T_pro",
+        "standardized_shift": -1.0656596099098856,
+        "variance_contraction": 0.5362731708377191
       }
     ],
     "top_width_updates": [
       {
         "parameter": "k_Mac_rec",
-        "standardized_shift": 2.1422717200690804,
-        "width_factor_median": 2.509362075136207,
-        "variance_contraction": 0.869977491996474
+        "standardized_shift": 2.2252371432179783,
+        "width_factor_median": 2.6338059540526966,
+        "variance_contraction": 0.7670309663336563
       },
       {
         "parameter": "q_nCD8_P_out",
-        "standardized_shift": 1.3553110542645501,
-        "width_factor_median": 1.7733589214588572,
-        "variance_contraction": 0.7806922523304316
+        "standardized_shift": 1.3818669119950429,
+        "width_factor_median": 1.8479345289982867,
+        "variance_contraction": 0.7745533646977159
       },
       {
         "parameter": "k_M2_pol",
-        "standardized_shift": 1.480739913894082,
-        "width_factor_median": 1.877571566257338,
-        "variance_contraction": 0.6441395973665942
+        "standardized_shift": 1.459992113268771,
+        "width_factor_median": 1.8748103885203444,
+        "variance_contraction": 0.6392842570218529
       },
       {
         "parameter": "k_M1_pol",
-        "standardized_shift": 1.3076041644018626,
-        "width_factor_median": 1.748202572806353,
-        "variance_contraction": 0.6821173118773757
-      },
-      {
-        "parameter": "k_pex_diff",
-        "standardized_shift": 1.0245772905601673,
-        "width_factor_median": 1.5371420130169908,
-        "variance_contraction": 0.5714979115909533
-      },
-      {
-        "parameter": "cDC2_recruit_target_T",
-        "standardized_shift": 0.9485193068959739,
-        "width_factor_median": 1.5097683757670262,
-        "variance_contraction": 0.5962140514505547
-      },
-      {
-        "parameter": "k_CD8_T_vac_pro",
-        "standardized_shift": 0.8392504929726994,
-        "width_factor_median": 1.4234523187139447,
-        "variance_contraction": 0.6199946281148497
-      },
-      {
-        "parameter": "k_CD8_basal_exh",
-        "standardized_shift": 0.8116491996522712,
-        "width_factor_median": 1.382367055852377,
-        "variance_contraction": 0.6086957197763421
+        "standardized_shift": 1.3030998875659159,
+        "width_factor_median": 1.781090268822604,
+        "variance_contraction": 0.5036303001758216
       },
       {
         "parameter": "k_vas_deg",
-        "standardized_shift": 0.8627747202870788,
-        "width_factor_median": 1.4113530018981415,
-        "variance_contraction": 0.5487192434331654
+        "standardized_shift": 1.032678695442558,
+        "width_factor_median": 1.5465720214485383,
+        "variance_contraction": 0.6323869912075628
+      },
+      {
+        "parameter": "k_pex_diff",
+        "standardized_shift": 1.1429441636144164,
+        "width_factor_median": 1.582964130643372,
+        "variance_contraction": 0.5102512903783699
+      },
+      {
+        "parameter": "k_CD8_basal_exh",
+        "standardized_shift": 1.0044777789164974,
+        "width_factor_median": 1.5523125331164218,
+        "variance_contraction": 0.4913502279876768
+      },
+      {
+        "parameter": "k_CD8_T_vac_pro",
+        "standardized_shift": 0.9377517158913347,
+        "width_factor_median": 1.4985722702201874,
+        "variance_contraction": 0.5429723281801024
       },
       {
         "parameter": "k_IL10_sec_MDSC",
-        "standardized_shift": 0.7721326943017136,
-        "width_factor_median": 1.3839832995778942,
-        "variance_contraction": 0.6196367239246013
+        "standardized_shift": 0.877628742899306,
+        "width_factor_median": 1.4535943166817036,
+        "variance_contraction": 0.5996728318456068
       },
       {
-        "parameter": "k_IFNg_Tsec",
-        "standardized_shift": 0.8361307234840573,
-        "width_factor_median": 1.4662514398586595,
-        "variance_contraction": 0.5383268012411204
+        "parameter": "y_Ag_per_cell",
+        "standardized_shift": 0.8399927162529659,
+        "width_factor_median": 1.428732087177519,
+        "variance_contraction": 0.5967298835743555
       },
       {
-        "parameter": "k_IL10_deg",
-        "standardized_shift": 0.7128844660941429,
-        "width_factor_median": 1.3848860758886254,
-        "variance_contraction": 0.660879014319025
+        "parameter": "V_niche",
+        "standardized_shift": 0.8136480016082399,
+        "width_factor_median": 1.3901930345574516,
+        "variance_contraction": 0.6111267648036164
+      },
+      {
+        "parameter": "k_stiff_CD8_exh",
+        "standardized_shift": 0.9586212511941011,
+        "width_factor_median": 1.5008217052139516,
+        "variance_contraction": 0.45556626227587516
       }
     ]
   },
   "baseline_patient_quantiles": {
     "CD8/Treg balance": {
       "q10": {
-        "posterior_q05": 0.0015309366162426573,
-        "posterior_median": 0.058259491853252285,
-        "posterior_q95": 0.5076047503351693
+        "posterior_q05": 0.00011759027609826783,
+        "posterior_median": 0.05428754624344023,
+        "posterior_q95": 0.40835926705001274
       },
       "median": {
-        "posterior_q05": 0.30501882895342286,
-        "posterior_median": 1.9214026222741813,
-        "posterior_q95": 8.557378824840276
+        "posterior_q05": 0.40030700505263617,
+        "posterior_median": 1.8462892179804957,
+        "posterior_q95": 6.3818127570561085
       },
       "q90": {
-        "posterior_q05": 7.84951263632261,
-        "posterior_median": 27.18818963756076,
-        "posterior_q95": 85.73604434299949
+        "posterior_q05": 10.47577846413208,
+        "posterior_median": 35.99674420338941,
+        "posterior_q95": 86.00534699503245
       }
     },
     "Terminally exhausted CD8": {
       "q10": {
-        "posterior_q05": 0.05497021809642778,
-        "posterior_median": 0.09731914318889526,
-        "posterior_q95": 0.14475063913481728
+        "posterior_q05": 0.06356121571263552,
+        "posterior_median": 0.09909795695443502,
+        "posterior_q95": 0.17536155458881747
       },
       "median": {
-        "posterior_q05": 0.1713443037477763,
-        "posterior_median": 0.25332878098670897,
-        "posterior_q95": 0.3597127140884236
+        "posterior_q05": 0.1743197648219216,
+        "posterior_median": 0.26754308568661234,
+        "posterior_q95": 0.4062748221993249
       },
       "q90": {
-        "posterior_q05": 0.42889805783125784,
-        "posterior_median": 0.5317160742020617,
-        "posterior_q95": 0.6740544350217036
+        "posterior_q05": 0.4043718091335472,
+        "posterior_median": 0.5562587976206839,
+        "posterior_q95": 0.7195092517107772
       }
     },
     "Progenitor-exhausted CD8": {
       "q10": {
-        "posterior_q05": 0.009202844255426237,
-        "posterior_median": 0.014839309480190795,
-        "posterior_q95": 0.02416925790610764
+        "posterior_q05": 0.00942735345559014,
+        "posterior_median": 0.013424426193304992,
+        "posterior_q95": 0.022382315348002994
       },
       "median": {
-        "posterior_q05": 0.025754189539058246,
-        "posterior_median": 0.03600446026841804,
-        "posterior_q95": 0.05814600742772068
+        "posterior_q05": 0.02255962782506888,
+        "posterior_median": 0.03368480136931987,
+        "posterior_q95": 0.05680777984031486
       },
       "q90": {
-        "posterior_q05": 0.05506980120694931,
-        "posterior_median": 0.08532915294041192,
-        "posterior_q95": 0.13155126507369524
+        "posterior_q05": 0.05157195058221826,
+        "posterior_median": 0.07882788704018065,
+        "posterior_q95": 0.13431977242095156
       }
     },
     "M1/M2 ratio": {
       "q10": {
-        "posterior_q05": 0.08808979298212045,
-        "posterior_median": 0.1479292520541811,
-        "posterior_q95": 0.23322981791339983
+        "posterior_q05": 0.08690891360890535,
+        "posterior_median": 0.14160775833018008,
+        "posterior_q95": 0.225906017494755
       },
       "median": {
-        "posterior_q05": 0.4228070485508211,
-        "posterior_median": 0.6076533549008345,
-        "posterior_q95": 0.8799691065708642
+        "posterior_q05": 0.4176657447806153,
+        "posterior_median": 0.6193597180673925,
+        "posterior_q95": 0.9704763018661098
       },
       "q90": {
-        "posterior_q05": 1.6455436102417444,
-        "posterior_median": 2.507891945710088,
-        "posterior_q95": 4.032738304108069
+        "posterior_q05": 1.5465278831709386,
+        "posterior_median": 2.7936254951040014,
+        "posterior_q95": 4.2853160990321335
       }
     },
     "Mature cDC fraction": {
       "q10": {
-        "posterior_q05": 0.0005955603541503983,
-        "posterior_median": 0.0017540919269551747,
-        "posterior_q95": 0.004427145931632799
+        "posterior_q05": 0.000552189854511531,
+        "posterior_median": 0.0017369289587496504,
+        "posterior_q95": 0.004704891694880402
       },
       "median": {
-        "posterior_q05": 0.005483064299674101,
-        "posterior_median": 0.01208239648381919,
-        "posterior_q95": 0.024242440969579823
+        "posterior_q05": 0.005267206811440463,
+        "posterior_median": 0.012983458128526205,
+        "posterior_q95": 0.026571864473766655
       },
       "q90": {
-        "posterior_q05": 0.032152223718951635,
-        "posterior_median": 0.062370186733475365,
-        "posterior_q95": 0.12194978716257505
+        "posterior_q05": 0.03320374667467391,
+        "posterior_median": 0.07596789470392058,
+        "posterior_q95": 0.14531158941967875
       }
     },
     "Collagen volume fraction": {
       "q10": {
-        "posterior_q05": 0.011940954104674372,
-        "posterior_median": 0.04128181134845729,
-        "posterior_q95": 0.08284525245879867
+        "posterior_q05": 0.013280474655957008,
+        "posterior_median": 0.037580675826462975,
+        "posterior_q95": 0.07427408632317373
       },
       "median": {
-        "posterior_q05": 0.09247261479936747,
-        "posterior_median": 0.16933555415085155,
-        "posterior_q95": 0.2524806841957082
+        "posterior_q05": 0.09906018003839331,
+        "posterior_median": 0.1625580863141795,
+        "posterior_q95": 0.23582294409728594
       },
       "q90": {
-        "posterior_q05": 0.27922414981404725,
-        "posterior_median": 0.3888630471837498,
-        "posterior_q95": 0.4802059624716908
+        "posterior_q05": 0.300836449344324,
+        "posterior_median": 0.39990329353942144,
+        "posterior_q95": 0.5098951471270423
       }
     },
     "iCAF fraction of CAFs": {
       "q10": {
-        "posterior_q05": 0.0931092111831508,
-        "posterior_median": 0.14270478216264376,
-        "posterior_q95": 0.1931953867617335
+        "posterior_q05": 0.09926595558455807,
+        "posterior_median": 0.14187769326026659,
+        "posterior_q95": 0.18059086652841813
       },
       "median": {
-        "posterior_q05": 0.2251623661043118,
-        "posterior_median": 0.27960772854010774,
-        "posterior_q95": 0.34220293821995146
+        "posterior_q05": 0.22980140816456712,
+        "posterior_median": 0.2839210215851406,
+        "posterior_q95": 0.35045792079272436
       },
       "q90": {
-        "posterior_q05": 0.40850612928230495,
-        "posterior_median": 0.5144808661392752,
-        "posterior_q95": 0.6597382108346614
+        "posterior_q05": 0.4089807092156953,
+        "posterior_median": 0.5226764605187866,
+        "posterior_q95": 0.6606727766503707
       }
     },
     "Diameter growth (cm/year)": {
       "q10": {
-        "posterior_q05": -0.35201925816298146,
-        "posterior_median": 0.692666955410407,
-        "posterior_q95": 1.5679577561194158
+        "posterior_q05": -0.35385619534937746,
+        "posterior_median": 0.7010342071492621,
+        "posterior_q95": 1.5729309209911213
       },
       "median": {
-        "posterior_q05": 1.9375642944874547,
-        "posterior_median": 3.1848546225711982,
-        "posterior_q95": 4.661966392661808
+        "posterior_q05": 2.085034055909033,
+        "posterior_median": 3.163511912341219,
+        "posterior_q95": 4.53735115476952
       },
       "q90": {
-        "posterior_q05": 5.992029590530775,
-        "posterior_median": 9.46360751518322,
-        "posterior_q95": 19.39071889839696
+        "posterior_q05": 6.001915235055446,
+        "posterior_median": 9.514795934541095,
+        "posterior_q95": 16.008431027815373
       }
     }
   },
@@ -925,108 +943,108 @@
     "Tumor CD8 fraction": {
       "gvax": {
         "q10": {
-          "posterior_q05": 0.00047827849149532784,
-          "posterior_median": 0.003595675725953867,
-          "posterior_q95": 0.013785466054893133
+          "posterior_q05": 0.0012006007402972333,
+          "posterior_median": 0.004001615381014455,
+          "posterior_q95": 0.020329782743357692
         },
         "median": {
-          "posterior_q05": 0.016775754916744014,
-          "posterior_median": 0.05169834652552338,
-          "posterior_q95": 0.1190879192862323
+          "posterior_q05": 0.021675840448036148,
+          "posterior_median": 0.059297689332175114,
+          "posterior_q95": 0.14350745028112757
         },
         "q90": {
-          "posterior_q05": 0.1468802535338042,
-          "posterior_median": 0.28660900802282196,
-          "posterior_q95": 0.4995602686028874
+          "posterior_q05": 0.14911229320101438,
+          "posterior_median": 0.32917937280186893,
+          "posterior_q95": 0.5383604585597287
         }
       },
       "nivo": {
         "q10": {
-          "posterior_q05": 0.00034990534884399304,
-          "posterior_median": 0.0027435525363827184,
-          "posterior_q95": 0.012023908096233916
+          "posterior_q05": 0.000907907032998122,
+          "posterior_median": 0.0035747395079020377,
+          "posterior_q95": 0.014761969970290468
         },
         "median": {
-          "posterior_q05": 0.015117487200715343,
-          "posterior_median": 0.0424756409032266,
-          "posterior_q95": 0.09675756501016634
+          "posterior_q05": 0.018925864382740295,
+          "posterior_median": 0.051820334904823934,
+          "posterior_q95": 0.11841843936985003
         },
         "q90": {
-          "posterior_q05": 0.13264517791537278,
-          "posterior_median": 0.25351663068543145,
-          "posterior_q95": 0.43730310579069054
+          "posterior_q05": 0.12203394855552696,
+          "posterior_median": 0.29256844603495713,
+          "posterior_q95": 0.49036034664356
         }
       }
     },
     "Tumor Treg fraction": {
       "gvax": {
         "q10": {
-          "posterior_q05": 0.0004955890078166568,
-          "posterior_median": 0.0014354366765385242,
-          "posterior_q95": 0.0031342957059271935
+          "posterior_q05": 0.0005087606674980768,
+          "posterior_median": 0.0013885710001444933,
+          "posterior_q95": 0.0033113247783934595
         },
         "median": {
-          "posterior_q05": 0.003469506011512789,
-          "posterior_median": 0.009118974971819236,
-          "posterior_q95": 0.01964422718824698
+          "posterior_q05": 0.004022861337162889,
+          "posterior_median": 0.008547484302929962,
+          "posterior_q95": 0.02182975335661401
         },
         "q90": {
-          "posterior_q05": 0.02425074580434452,
-          "posterior_median": 0.04682520937975138,
-          "posterior_q95": 0.08286254464233399
+          "posterior_q05": 0.02676622893299886,
+          "posterior_median": 0.047841020192929115,
+          "posterior_q95": 0.08786840733825302
         }
       },
       "nivo": {
         "q10": {
-          "posterior_q05": 0.00042391589995569945,
-          "posterior_median": 0.0012958936558306539,
-          "posterior_q95": 0.003118503593247447
+          "posterior_q05": 0.00045432746243735076,
+          "posterior_median": 0.0013570490596602246,
+          "posterior_q95": 0.0032481925014710726
         },
         "median": {
-          "posterior_q05": 0.0030368124777872645,
-          "posterior_median": 0.008719956224775404,
-          "posterior_q95": 0.018400382309920128
+          "posterior_q05": 0.0036094482338429514,
+          "posterior_median": 0.008498211463780308,
+          "posterior_q95": 0.01952559141498481
         },
         "q90": {
-          "posterior_q05": 0.02267713355794778,
-          "posterior_median": 0.049557094477044754,
-          "posterior_q95": 0.09021535843824238
+          "posterior_q05": 0.024752172770115852,
+          "posterior_median": 0.04967594204845106,
+          "posterior_q95": 0.09554603159514696
         }
       }
     },
     "Exhausted CD8 fraction": {
       "gvax": {
         "q10": {
-          "posterior_q05": 0.000160517051470875,
-          "posterior_median": 0.0008283150296414402,
-          "posterior_q95": 0.0023209421560737883
+          "posterior_q05": 0.00026635899726584755,
+          "posterior_median": 0.0009194732085204453,
+          "posterior_q95": 0.002627947710781852
         },
         "median": {
-          "posterior_q05": 0.002886958061621562,
-          "posterior_median": 0.006261392491137248,
-          "posterior_q95": 0.011314712284034883
+          "posterior_q05": 0.0035813203620012712,
+          "posterior_median": 0.007818073401227489,
+          "posterior_q95": 0.015424684729355969
         },
         "q90": {
-          "posterior_q05": 0.012229660488365168,
-          "posterior_median": 0.02104619954377224,
-          "posterior_q95": 0.02796831104085059
+          "posterior_q05": 0.012511822786738213,
+          "posterior_median": 0.023922577188693863,
+          "posterior_q95": 0.04918726199416062
         }
       },
       "nivo": {
         "q10": {
-          "posterior_q05": 0.00011852987289933719,
-          "posterior_median": 0.0006704057333867248,
-          "posterior_q95": 0.0023709363308334263
+          "posterior_q05": 0.0001959904159651456,
+          "posterior_median": 0.0007322240154208075,
+          "posterior_q95": 0.002154587238282236
         },
         "median": {
-          "posterior_q05": 0.0026983935000703865,
-          "posterior_median": 0.006271256176102219,
-          "posterior_q95": 0.01166175960945906
+          "posterior_q05": 0.0029877554440277823,
+          "posterior_median": 0.007949431642723628,
+          "posterior_q95": 0.015377535152435453
         },
         "q90": {
-          "posterior_q05": 0.01480759030399393,
-          "posterior_median": 0.02495282734358268,
-          "posterior_q95": 0.03972218371320311
+          "posterior_q05": 0.015217910320423267,
+          "posterior_median": 0.029464737385946703,
+          "posterior_q95": 0.05970394001240625
         }
       }
     }
@@ -1034,71 +1052,71 @@
   "incremental_nivolumab_cd8_treg_log2_fold_change": {
     "patient_quantiles": {
       "q10": {
-        "posterior_q05": -1.3261936221240882,
-        "posterior_median": -1.0315520493460342,
-        "posterior_q95": -0.6137755576235117
+        "posterior_q05": -1.2892910735591048,
+        "posterior_median": -0.9756705181226581,
+        "posterior_q95": -0.7328437356043539
       },
       "median": {
-        "posterior_q05": -0.5222167438224226,
-        "posterior_median": -0.2578703920886688,
-        "posterior_q95": 0.14601942504135887
+        "posterior_q05": -0.42776286773348426,
+        "posterior_median": -0.23734158521919982,
+        "posterior_q95": 0.016081847737280573
       },
       "q90": {
-        "posterior_q05": 0.24437078761283643,
-        "posterior_median": 0.5097869669598987,
-        "posterior_q95": 1.2926198762240875
+        "posterior_q05": 0.201711689376178,
+        "posterior_median": 0.4930134170599727,
+        "posterior_q95": 0.9906274338689643
       }
     },
     "response_categories": {
       "10pct": {
         "unfavorable": {
-          "posterior_q05": 0.32685000000000003,
-          "posterior_median": 0.57975,
-          "posterior_q95": 0.7246750000000001
+          "posterior_q05": 0.40814999999999996,
+          "posterior_median": 0.5622499999999999,
+          "posterior_q95": 0.712225
         },
         "neutral": {
-          "posterior_q05": 0.128725,
-          "posterior_median": 0.16525,
-          "posterior_q95": 0.21274999999999997
+          "posterior_q05": 0.1272,
+          "posterior_median": 0.179,
+          "posterior_q95": 0.23797499999999996
         },
         "favorable": {
-          "posterior_q05": 0.1356,
-          "posterior_median": 0.24325,
-          "posterior_q95": 0.5036999999999999
+          "posterior_q05": 0.127975,
+          "posterior_median": 0.25875000000000004,
+          "posterior_q95": 0.404325
         }
       },
       "20pct": {
         "unfavorable": {
-          "posterior_q05": 0.234925,
-          "posterior_median": 0.45625000000000004,
-          "posterior_q95": 0.6229750000000001
+          "posterior_q05": 0.30022499999999996,
+          "posterior_median": 0.4445,
+          "posterior_q95": 0.5923999999999999
         },
         "neutral": {
-          "posterior_q05": 0.257175,
-          "posterior_median": 0.331,
-          "posterior_q95": 0.4182249999999999
+          "posterior_q05": 0.258,
+          "posterior_median": 0.3615,
+          "posterior_q95": 0.44765
         },
         "favorable": {
-          "posterior_q05": 0.08589999999999999,
-          "posterior_median": 0.182,
-          "posterior_q95": 0.4405
+          "posterior_q05": 0.077,
+          "posterior_median": 0.193,
+          "posterior_q95": 0.342775
         }
       },
       "50pct": {
         "unfavorable": {
-          "posterior_q05": 0.020975,
-          "posterior_median": 0.10725,
-          "posterior_q95": 0.218325
+          "posterior_q05": 0.035975,
+          "posterior_median": 0.0925,
+          "posterior_q95": 0.197775
         },
         "neutral": {
-          "posterior_q05": 0.6219750000000001,
-          "posterior_median": 0.78525,
-          "posterior_q95": 0.88215
+          "posterior_q05": 0.6661250000000001,
+          "posterior_median": 0.8262499999999999,
+          "posterior_q95": 0.8858499999999999
         },
         "favorable": {
-          "posterior_q05": 0.025974999999999998,
-          "posterior_median": 0.0785,
-          "posterior_q95": 0.31127499999999997
+          "posterior_q05": 0.026325,
+          "posterior_median": 0.07775,
+          "posterior_q95": 0.21359999999999998
         }
       }
     },
