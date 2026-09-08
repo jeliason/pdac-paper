@@ -1198,12 +1198,27 @@ $n$,
 $\boldsymbol\mu$ is the transformed population center, $\boldsymbol\omega$
 contains between-patient widths, and $\boldsymbol L_R$ encodes elicited
 between-patient correlation. The transform $h_j$ is log for positive parameters
-and logit for intrinsically bounded fractions. In contrast to the Stage 1
-posterior uncertainty in $\boldsymbol\mu$, prior widths are assigned by
-biological role class, and eight elicited latent axes define a sparse
-positive-definite between-patient
-correlation $\boldsymbol L_R\boldsymbol L_R^{\mathsf T}$. The role rubric,
-loading construction, and width-update parameterization are given in
+and logit for intrinsically bounded fractions.
+
+Initial between-patient widths were assigned using six biological role classes.
+Patient traits and lumped mechanisms received the broadest distributions,
+default biological parameters received intermediate widths, and packing limits,
+material constants, and structural parameters received progressively narrower
+widths. These assignments describe expected variation among patients and are
+distinct from the Stage 1 uncertainty in $\boldsymbol\mu$.
+
+Between-patient correlations were not estimated from the aggregate clinical
+corpus. Instead, signed parameter loadings on eight elicited patient axes were
+used to construct the sparse positive-definite correlation
+$\boldsymbol L_R\boldsymbol L_R^{\mathsf T}$. The axes describe myCAF
+desmoplasia, iCAF chemokine exclusion, suppressive myeloid biology, Treg/apCAF
+tolerance, effector-T-cell inflammation, growth/angiogenesis,
+antigenicity/priming, and exhaustion/checkpoint biology. At least one loading
+was assigned to 83 parameters. The remaining 136 had independent patient-level
+deviations. The correlation matrix remained fixed during Stage 2. Calibration
+could update the overall scale and relative pattern of the widths only along
+the sensitivity-based directions described below. The complete role rubric,
+loading rationales, and width-update parameterization are given in
 Supplementary Methods.
 
 We then used \texttt{vpop2} to update this population prior under untreated baseline,
