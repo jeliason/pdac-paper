@@ -24,6 +24,7 @@
   },
   "source": {
     "pdac_paper_pool_commit": "81910983a129e8e476020df08ec010a4750f434e",
+    "pdac_paper_simulation_and_reduction_commit": "7dba47c4b83859280e7f0e2606384e4a25ae9b1a",
     "qspio_pdac_commit": "f09759068c4843e4383e72d863f8e4c29c291653",
     "vpop2_commit": "2d220da025eb48236e3b6decdea9ba3e70fbb526",
     "vpop2_reconstruction_code_sha256": "991b6ebfae2565df178e37b51382c8f8ea4b3bd1f2d94e55e1bf20661725a83c",
