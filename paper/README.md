@@ -12,6 +12,9 @@ make paper-reproduce
 For prose-only iteration, `make paper-pdfs` validates the existing generated
 analysis records, refreshes `generated/results_macros.tex`, and compiles both
 documents. `make check-paper-sync` fails if that committed macro file is stale.
+The held-out emulator metrics reported in the Methods are stored with artifact
+and training-log hashes in [`emulator_accuracy.json`](emulator_accuracy.json),
+and the macro build verifies them against the copied emulator artifact.
 
 Supplementary Tables S1--S3 are generated inventories of the machine-readable
 evidence corpus, submodel-prior aggregate, and posterior parameter-learning

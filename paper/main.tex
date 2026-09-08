@@ -1214,8 +1214,11 @@ $\boldsymbol L_R\boldsymbol L_R^{\mathsf T}$. The axes describe myCAF
 desmoplasia, iCAF chemokine exclusion, suppressive myeloid biology, Treg/apCAF
 tolerance, effector-T-cell inflammation, growth/angiogenesis,
 antigenicity/priming, and exhaustion/checkpoint biology. At least one loading
-was assigned to 83 parameters. The remaining 136 had independent patient-level
-deviations. The correlation matrix remained fixed during Stage 2. Calibration
+was assigned to 83 of the 219 varying parameters, allowing parameters linked to
+the same axis to covary across patients. The other 136 parameters still varied
+among patients according to their assigned widths, but their deviations were
+sampled independently of all other parameters. The correlation matrix remained
+fixed during Stage 2. Calibration
 could update the overall scale and relative pattern of the widths only along
 the sensitivity-based directions described below. The complete role rubric,
 loading rationales, and width-update parameterization are given in
@@ -1224,7 +1227,15 @@ Supplementary Methods.
 We then used \texttt{vpop2} to update this population prior under untreated baseline,
 untreated progression, GVAX, and GVAX plus nivolumab scenarios. Scenario-specific
 neural-network emulators mapped the \VariedParameters{} patient parameters to the model readouts
-required by the corpus and were evaluated on held-out simulations. Population
+required by the corpus. On independent held-out draws from the reference
+population-prior region, the scenario-level median readout $R^2$ on the training
+scale ranged from \EmulatorReferenceMedianRtwoMinimum{} to
+\EmulatorReferenceMedianRtwoMaximum, and the lowest individual-readout $R^2$
+was \EmulatorReferenceMinimumRtwo. The maximum absolute mean bias was
+\EmulatorReferenceMaximumMeanBiasSD{} observed standard deviations. On a
+deliberately broader hedge set, scenario-level median $R^2$ ranged from
+\EmulatorHedgeMedianRtwoMinimum{} to \EmulatorHedgeMedianRtwoMaximum, and the
+lowest individual-readout $R^2$ was \EmulatorHedgeMinimumRtwo. Population
 center and width changes were represented by \RetainedCenterDirections{} and
 \RetainedWidthDirections{} sensitivity-based reduced coordinates, respectively.
 For each proposed population, \PosteriorCandidatePatients{} fixed
@@ -1237,8 +1248,9 @@ without a discontinuous accept/reject gate.
 
 The likelihood compared 1,000 bootstrap replicates of each cohort with the
 reported transformed statistics while propagating finite-cohort and
-omitted-coordinate uncertainty. Emulator error was assessed on held-out
-simulations. Posterior sampling used \PosteriorEnsembles{} independent
+omitted-coordinate uncertainty. Emulator error was assessed externally rather
+than estimated jointly in the likelihood. Posterior sampling used
+\PosteriorEnsembles{} independent
 differential-evolution AIES runs with \FitWalkersPerEnsemble{} walkers, 4,000
 warm-up iterations, and \FitDrawsPerWalker{} retained iterations per walker.
 Slim archives retained every tenth iteration, and mean acceptance was

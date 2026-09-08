@@ -1,0 +1,106 @@
+{
+  "used_by_fit_tag": "eligibility_weighted_delta_corrected_de_4k20k_slim",
+  "metric": "R2 on the output-specific transformed scale used for emulator training",
+  "r2_summary": "Median and minimum are calculated across readouts within each scenario.",
+  "mean_bias_metric": "Absolute emulator-minus-QSP mean divided by the QSP output standard deviation on the natural output scale.",
+  "sd_ratio_metric": "Emulator output standard deviation divided by the QSP output standard deviation on the natural output scale.",
+  "provenance": {
+    "repository": "vpop2",
+    "emulator_artifact": "artifacts/emulator_shared.npz",
+    "emulator_sha256": "a33e65c78acac6f16e4de6552318385715329f2375a118b7d56da49cc5ee1153",
+    "training_log": "logs/vpop2_shared_emulator-30421213.out",
+    "training_log_sha256": "23d5bfe197c8d1c662edaae11c316be3b597ba36ed1b0a999eec05d146fb3e4b"
+  },
+  "scoring_sets": {
+    "reference_prior": {
+      "description": "Independent scoring draws from mixture component 0, the reference population-prior region used by the fit.",
+      "scenarios": {
+        "baseline_no_treatment": {
+          "n": 2081,
+          "median_r2": 0.952,
+          "minimum_r2": 0.920,
+          "median_absolute_mean_bias_sd": 0.017,
+          "maximum_absolute_mean_bias_sd": 0.068,
+          "median_sd_ratio": 0.965,
+          "minimum_sd_ratio": 0.567,
+          "maximum_sd_ratio": 1.160
+        },
+        "clinical_progression": {
+          "n": 2081,
+          "median_r2": 0.911,
+          "minimum_r2": 0.911,
+          "median_absolute_mean_bias_sd": 0.028,
+          "maximum_absolute_mean_bias_sd": 0.028,
+          "median_sd_ratio": 0.924,
+          "minimum_sd_ratio": 0.924,
+          "maximum_sd_ratio": 0.924
+        },
+        "gvax_neoadjuvant": {
+          "n": 2081,
+          "median_r2": 0.974,
+          "minimum_r2": 0.944,
+          "median_absolute_mean_bias_sd": 0.007,
+          "maximum_absolute_mean_bias_sd": 0.037,
+          "median_sd_ratio": 0.990,
+          "minimum_sd_ratio": 0.976,
+          "maximum_sd_ratio": 1.029
+        },
+        "gvax_nivolumab_neoadjuvant": {
+          "n": 2081,
+          "median_r2": 0.969,
+          "minimum_r2": 0.945,
+          "median_absolute_mean_bias_sd": 0.021,
+          "maximum_absolute_mean_bias_sd": 0.042,
+          "median_sd_ratio": 0.959,
+          "minimum_sd_ratio": 0.896,
+          "maximum_sd_ratio": 1.043
+        }
+      }
+    },
+    "hedge": {
+      "description": "Independent scoring draws from the deliberately broader nonreference mixture components.",
+      "scenarios": {
+        "baseline_no_treatment": {
+          "n": 1817,
+          "median_r2": 0.914,
+          "minimum_r2": 0.804,
+          "median_absolute_mean_bias_sd": 0.021,
+          "maximum_absolute_mean_bias_sd": 0.058,
+          "median_sd_ratio": 0.925,
+          "minimum_sd_ratio": 0.283,
+          "maximum_sd_ratio": 1.911
+        },
+        "clinical_progression": {
+          "n": 1816,
+          "median_r2": 0.863,
+          "minimum_r2": 0.863,
+          "median_absolute_mean_bias_sd": 0.045,
+          "maximum_absolute_mean_bias_sd": 0.045,
+          "median_sd_ratio": 0.679,
+          "minimum_sd_ratio": 0.679,
+          "maximum_sd_ratio": 0.679
+        },
+        "gvax_neoadjuvant": {
+          "n": 1817,
+          "median_r2": 0.951,
+          "minimum_r2": 0.931,
+          "median_absolute_mean_bias_sd": 0.012,
+          "maximum_absolute_mean_bias_sd": 0.019,
+          "median_sd_ratio": 0.976,
+          "minimum_sd_ratio": 0.729,
+          "maximum_sd_ratio": 0.995
+        },
+        "gvax_nivolumab_neoadjuvant": {
+          "n": 1817,
+          "median_r2": 0.949,
+          "minimum_r2": 0.930,
+          "median_absolute_mean_bias_sd": 0.026,
+          "maximum_absolute_mean_bias_sd": 0.038,
+          "median_sd_ratio": 0.949,
+          "minimum_sd_ratio": 0.676,
+          "maximum_sd_ratio": 1.005
+        }
+      }
+    }
+  }
+}
