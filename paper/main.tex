@@ -371,6 +371,14 @@ centers remained substantially regularized by their source-backed priors,
 whereas a smaller set of mechanisms was materially revised by the whole-model
 PDAC corpus.
 
+The interpretation of this selective learning depends on the priors themselves
+encoding source-level evidence and its uncertainty. With only weak priors or
+broad admissibility bounds, the same sparse corpus would allow many weakly
+identified parameter combinations to move substantially while retaining
+similar fits to the observable data. Evidence-derived priors therefore
+determine both what the analysis can learn and what it appropriately leaves
+unchanged.
+
 The largest center updates were concentrated in connected immune and growth
 mechanisms rather than one isolated module. The progenitor-exhausted CD8 niche
 capacity shifted downward by 2.82 prior standard deviations, while the
@@ -636,9 +644,11 @@ the full evidence system. This preserves targeted information in directions
 that the clinical corpus cannot identify while allowing coherent,
 multimechanism changes where the population data are informative.
 
-Virtual-population methodologies vary widely \citep{cheng2022virtual}, and
-quantitative treatment of model uncertainty remains an acknowledged gap in QSP
-practice \citep{bai2019translational}. Here, the inferred object was itself a
+Virtual-population methodologies vary widely, and many established workflows
+generate plausible patients within broad parameter ranges before selecting or
+weighting them to match clinical targets \citep{cheng2022virtual}. Quantitative
+treatment of model uncertainty remains an acknowledged gap in QSP practice
+\citep{bai2019translational}. By contrast, the inferred object here was itself a
 posterior distribution over population centers and between-patient widths,
 which generated an ensemble of plausible correlated virtual populations rather
 than one target-matching population. This joint, uncertainty-preserving
