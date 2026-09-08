@@ -435,14 +435,14 @@ reported in Supplementary Table~S3.}
 \subsection{The inferred population captures clinically relevant PDAC
 heterogeneity}
 
-The calibrated population retained substantial patient heterogeneity along
-immune, myeloid, stromal, and growth dimensions
+At the untreated diagnosis baseline (day 0), the calibrated population retained
+substantial patient heterogeneity along immune, myeloid, and stromal dimensions
 (Figure~\ref{fig:baseline-heterogeneity}). For a typical posterior population,
 the patient-level 10th percentile, median, and 90th percentile of the CD8/Treg
-ratio were 0.054, 1.85, and 36.0, respectively. Uncertainty about these
-population features also remained appreciable: the 90\% posterior interval was
-0.00012--0.41 for the patient 10th percentile, 0.40--6.38 for the population
-median, and 10.5--86.0 for the patient 90th percentile. Thus neither one
+ratio at this baseline were 0.054, 1.85, and 36.0, respectively. Uncertainty
+about these population features also remained appreciable: the 90\% posterior
+interval was 0.00012--0.41 for the patient 10th percentile, 0.40--6.38 for the
+population median, and 10.5--86.0 for the patient 90th percentile. Thus neither one
 representative ratio nor one fixed empirical virtual population adequately
 describes the inferred effector--regulatory balance.
 
@@ -452,21 +452,27 @@ and 55.6\% for the terminally exhausted fraction of CD8 cells and 1.34\%,
 3.37\%, and 7.88\% for the progenitor-exhausted fraction. The corresponding
 M1/M2 ratios were 0.142, 0.619, and 2.79; collagen volume fractions were 3.76\%,
 16.3\%, and 40.0\%; and iCAF fractions of total CAFs were 14.2\%, 28.4\%,
-and 52.3\%. Signed annualized diameter growth likewise ranged from a
-posterior-median patient 10th percentile of 0.70~cm/year to a 90th percentile
-of 9.51~cm/year. These distributions describe variation within a posterior
-population, whereas the horizontal intervals in the figure describe
-uncertainty across posterior populations.
+and 52.3\%. Subsequent untreated tumor growth also varied. Tumor-compartment
+volume was converted to an equivalent spherical diameter, and its change from
+the first to the last available simulated observation through day 90 was
+divided by elapsed time and annualized. This signed rate is negative for tumor
+shrinkage and positive for growth; its posterior-median patient 10th and 90th
+percentiles were 0.70 and 9.51~cm/year, respectively. These distributions
+describe variation within a posterior population, whereas the horizontal
+intervals in the figure describe uncertainty across posterior populations.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.99\linewidth]{figures/baseline_heterogeneity.pdf}
-\caption{Biological heterogeneity in the diagnosed PDAC population. Each row
-is a patient-level quantile within a posterior population. Points show the
-posterior median of that population quantile, and horizontal bars show its
-90\% posterior interval across population draws. Patients are summarized
-within each population draw and are not pooled across posterior populations.
-cDC, conventional dendritic cell; CAF, cancer-associated fibroblast.}
+\caption{Biological heterogeneity in the diagnosed PDAC population. Immune,
+myeloid, and stromal features are evaluated at the untreated diagnosis baseline
+(day 0); diameter growth is calculated over the subsequent untreated trajectory
+through day 90. Each row is a patient-level quantile within a posterior
+population. Points show the posterior median of that population quantile, and
+horizontal bars show its 90\% posterior interval across population draws.
+Patients are summarized within each population draw and are not pooled across
+posterior populations. cDC, conventional dendritic cell; CAF,
+cancer-associated fibroblast.}
 \label{fig:baseline-heterogeneity}
 \end{figure}
 \FloatBarrier
@@ -474,7 +480,7 @@ cDC, conventional dendritic cell; CAF, cancer-associated fibroblast.}
 \subsection{Exact paired virtual-patient simulations reveal heterogeneous
 immunotherapy responses}
 
-Treatment effects were evaluated using the prespecified pharmacodynamic and
+Treatment effects were evaluated using the pharmacodynamic and
 mechanistic endpoints in Table~\ref{tab:prespecified-endpoints}.
 
 \begin{table}[htbp]
