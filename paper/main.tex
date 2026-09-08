@@ -213,9 +213,9 @@ couplings and treatment routes explicit
 (Figure~\ref{fig:detailed-model-schematic}).
 
 We instantiated four simulation scenarios from the same model. The untreated
-baseline scenario represents the diagnosed PDAC state; the clinical-progression
+baseline scenario represents the diagnosed PDAC state. The clinical-progression
 scenario follows untreated tumor growth. Both neoadjuvant arms include low-dose
-cyclophosphamide on day 6 and GVAX on day 7; the combination arm adds nivolumab
+cyclophosphamide on day 6 and GVAX on day 7. The combination arm adds nivolumab
 on day 6. Tumor immune composition is evaluated at surgical resection on day 21
 (Table~\ref{tab:scenario-summary}). A virtual patient's biological parameter
 vector is held fixed across scenarios. Consequently, differences between
@@ -236,7 +236,7 @@ injection site, cyclophosphamide-dependent Treg perturbation, and nivolumab
 checkpoint blockade. (B) Source-backed submodel evidence defines parameter
 priors, while clinical PDAC cohorts define whole-model observables. These inputs
 are combined in a correlated \VariedParameters-parameter population prior, evaluated under
-\CalibrationScenarios{} scenarios, and calibrated with \texttt{vpop2}; posterior virtual patients
+\CalibrationScenarios{} scenarios, and calibrated with \texttt{vpop2}. Posterior virtual patients
 are then simulated in paired treatment scenarios.}
 \label{fig:model-workflow}
 \end{figure}
@@ -253,8 +253,8 @@ model. The schematic resolves the intradermal GVAX injection site, primary
 draining lymph nodes (dLNs), blood, and primary tumor. Rectangles denote cell
 populations, cellular states, or administered agents, whereas circles denote
 soluble mediators or aggregate capacities. Blue solid arrows denote production,
-differentiation, migration, or transport; red tee-ended links denote inhibition;
-teal dashed links denote modulation or gating; and purple bidirectional links
+differentiation, migration, or transport. Red tee-ended links denote inhibition,
+teal dashed links denote modulation or gating, and purple bidirectional links
 denote reversible phenotypic transitions. The diagram emphasizes the
 PDAC-relevant cellular and signaling network rather than every pharmacokinetic
 species.}
@@ -290,7 +290,7 @@ sampling regions, and assay definitions rather than a single standardized
 phenotyping panel.
 
 Published evidence also differed in how population variation was reported.
-\QuantileStatisticRows{} of the \CalibrationStatistics{} calibration rows were quantiles; the remainder comprised
+\QuantileStatisticRows{} of the \CalibrationStatistics{} calibration rows were quantiles. The remainder comprised
 means, standard errors, standard deviations, and interquartile ranges. Each row
 was matched to the same statistic computed from the corresponding virtual
 cohort, and all rows from a cohort were resampled jointly. Executable observable
@@ -333,7 +333,7 @@ Coverage was \PpcBaselineCovered{} of \PpcBaselineTotal{} diagnosis-time statist
 both untreated-progression statistics, all \PpcGvaxTotal{} GVAX statistics, and
 \PpcCombinationCovered{} of \PpcCombinationTotal{} GVAX plus nivolumab
 statistics. \PpcBaselineMisses{} of the \PpcMisses{} misses were in the heterogeneous multi-study
-baseline corpus; the remaining miss was in the combination arm.
+baseline corpus. The remaining miss was in the combination arm.
 
 The observed values occupied a broad range of their predictive distributions
 rather than clustering at a common percentile. This is consistent with a
@@ -347,9 +347,9 @@ external validation.
 \caption{Posterior predictive adequacy for the whole-model calibration corpus.
 (A) Each point represents one reported statistic, ordered by scenario. The
 vertical coordinate is the percentile of the observed value in its posterior
-predictive distribution; the shaded region denotes the central 90\% interval.
-Red points fall outside that interval. (B) Coverage by scenario and overall;
-the dashed line marks the nominal 90\% level. Cy, cyclophosphamide.}
+predictive distribution. The shaded region denotes the central 90\% interval.
+Red points fall outside that interval. (B) Coverage by scenario and overall. The
+dashed line marks the nominal 90\% level. Cy, cyclophosphamide.}
 \label{fig:posterior-predictive-check}
 \end{figure}
 \FloatBarrier
@@ -379,7 +379,7 @@ shifted by at least one marginal prior standard deviation,
 shifted by less than 0.5 prior standard deviation. The median variance
 contraction across center coordinates was only \MedianCenterVarianceContraction.
 Thus the whole-model PDAC
-corpus materially revised only a smaller set of mechanisms; most population
+corpus materially revised only a smaller set of mechanisms. Most population
 centers remained close to priors constructed from targeted experimental
 measurements.
 
@@ -423,7 +423,7 @@ This variance measures uncertainty about the width, not the width itself:
 calibration inferred broader patient distributions while reducing uncertainty
 about how broad they were. The strongest specific width increase was macrophage
 recruitment, for which the posterior-median ratio $\omega_j/\omega_{0j}$ was
-\MacRecruitWidthFactor; the corresponding ratios for naive-CD8 peripheral egress
+\MacRecruitWidthFactor. The corresponding ratios for naive-CD8 peripheral egress
 and M2 and M1 polarization were \NaiveCDEightEgressWidthFactor,
 \MtwoPolarizationWidthFactor, and \MonePolarizationWidthFactor, respectively.
 Progenitor-exhaustion differentiation, vascular degradation, basal CD8
@@ -441,9 +441,9 @@ most informative coordinates are shown separately for (A) population centers
 and (B) between-patient log widths, ranked within each panel by the absolute
 posterior mean shift plus nonnegative variance contraction. Coordinates are
 centered and scaled by their marginal prior standard deviations. Points and
-bars show posterior medians and 90\% intervals; the gray band is the marginal
+bars show posterior medians and 90\% intervals. The gray band is the marginal
 prior 90\% interval and the vertical line is the prior mean. Selection is for
-display rather than an inferential threshold; all \EstimatedParameters{} estimated parameters are
+display rather than an inferential threshold. All \EstimatedParameters{} estimated parameters are
 reported in Supplementary Table~S3.}
 \label{fig:parameter-learning}
 \end{figure}
@@ -476,15 +476,15 @@ of CD8 cells and \BaselineProgenitorExhaustedQTenPercent\%,
 \BaselineProgenitorExhaustedMedianPercent\%, and
 \BaselineProgenitorExhaustedQNinetyPercent\% for the progenitor-exhausted
 fraction. The corresponding M1/M2 ratios were \BaselineMoneMtwoQTen,
-\BaselineMoneMtwoMedian, and \BaselineMoneMtwoQNinety; collagen volume fractions
+\BaselineMoneMtwoMedian, and \BaselineMoneMtwoQNinety. Collagen volume fractions
 were \BaselineCollagenQTenPercent\%, \BaselineCollagenMedianPercent\%, and
-\BaselineCollagenQNinetyPercent\%; and iCAF fractions of total CAFs were
+\BaselineCollagenQNinetyPercent\%. The iCAF fractions of total CAFs were
 \BaselineICafQTenPercent\%, \BaselineICafMedianPercent\%, and
 \BaselineICafQNinetyPercent\%. Subsequent untreated tumor growth also varied. Tumor-compartment
 volume was converted to an equivalent spherical diameter, and its change from
 the first to the last available simulated observation through day 90 was
 divided by elapsed time and annualized. This signed rate is negative for tumor
-shrinkage and positive for growth; its posterior-median patient 10th and 90th
+shrinkage and positive for growth. Its posterior-median patient 10th and 90th
 percentiles were \BaselineGrowthQTen{} and \BaselineGrowthQNinety~cm/year,
 respectively. These distributions
 describe variation within a posterior population, whereas the horizontal
@@ -495,7 +495,7 @@ intervals in the figure describe uncertainty across posterior populations.
 \includegraphics[width=0.99\linewidth]{figures/baseline_heterogeneity.pdf}
 \caption{Biological heterogeneity in the diagnosed PDAC population. Immune,
 myeloid, and stromal features are evaluated at the untreated diagnosis baseline
-(day 0); diameter growth is calculated over the subsequent untreated trajectory
+(day 0). Diameter growth is calculated over the subsequent untreated trajectory
 through day 90. Each row is a patient-level quantile within a posterior
 population. Points show the posterior median of that population quantile, and
 horizontal bars show its 90\% posterior interval across population draws.
@@ -569,14 +569,14 @@ population, the 10th and 90th patient percentiles were \GvaxContrastQTen{} and
 \GvaxContrastQNinety{} log$_2$ units, respectively. Under the 20\%
 practical-change threshold, posterior-median patient fractions were
 \GvaxUnfavorablePercent\% unfavorable, \GvaxNeutralPercent\% neutral, and
-\GvaxFavorablePercent\% favorable; their 90\% posterior intervals were
+\GvaxFavorablePercent\% favorable. Their 90\% posterior intervals were
 \GvaxUnfavorablePercentLower--\GvaxUnfavorablePercentUpper\%,
 \GvaxNeutralPercentLower--\GvaxNeutralPercentUpper\%, and
 \GvaxFavorablePercentLower--\GvaxFavorablePercentUpper\%.
 
 In contrast, the incremental addition of nivolumab produced little day-21
 change in most patients. This result indicates little additional remodeling of
-the modeled CD8/Treg composition by that early time point; it does not imply an
+the modeled CD8/Treg composition by that early time point. It does not imply an
 absence of functional T-cell reinvigoration or later clinical benefit. The
 posterior median of the patient-median $\Delta_N$
 was \NivoContrastMedian{} log$_2$ units (90\% posterior interval,
@@ -604,11 +604,10 @@ progression was predominantly within $\pm20\%$ (Figure~\ref{fig:treatment-respon
 \includegraphics[width=0.99\linewidth]{figures/treatment_response.pdf}
 \caption{Exact paired treatment projections at day 21. (A--C) Patient 10th
 percentile, median, and 90th percentile for tumor CD8, Treg, and exhausted-CD8
-fractions in each arm; points and bars show posterior medians and 90\%
-intervals. (D) Posterior-median fractions of patients whose CD8/Treg ratio
+fractions in each arm. Points and bars show posterior medians and 90\%
+intervals. (D) Posterior-mean fractions of patients whose CD8/Treg ratio
 decreased by more than 20\%, remained within $\pm20\%$, or increased by more than
-20\% from diagnosis to day 21. Stacked segments are normalized to 100\% for
-display.}
+20\% from diagnosis to day 21.}
 \label{fig:treatment-response}
 \end{figure}
 \FloatBarrier
@@ -619,7 +618,7 @@ denominator. Posterior medians of the
 within-population patient-median tumor CD8 fraction were
 \TreatmentCDEightUntreatedMedianPercent\% untreated,
 \TreatmentCDEightGvaxMedianPercent\% with GVAX, and
-\TreatmentCDEightNivoMedianPercent\% with nivolumab added; corresponding Treg
+\TreatmentCDEightNivoMedianPercent\% with nivolumab added. Corresponding Treg
 fractions were \TreatmentTregUntreatedMedianPercent\%,
 \TreatmentTregGvaxMedianPercent\%, and \TreatmentTregNivoMedianPercent\%.
 Exhausted-CD8 fractions were \TreatmentExhaustedCDEightUntreatedMedianPercent\%,
@@ -636,7 +635,7 @@ itself, diagnosis eligibility and successful integration were verified again
 during exact simulation. This yielded \ExactCompleteRows{} assignments with
 finite outputs in all three treatment arms. The median complete count was
 \ExactCompleteMedianPerPopulation{} patients per posterior population (range,
-\ExactCompleteMinimumPerPopulation--\ExactCompleteMaximumPerPopulation); detailed
+\ExactCompleteMinimumPerPopulation--\ExactCompleteMaximumPerPopulation). Detailed
 exclusion counts are reported in Supplementary Methods.
 
 \subsection{An independent cohort reveals an assay-sensitive macrophage
@@ -671,25 +670,24 @@ modeled TAM density increased the corresponding predictions to
 \ExternalTotalTamQOnePredicted, \ExternalTotalTamMedianPredicted, and
 \ExternalTotalTamQThreePredicted~cells/mm$^2$ but did not resolve the mismatch.
 The observed Pearson correlation between log CD8 and log CD163 density was
-\ExternalCorrelationObserved; posterior predictive cohorts were centered near
-zero (median \ExternalCorrelationPredicted; 90\% interval,
+\ExternalCorrelationObserved. Posterior predictive cohorts were centered near
+zero (median \ExternalCorrelationPredicted, 90\% interval
 \ExternalCorrelationLower{} to \ExternalCorrelationUpper).
 Because the fitting method does not estimate cross-patient correlations from
 the calibration corpus, this comparison evaluates the elicited, fixed
 between-patient covariance structure out of sample rather than testing
 reproduction of a fitted statistic.
 The discrepancy illustrates why paired patient-level measurements are needed
-to estimate and test population correlation structure; collections of
+to estimate and test population correlation structure. Collections of
 separately reported marginal summaries cannot identify these relationships.
 This external check therefore supports the scale of mean
 CD8 infiltration but not the CD163 density, CD8 distributional shape, or their
-cross-patient association. The macrophage scale discrepancy should also be
-interpreted in light of measurement differences. The calibration source used
-hierarchical lineage phenotyping, whereas the external study counted
-CD163-positive cells in registered serial sections using a separate HALO
-pipeline. CD163 positivity is not identical to the model's M2 lineage, and
-differences in phenotype definitions, regions of interest, and image analysis
-can therefore shift the apparent macrophage density even for similar tissue.
+cross-patient association. The macrophage scale discrepancy likely reflects
+differences in macrophage segmentation and classification between studies. The
+calibration source used hierarchical lineage phenotyping, whereas the external
+study counted CD163-positive cells in registered serial sections using a
+separate HALO pipeline. These procedures may assign different sets of cells to
+the macrophage compartment and thereby produce different apparent densities.
 
 \begin{figure}[htbp]
 \centering
@@ -697,7 +695,7 @@ can therefore shift the apparent macrophage density even for similar tissue.
 \caption{Independent assessment against digitized data from
 \citet{sivakumar2025immune}. (A) Paired CD8-positive and CD163-positive
 densities digitized from their Figure~6a. (B) One representative
-posterior-predictive cohort of the same size; modeled M2 density is reconstructed
+posterior-predictive cohort of the same size. Modeled M2 density is reconstructed
 from total TAM and the M1/M2 ratio. (C) Observed summaries (black diamonds) and
 90\% posterior-predictive intervals (blue points and bars). Green intervals
 compare observed CD163 with total modeled TAM as a sensitivity mapping.
@@ -735,9 +733,9 @@ the fitted population jointly revised progenitor and terminal CD8-exhaustion
 dynamics, local T-cell capacities, cDC recruitment, and tumor growth. This
 coupling is a useful feature of a mechanistic population model because the
 published evidence measures these processes in different cohorts. It is also a
-reason for caution. A shifted parameter is not itself a directly observed
-biological discovery; it is one element of a posterior combination that makes
-the modeled system consistent with the available evidence.
+reason for caution. Individual parameter shifts should not be interpreted as
+directly observed biological findings. They are inferred jointly through the
+full model from the available evidence.
 
 A distinguishing methodological feature of this study is the continuity
 between evidence levels. In vitro and other targeted mechanistic analyses did
@@ -797,10 +795,10 @@ but its central distribution was too low and too right-skewed. CD163 density
 remained substantially underpredicted even when total TAM replaced modeled M2,
 and the positive cross-patient CD8--CD163 association was absent. The latter
 result may reflect missing biological covariance, the fixed patient-axis
-structure, or study-specific spatial sampling. The magnitude discrepancy is
-also inseparable from phenotype and image-analysis definitions: marker
-positivity in registered serial sections is not the same observable as a
-hierarchically classified macrophage lineage in a different ROI scheme. The
+structure, or study-specific spatial sampling. The magnitude discrepancy
+likely reflects differences in macrophage segmentation and classification:
+marker positivity in registered serial sections is not the same observable as
+a hierarchically classified macrophage lineage in a different ROI scheme. The
 failed components are therefore informative both about model refinement and
 about the need for assay-matched external targets.
 
@@ -948,8 +946,8 @@ Helper exhaustion is represented by a separate reversible reservoir.
 
 The myeloid extension retains M1-like macrophages, M2-like macrophages, and
 MDSCs but revises recruitment, polarization, and mediator production for PDAC.
-CCL2 recruits both lineages; IL-6 amplifies MDSC entry and M2 polarization;
-IL-12 and IFN-$\gamma$ favor M1-like polarization; and IL-10 and
+CCL2 recruits both lineages. IL-6 amplifies MDSC entry and M2 polarization,
+IL-12 and IFN-$\gamma$ favor M1-like polarization, and IL-10 and
 TGF-$\beta$ favor M2-like polarization
 \citep{huang2007ccl2,gu2021ccl2,sharma2021il6}. M1-mediated phagocytosis and
 CD8 killing feed one cancer-death accumulator, which drives both HMGB1-dependent
@@ -963,7 +961,7 @@ cross-compartment balances are reported in Supplementary Methods.
 
 GVAX is represented as an intradermal depot of irradiated, GM-CSF-secreting
 allogeneic PDAC cells. A $5\times10^8$-cell dose is applied on day 7. Cleared
-vaccine cells release antigen and a representative danger signal; GM-CSF
+vaccine cells release antigen and a representative danger signal. GM-CSF
 recruits APCs, while productive maturation requires both antigen and danger.
 Depot-derived mature APCs enter the draining lymph node as cDC2-like cells and
 promote antigen handoff to resident cDC1, consistent with the dependence of
@@ -1000,7 +998,7 @@ patient, matching the predominant weight-based regimen in the source trial
 \citep{li2022multiomic,heumann2023platform}. Its pharmacokinetics and bivalent
 PD-1 binding are inherited from the antecedent model. Occupancy acts only by
 relieving checkpoint inhibition of CD8 killing and reinvigorating the
-progenitor-exhausted pool; no separate effect on priming, GVAX clearance, cDC
+progenitor-exhausted pool. No separate effect on priming, GVAX clearance, cDC
 recruitment, or tumor growth was introduced.
 
 \subsection{Calibration evidence and model-observable mapping}
@@ -1027,7 +1025,7 @@ where $g_q$ encodes the reported denominator and units and $S_{qr}$ reproduces
 the reported mean, spread, or type-7 sample quantile. Residuals use logit
 coordinates for fraction locations, inverse-hyperbolic-sine coordinates for
 other locations, and log coordinates for positive spread statistics. Rows from
-the same cohort are resampled jointly; two documented patient-sharing blocks
+the same cohort are resampled jointly. Two documented patient-sharing blocks
 also preserve overlap across cohorts. Complete observable definitions,
 comparison rules, and the row-level corpus are provided in Supplementary
 Methods and Supplementary Table~S1.
@@ -1039,7 +1037,7 @@ Because \CalibrationStatistics{} population statistics cannot identify
 arbitrary directions in \VariedParameters{}
 varying parameters, parameter priors are an integral part of the analysis.
 Literature evidence was identified and codified with MAPLE
-\citep{eliason2026maple}; modelers reviewed source fidelity, mechanistic
+\citep{eliason2026maple}. Modelers reviewed source fidelity, mechanistic
 mapping, assumptions, and uncertainty. Bayesian inference and posterior
 aggregation were performed with \texttt{qsp-submodel}
 \citep{eliason2026qspsubmodel}. The retained library contains
@@ -1083,8 +1081,8 @@ The target--parameter graph produced \SubmodelInferenceComponents{} inference
 components. Posterior marginals were retained nonparametrically as
 \SubmodelQuantileGridPoints{} log-parameter quantiles, and
 within-component dependence was retained through a rank-based Gaussian copula.
-The aggregate contains \SubmodelPriorMarginals{} empirical marginals;
-\SubmodelCopulaParameters{} parameters participate in
+The aggregate contains \SubmodelPriorMarginals{} empirical marginals.
+Of these, \SubmodelCopulaParameters{} parameters participate in
 \SubmodelCopulaBlocks{} nonzero copula blocks (Supplementary Table~S2). One vaccine-dependent CD8
 proliferation parameter without a direct target is instead a noisy structural
 child of the constitutive tumor-CD8 proliferation rate. Sampler choices,
@@ -1106,7 +1104,7 @@ conceptually separate. For virtual patient $n$,
 
 where $h_j$ is log for positive parameters and logit for intrinsically bounded
 fractions. The submodel marginals and copula define uncertainty in the center
-$\boldsymbol\mu$; they are not treated as between-patient correlation.
+$\boldsymbol\mu$. They are not treated as between-patient correlation.
 Biological role classes define prior widths $\boldsymbol\omega$, and eight
 elicited latent axes define a sparse positive-definite between-patient
 correlation $\boldsymbol L_R\boldsymbol L_R^{\mathsf T}$. The role rubric,
@@ -1137,13 +1135,13 @@ simulations rather than introduced as a separate discrepancy parameter.
 Posterior sampling used \PosteriorEnsembles{} independent differential-evolution
 affine-invariant ensemble-sampling (AIES) runs, each with
 \FitWalkersPerEnsemble{} walkers, 4,000 warm-up iterations, and
-\FitDrawsPerWalker{} retained iterations per walker; slim analysis archives
+\FitDrawsPerWalker{} retained iterations per walker. Slim analysis archives
 retained every tenth iteration. Mean acceptance was \FitMeanAcceptance. The
 maximum ensemble-summary rank $\widehat R$ was \FitMaxRhat, the largest
 between-ensemble mean range was \FitMaxMeanRangeSD{} pooled posterior standard
 deviations, and the maximum estimated mean Monte Carlo standard error was
 \FitMaxMeanMcseSD{} posterior standard deviations. Autocorrelation-time
-estimates were not fully stable; the weakest coordinate had approximately
+estimates were not fully stable. The weakest coordinate had approximately
 \FitMinimumEffectiveIterations{} effective ensemble iterations in total. We
 therefore also assessed the reported biological outputs using
 \OutputDiagnosticDrawsPerEnsemble{} time-ordered posterior populations per
@@ -1179,7 +1177,7 @@ where $d$ is a marginal-prior-standardized shift and $C$ is variance
 contraction. Negative $C$ denotes posterior variance expansion. Omitted
 coordinates were drawn conditionally under the same linearized approximation
 used in the reduced likelihood. Summaries used \PosteriorPopulationDraws{}
-posterior states balanced across the \PosteriorEnsembles{} ensembles; the initial
+posterior states balanced across the \PosteriorEnsembles{} ensembles. The initial
 tumor diameter was held fixed and
 excluded. Main-text display coordinates were ranked by
 $|\operatorname{E}_{\mathrm{post}}d|+\max(C,0)$, while the complete inventory
@@ -1193,7 +1191,7 @@ reporting hierarchy in Table~\ref{tab:biological-endpoints}.
 Let $U$, $G$, and $N$ denote the untreated clinical-progression, GVAX plus
 low-dose cyclophosphamide, and GVAX plus low-dose cyclophosphamide plus
 nivolumab scenarios, respectively. The untreated comparator at day 21 is taken
-from the clinical-progression trajectory; the baseline scenario is reserved for
+from the clinical-progression trajectory. The baseline scenario is reserved for
 the diagnosis state at day 0.
 
 The directly observed primary endpoint family comprises the tumor fractions of
@@ -1224,8 +1222,8 @@ contrasts are
 Because the treatment corpus reports marginal CD8 and Treg summaries rather
 than patient-level CD8/Treg ratios, the population distribution of $B$ is a
 model-derived quantity that depends partly on the inferred dependence
-structure. We therefore report $f_8$ and $f_R$ alongside every result for $B$;
-we also report $f_{8,\mathrm{exh}}$ so that accumulation of dysfunctional CD8
+structure. We therefore report $f_8$ and $f_R$ alongside every result for $B$.
+We also report $f_{8,\mathrm{exh}}$ so that accumulation of dysfunctional CD8
 cells is not interpreted automatically as favorable immune remodeling. The
 paired effects remain continuous primary outcomes. For descriptive summaries,
 a ratio fold change above 1.20 is classified as favorable, a fold change from
@@ -1252,7 +1250,7 @@ population tails while keeping exact simulation tractable, then repeated the
 summary calculations with nested 125- and 250-patient subsets to assess their
 sensitivity to virtual-patient sample size. Eligibility probabilities came from
 the same fixed diagnosis
-classifier used during fitting; they supplied sampling weights, not a hard
+classifier used during fitting. They supplied sampling weights, not a hard
 guarantee that every row would satisfy the exact simulator's diagnosis-time
 admissibility rules. The
 same reconstructed patient parameter vector was simulated under $U$, $G$, and
@@ -1262,7 +1260,7 @@ rules. Repeated selections from systematic resampling were
 simulated once and restored through an explicit patient-to-simulation mapping.
 The fused simulator shared initialization and diagnosis evolution before
 branching into the three day-21 scenarios. Within each posterior population,
-patients were deterministically shuffled; the first 125, 250, and
+patients were deterministically shuffled. The first 125, 250, and
 \ExactPatientsPerPopulation{} patients formed the nested sample-size subsets.
 Further computational and
 provenance details are given in Supplementary Methods.
@@ -1292,10 +1290,10 @@ N_{M2}=\frac{N_M}{1+R_{12}}.
 
 Because CD163 positivity need not equal the model's M2 lineage definition, we
 also compared CD163 with total TAM as a sensitivity mapping. Assessment
-statistics were the CD8 mean, standard deviation, and median; the CD163 first
-quartile, median, and third quartile; and the Pearson correlation of paired
+statistics included the CD8 mean, standard deviation, and median, the CD163
+first quartile, median, and third quartile, and the Pearson correlation of paired
 log$_{10}$ densities. Posterior predictive intervals summarize these
-statistics across posterior population draws and fresh finite cohorts; they do
+statistics across posterior population draws and fresh finite cohorts. They do
 not reuse the calibration likelihood or refit the population.
 
 \section*{Data availability}
