@@ -2044,7 +2044,13 @@ successful status and finite endpoints in all three arms. Summaries were first
 calculated within each posterior population and then aggregated across the 100
 posterior states; no patient rows were pooled across posterior states. We
 compared the nested 125-, 250-, and 500-patient estimates before retaining the
-500-patient analysis.
+500-patient analysis. Of the 50,000 mapped patient rows, 20,553 were rejected
+because the exact diagnosis trajectory reached the target outside the
+prespecified admissibility-time window, 2,294 encountered an integration
+failure in at least one arm, and nine additional rows lacked one or more finite
+endpoints. The resulting common-complete set contained 27,144 rows. Complete
+counts and key conclusions across nested prefixes are reported in
+Supplementary Table~\ref{tab:exact-treatment-convergence}.
 
 \subsection{Posterior reconstruction and parameter-learning summaries}
 \label{sec:posterior-learning-methods}
@@ -2160,6 +2166,12 @@ that do not represent an independently varying patient property. \\
 \clearpage
 \input{tables/response_threshold_sensitivity.tex}
 
+\clearpage
+\input{tables/exact_treatment_summary.tex}
+
+\clearpage
+\input{tables/exact_treatment_convergence.tex}
+
 \section*{Data availability}
 
 No new primary human-participant data were generated in this study. The
@@ -2170,8 +2182,9 @@ transformations, model mappings, and review annotations---are available in the
 \href{https://github.com/jeliason/pdac-paper/tree/main/corpus}{\texttt{corpus/}
 directory of the \texttt{pdac-paper} repository}. The complete evidence,
 submodel-prior, and posterior-learning inventories are reproduced here as
-Supplementary Tables S1--S3. The generated analysis summary and the external
-assessment statistics are distributed with the versioned manuscript source.
+Supplementary Tables S1--S3. Generated posterior and exact-treatment numerical
+records, the exact campaign manifest, and the external-assessment statistics
+are distributed with the versioned manuscript source.
 
 \section*{Code availability}
 

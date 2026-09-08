@@ -59,10 +59,10 @@ population reproduced 84 of 93 statistics within 90\% posterior-predictive
 intervals. Most population centers remained close to their mechanistic priors,
 whereas inferred between-patient widths increased broadly, with prominent
 updates in macrophage, T-cell-trafficking, exhaustion, and dendritic-cell
-processes. Paired simulations predicted heterogeneous incremental effects of
-nivolumab at resection: using a prespecified 20\% practical-change threshold,
-posterior-median patient fractions were 46\% unfavorable, 33\% neutral, and 18\%
-favorable for CD8/Treg balance. In an independent publication-level assessment,
+processes. Paired exact simulations predicted a favorable GVAX-associated shift
+in CD8/Treg balance for a posterior-median 82\% of patients, whereas 99.7\% were
+neutral to the incremental addition of nivolumab under a prespecified 20\%
+practical-change threshold. In an independent publication-level assessment,
 mean CD8 density transferred to a large resected-PDAC cohort, but the model
 underpredicted central CD8 and macrophage densities and did not reproduce their
 positive cross-patient association. These results provide an uncertainty-aware
@@ -426,7 +426,7 @@ cDC, conventional dendritic cell; CAF, cancer-associated fibroblast.}
 \end{figure}
 \FloatBarrier
 
-\subsection{Paired virtual-patient simulations reveal heterogeneous
+\subsection{Exact paired virtual-patient simulations reveal heterogeneous
 immunotherapy responses}
 
 Treatment effects were evaluated using the prespecified pharmacodynamic and
@@ -471,45 +471,48 @@ features versus paired day-21 effects \\
 \end{table}
 \FloatBarrier
 
-The addition of nivolumab did not shift all virtual patients in the same
-direction (Figure~\ref{fig:treatment-response}). Across posterior populations,
-the posterior median of the patient-median CD8/Treg contrast
-$\Delta_N$ was $-0.258$ log$_2$ units, with a 90\% posterior interval from
-$-0.522$ to $0.146$. Within a typical posterior population, however, the 10th
-and 90th percentiles of $\Delta_N$ were $-1.03$ and $0.510$, respectively.
-Using the prespecified 20\% practical-change threshold, the posterior-median
-population fractions were 46\% unfavorable, 33\% neutral, and 18\% favorable;
-their respective 90\% posterior intervals were 23--62\%, 26--42\%, and
-9--44\%. The component distributions show why the balance should not be
-interpreted without its numerator and denominator: the posterior medians of
-the patient-median tumor CD8 fraction were 5.17\% with GVAX and 4.25\% with
-the addition of nivolumab, whereas the corresponding Treg fractions were
-0.912\% and 0.872\%. The patient-median exhausted-CD8 fraction was nearly
-unchanged at 0.626\% and 0.627\%, although its upper patient tail increased.
-The category proportions varied as expected with the practical-change
-threshold, but the imbalance between favorable and unfavorable tails persisted:
-at 10\%, the posterior-median fractions were 58\% unfavorable and 24\%
-favorable, whereas at 50\% they were 11\% and 8\%, respectively
-(Supplementary Table~S7).
+Exact paired simulations predicted a substantial but heterogeneous improvement
+in CD8/Treg balance with GVAX plus low-dose cyclophosphamide relative to
+untreated progression (Figure~\ref{fig:treatment-response}). Across posterior
+populations, the posterior median of the patient-median contrast $\Delta_G$ was
+$0.833$ log$_2$ units (90\% posterior interval, 0.477--1.514). In a typical
+posterior population, the 10th and 90th patient percentiles were 0.028 and
+2.551 log$_2$ units, respectively. Under the prespecified 20\%
+practical-change threshold, posterior-median patient fractions were 5.8\%
+unfavorable, 11.4\% neutral, and 81.8\% favorable; their 90\% posterior
+intervals were 0.7--19.5\%, 3.4--22.5\%, and 61.9--93.6\%.
 
-These results characterize the incremental nivolumab contrast supported by
-the current production emulator. That emulator retained diagnosis-time
-observables, untreated growth, and both treated day-21 arms, but not untreated
-day-21 immune composition. We therefore do not approximate the prespecified
-$\Delta_G$ contrast by comparing day-21 GVAX with the diagnosis state. The
-present treatment analysis is consequently restricted to the incremental
-nivolumab contrast $\Delta_N$.
+In contrast, the incremental addition of nivolumab produced little day-21
+change in most patients. The posterior median of the patient-median $\Delta_N$
+was 0.0014 log$_2$ units (90\% posterior interval, $-0.0093$--0.0145), and the
+typical-population 10th and 90th patient percentiles were $-0.025$ and 0.045.
+The posterior-median patient fractions were 0.0\% unfavorable, 99.7\% neutral,
+and 0.0\% favorable under the 20\% threshold, although the corresponding 90\%
+posterior intervals allowed tails of up to 2.0\% unfavorable and 2.1\%
+favorable. These conclusions were stable across the nested 125-, 250-, and
+500-patient analyses; both paired contrasts are reported across all three
+thresholds in Supplementary Table~S7.
+
+The component distributions show why the integrative balance should not be
+interpreted without its numerator and denominator. Posterior medians of the
+within-population patient-median tumor CD8 fraction were 2.40\% untreated,
+4.78\% with GVAX, and 4.83\% with nivolumab added; corresponding Treg fractions
+were 1.14\%, 1.15\%, and 1.16\%. Exhausted-CD8 fractions were 0.264\%, 0.264\%,
+and 0.260\%, respectively. The complete exact endpoint inventory is provided
+in Supplementary Table~S8. Of 50,000 sampled patient rows, 27,144 had successful,
+finite exact outputs in all three arms and entered paired analysis. The median
+complete count was 280 patients per posterior population (range, 47--427).
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.99\linewidth]{figures/treatment_response.pdf}
-\caption{Heterogeneous incremental effects of nivolumab at day 21. (A--C)
-Patient-level quantiles of tumor CD8, Treg, and exhausted-CD8 fractions under
-GVAX plus cyclophosphamide and after addition of nivolumab. Points are
+\caption{Exact paired treatment projections at day 21. (A--C) Patient-level
+quantiles of tumor CD8, Treg, and exhausted-CD8 fractions under untreated
+progression, GVAX plus cyclophosphamide, and addition of nivolumab. Points are
 posterior medians and bars are 90\% posterior intervals. (D) Posterior median
-and 90\% posterior band for the within-population cumulative distribution of
-the paired log$_2$ fold change in CD8/Treg balance. Dashed lines mark the
-prespecified 0.8- and 1.2-fold response thresholds.}
+and 90\% posterior bands for the within-population cumulative distributions of
+$\Delta_G$ and $\Delta_N$. Dashed lines mark the prespecified 0.8- and 1.2-fold
+practical-change thresholds.}
 \label{fig:treatment-response}
 \end{figure}
 \FloatBarrier
@@ -576,9 +579,10 @@ within 90\% posterior predictive intervals despite their origin in multiple
 studies, assays, and measurement scales. Second, calibration preserved most
 literature-informed population centers but increased patient-level variation
 across many mechanisms, with the strongest width changes in macrophage,
-T-cell-trafficking, exhaustion, and dendritic-cell processes. Third, adding
-nivolumab to GVAX plus low-dose cyclophosphamide did not move all simulated
-patients toward a more favorable CD8/Treg balance. These results support a view
+T-cell-trafficking, exhaustion, and dendritic-cell processes. Third, exact
+paired simulations projected that GVAX improves CD8/Treg balance for most
+patients at day 21, whereas adding nivolumab produces little further shift.
+These results support a view
 of PDAC as a set of interacting stromal and immune states rather than one
 uniformly immune-cold phenotype.
 
@@ -607,18 +611,18 @@ the literature-derived mechanistic baseline rather than replacing that baseline
 with an unconstrained fit. This distinction also prevents uncertainty about a
 population mean from being mistaken for biological variation among patients.
 
-The incremental nivolumab simulations argue against interpreting checkpoint
-blockade as a uniform amplification of the vaccine response. Although a subset
-of virtual patients showed a favorable increase in CD8/Treg balance, the
-posterior-median patient response was slightly unfavorable and uncertainty
-included no average change. The separate CD8 and Treg components likewise
-changed modestly, and the exhausted-CD8 fraction was nearly unchanged at the
-population median. These are pharmacodynamic predictions at the modeled
-resection time, not claims about recurrence or survival. They are nevertheless
-consistent with a setting in which PD-1 blockade acts through a state-dependent
-immune network: the same receptor-level intervention can produce different
-system-level outcomes depending on antigen presentation, local T-cell state,
-myeloid suppression, and stromal access.
+The exact counterfactual simulations separate two mechanistically distinct
+treatment conclusions. GVAX plus low-dose cyclophosphamide increased CD8/Treg
+balance primarily through greater CD8 abundance while leaving the
+patient-median Treg fraction nearly unchanged. The broad $\Delta_G$
+distribution nevertheless predicts that this remodeling is not uniform. By
+comparison, nivolumab produced almost no additional day-21 shift in CD8/Treg
+balance for most patients, and the separate CD8, Treg, and exhausted-CD8
+medians were similarly stable. This does not imply that PD-1 blockade lacks a
+later clinical effect: these are pharmacodynamic projections at resection, not
+claims about recurrence or survival. Rather, the model predicts that the
+single neoadjuvant nivolumab dose does not broadly amplify the vaccine-induced
+composition change over this short interval.
 
 The independent Sivakumar comparison further illustrates the value of
 evaluating individual observables rather than assigning one validation label to
@@ -643,12 +647,16 @@ fixed from elicited latent biological axes because the available studies do not
 identify a 219-dimensional patient covariance matrix. Structural uncertainty,
 including omitted spatial organization and biology absent from the ODE model,
 is not eliminated by posterior calibration. Neural-network emulators and the
-sensitivity reduction introduce additional approximations, although both were
-checked on held-out simulations and omitted-coordinate uncertainty was
-propagated. Finally, the current production emulator lacks untreated day-21
-immune composition, so the incremental effect of GVAX relative to untreated
-progression cannot yet be evaluated without conflating treatment with time from
-diagnosis.
+sensitivity reduction introduce approximations into fitting, although the
+emulators were checked on held-out simulations, omitted-coordinate uncertainty
+was propagated, and all treatment results were recomputed with exact QSP
+integrations. Exact analysis was restricted to common successful trajectories:
+approximately 41\% of sampled rows were rejected because diagnosis time fell
+outside the prespecified admissibility window and 4.6\% encountered an
+integration failure. Although nested patient-prefix analyses supported the
+reported aggregate treatment conclusions, this conditioning reduced some
+posterior populations substantially and may underrepresent difficult regions
+of parameter space.
 
 The most informative next data would measure stromal architecture, myeloid and
 dendritic-cell phenotypes, T-cell states, and treatment response jointly in the
@@ -1061,7 +1069,8 @@ Exact treatment analysis used 100 posterior states balanced across the four
 ensembles and 500 eligibility-proportionally sampled patients per state. The
 same reconstructed patient parameter vector was simulated under $U$, $G$, and
 $N$, and paired contrasts were retained only when all three exact trajectories
-completed successfully. Repeated selections from systematic resampling were
+completed successfully and passed the model's diagnosis-time admissibility
+rules. Repeated selections from systematic resampling were
 simulated once and restored through an explicit patient-to-simulation mapping.
 The fused simulator shared initialization and diagnosis evolution before
 branching into the three day-21 scenarios. Within each posterior population,
@@ -1109,8 +1118,9 @@ transformations, model mappings, and review annotations---are available in the
 \href{https://github.com/jeliason/pdac-paper/tree/main/corpus}{\texttt{corpus/}
 directory of the \texttt{pdac-paper} repository}. The complete evidence,
 submodel-prior, and posterior-learning inventories are reproduced in
-Supplementary Tables S1--S3. Generated numerical summaries and the external
-assessment statistics are distributed with the versioned manuscript source.
+Supplementary Tables S1--S3. Generated posterior and exact-treatment numerical
+records, the exact campaign manifest, and the external-assessment statistics
+are distributed with the versioned manuscript source.
 
 \section*{Code availability}
 

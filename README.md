@@ -57,10 +57,10 @@ simulations, emulators, and fits are intentionally ignored by Git; active
 
 ## Exact posterior treatment simulations
 
-Posterior-dependent targets are currently held pending a corrected fit; see
-`paper/posterior_status.json` and `paper/POSTERIOR_REFIT_CHECKLIST.md`. The Make
-targets below fail closed until the corrected artifacts and diagnostics are
-reviewed and the status is explicitly released.
+Posterior-dependent targets are fail-closed through
+`paper/posterior_status.json`. The corrected four-ensemble posterior was
+released on 2026-09-07; `paper/POSTERIOR_REFIT_CHECKLIST.md` records the release
+and exact-analysis checks.
 
 The manuscript treatment analysis can be recalculated with the mechanistic QSP
 simulator rather than the emulator. `make exact-treatment-pool` reconstructs the
@@ -80,6 +80,13 @@ sample index needed to restore posterior-population and patient pairing. Its
 summary records the input-pool hash, fit provenance, campaign tag, row counts,
 solver failures, endpoint completeness, and reduced-output hashes. For a smoke
 campaign submitted with `--n N`, pass `--expected N` to the reducer.
+
+Copy the compact reduced files to `artifacts/exact_treatment_reduced/` and run
+`make paper-exact-treatment`. This regenerates the exact treatment figure,
+endpoint inventory, threshold-sensitivity and nested-convergence tables, and
+`paper/exact_treatment_numbers.json`; it also removes stale emulator treatment
+fields from `paper/numbers.json`. The completed production campaign and Slurm
+job identifiers are recorded in `paper/exact_treatment_campaign.json`.
 
 ## Submodel-prior fitting
 

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "campaign_tag": "pdac_paper_exact_day21_corrected_de_4k20k",
+  "completed_date": "2026-09-07",
+  "slurm": {
+    "fused_simulation_job": "30724901",
+    "array_tasks": 489,
+    "simulations_per_task": 100,
+    "dependent_reduction_job": "30725066"
+  },
+  "design": {
+    "posterior_populations": 100,
+    "sampled_patients_per_population": 500,
+    "mapped_patient_rows": 50000,
+    "unique_parameter_vectors": 48900,
+    "scenarios": [
+      "baseline_no_treatment",
+      "clinical_progression_day21",
+      "gvax_neoadjuvant_zheng2022",
+      "gvax_nivo_neoadjuvant_zheng2022"
+    ],
+    "execution": "fused exact C++ simulation with shared initialization and diagnosis evolution"
+  },
+  "source": {
+    "pdac_paper_pool_commit": "81910983a129e8e476020df08ec010a4750f434e",
+    "qspio_pdac_commit": "f09759068c4843e4383e72d863f8e4c29c291653",
+    "vpop2_commit": "2d220da025eb48236e3b6decdea9ba3e70fbb526",
+    "vpop2_reconstruction_code_sha256": "991b6ebfae2565df178e37b51382c8f8ea4b3bd1f2d94e55e1bf20661725a83c",
+    "vpop2_dirty_path_at_pool_creation": "manuscript/main.tex",
+    "vpop2_dirty_path_relevance": "unrelated manuscript source; reconstruction code and posterior artifact hashes were recorded independently"
+  },
+  "inputs": {
+    "pool_meta_sha256": "e6c62a9e1c2908c49daca13d28dccba38cf0780ecc92235d7603e60a3409c574",
+    "patient_index_sha256": "e64072060f914fb59a6a580b8b5199aee3fe5891b59e66e2fb44cf322663d142"
+  },
+  "reduction": {
+    "summary_sha256": "9fa7235a1a0d034d1557037ab9779d8030a09a0f3f1bd794101c5143b5376d48",
+    "baseline_no_treatment_sha256": "404b64d7a74db3148b4ae21fc039a24d3698861ed7a5d3998807ddeb74d86463",
+    "clinical_progression_sha256": "0ed7be87f6ecbb2fcf78b68542172bb2db4813454575d5797620384a4a15e26b",
+    "gvax_neoadjuvant_zheng2022_sha256": "34489a3f0f0f854bf54c5fe07b3827cc38fcbfc649e14bc53ffda28671bcf797",
+    "gvax_nivo_neoadjuvant_zheng2022_sha256": "b89214e433c062ec1b926b038161702d68d7e51031992ecb45db915c7408c6ca"
+  },
+  "versioned_outputs": {
+    "exact_treatment_numbers.json_sha256": "bf36463eb6a6efb163d2b450b464b30d4374e227a7599d71b7fe188448f582ec",
+    "treatment_response.pdf_sha256": "0d70499e63753e64a9321a1f420d6936a125dfd7a1f57e3dcfae186031c83901",
+    "exact_treatment_summary.tex_sha256": "07598276c918262bd5d630f66c4d8b07e7845e6504ead10c8e748662de6ec8e3",
+    "response_threshold_sensitivity.tex_sha256": "c468ce3075a3ff04a16e9cf9b50d8fc86a67a3197988012869eb262047a3e256",
+    "exact_treatment_convergence.tex_sha256": "97188dd8ba1fb34c186e852217b1cb4893d3d218eff5533c842712c2053a9d07"
+  }
+}

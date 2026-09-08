@@ -108,6 +108,11 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=PAPER / "tables" / "response_threshold_sensitivity.tex",
     )
+    parser.add_argument(
+        "--convergence-table",
+        type=Path,
+        default=PAPER / "tables" / "exact_treatment_convergence.tex",
+    )
     return parser.parse_args()
 
 
@@ -283,7 +288,9 @@ def write_endpoint_table(summary: dict[str, object], path: Path) -> None:
         "icaf_fraction_of_caf",
     }
     lines = [
-        r"\begin{longtable}{p{4.9cm}lll}",
+        r"\footnotesize",
+        r"\setlength{\tabcolsep}{3pt}",
+        r"\begin{longtable}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{3.65cm}>{\raggedright\arraybackslash}p{3.65cm}>{\raggedright\arraybackslash}p{3.65cm}}",
         r"\caption{Exact-simulation day-21 treatment endpoint inventory. Entries are posterior medians (90\% intervals) of the within-population patient median.}\label{tab:exact-treatment-summary}\\",
         r"\toprule",
         r"Endpoint & Untreated & GVAX + Cy & + nivolumab \\",
@@ -296,11 +303,22 @@ def write_endpoint_table(summary: dict[str, object], path: Path) -> None:
     ]
     for endpoint in ENDPOINTS:
         arms = summary["endpoints"][endpoint]
-        values = [
-            format_interval(arms[arm][:, 1], endpoint in percentage)
-            for arm in ARM_SCENARIOS
-        ]
+        if endpoint == "cdc_density_cells_per_ml":
+            values = []
+            for arm in ARM_SCENARIOS:
+                interval = posterior_interval(arms[arm][:, 1]) / 1e5
+                values.append(
+                    f"${interval[1]:.3g}\\,({interval[0]:.3g}--"
+                    f"{interval[2]:.3g})\\times10^5$"
+                )
+        else:
+            values = [
+                format_interval(arms[arm][:, 1], endpoint in percentage)
+                for arm in ARM_SCENARIOS
+            ]
         label = ENDPOINT_LABELS[endpoint].replace("%", r"\%")
+        if endpoint in percentage:
+            label += r" (\%)"
         lines.append(f"{label} & " + " & ".join(values) + r" \\")
     lines.extend((r"\bottomrule", r"\end{longtable}"))
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -336,6 +354,43 @@ def write_sensitivity_table(summary: dict[str, object], path: Path) -> None:
     path.write_text("\n".join(lines) + "\n")
 
 
+def write_convergence_table(convergence: dict[str, object], path: Path) -> None:
+    lines = [
+        r"\begin{table}[htbp]",
+        r"\centering",
+        r"\caption{Nested Monte Carlo check for the exact paired treatment analysis. Complete is the minimum number of common successful patients across reported endpoints and posterior populations. Contrast and response entries are posterior medians.}",
+        r"\label{tab:exact-treatment-convergence}",
+        r"\footnotesize",
+        r"\setlength{\tabcolsep}{3.5pt}",
+        r"\begin{tabular}{rrrrrrrrrr}",
+        r"\toprule",
+        r"Nominal & Complete & $\Delta_G$ & $U_G$ & $N_G$ & $F_G$ & $\Delta_N$ & $U_N$ & $N_N$ & $F_N$ \\",
+        r"\midrule",
+    ]
+    for size in sorted(convergence, key=int):
+        record = convergence[size]
+        complete = min(record["minimum_complete_patients"].values())
+        cells = [size, str(complete)]
+        for contrast in ("gvax_vs_untreated", "nivo_vs_gvax"):
+            cells.append(f'{record["contrast_patient_median"][contrast]:.3f}')
+            fractions = record["response_fraction_20pct"][contrast]
+            cells.extend(
+                f'{100 * fractions[label]:.1f}\\%'
+                for label in ("unfavorable", "neutral", "favorable")
+            )
+        lines.append(" & ".join(cells) + r" \\")
+    lines.extend(
+        (
+            r"\bottomrule",
+            r"\end{tabular}",
+            r"\end{table}",
+            r"\noindent $U$, $N$, and $F$: unfavorable, neutral, and favorable patient fractions under the prespecified 20\% threshold; subscripts identify the paired contrast.",
+        )
+    )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n")
+
+
 def main() -> None:
     release = require_ready()
     args = parse_args()
@@ -357,6 +412,7 @@ def main() -> None:
     figure_treatment(final, args.figure)
     write_endpoint_table(final, args.endpoint_table)
     write_sensitivity_table(final, args.sensitivity_table)
+    write_convergence_table(convergence, args.convergence_table)
     record = build_record(final, convergence, provenance, release)
     args.numbers.parent.mkdir(parents=True, exist_ok=True)
     args.numbers.write_text(json.dumps(record, indent=2) + "\n")
@@ -380,7 +436,16 @@ def main() -> None:
     print(
         "saved exact treatment outputs:\n  "
         + "\n  ".join(
-            map(str, (args.figure, args.endpoint_table, args.sensitivity_table, args.numbers))
+            map(
+                str,
+                (
+                    args.figure,
+                    args.endpoint_table,
+                    args.sensitivity_table,
+                    args.convergence_table,
+                    args.numbers,
+                ),
+            )
         )
     )
 
