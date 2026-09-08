@@ -116,8 +116,9 @@ parameters/omega_corr.npz
 
 # The paper's generated output. Its scripts and paper/numbers.json are tracked
 # -- the record of which run produced which number is the point -- but the PDFs
-# are rebuilt by `make figures` from whatever campaign ARTIFACTS names.
+# are rebuilt by `make paper-reproduce` from the released fit artifacts.
 paper/figures/out/
+paper/build/
 paper/*.aux
 paper/*.log
 paper/*.out

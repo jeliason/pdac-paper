@@ -28,6 +28,7 @@
   citecolor=PaperLinkBlue,
   urlcolor=PaperLinkBlue
 ]{hyperref}
+\input{generated/results_macros.tex}
 
 \hypersetup{
   pdftitle={Supplementary Information: A calibrated virtual population model
@@ -100,8 +101,8 @@ tumor, and tumor-draining lymph-node compartments. An intradermal compartment
 was added to represent the GVAX injection site. Mechanistic microcompartments
 represent antigen processing and immune-cell synapses but do not encode
 tissue-scale spatial organization. The assembled PDAC implementation contains
-143 dynamic species and 267 reactions across 11 physiological and mechanistic
-compartments.
+\ModelSpecies{} dynamic species and \ModelReactions{} reactions across
+\ModelCompartments{} physiological and mechanistic compartments.
 
 \subsection{Pancreatic stellate-cell and CAF subtype dynamics}
 \label{sec:caf-dynamics}
@@ -1423,11 +1424,13 @@ Each retained target is a machine-readable extraction record containing the
 source and location of the reported values, units, cohort identifier,
 experimental context, assumptions and limitations, the reported summary
 statistics or executable derivation of them, and an executable definition of
-the corresponding model observable. The active corpus contains 37 targets and
-93 reported statistics from 21 contributing cohorts in 17 source studies
+the corresponding model observable. The active corpus contains
+\CalibrationTargets{} targets and \CalibrationStatistics{} reported statistics
+from \CalibrationCohorts{} contributing cohorts in \CalibrationStudies{} source studies
 (Table~\ref{tab:whole-model-corpus}). Six additional entries in the cohort
 registry have no retained target and therefore contribute no likelihood row.
-The 37 targets comprise 22 fractions, eight densities, three concentrations,
+The \CalibrationTargets{} targets comprise \FractionTargets{} fractions,
+\DensityTargets{} densities, \ConcentrationTargets{} concentrations,
 three ratios, and one signed tumor-growth rate.
 
 
@@ -1482,8 +1485,10 @@ T_r(\boldsymbol{\mu},\boldsymbol{\omega})
 \end{equation}
 
 where the same estimator is applied to a virtual cohort drawn from the
-candidate population. The observation vector contains 71 quantiles, 10 means,
-six standard errors, four standard deviations, and two interquartile ranges.
+candidate population. The observation vector contains \QuantileStatisticRows{}
+quantiles, \MeanStatisticRows{} means, \SeStatisticRows{} standard errors,
+\SdStatisticRows{} standard deviations, and \IqrStatisticRows{} interquartile
+ranges.
 Standard errors remain standard-error functionals rather than being converted
 to standard deviations by assuming an unreported estimator. None of the source
 papers stated its sample-quantile convention; type-7 interpolation was therefore
@@ -1506,9 +1511,10 @@ nonfraction quantity},\\
 The logit respects the upper and lower bounds of a fraction, while the inverse
 hyperbolic sine is defined at zero and for the negative tail of tumor growth but
 is approximately logarithmic at larger magnitudes. Spread statistics are
-positive and are compared on the log scale. This gives 54 logit-scale, 26
-inverse-hyperbolic-sine-scale, 12 log-scale, and one identity-scale row in the
-active corpus.
+positive and are compared on the log scale. This gives \LogitScaleRows{}
+logit-scale, \AsinhScaleRows{} inverse-hyperbolic-sine-scale,
+\LogScaleRows{} log-scale, and \RawScaleRows{} identity-scale rows in the active
+corpus.
 
 Rows from the same cohort are not treated as independent merely because a paper
 reported several cell types or several summaries of one target. One set of
@@ -1547,9 +1553,10 @@ the evidence records; Bayesian parameter inference and posterior aggregation
 were performed subsequently with \texttt{qsp-submodel}
 \citep{eliason2026qspsubmodel} as described below.
 
-The retained library contains 134 submodel targets from 121 primary source
-records. Together, these targets define 374 observation terms and directly
-constrain 147 QSP parameters; additional members of defined biological
+The retained library contains \SubmodelTargets{} submodel targets from
+\SubmodelPrimaryRecords{} primary-source records. Together, these targets
+define \SubmodelObservationTerms{} observation terms and directly constrain
+\SubmodelDirectParameters{} QSP parameters; additional members of defined biological
 families are constrained by partial pooling. Each machine-readable target
 records the experimental context, source location and extracted values,
 derived-unit conversions, modeling assumptions, study limitations, parameters
@@ -1654,8 +1661,8 @@ value when at most two members are informed and otherwise receives a
 half-normal prior. This permits an evidence-supported member to inform an
 unmeasured but related process without imposing equality.
 
-The target--parameter graph was decomposed into 109 connected inference
-components. Defined cascade cuts stop a parameter that appears in a
+The target--parameter graph was decomposed into \SubmodelInferenceComponents{}
+connected inference components. Defined cascade cuts stop a parameter that appears in a
 well-identified upstream experiment from joining a larger, weakly identified
 downstream component; the upstream posterior is instead passed forward as the
 parameter prior. Components containing only algebraic or analytically solved
@@ -1669,12 +1676,12 @@ components additionally used held-out simulation-based calibration and prior
 and posterior predictive checks.
 
 The component posteriors were aggregated without forcing them into a single
-parametric family. For parameter $i$, 199 interior quantiles of
+parametric family. For parameter $i$, \SubmodelQuantileGridPoints{} interior quantiles of
 $\log\theta_i$ were stored against standard-normal scores:
 
 \begin{equation}
 q_{i\ell}=Q_{\log\theta_i}\!\left[\Phi(z_\ell)\right],
-\qquad \ell=1,\ldots,199.
+\qquad \ell=1,\ldots,\SubmodelQuantileGridPoints.
 \label{eq:submodel-empirical-marginal}
 \end{equation}
 
@@ -1697,8 +1704,9 @@ Correlations with magnitude below 0.05 were set to zero. Parameters from
 different inference components were assigned zero correlation because their
 posterior sample rows are not paired draws. The resulting Gaussian copula is
 therefore block diagonal by evidence-connected component. The current
-aggregate contains empirical marginals for 152 parameters, of which 56
-participate in retained within-component copula blocks (Supplementary
+aggregate contains empirical marginals for \SubmodelPriorMarginals{} parameters,
+of which \SubmodelCopulaParameters{} participate in
+\SubmodelCopulaBlocks{} retained within-component copula blocks (Supplementary
 Table~S2). Content hashes of every
 target file, prior row, relevant configuration slice, reference-value file,
 and software version are stored for each component; the aggregate used here
@@ -1746,11 +1754,13 @@ separately in the population prior described below.
 
 The population prior is a consequential part of the PDAC analysis rather than
 a diffuse initialization for whole-model fitting. The retained calibration
-corpus contains 37 empirical targets contributing 93 reported statistics from
-21 contributing cohorts, whereas the population model contains 219 varying
+corpus contains \CalibrationTargets{} empirical targets contributing
+\CalibrationStatistics{} reported statistics from \CalibrationCohorts{}
+contributing cohorts, whereas the population model contains \VariedParameters{} varying
 parameters.
 Several statistics also arise from the same cohorts or describe related
-quantities and therefore do not constitute independent information about 219
+quantities and therefore do not constitute independent information about
+\VariedParameters{}
 parameter directions. We consequently use the source-backed parameter priors
 to regularize directions that the whole-model corpus cannot identify and
 interpret the calibrated population as a posterior conditional on these
@@ -1807,8 +1817,9 @@ be written
 \label{eq:population-center-noncentered}
 \end{equation}
 
-The 219-dimensional center is assembled in the fixed parameter order of the
-QSP model. The empirical submodel aggregate supplies 152 marginals. Parameters
+The \VariedParameters-dimensional center is assembled in the fixed parameter
+order of the QSP model. The empirical submodel aggregate supplies
+\SubmodelPriorMarginals{} marginals. Parameters
 without a retained submodel posterior receive their independently elicited
 CSV marginal, and the structural child in
 Eq.~\eqref{eq:derived-parameter-prior} replaces its otherwise independent CSV
@@ -1883,7 +1894,7 @@ width in the present analysis.
 
 \subsubsection{Between-patient correlation}
 
-Pairwise elicitation of a 219-by-219 correlation matrix is neither practical
+Pairwise elicitation of a \VariedParameters-by-\VariedParameters{} correlation matrix is neither practical
 nor guaranteed to produce a positive-definite matrix. We instead elicited eight
 latent patient axes: myCAF desmoplasia, iCAF chemokine exclusion, suppressive
 myeloid biology, Treg/apCAF tolerance, effector-T-cell inflammation,
@@ -1929,7 +1940,7 @@ s&\sim\mathcal{N}(0,\tau_s^2),
 Centering $u_j$ makes $s$ the unique global width level, while $u_j$ changes
 the relative width profile. The presentation-size parameter is excluded from
 both updates. The subsequent sensitivity reduction restricts the estimated
-center and width changes to directions that the 93-statistic corpus can
+center and width changes to directions that the \CalibrationStatistics-statistic corpus can
 meaningfully constrain; that calibration parameterization is described in the
 following subsection.
 
@@ -1941,15 +1952,16 @@ training design was sampled from the population prior in
 Section~\ref{sec:population-prior} and evaluated with the QSP model under four
 scenarios: untreated baseline, untreated clinical progression, neoadjuvant
 GVAX, and neoadjuvant GVAX plus nivolumab. Scenario-specific neural-network
-emulators mapped the 219 patient parameters to the model readouts required by
+emulators mapped the \VariedParameters{} patient parameters to the model readouts required by
 the calibration corpus. A separately held-out portion of the simulation design
 was used to quantify prediction error before whole-model fitting.
 
 The fit estimated changes in the population center and between-patient widths
 relative to their priors. These changes were represented in sensitivity-based
 reduced coordinates so that the calibration did not attempt to identify
-arbitrary directions in the 219-parameter space from 93 reported statistics.
-Separate reductions retained 20 center coordinates and 12 log-width
+arbitrary directions in the \VariedParameters-parameter space from
+\CalibrationStatistics{} reported statistics. Separate reductions retained
+\RetainedCenterDirections{} center coordinates and \RetainedWidthDirections{} log-width
 coordinates. For each proposal, a fixed cloud of $N=2{,}000$ correlated
 standard-normal residuals generated candidate patients. Let
 $p_{\chi}(D=1\mid\boldsymbol{\eta}_n)$ be the probability assigned by the
@@ -1976,24 +1988,28 @@ added as a separate discrepancy parameter.
 
 Posterior sampling used the gradient-free differential-evolution
 affine-invariant ensemble sampler (AIES) implemented in NumPyro. Four
-independent ensembles each contained 64 walkers, 4,000 warm-up iterations, and
-20,000 retained iterations per walker; slim analysis archives retained every
-tenth iteration. Mean acceptance was 0.099. The maximum ensemble-summary rank
-$\widehat R$ was 1.33. The largest between-ensemble mean range was 0.11 pooled
+independent ensembles each contained \FitWalkersPerEnsemble{} walkers, 4,000
+warm-up iterations, and \FitDrawsPerWalker{} retained iterations per walker;
+slim analysis archives retained every tenth iteration. Mean acceptance was
+\FitMeanAcceptance. The maximum ensemble-summary rank $\widehat R$ was
+\FitMaxRhat. The largest between-ensemble mean range was
+\FitMaxMeanRangeSD{} pooled
 posterior standard deviations, and the maximum estimated mean Monte Carlo
-standard error was 0.018 posterior standard deviations. Autocorrelation-time
-estimates were not fully stable: the worst estimated time was 2,545 iterations,
-and the weakest coordinate had approximately 71 effective ensemble iterations
+standard error was \FitMaxMeanMcseSD{} posterior standard deviations.
+Autocorrelation-time estimates were not fully stable: the worst estimated time
+was \FitWorstAutocorrelationTime{} iterations, and the weakest coordinate had
+approximately \FitMinimumEffectiveIterations{} effective ensemble iterations
 in total.
 
 Because the manuscript reports biological outputs rather than individual
 reduced parameter coordinates, we separately evaluated the 10th, 50th, and
 90th patient percentiles of eight baseline and seven treatment outputs using
 200 time-ordered posterior populations per ensemble. Across these output
-summaries, the maximum rank $\widehat R$ was 1.007, the maximum mean range was
-0.19 posterior standard deviations, the maximum mean Monte Carlo standard
-error was 0.043 posterior standard deviations, and the minimum pairwise overlap
-of ensemble-specific 90\% intervals was 0.924. Thus reported outputs were stable
+summaries, the maximum rank $\widehat R$ was \OutputMaxRhat, the maximum mean
+range was \OutputMaxMeanRangeSD{} posterior standard deviations, the maximum
+mean Monte Carlo standard error was \OutputMaxMeanMcseSD{} posterior standard
+deviations, and the minimum pairwise overlap of ensemble-specific 90\% intervals
+was \OutputMinimumIntervalOverlap. Thus reported outputs were stable
 across ensembles even though some weak parameter directions mixed slowly.
 Posterior draws were converted to fresh virtual populations for posterior
 predictive checks and paired comparisons among treatment scenarios.
@@ -2010,19 +2026,21 @@ interpret the PDAC results.
 Treatment results were generated with exact integrations of the QSP ordinary
 differential equations, not with the neural-network emulators used inside the
 population likelihood. We selected 25 retained posterior states from each of
-the four ensembles, for 100 posterior populations in total. Omitted center and
+the \PosteriorEnsembles{} ensembles, for \ExactPosteriorPopulations{} posterior
+populations in total. Omitted center and
 width coordinates were reconstructed under the same conditional linear model
 used for posterior summaries. For posterior population $p$, the reconstructed
 center and widths transformed one fixed set of 2,000 correlated residual
 vectors into candidate patients. Candidate $n$ was assigned selection weight
-$p_{\chi}(D=1\mid\boldsymbol\eta_n)$, and 500 patients were drawn by systematic
+$p_{\chi}(D=1\mid\boldsymbol\eta_n)$, and \ExactPatientsPerPopulation{} patients were drawn by systematic
 resampling according to Equation~\eqref{eq:diagnosis-weighted-sampling}.
 
 Systematic resampling can select one candidate more than once. We therefore
 simulated every distinct parameter vector once and retained a lossless mapping
-from each of the 50,000 patient rows to its exact simulation. The selected
+from each of the \ExactSampledRows{} patient rows to its exact simulation. The selected
 patient order was deterministically shuffled within each population so the
-first 125, 250, and 500 rows formed nested, representative Monte Carlo subsets.
+first 125, 250, and \ExactPatientsPerPopulation{} rows formed nested,
+representative Monte Carlo subsets.
 All random seeds, posterior draw locations, source-code revisions, artifact
 hashes, patient mappings, and reduced-output hashes were retained in generated
 machine-readable records.
@@ -2041,14 +2059,17 @@ balance, tumor volume, exhausted-CD8 composition, M1/M2 ratio, cDC abundance
 and maturation, collagen volume fraction, and iCAF fraction at day 21. A
 patient contributed to a paired contrast only if the simulator returned a
 successful status and finite endpoints in all three arms. Summaries were first
-calculated within each posterior population and then aggregated across the 100
+calculated within each posterior population and then aggregated across the
+\ExactPosteriorPopulations{}
 posterior states; no patient rows were pooled across posterior states. We
-compared the nested 125-, 250-, and 500-patient estimates before retaining the
-500-patient analysis. Of the 50,000 mapped patient rows, 20,553 were rejected
+compared the nested 125-, 250-, and \ExactPatientsPerPopulation-patient estimates
+before retaining the \ExactPatientsPerPopulation-patient analysis. Of the
+\ExactSampledRows{} mapped patient rows, \ExactDiagnosisWindowRejections{} were rejected
 because the exact diagnosis trajectory reached the target outside the
-defined admissibility-time window, 2,294 encountered an integration
-failure in at least one arm, and nine additional rows lacked one or more finite
-endpoints. The resulting common-complete set contained 27,144 rows. Complete
+defined admissibility-time window, \ExactIntegrationFailureRejections{}
+encountered an integration failure in at least one arm, and
+\ExactNonfiniteRejections{} additional rows lacked one or more finite endpoints.
+The resulting common-complete set contained \ExactCompleteRows{} rows. Complete
 counts and key conclusions across nested prefixes are reported in
 Supplementary Table~\ref{tab:exact-treatment-convergence}.
 
@@ -2062,7 +2083,8 @@ linear approximation used to propagate omitted-direction uncertainty in the
 likelihood. Let $\boldsymbol B_\mu$ and $\boldsymbol B_\omega$ denote the two
 retained bases, $\boldsymbol P_\mu=\boldsymbol I-\boldsymbol B_\mu
 \boldsymbol B_\mu^{\mathsf T}$ and $\boldsymbol P_\omega$ the corresponding
-orthogonal projector, and $\boldsymbol J$ the standardized Jacobian of the 93
+orthogonal projector, and $\boldsymbol J$ the standardized Jacobian of the
+\CalibrationStatistics{}
 calibration statistics. An independent standard-normal omitted draw was
 projected through $\operatorname{blockdiag}(\boldsymbol P_\mu,
 \boldsymbol P_\omega)$ and updated by the linear-Gaussian conditional using the
@@ -2099,7 +2121,7 @@ per state. The main-text figure selects the ten center and ten width
 coordinates with the largest
 $|\operatorname{E}_{\mathrm{post}}d|+\max(C,0)$ only to keep the display
 legible. Supplementary Table~\ref{tab:posterior-parameter-learning} reports all
-218 estimated parameters; asserted initial tumor diameter is omitted because
+\EstimatedParameters{} estimated parameters; asserted initial tumor diameter is omitted because
 neither its center nor width was fitted.
 
 \clearpage
@@ -2123,12 +2145,12 @@ describe one target.}
 \toprule
 Simulation scenario & Targets & Statistics & Contributing cohorts \\
 \midrule
-Untreated baseline & 23 & 52 & 18 \\
-Untreated clinical progression & 1 & 2 & 1 \\
-Neoadjuvant GVAX & 6 & 18 & 1 \\
-Neoadjuvant GVAX plus nivolumab & 7 & 21 & 1 \\
+Untreated baseline & \BaselineTargets{} & \BaselineStatistics{} & \BaselineCohorts{} \\
+Untreated clinical progression & \ProgressionTargets{} & \ProgressionStatistics{} & \ProgressionCohorts{} \\
+Neoadjuvant GVAX & \GvaxTargets{} & \GvaxStatistics{} & \GvaxCohorts{} \\
+Neoadjuvant GVAX plus nivolumab & \CombinationTargets{} & \CombinationStatistics{} & \CombinationCohorts{} \\
 \midrule
-Total & 37 & 93 & 21 \\
+Total & \CalibrationTargets{} & \CalibrationStatistics{} & \CalibrationCohorts{} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -2137,7 +2159,7 @@ Total & 37 & 93 & 21 \\
 \begin{table}[htbp]
 \centering
 \caption{Role-based prior widths for between-patient variability. Role counts
-cover 218 parameters; the 219th, initial tumor diameter, is separately asserted
+cover \EstimatedParameters{} parameters; the \VariedParameters th, initial tumor diameter, is separately asserted
 at $\omega_0=0.40$.}
 \label{tab:omega-roles}
 \begin{tabular}{l@{\hspace{1em}}rrp{7.2cm}}

@@ -20,6 +20,8 @@ export MODEL_ROOT
 # command line. Found by running Phase 3 on the cluster, where := did not.
 PY         ?= .venv/bin/python
 PYTEST     ?= $(PY) -m pytest
+SOURCE_DATE_EPOCH ?= 0
+export SOURCE_DATE_EPOCH
 
 OBSERVABLES := campaign/generated/observables.py
 LIVE_ARMS   := baseline_no_treatment clinical_progression gvax_neoadjuvant \
@@ -27,7 +29,8 @@ LIVE_ARMS   := baseline_no_treatment clinical_progression gvax_neoadjuvant \
 LIVE_TARGETS := $(shell find $(addprefix corpus/,$(LIVE_ARMS)) -name '*.yaml' 2>/dev/null)
 
 .PHONY: help check-model-root check-priors-sync check-posterior-ready \
-        paper-evidence paper-results paper-exact-treatment \
+        paper-evidence paper-results paper-exact-treatment paper-model-schematic \
+        paper-macros check-paper-sync paper-pdfs paper-reproduce \
         exact-treatment-pool \
         refresh-observables check-observables-sync check-cpp-sync \
         test test-fast test-slow
@@ -41,6 +44,10 @@ help:
 	@echo "  make paper-evidence           -- regenerate Figure 3 and evidence tables"
 	@echo "  make paper-results            -- regenerate posterior result figures/numbers"
 	@echo "  make paper-exact-treatment    -- analyze reduced exact paired treatment runs"
+	@echo "  make paper-macros             -- validate records and emit LaTeX result macros"
+	@echo "  make check-paper-sync         -- fail if the committed result macros are stale"
+	@echo "  make paper-pdfs               -- refresh macros and compile main + supplement"
+	@echo "  make paper-reproduce          -- fit artifacts -> all figures/numbers/PDFs"
 	@echo "  make exact-treatment-pool     -- emit deduplicated posterior patients for exact QSP runs"
 	@echo "  make refresh-observables      -- re-emit $(OBSERVABLES) from the SBML"
 	@echo "  make check-observables-sync   -- is $(OBSERVABLES) stale?"
@@ -79,6 +86,34 @@ paper-results: check-posterior-ready
 
 paper-exact-treatment: check-posterior-ready
 	$(PY) paper/figures/build_exact_treatment_results.py
+
+paper-model-schematic: check-model-root
+	$(MAKE) -C $(MODEL_ROOT) schematic
+	cp $(MODEL_ROOT)/figures/qsp_schematic.pdf paper/figures/qsp_schematic.pdf
+
+paper-macros: check-model-root check-posterior-ready
+	$(PY) paper/figures/build_result_macros.py
+
+check-paper-sync: check-model-root check-posterior-ready
+	$(PY) paper/figures/build_result_macros.py --check
+
+paper-pdfs: paper-macros
+	mkdir -p paper/build/main paper/build/supplement
+	cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error \
+		-jobname=paper_main -outdir=build/main main.tex
+	cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error \
+		-jobname=paper_supplement -outdir=build/supplement supplement.tex
+	cp paper/build/main/paper_main.pdf paper/main.pdf
+	cp paper/build/supplement/paper_supplement.pdf paper/supplement.pdf
+
+# Deliberately sequential: each record is regenerated before the macro layer
+# validates fit tags and hashes, and the PDFs are compiled only after that.
+paper-reproduce: check-model-root check-posterior-ready
+	$(MAKE) paper-model-schematic
+	$(MAKE) paper-evidence
+	$(MAKE) paper-results
+	$(MAKE) paper-exact-treatment
+	$(MAKE) paper-pdfs
 
 exact-treatment-pool: check-posterior-ready
 	$(PY) scripts/build_exact_treatment_pool.py

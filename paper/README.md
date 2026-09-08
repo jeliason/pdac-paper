@@ -2,13 +2,16 @@
 
 [`main.tex`](main.tex) contains the manuscript, [`supplement.tex`](supplement.tex)
 contains the independent detailed Methods and Supplementary Information, and
-[`references.bib`](references.bib) contains the bibliography. From this
-directory, compile both documents with:
+[`references.bib`](references.bib) contains the bibliography. From the
+repository root, the complete fit-to-manuscript build is:
 
 ```bash
-latexmk -pdf main.tex
-latexmk -pdf supplement.tex
+make paper-reproduce
 ```
+
+For prose-only iteration, `make paper-pdfs` validates the existing generated
+analysis records, refreshes `generated/results_macros.tex`, and compiles both
+documents. `make check-paper-sync` fails if that committed macro file is stale.
 
 Supplementary Tables S1--S3 are generated inventories of the machine-readable
 evidence corpus, submodel-prior aggregate, and posterior parameter-learning
@@ -23,10 +26,10 @@ validates campaign provenance, restores the patient mapping, evaluates the
 125/250/500 convergence ladder, and generates the exact treatment figure,
 endpoint inventory, response-threshold table, and numerical record.
 
-Posterior-dependent regeneration is currently held because the previous fit was
-superseded after discovery of a sampler bug. The status gate is recorded in
-[`posterior_status.json`](posterior_status.json), and the complete release and
-regeneration procedure is in
+Posterior-dependent regeneration is fail-closed through
+[`posterior_status.json`](posterior_status.json). The corrected posterior is
+currently released for inference, and the complete release and regeneration
+procedure is in
 [`POSTERIOR_REFIT_CHECKLIST.md`](POSTERIOR_REFIT_CHECKLIST.md).
 
 `make paper-results` reads the copied, Git-ignored posterior and reconstruction

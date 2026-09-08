@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import math
 import os
 import sys
@@ -25,6 +26,7 @@ os.environ.setdefault(
     "XDG_CACHE_HOME",
     str(Path(__file__).resolve().parents[2] / "tmp" / "cache"),
 )
+os.environ.setdefault("SOURCE_DATE_EPOCH", "0")
 
 import matplotlib
 import numpy as np
@@ -47,6 +49,7 @@ SUPPLEMENT_TABLE_PATH = ROOT / "paper" / "tables" / "full_evidence_corpus.tex"
 SUBMODEL_PRIOR_TABLE_PATH = (
     ROOT / "paper" / "tables" / "submodel_prior_inventory.tex"
 )
+EVIDENCE_NUMBERS_PATH = ROOT / "paper" / "evidence_numbers.json"
 SUBMODEL_PRIORS_PATH = ROOT / "parameters" / "submodel_priors.yaml"
 SUBMODEL_GRID_PATH = ROOT / "parameters" / "submodel_priors.npz"
 PARAMETER_PRIORS_PATH = ROOT / "parameters" / "pdac_priors.csv"
@@ -209,7 +212,7 @@ def _load_data():
     corpus, _, _ = build(load_config(ROOT / "campaign" / "campaign.yaml"))
     cohorts = {cohort.cohort_id: cohort for cohort in corpus.cohorts.cohorts}
     targets = list(corpus.targets)
-    return cohorts, targets
+    return corpus, cohorts, targets
 
 
 def _scenario_counts(targets, cohorts):
@@ -310,6 +313,107 @@ def _render_figure(targets, counts) -> None:
     )
     figure.savefig(FIGURE_PATH, bbox_inches="tight", pad_inches=0.03)
     plt.close(figure)
+
+
+def _submodel_library_counts(submodel) -> dict[str, int]:
+    """Derive inventory counts from the exact records used to build the priors."""
+    from qsp_submodel.submodel.comparison import (
+        _find_components_lightweight,
+        _lightweight_parse,
+    )
+    from qsp_submodel.submodel.parameter_groups import load_parameter_groups
+
+    paths = sorted(
+        path
+        for path in SUBMODEL_CONFIG_PATH.parent.glob("*.yaml")
+        if path.name != SUBMODEL_CONFIG_PATH.name
+    )
+    records = []
+    observation_terms = 0
+    direct_parameters = set()
+    lightweight_targets = []
+    for path in paths:
+        with path.open(encoding="utf-8") as handle:
+            target = yaml.safe_load(handle)
+        records.append(target["primary_data_source"]["source_tag"])
+        observation_terms += len(target["calibration"]["error_model"])
+        direct_parameters.update(
+            parameter["name"]
+            for parameter in target["calibration"]["parameters"]
+            if not parameter.get("nuisance", False)
+        )
+        lightweight = _lightweight_parse(target)
+        if lightweight is None:
+            raise ValueError(f"could not parse submodel target {path}")
+        lightweight["filename"] = path.name
+        lightweight_targets.append(lightweight)
+
+    parameter_groups = load_parameter_groups(SUBMODEL_CONFIG_PATH)
+    components = _find_components_lightweight(
+        lightweight_targets,
+        parameter_groups,
+        frozenset(parameter_groups.cascade_cut_params),
+    )
+    copula_blocks = _copula_blocks(submodel["copula"])
+    with np.load(SUBMODEL_GRID_PATH, allow_pickle=False) as grid:
+        quantile_grid_points = int(grid["q"].shape[1])
+    return {
+        "targets": len(paths),
+        "primary_records": len(set(records)),
+        "observation_terms": observation_terms,
+        "direct_parameters": len(direct_parameters),
+        "inference_components": len(components),
+        "marginals": len(submodel["parameters"]),
+        "quantile_grid_points": quantile_grid_points,
+        "copula_parameters": len(copula_blocks),
+        "copula_blocks": len({block for block, _ in copula_blocks.values()}),
+    }
+
+
+def _evidence_record(corpus, cohorts, targets, counts) -> dict[str, object]:
+    """Return the machine-readable counts used by the paper and Figure 3."""
+    quantity_counts = Counter(target.quantity_kind for target in targets)
+    assay_counts = Counter(target.assay_modality for target in targets)
+    statistic_counts = Counter(
+        statistic.stat.value
+        for target in targets
+        for statistic in target.statistics
+    )
+    contributing_cohorts = {target.cohort_id for target in targets}
+    contributing_sources = {
+        cohorts[target.cohort_id].source_tag for target in targets
+    }
+    with SUBMODEL_PRIORS_PATH.open(encoding="utf-8") as handle:
+        submodel = yaml.safe_load(handle)
+    submodel_targets = {
+        target
+        for parameter in submodel["parameters"]
+        for target in parameter.get("source_targets", [])
+    }
+    with PARAMETER_PRIORS_PATH.open(encoding="utf-8", newline="") as handle:
+        varied_parameters = sum(1 for _ in csv.DictReader(handle))
+    return {
+        "schema_version": 1,
+        "whole_model": {
+            "targets": len(targets),
+            "statistics": sum(len(target.statistics) for target in targets),
+            "cohorts": len(contributing_cohorts),
+            "sources": len(contributing_sources),
+            "scenarios": len(SCENARIOS),
+        },
+        "scenarios": counts,
+        "quantity_targets": dict(sorted(quantity_counts.items())),
+        "assay_targets": dict(sorted(assay_counts.items())),
+        "statistic_rows": dict(sorted(statistic_counts.items())),
+        "comparison_scales": dict(
+            sorted(Counter(row.scale for row in corpus.rows).items())
+        ),
+        "population_prior": {"varied_parameters": varied_parameters},
+        "submodel_priors": {
+            "evidence_targets": len(submodel_targets),
+            **_submodel_library_counts(submodel),
+        },
+    }
 
 
 def _first_day(dosing, drug: str) -> int:
@@ -635,8 +739,6 @@ def _copula_blocks(copula) -> dict[str, tuple[str, int]]:
         label = f"C{block_index:02d}"
         for name in component:
             result[name] = (label, len(component))
-    if len(result) != 56:
-        raise ValueError(f"expected 56 retained copula parameters, found {len(result)}")
     return result
 
 
@@ -788,8 +890,9 @@ def main() -> None:
         help="regenerate only the row-level supplementary evidence table",
     )
     args = parser.parse_args()
-    cohorts, targets = _load_data()
+    corpus, cohorts, targets = _load_data()
     counts = _scenario_counts(targets, cohorts)
+    evidence_record = _evidence_record(corpus, cohorts, targets, counts)
     model_root = Path(
         os.environ.get("MODEL_ROOT", str(ROOT.parent / "qspio-pdac"))
     ).resolve()
@@ -800,6 +903,9 @@ def main() -> None:
     )
     SUBMODEL_PRIOR_TABLE_PATH.write_text(
         _render_submodel_prior_inventory(), encoding="utf-8"
+    )
+    EVIDENCE_NUMBERS_PATH.write_text(
+        json.dumps(evidence_record, indent=2) + "\n", encoding="utf-8"
     )
 
     if not args.supplement_only:
@@ -813,7 +919,11 @@ def main() -> None:
     contributing_sources = {
         cohorts[target.cohort_id].source_tag for target in targets
     }
-    outputs = [SUPPLEMENT_TABLE_PATH, SUBMODEL_PRIOR_TABLE_PATH]
+    outputs = [
+        SUPPLEMENT_TABLE_PATH,
+        SUBMODEL_PRIOR_TABLE_PATH,
+        EVIDENCE_NUMBERS_PATH,
+    ]
     if not args.supplement_only:
         outputs = [FIGURE_PATH, TABLE_PATH, *outputs]
     print(

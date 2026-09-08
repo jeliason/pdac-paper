@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "whole_model": {
+    "targets": 37,
+    "statistics": 93,
+    "cohorts": 21,
+    "sources": 17,
+    "scenarios": 4
+  },
+  "scenarios": {
+    "baseline_no_treatment": {
+      "targets": 23,
+      "statistics": 52,
+      "cohorts": 18,
+      "sources": 16,
+      "sample_sizes": [
+        8,
+        8,
+        9,
+        10,
+        11,
+        12,
+        16,
+        30,
+        36,
+        40,
+        54,
+        76,
+        94,
+        113,
+        142,
+        166,
+        215,
+        368
+      ]
+    },
+    "clinical_progression": {
+      "targets": 1,
+      "statistics": 2,
+      "cohorts": 1,
+      "sources": 1,
+      "sample_sizes": [
+        100
+      ]
+    },
+    "gvax_neoadjuvant": {
+      "targets": 6,
+      "statistics": 18,
+      "cohorts": 1,
+      "sources": 1,
+      "sample_sizes": [
+        9
+      ]
+    },
+    "gvax_nivo_neoadjuvant": {
+      "targets": 7,
+      "statistics": 21,
+      "cohorts": 1,
+      "sources": 1,
+      "sample_sizes": [
+        10
+      ]
+    }
+  },
+  "quantity_targets": {
+    "concentration": 3,
+    "density": 8,
+    "fraction": 22,
+    "rate": 1,
+    "ratio": 3
+  },
+  "assay_targets": {
+    "digital_histopathology": 1,
+    "flow_cytometry": 5,
+    "imaging": 1,
+    "mif": 3,
+    "mihc": 23,
+    "multiphoton_microscopy": 1,
+    "multiplex_immunoassay": 3
+  },
+  "statistic_rows": {
+    "iqr": 2,
+    "mean": 10,
+    "quantile": 71,
+    "sd": 4,
+    "se": 6
+  },
+  "comparison_scales": {
+    "asinh": 27,
+    "log": 12,
+    "logit": 54
+  },
+  "population_prior": {
+    "varied_parameters": 219
+  },
+  "submodel_priors": {
+    "evidence_targets": 134,
+    "targets": 134,
+    "primary_records": 121,
+    "observation_terms": 374,
+    "direct_parameters": 147,
+    "inference_components": 109,
+    "marginals": 152,
+    "quantile_grid_points": 199,
+    "copula_parameters": 56,
+    "copula_blocks": 23
+  }
+}

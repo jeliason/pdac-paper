@@ -2060,5 +2060,17 @@
         }
       }
     }
+  },
+  "analysis_counts": {
+    "sampled_patient_rows": 50000,
+    "diagnosis_window_rejections": 20553,
+    "integration_failure_rejections": 2294,
+    "nonfinite_endpoint_rejections": 9,
+    "common_complete_rows": 27144,
+    "complete_patients_per_population": {
+      "minimum": 47,
+      "median": 280.0,
+      "maximum": 427
+    }
   }
 }

@@ -9,6 +9,7 @@ from paper.figures.exact_treatment_analysis import (
 )
 from paper.figures.build_exact_treatment_results import (
     build_record,
+    count_analysis_rows,
     figure_treatment,
     write_endpoint_table,
     write_sensitivity_table,
@@ -68,15 +69,19 @@ def test_convergence_record_is_json_ready():
 
 
 def test_exact_outputs_are_generated_from_summary(tmp_path):
-    summary = summarize_population_prefix(synthetic_exact_frame(), 4)
+    frame = synthetic_exact_frame()
+    summary = summarize_population_prefix(frame, 4)
     convergence = convergence_record({4: summary})
+    analysis_counts = count_analysis_rows(frame)
     record = build_record(
         summary,
         convergence,
         {"pool_meta": {"fit_tag": "corrected"}},
         {"status": "ready", "fit_tag": "corrected"},
+        analysis_counts,
     )
     assert record["status"] == "exact_qsp_treatment_analysis"
+    assert record["analysis_counts"]["common_complete_rows"] == 8
     assert (
         record["paired_cd8_treg_log2_fold_change"]["nivo_vs_gvax"]
         ["patient_quantiles"]["median"]["posterior_median"]

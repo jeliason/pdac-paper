@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 os.environ.setdefault("MPLCONFIGDIR", str(ROOT / "tmp" / "matplotlib"))
 os.environ.setdefault("XDG_CACHE_HOME", str(ROOT / "tmp" / "cache"))
+os.environ.setdefault("SOURCE_DATE_EPOCH", "0")
 
 import matplotlib  # noqa: E402
 
@@ -126,6 +127,7 @@ def build_record(
     convergence: dict[str, object],
     provenance: dict[str, object],
     release: dict[str, object],
+    analysis_counts: dict[str, object],
 ) -> dict[str, object]:
     endpoint_record = {}
     for endpoint, arms in summary["endpoints"].items():
@@ -163,6 +165,49 @@ def build_record(
         "endpoint_patient_quantiles": endpoint_record,
         "paired_cd8_treg_log2_fold_change": contrast_record,
         "convergence": convergence,
+        "analysis_counts": analysis_counts,
+    }
+
+
+def count_analysis_rows(frame) -> dict[str, object]:
+    """Count mutually exclusive exclusions and common-complete patient rows."""
+    statuses = np.column_stack(
+        [frame[f"status__{arm}"].to_numpy() for arm in ARM_SCENARIOS]
+    )
+    diagnosis_window = np.any(np.isin(statuses, (4, 5)), axis=1)
+    integration_failure = np.any(statuses == 1, axis=1)
+    if np.any(diagnosis_window & integration_failure):
+        raise ValueError("exact status categories unexpectedly overlap")
+    status_ok = np.all(statuses == 0, axis=1)
+    finite = np.logical_and.reduce(
+        [
+            np.isfinite(frame[f"{endpoint}__{arm}"].to_numpy(dtype=float))
+            for endpoint in ENDPOINTS
+            for arm in ARM_SCENARIOS
+        ]
+    )
+    unclassified_status = ~(diagnosis_window | integration_failure | status_ok)
+    if np.any(unclassified_status):
+        values = np.unique(statuses[unclassified_status])
+        raise ValueError(f"unclassified exact status codes: {values.tolist()}")
+    complete = status_ok & finite
+    complete_by_population = (
+        frame.assign(_complete=complete)
+        .groupby("population_id")["_complete"]
+        .sum()
+        .to_numpy(dtype=int)
+    )
+    return {
+        "sampled_patient_rows": int(len(frame)),
+        "diagnosis_window_rejections": int(diagnosis_window.sum()),
+        "integration_failure_rejections": int(integration_failure.sum()),
+        "nonfinite_endpoint_rejections": int((status_ok & ~finite).sum()),
+        "common_complete_rows": int(complete.sum()),
+        "complete_patients_per_population": {
+            "minimum": int(complete_by_population.min()),
+            "median": float(np.median(complete_by_population)),
+            "maximum": int(complete_by_population.max()),
+        },
     }
 
 
@@ -413,7 +458,8 @@ def main() -> None:
     write_endpoint_table(final, args.endpoint_table)
     write_sensitivity_table(final, args.sensitivity_table)
     write_convergence_table(convergence, args.convergence_table)
-    record = build_record(final, convergence, provenance, release)
+    analysis_counts = count_analysis_rows(frame)
+    record = build_record(final, convergence, provenance, release, analysis_counts)
     args.numbers.parent.mkdir(parents=True, exist_ok=True)
     args.numbers.write_text(json.dumps(record, indent=2) + "\n")
     manuscript_numbers = json.loads(args.manuscript_numbers.read_text())

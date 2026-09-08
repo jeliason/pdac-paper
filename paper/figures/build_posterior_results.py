@@ -26,6 +26,7 @@ os.environ.setdefault(
     "XDG_CACHE_HOME",
     str(Path(__file__).resolve().parents[2] / "tmp" / "cache"),
 )
+os.environ.setdefault("SOURCE_DATE_EPOCH", "0")
 
 import matplotlib
 import numpy as np
