@@ -800,7 +800,12 @@ likely reflects differences in macrophage segmentation and classification:
 marker positivity in registered serial sections is not the same observable as
 a hierarchically classified macrophage lineage in a different ROI scheme. The
 failed components are therefore informative both about model refinement and
-about the need for assay-matched external targets.
+about the need for assay-matched external targets or explicit assay-specific
+observation models. More broadly, this comparison demonstrates the complementary
+value of overlapping data sources and patient-level joint measurement.
+Independent sources that measure the same nominal readout test transportability
+and expose cohort- or assay-specific disagreement. Joint measurements within
+patients test dependence structure that marginal summaries cannot constrain.
 
 Several limitations define the appropriate interpretation. Calibration uses
 aggregate, mostly cross-sectional measurements assembled across studies rather
@@ -814,30 +819,46 @@ including omitted spatial organization and biology absent from the ODE model,
 is not eliminated by posterior calibration. Neural-network emulators and the
 sensitivity reduction introduce approximations into fitting, although the
 emulators were checked on held-out simulations, omitted-coordinate uncertainty
-was propagated, and all treatment results were recomputed with exact QSP
-integrations. Exact analysis was restricted to common successful trajectories:
+was propagated, and all reported posterior-predictive treatment projections
+were recomputed with exact QSP integrations. Exact analysis was restricted to
+common successful trajectories:
 approximately \ExactDiagnosisWindowRejectionPercent\% of sampled rows were
 rejected because diagnosis time fell outside the defined admissibility window
 and \ExactIntegrationFailurePercent\% encountered an
 integration failure. Although the virtual-patient sample-size check supported the
 reported aggregate treatment conclusions, this conditioning reduced some
-posterior populations substantially and may underrepresent difficult regions
-of parameter space.
+posterior populations substantially. The resulting treatment summaries
+therefore describe the subset of each population that produced an admissible
+diagnosis trajectory and finite outputs in all three arms. If exclusion is
+associated with treatment response, complete-case estimates could be biased
+toward parameter regions that more reliably satisfy those requirements.
 
-The most informative next data would measure stromal architecture, myeloid and
-dendritic-cell phenotypes, T-cell states, and treatment response jointly in the
-same patients and with harmonized spatial sampling. Paired pretreatment and
-post-treatment tissue would be especially valuable for separating baseline
-heterogeneity from biological response. Until such data are available, the
-present virtual population is best used to make uncertainty-aware mechanistic
-projections, prioritize measurements, and test internally paired hypotheses---
-not to assign clinical outcomes to individual patients. Within that scope, the
+This initial calibration was a pragmatic first stage restricted to publicly
+available, publication-level evidence. That choice simplified corpus
+construction and made every target, transformation, and model mapping openly
+auditable. It was not an optimal evidence design for learning dependencies
+among patient-varying model parameters because aggregate marginal summaries do
+not reveal which biological features co-occur within the same patients.
+Access-controlled multivariate patient-level datasets were not incorporated at
+this stage.
+
+The most informative next stage would combine independent sources covering
+overlapping readouts with patient-level data measuring stromal architecture,
+myeloid and dendritic-cell phenotypes, T-cell states, and treatment response
+jointly with harmonized spatial sampling. Paired pretreatment and post-treatment
+tissue would be especially valuable for separating baseline heterogeneity from
+biological response. Such data would constrain population covariance and joint
+response distributions, not be used to infer a complete parameter vector for
+each observed patient. Until such data are incorporated, the present virtual
+population is best used to make uncertainty-aware mechanistic projections,
+prioritize measurements, and test internally paired hypotheses rather than to
+assign clinical outcomes to individual patients. Within that scope, the
 model provides a reproducible bridge from fragmented PDAC evidence to a
 population-level account of neoadjuvant immune remodeling.
 
 \section{Methods}
 
-\subsection{Model lineage and reporting scope}
+\subsection{Model framework and PDAC-specific extensions}
 \label{sec:model-lineage}
 
 The PDAC model extends the tumor--immune QSP framework of
@@ -856,12 +877,14 @@ repeat the full cumulative model specification.
 \subsection{PDAC stromal and immune extensions}
 \label{sec:pdac-extension-summary}
 
+\paragraph{Stroma and extracellular matrix.}
 The stromal extension resolves quiescent pancreatic stellate cells and
 inflammatory, myofibroblastic, and antigen-presenting CAF states
 \citep{ohlund2017fibroblasts,elyada2019apcaf,biffi2019caf}. TGF-$\beta$ drives
 the myCAF program, whereas IL-1 drives the iCAF program, is antagonized by
-TGF-$\beta$, and is amplified by IL-6. With tumor concentrations $T$, $L_1$,
-and $L_6$, the central signaling terms are
+TGF-$\beta$, and is amplified by IL-6. Let $T$, $L_1$, and $L_6$ denote the
+tumor-compartment concentrations of TGF-$\beta$, IL-1, and IL-6. The central
+signaling terms are
 
 \begin{equation}
 \begin{aligned}
@@ -873,7 +896,9 @@ B_I&=\frac{R_1^{n_1}}{1+R_1^{n_1}}
 \label{eq:main-caf-drives}
 \end{equation}
 
-These gates control stellate-cell activation and reversible iCAF--myCAF
+Here $H_T$ is the TGF-$\beta$ activation gate, $R_1$ is the effective IL-1
+signal after TGF-$\beta$ antagonism, and $B_I$ is the IL-1 drive amplified by
+IL-6. These terms control stellate-cell activation and reversible iCAF--myCAF
 transitions. Activated CAFs proliferate within subtype-specific shares of a
 shared stromal capacity, undergo constitutive death and tumor-clearance-linked
 loss, and provide distinct sources of collagen, TGF-$\beta$, vascular support,
@@ -893,6 +918,9 @@ E=E_{\mathrm{ref}}
 \label{eq:main-ecm-relationships}
 \end{equation}
 
+Here $d_{\mathrm{ref}}$, $\phi_{\mathrm{ref}}$, and $E_{\mathrm{ref}}$ are the
+reference pore size, collagen fraction, and stiffness, and $n_E$ controls the
+stiffness response.
 Pore gates reduce cDC access and cancer-nest access by CD8 cells, while
 stiffness promotes CAF persistence and CD8 dysfunction
 \citep{wolf2013migration,kuczek2019collagen,calvo2013mechanotransduction}.
@@ -900,6 +928,7 @@ CXCL12 further reduces CD8 entry, and IL-6 increases MDSC recruitment and
 M2-like polarization. The collagen fraction also attenuates the realizable
 cancer-cell carrying capacity.
 
+\paragraph{Dendritic-cell subtypes and antigen presentation.}
 The cDC formulation is an enhancement of the inherited lumped APC/mature-APC
 module. Immature and mature populations are resolved into cDC1 and cDC2 in the
 tumor and draining lymph node. Tumor-cell death, IL-12, IL-10, and
@@ -911,10 +940,13 @@ TGF-$\beta$ jointly determine maturation,
 \label{eq:main-dc-maturation}
 \end{equation}
 
-and subtype identity is retained for priming. Mature cDC1 cross-presents tumor
-antigen to CD8 cells with bounded CD4 help, whereas mature cDC2 supplies the
-MHC-II route to conventional CD4 cells and the shared cDC2-capacity route to
-natural and induced Tregs \citep{wculek2020dendritic,schoenberger1998help}:
+Here $H_D$ is a damage-associated gate driven by cancer-cell death, $H_{12}$ is
+an activating IL-12 gate, and $H_{10}^{DC}$ and $H_T^{DC}$ are inhibitory IL-10
+and TGF-$\beta$ gates. Subtype identity is retained for priming. Mature cDC1
+cross-presents tumor antigen to CD8 cells with bounded CD4 help, whereas mature
+cDC2 supplies the MHC-II route to conventional CD4 cells and the shared
+cDC2-capacity route to natural and induced Tregs
+\citep{wculek2020dendritic,schoenberger1998help}:
 
 \begin{equation}
 J_8=k_{T,D}D^*_{1,LN}H_{P_1}^{I}N_{n8,LN}H_{\mathrm{help}},
@@ -923,10 +955,13 @@ J_4=k_{T,D}D^*_{2,LN}H_{P_1}^{II}N_{n4,LN}.
 \label{eq:main-cdc-priming}
 \end{equation}
 
-Downstream interfaces that do not require subtype identity retain aggregate APC
-aliases, preserving compatibility with the antecedent antigen-processing
-module.
+$D^*_{1,LN}$ and $D^*_{2,LN}$ are mature lymph-node cDC1 and cDC2 counts,
+$N_{n8,LN}$ and $N_{n4,LN}$ are naive T-cell counts, $H_{P_1}^{I/II}$ are
+antigen-presentation gates, and $H_{\mathrm{help}}$ is bounded CD4 help. In
+inherited equations that depend only on total APC abundance, cDC1 and cDC2 are
+summed to preserve the antecedent antigen-processing structure.
 
+\paragraph{T-cell homeostasis and exhaustion.}
 The systemic T-cell trafficking structure is inherited, but lymph-node
 expansion now uses a local IL-2 supply--demand niche in which activated helper
 and CD8 cells provide IL-2 and activated CD8 cells and CD25-high Tregs consume
@@ -944,6 +979,7 @@ cancer killing is reduced independently by collagen exclusion, Tregs,
 checkpoint engagement, myeloid nitric oxide and arginase, and TGF-$\beta$.
 Helper exhaustion is represented by a separate reversible reservoir.
 
+\paragraph{Myeloid regulation.}
 The myeloid extension retains M1-like macrophages, M2-like macrophages, and
 MDSCs but revises recruitment, polarization, and mediator production for PDAC.
 CCL2 recruits both lineages. IL-6 amplifies MDSC entry and M2 polarization,
@@ -959,16 +995,17 @@ cross-compartment balances are reported in Supplementary Methods.
 \subsection{Treatment mechanisms}
 \label{sec:treatment-mechanisms-summary}
 
+\paragraph{GVAX.}
 GVAX is represented as an intradermal depot of irradiated, GM-CSF-secreting
 allogeneic PDAC cells. A $5\times10^8$-cell dose is applied on day 7. Cleared
-vaccine cells release antigen and a representative danger signal. GM-CSF
-recruits APCs, while productive maturation requires both antigen and danger.
-Depot-derived mature APCs enter the draining lymph node as cDC2-like cells and
-promote antigen handoff to resident cDC1, consistent with the dependence of
-GM-CSF-based vaccines on host cDC1 \citep{ferris2022vaccines}. GVAX also
-broadens the recruited T-cell repertoire, increases help-licensed expansion,
-and adds an antigen-gated tumor-local CD8 proliferation source. In compact
-form, the dose and two distinctive downstream fluxes are
+vaccine cells release antigen and a representative danger signal, while GM-CSF
+recruits dendritic cells. Both antigen and danger are required for productive
+maturation. Vaccine-site dendritic cells enter the draining lymph node as
+cDC2-like cells and transfer antigen to resident cDC1, consistent with the
+dependence of GM-CSF-based vaccines on host cDC1 \citep{ferris2022vaccines}.
+GVAX also broadens the recruited T-cell repertoire, increases help-licensed
+expansion, and adds an antigen-gated tumor-local CD8 proliferation source. The
+dose, antigen-handoff flux, and local-proliferation flux are
 
 \begin{equation}
 \begin{aligned}
@@ -980,10 +1017,17 @@ J_{8,T}^{G}&=k_{8,T}^{G}N_{8,T}H_G
 \label{eq:main-gvax-summary}
 \end{equation}
 
+$G$ is the injection-site vaccine-cell count, and $H_G$ is the vaccine-antigen
+gate. The flux $J_{G,1\leftarrow2}$ transfers antigen from mature cDC2 to
+resident cDC1 in the lymph node. The flux $J_{8,T}^{G}$ acts on the tumor-CD8
+count $N_{8,T}$ and saturates as that count approaches the local capacity
+$\rho_{8,\max}V_T$.
+
+\paragraph{Low-dose cyclophosphamide.}
 Low-dose cyclophosphamide is modeled as Treg-directed immunomodulation rather
 than direct cancer cytotoxicity. A 380-mg dose is applied on day 6. Parent-drug
-exposure produces acute tumor-Treg depletion and a slower indirect-response
-state $E_Y$ that suppresses local Treg renewal after parent drug has cleared:
+exposure acutely depletes tumor Tregs and drives a slower indirect-response
+state that suppresses local Treg renewal after the parent drug has cleared:
 
 \begin{equation}
 \frac{\mathrm{d}E_Y}{\mathrm{d}t}
@@ -993,6 +1037,14 @@ g_Y(E_Y)=1-E_{\max,Y}\frac{E_Y}{K_{E,Y}+E_Y}.
 \label{eq:main-cyclophosphamide-summary}
 \end{equation}
 
+Here $Y$ is the parent-drug amount, $E_Y$ is the delayed Treg-suppression state,
+and $g_Y$ scales tumor-Treg renewal from its untreated value of 1 toward its
+maximally suppressed value. The constants $K_Y$ and $K_{E,Y}$ are the
+half-maximal parent-drug and effect-state scales, and $E_{\max,Y}$ is the
+maximum fractional inhibition. The acute depletion flux and complete Treg
+balance are given in Supplementary Methods.
+
+\paragraph{Nivolumab.}
 Nivolumab is administered on day 6 at 3 mg/kg for a standardized 70-kg virtual
 patient, matching the predominant weight-based regimen in the source trial
 \citep{li2022multiomic,heumann2023platform}. Its pharmacokinetics and bivalent
@@ -1004,14 +1056,19 @@ recruitment, or tumor growth was introduced.
 \subsection{Calibration evidence and model-observable mapping}
 \label{sec:calibration-corpus}
 
-The whole-model corpus was restricted to quantitative human-PDAC summaries
-that could be assigned to a scenario, cohort size, observation time, and model
-readout. It contains \CalibrationTargets{} targets contributing
-\CalibrationStatistics{} statistics from \CalibrationCohorts{} cohorts in
-\CalibrationStudies{} studies: \BaselineStatistics{} baseline,
-\ProgressionStatistics{} untreated-progression, \GvaxStatistics{} GVAX, and
-\CombinationStatistics{} GVAX plus nivolumab rows. Each target defines an executable mapping from simulated state
-to the source measurement,
+The whole-model corpus was restricted to quantitative human-PDAC summaries for
+which the modeled scenario, cohort size, observation time, and corresponding
+model readout could all be specified. It contains \CalibrationTargets{} targets
+contributing \CalibrationStatistics{} statistics from \CalibrationCohorts{}
+cohorts in \CalibrationStudies{} studies. These comprise
+\BaselineStatistics{} baseline, \ProgressionStatistics{} untreated-progression,
+\GvaxStatistics{} GVAX, and \CombinationStatistics{} GVAX plus nivolumab
+statistics.
+
+Each target includes an observation function that converts the simulated state
+into the quantity reported by its source. For virtual patient $n$ in scenario
+$a$, the model is evaluated at the target time $t_q$, converted to observable
+$x_{qn}^{(a)}$, and then summarized across the matched virtual cohort:
 
 \begin{equation}
 x_{qn}^{(a)}=g_q\!\left(\boldsymbol{y}^{(a)}
@@ -1021,14 +1078,20 @@ x_{qn}^{(a)}=g_q\!\left(\boldsymbol{y}^{(a)}
 \label{eq:main-observable-map}
 \end{equation}
 
-where $g_q$ encodes the reported denominator and units and $S_{qr}$ reproduces
-the reported mean, spread, or type-7 sample quantile. Residuals use logit
-coordinates for fraction locations, inverse-hyperbolic-sine coordinates for
-other locations, and log coordinates for positive spread statistics. Rows from
-the same cohort are resampled jointly. Two documented patient-sharing blocks
-also preserve overlap across cohorts. Complete observable definitions,
-comparison rules, and the row-level corpus are provided in Supplementary
-Methods and Supplementary Table~S1.
+Here $\boldsymbol y^{(a)}(t_q;\boldsymbol\theta_n)$ is the QSP state generated
+with patient parameter vector $\boldsymbol\theta_n$, $q$ indexes the target,
+$r$ a statistic reported for that target, and $\mathcal C_q$ the matched
+virtual cohort. The function $g_q$ applies the source-specific denominator and
+units, while $S_{qr}$ reproduces its mean, spread, or type-7 sample quantile.
+
+Residuals were evaluated on scales appropriate to each statistic: logit for
+means and quantiles of fractions, inverse hyperbolic sine for other means and
+quantiles, and log for strictly positive measures of spread. Statistics
+reported from the same cohort were resampled together so that they were
+compared using the same virtual-patient sample. Two documented patient-sharing
+blocks likewise preserved known overlap between cohorts. Complete observation
+functions, comparison rules, and the row-level corpus are provided in
+Supplementary Methods and Supplementary Table~S1.
 
 \subsection{Evidence-derived parameter and population priors}
 \label{sec:submodel-priors}
@@ -1056,7 +1119,11 @@ y_j\mid\boldsymbol{\theta}_{c[j]}
 \label{eq:main-submodel-likelihood}
 \end{equation}
 
-Normal likelihoods are used when observations can be nonpositive. Translation
+$y_j$ is target observation $j$, $f_j(\boldsymbol{\theta}_{c[j]})$ is its
+submodel prediction from the connected parameter component, and
+$\sigma_{j,\mathrm{data}}$ and $\sigma_{j,\mathrm{tr}}$ represent observation
+and source-to-model translation uncertainty. Normal likelihoods are used when
+observations can be nonpositive. Translation
 widths combine recorded penalties for indication, species, source quality,
 perturbation, tumor-microenvironment compatibility, measurement directness,
 temporal resolution, and experimental system, with an irreducible log-scale
@@ -1073,21 +1140,30 @@ k_i=k_g\exp(\delta_i),\qquad \delta_i=\tau_gz_i,\quad z_i\sim\mathcal N(0,1),
 \label{eq:main-partial-pooling}
 \end{equation}
 
-with an independently justified directional offset used only where supported.
-This permits an evidence-supported member to inform an unmeasured but related
-process without forcing equality.
+Here $\mu_g$ and $\sigma_g$ define the family-level lognormal distribution,
+while $\tau_gz_i$ permits member-specific deviations. An independently
+justified directional offset is used only where supported. This permits an
+evidence-supported member to inform an unmeasured but related process without
+forcing equality.
 
-The target--parameter graph produced \SubmodelInferenceComponents{} inference
-components. Posterior marginals were retained nonparametrically as
-\SubmodelQuantileGridPoints{} log-parameter quantiles, and
-within-component dependence was retained through a rank-based Gaussian copula.
-The aggregate contains \SubmodelPriorMarginals{} empirical marginals.
-Of these, \SubmodelCopulaParameters{} parameters participate in
-\SubmodelCopulaBlocks{} nonzero copula blocks (Supplementary Table~S2). One vaccine-dependent CD8
-proliferation parameter without a direct target is instead a noisy structural
-child of the constitutive tumor-CD8 proliferation rate. Sampler choices,
-diagnostics, quantile interpolation, copula thresholding, and artifact
-freshness checks are reported in Supplementary Methods.
+We represented which literature targets informed which parameters as a graph.
+Its \SubmodelInferenceComponents{} disconnected groups were inferred
+separately, while parameters linked through common evidence were estimated
+jointly. The resulting aggregate contains posterior distributions for
+\SubmodelPriorMarginals{} parameters. Each distribution was stored on the log
+scale as a grid of \SubmodelQuantileGridPoints{} quantiles rather than forced
+into a named parametric family.
+
+For parameters estimated jointly, dependence between their posterior
+uncertainties was retained using a rank-based Gaussian copula. After weak
+correlations were removed, \SubmodelCopulaParameters{} parameters formed
+\SubmodelCopulaBlocks{} dependence blocks (Supplementary Table~S2). Parameters
+from disconnected groups were assigned zero correlation. One vaccine-dependent
+CD8 proliferation parameter had no direct quantitative target. Rather than
+assigning it an independent prior, it was modeled as a noisy fraction of the
+constitutive tumor-CD8 proliferation rate. Sampler choices, diagnostics,
+quantile interpolation, correlation thresholding, and artifact-freshness
+checks are reported in Supplementary Methods.
 
 Population-center uncertainty and between-patient variability are kept
 conceptually separate. For virtual patient $n$,
@@ -1102,10 +1178,13 @@ conceptually separate. For virtual patient $n$,
 \label{eq:main-population-draw}
 \end{equation}
 
-where $h_j$ is log for positive parameters and logit for intrinsically bounded
-fractions. The submodel marginals and copula define uncertainty in the center
-$\boldsymbol\mu$. They are not treated as between-patient correlation.
-Biological role classes define prior widths $\boldsymbol\omega$, and eight
+$\boldsymbol\mu$ is the transformed population center, $\boldsymbol\omega$
+contains between-patient widths, and $\boldsymbol L_R$ encodes elicited
+between-patient correlation. The transform $h_j$ is log for positive parameters
+and logit for intrinsically bounded fractions. The submodel marginals and
+copula define uncertainty in $\boldsymbol\mu$ and are not treated as
+between-patient correlation. Prior widths are assigned by biological role
+class, and eight
 elicited latent axes define a sparse positive-definite between-patient
 correlation $\boldsymbol L_R\boldsymbol L_R^{\mathsf T}$. The role rubric,
 loading construction, and width-update parameterization are given in
@@ -1128,32 +1207,23 @@ The same candidate draws and resampling uniforms were used at every proposal.
 This eligibility-proportional construction conditions the fit on diagnosis
 without a discontinuous accept/reject gate.
 
-The likelihood compared the resulting 1,000 bootstrap replicates of each
-cohort with the reported transformed statistics and propagated finite-cohort
-and omitted-coordinate uncertainty. Emulator error was assessed on held-out
-simulations rather than introduced as a separate discrepancy parameter.
-Posterior sampling used \PosteriorEnsembles{} independent differential-evolution
-affine-invariant ensemble-sampling (AIES) runs, each with
-\FitWalkersPerEnsemble{} walkers, 4,000 warm-up iterations, and
-\FitDrawsPerWalker{} retained iterations per walker. Slim analysis archives
-retained every tenth iteration. Mean acceptance was \FitMeanAcceptance. The
-maximum ensemble-summary rank $\widehat R$ was \FitMaxRhat, the largest
-between-ensemble mean range was \FitMaxMeanRangeSD{} pooled posterior standard
-deviations, and the maximum estimated mean Monte Carlo standard error was
-\FitMaxMeanMcseSD{} posterior standard deviations. Autocorrelation-time
-estimates were not fully stable. The weakest coordinate had approximately
-\FitMinimumEffectiveIterations{} effective ensemble iterations in total. We
-therefore also assessed the reported biological outputs using
-\OutputDiagnosticDrawsPerEnsemble{} time-ordered posterior populations per
-ensemble. Their maximum rank $\widehat R$ was \OutputMaxRhat, maximum mean range
-was \OutputMaxMeanRangeSD{} posterior standard deviations, maximum mean Monte
-Carlo standard error was \OutputMaxMeanMcseSD{} posterior standard deviations,
-and minimum pairwise overlap of 90\% intervals was \OutputMinimumIntervalOverlap.
-These output-level diagnostics support the stability of the reported summaries
-while the parameter-level result retains a weak-direction mixing limitation.
-Posterior draws generate fresh virtual populations for posterior predictive
-checks. Treatment comparisons were evaluated subsequently with the exact QSP
-simulator rather than the calibration emulators.
+The likelihood compared 1,000 bootstrap replicates of each cohort with the
+reported transformed statistics while propagating finite-cohort and
+omitted-coordinate uncertainty. Emulator error was assessed on held-out
+simulations. Posterior sampling used \PosteriorEnsembles{} independent
+differential-evolution AIES runs with \FitWalkersPerEnsemble{} walkers, 4,000
+warm-up iterations, and \FitDrawsPerWalker{} retained iterations per walker.
+Slim archives retained every tenth iteration, and mean acceptance was
+\FitMeanAcceptance. Convergence was assessed across ensembles for both fitted
+coordinates and reported biological outputs. Output summaries were stable,
+with a maximum rank $\widehat R$ of \OutputMaxRhat{} and minimum pairwise
+overlap of 90\% intervals of \OutputMinimumIntervalOverlap. Autocorrelation
+estimates nevertheless identified weakly mixed parameter directions. Complete
+parameter- and output-level diagnostics, including Monte Carlo errors and
+effective iteration counts, are reported in Supplementary Methods. Posterior
+draws generated fresh virtual populations for posterior predictive checks, and
+treatment comparisons were evaluated with the exact QSP simulator rather than
+the calibration emulators.
 
 Algorithm derivation, benchmark validation, and general convergence assessment
 of \texttt{vpop2} are reported in its separate methods paper. The present study
