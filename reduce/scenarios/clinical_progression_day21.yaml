@@ -2,7 +2,7 @@ scenario_id: "clinical_progression_day21_exact"
 
 scenario_context: |
   Untreated PDAC progression from the shared diagnosis state through the
-  prespecified day-21 treatment-comparison endpoint. This paper-specific
+  defined day-21 treatment-comparison endpoint. This paper-specific
   scenario truncates the model's one-year clinical-progression scenario because
   later natural-history outcomes are not part of the treatment analysis.
 

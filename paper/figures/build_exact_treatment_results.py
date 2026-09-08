@@ -384,7 +384,7 @@ def write_convergence_table(convergence: dict[str, object], path: Path) -> None:
             r"\bottomrule",
             r"\end{tabular}",
             r"\end{table}",
-            r"\noindent $U$, $N$, and $F$: unfavorable, neutral, and favorable patient fractions under the prespecified 20\% threshold; subscripts identify the paired contrast.",
+            r"\noindent $U$, $N$, and $F$: unfavorable, neutral, and favorable patient fractions under the 20\% threshold; subscripts identify the paired contrast.",
         )
     )
     path.parent.mkdir(parents=True, exist_ok=True)

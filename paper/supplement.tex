@@ -1487,7 +1487,7 @@ six standard errors, four standard deviations, and two interquartile ranges.
 Standard errors remain standard-error functionals rather than being converted
 to standard deviations by assuming an unreported estimator. None of the source
 papers stated its sample-quantile convention; type-7 interpolation was therefore
-prespecified for all 71 quantile rows.
+used consistently for all 71 quantile rows.
 
 Residuals are evaluated on a scale determined by the biological support of the
 quantity rather than chosen separately for each row. Define
@@ -1523,7 +1523,7 @@ members. This preserves identifiable within-study dependence without requiring
 unavailable patient identities. Cohorts with no declared sharing are treated as
 independent sampling blocks. Source, assay modality, specimen material,
 preservation, and measurement context remain attached to every target for
-auditing and prespecified sensitivity analyses.
+auditing and sensitivity analyses.
 
 \subsection{Literature-informed construction of parameter priors}
 \label{sec:submodel-priors}
@@ -1549,7 +1549,7 @@ were performed subsequently with \texttt{qsp-submodel}
 
 The retained library contains 134 submodel targets from 121 primary source
 records. Together, these targets define 374 observation terms and directly
-constrain 147 QSP parameters; additional members of prespecified biological
+constrain 147 QSP parameters; additional members of defined biological
 families are constrained by partial pooling. Each machine-readable target
 records the experimental context, source location and extracted values,
 derived-unit conversions, modeling assumptions, study limitations, parameters
@@ -1649,13 +1649,13 @@ k_i=k_g\exp(\delta_i),
 \end{align}
 
 where the second form is used only when an independently justified directional
-offset is available. The family scale $\tau_g$ is fixed to its prespecified
+offset is available. The family scale $\tau_g$ is fixed to its assigned
 value when at most two members are informed and otherwise receives a
 half-normal prior. This permits an evidence-supported member to inform an
 unmeasured but related process without imposing equality.
 
 The target--parameter graph was decomposed into 109 connected inference
-components. Prespecified cascade cuts stop a parameter that appears in a
+components. Defined cascade cuts stop a parameter that appears in a
 well-identified upstream experiment from joining a larger, weakly identified
 downstream component; the upstream posterior is instead passed forward as the
 parameter prior. Components containing only algebraic or analytically solved
@@ -1878,7 +1878,7 @@ standard deviation directly:
 \label{eq:omega-data-shrinkage}
 \end{equation}
 
-This layer is part of the prespecified prior construction but does not alter any
+This layer is part of the prior construction but does not alter any
 width in the present analysis.
 
 \subsubsection{Between-patient correlation}
@@ -1953,7 +1953,7 @@ Separate reductions retained 20 center coordinates and 12 log-width
 coordinates. For each proposal, a fixed cloud of $N=2{,}000$ correlated
 standard-normal residuals generated candidate patients. Let
 $p_{\chi}(D=1\mid\boldsymbol{\eta}_n)$ be the probability assigned by the
-fixed diagnosis classifier that candidate $n$ reaches the prespecified
+fixed diagnosis classifier that candidate $n$ reaches the defined
 diagnosis state. Cohort members were sampled with probabilities
 \begin{equation}
 \Pr(I=n\mid D=1,\boldsymbol{\mu},\boldsymbol{\omega})
@@ -2046,7 +2046,7 @@ posterior states; no patient rows were pooled across posterior states. We
 compared the nested 125-, 250-, and 500-patient estimates before retaining the
 500-patient analysis. Of the 50,000 mapped patient rows, 20,553 were rejected
 because the exact diagnosis trajectory reached the target outside the
-prespecified admissibility-time window, 2,294 encountered an integration
+defined admissibility-time window, 2,294 encountered an integration
 failure in at least one arm, and nine additional rows lacked one or more finite
 endpoints. The resulting common-complete set contained 27,144 rows. Complete
 counts and key conclusions across nested prefixes are reported in

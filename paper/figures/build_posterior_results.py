@@ -1334,7 +1334,7 @@ def build_summary(
         },
         "limitations": [
             "The production fit and current canonical corpus both contain 93 statistics after exclusion of the baseline MDSC target.",
-            "The emulator does not contain untreated day-21 immune readouts, so the prespecified GVAX-versus-untreated day-21 immune contrast cannot be calculated from this fit.",
+            "The emulator does not contain untreated day-21 immune readouts, so the defined GVAX-versus-untreated day-21 immune contrast cannot be calculated from this fit.",
             "Patient-level values are summarized within each posterior population; patients from different posterior populations are not pooled for inference.",
         ],
     }

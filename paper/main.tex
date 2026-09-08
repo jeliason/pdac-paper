@@ -66,7 +66,7 @@ whereas inferred between-patient widths increased broadly, with prominent
 updates in macrophage, T-cell-trafficking, exhaustion, and dendritic-cell
 processes. Paired exact simulations predicted a favorable GVAX-associated shift
 in CD8/Treg balance for a posterior-median 82\% of patients, whereas 99.7\% were
-neutral to the incremental addition of nivolumab under a prespecified 20\%
+neutral to the incremental addition of nivolumab under a 20\%
 practical-change threshold. In an independent publication-level assessment,
 mean CD8 density transferred to a large resected-PDAC cohort, but the model
 underpredicted central CD8 and macrophage densities and did not reproduce their
@@ -481,15 +481,15 @@ cancer-associated fibroblast.}
 immunotherapy responses}
 
 Treatment effects were evaluated using the pharmacodynamic and
-mechanistic endpoints in Table~\ref{tab:prespecified-endpoints}.
+mechanistic endpoints in Table~\ref{tab:biological-endpoints}.
 
 \begin{table}[htbp]
 \centering
-\caption{Prespecified biological endpoints and reporting hierarchy. Primary
+\caption{Biological endpoints and reporting hierarchy. Primary
 immune endpoints are pharmacodynamic measures of tumor-microenvironment
 remodeling, not validated clinical-response surrogates. All treatment contrasts
 are paired within virtual patient.}
-\label{tab:prespecified-endpoints}
+\label{tab:biological-endpoints}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.12}
@@ -513,8 +513,8 @@ CAF composition & $G$ versus $U$, and $N$ versus $G$, day 21 \\
 Exploratory tumor & Tumor burden & Paired log$_2$ tumor-volume change; reported
 as a model projection rather than clinical response & $G$ versus $U$, and $N$
 versus $G$, day 21 \\
-Exploratory association & Baseline-response relationship & Prespecified
-baseline panel associated with $\Delta_G$ and $\Delta_N$; interpreted as
+Exploratory association & Baseline-response relationship & Baseline feature
+panel associated with $\Delta_G$ and $\Delta_N$; interpreted as
 model-derived associations, not causal or predictive biomarkers & Baseline
 features versus paired day-21 effects \\
 \bottomrule
@@ -528,7 +528,7 @@ untreated progression (Figure~\ref{fig:treatment-response}). Across posterior
 populations, the posterior median of the patient-median contrast $\Delta_G$ was
 $0.833$ log$_2$ units (90\% posterior interval, 0.477--1.514). In a typical
 posterior population, the 10th and 90th patient percentiles were 0.028 and
-2.551 log$_2$ units, respectively. Under the prespecified 20\%
+2.551 log$_2$ units, respectively. Under the 20\%
 practical-change threshold, posterior-median patient fractions were 5.8\%
 unfavorable, 11.4\% neutral, and 81.8\% favorable; their 90\% posterior
 intervals were 0.7--19.5\%, 3.4--22.5\%, and 61.9--93.6\%.
@@ -562,7 +562,7 @@ quantiles of tumor CD8, Treg, and exhausted-CD8 fractions under untreated
 progression, GVAX plus cyclophosphamide, and addition of nivolumab. Points are
 posterior medians and bars are 90\% posterior intervals. (D) Posterior median
 and 90\% posterior bands for the within-population cumulative distributions of
-$\Delta_G$ and $\Delta_N$. Dashed lines mark the prespecified 0.8- and 1.2-fold
+$\Delta_G$ and $\Delta_N$. Dashed lines mark the 0.8- and 1.2-fold
 practical-change thresholds.}
 \label{fig:treatment-response}
 \end{figure}
@@ -728,7 +728,7 @@ emulators were checked on held-out simulations, omitted-coordinate uncertainty
 was propagated, and all treatment results were recomputed with exact QSP
 integrations. Exact analysis was restricted to common successful trajectories:
 approximately 41\% of sampled rows were rejected because diagnosis time fell
-outside the prespecified admissibility window and 4.6\% encountered an
+outside the defined admissibility window and 4.6\% encountered an
 integration failure. Although nested patient-prefix analyses supported the
 reported aggregate treatment conclusions, this conditioning reduced some
 posterior populations substantially and may underrepresent difficult regions
@@ -1082,11 +1082,11 @@ excluded. Main-text display coordinates were ranked by
 $|\operatorname{E}_{\mathrm{post}}d|+\max(C,0)$, while the complete inventory
 was retained without thresholding.
 
-\subsection{Prespecified biological endpoints and paired treatment contrasts}
-\label{sec:prespecified-endpoints}
+\subsection{Biological endpoints and paired treatment contrasts}
+\label{sec:biological-endpoints}
 
-We prespecified the biological endpoints and their reporting hierarchy before
-examining the production-fit treatment results (Table~\ref{tab:prespecified-endpoints}).
+Treatment effects were organized according to the biological endpoints and
+reporting hierarchy in Table~\ref{tab:biological-endpoints}.
 Let $U$, $G$, and $N$ denote the untreated clinical-progression, GVAX plus
 low-dose cyclophosphamide, and GVAX plus low-dose cyclophosphamide plus
 nivolumab scenarios, respectively. The untreated comparator at day 21 is taken

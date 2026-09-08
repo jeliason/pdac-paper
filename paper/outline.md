@@ -103,7 +103,7 @@ not the scientific subject.
 
 - Compare untreated progression, GVAX, and GVAX plus nivolumab in the same
   virtual patients using exact QSP simulations.
-- Define response using prespecified biological or tumor endpoints.
+- Define response using biological or tumor endpoints.
 - Quantify the fraction and range of patients with favorable, neutral, and
   unfavorable responses.
 - Relate baseline biological features to treatment response without claiming
