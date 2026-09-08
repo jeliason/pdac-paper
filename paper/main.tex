@@ -55,8 +55,9 @@ a mechanistic quantitative systems pharmacology model of PDAC and calibrated a
 virtual population using a source-backed corpus of \CalibrationStatistics{} clinical statistics
 spanning diagnosis, untreated progression, neoadjuvant GVAX, and GVAX combined
 with nivolumab. In vitro and other targeted mechanistic evidence was first
-converted into Bayesian parameter priors. All \VariedParameters{} varied parameters then entered
-a single simultaneous population calibration against the full clinical corpus,
+analyzed in Bayesian submodels. The resulting parameter posteriors became priors
+for a second-stage population calibration in which all \VariedParameters{}
+varied parameters entered simultaneously against the full clinical corpus,
 with an elicited correlation structure defining plausible between-patient
 dependence. Rather than producing one fixed target-matching virtual population,
 the inference retained posterior uncertainty in population centers,
@@ -161,11 +162,13 @@ dendritic-cell, T-cell-state, myeloid, cytokine, and GVAX mechanisms. We then
 assembled a source-backed calibration corpus spanning untreated PDAC, clinical
 progression, GVAX with low-dose cyclophosphamide, and the addition of nivolumab.
 Because the clinical corpus is sparse relative to the number of varied
-mechanisms, we used in vitro and other targeted mechanistic measurements to
-construct uncertainty-bearing parameter priors and separately specified the
-plausible structure of between-patient variation. These priors were not treated
-as fixed point estimates, nor were modules calibrated sequentially. Instead,
-all \VariedParameters{} varied parameters entered one correlated population model, and the full
+mechanisms, we first used in vitro and other targeted mechanistic measurements
+to infer uncertainty-bearing parameter posteriors. These first-stage posteriors
+became priors on the population center in the second-stage whole-model
+calibration. We separately specified the plausible structure of
+between-patient variation. The resulting priors were not treated as fixed point
+estimates, nor were modules calibrated sequentially. Instead, all
+\VariedParameters{} varied parameters entered one correlated population model, and the full
 set of \CalibrationStatistics{} clinical statistics simultaneously updated its identifiable joint
 center and width directions. This coherent evidence hierarchy gives targeted
 experiments and clinical population data distinct but connected roles in the
@@ -833,8 +836,9 @@ diagnosis trajectory and finite outputs in all three arms. If exclusion is
 associated with treatment response, complete-case estimates could be biased
 toward parameter regions that more reliably satisfy those requirements.
 
-This initial calibration was a pragmatic first stage restricted to publicly
-available, publication-level evidence. That choice simplified corpus
+The present whole-model calibration was a pragmatic initial application
+restricted to publicly available, publication-level evidence. That choice
+simplified corpus
 construction and made every target, transformation, and model mapping openly
 auditable. It was not an optimal evidence design for learning dependencies
 among patient-varying model parameters because aggregate marginal summaries do
@@ -1093,12 +1097,17 @@ blocks likewise preserved known overlap between cohorts. Complete observation
 functions, comparison rules, and the row-level corpus are provided in
 Supplementary Methods and Supplementary Table~S1.
 
-\subsection{Evidence-derived parameter and population priors}
+\subsection{Stage 1: targeted-evidence parameter inference}
 \label{sec:submodel-priors}
 
-Because \CalibrationStatistics{} population statistics cannot identify
-arbitrary directions in \VariedParameters{}
-varying parameters, parameter priors are an integral part of the analysis.
+Model fitting was organized in two Bayesian stages. Stage 1 used targeted
+mechanistic evidence to estimate posterior distributions for individual QSP
+parameters and small parameter groups. Stage 2 used those posteriors as priors
+for the population centers and jointly calibrated the full model against all
+\CalibrationStatistics{} clinical statistics. This division is important
+because those population statistics cannot identify arbitrary directions in
+\VariedParameters{} varying parameters.
+
 Literature evidence was identified and codified with MAPLE
 \citep{eliason2026maple}. Modelers reviewed source fidelity, mechanistic
 mapping, assumptions, and uncertainty. Bayesian inference and posterior
@@ -1165,8 +1174,16 @@ constitutive tumor-CD8 proliferation rate. Sampler choices, diagnostics,
 quantile interpolation, correlation thresholding, and artifact-freshness
 checks are reported in Supplementary Methods.
 
-Population-center uncertainty and between-patient variability are kept
-conceptually separate. For virtual patient $n$,
+\subsection{Stage 2: whole-model virtual-population calibration}
+\label{sec:vpop-calibration}
+
+The Stage 1 posterior marginals and copula were used to construct the Stage 2
+prior for the transformed population center $\boldsymbol\mu$. Thus the
+posterior uncertainty learned from targeted mechanistic evidence became prior
+uncertainty for whole-model calibration. It was not interpreted as
+patient-to-patient variability, which was specified separately. The two forms
+of uncertainty are therefore kept conceptually separate. For virtual patient
+$n$,
 
 \begin{equation}
 \boldsymbol{\eta}_n=\boldsymbol{\mu}
@@ -1181,19 +1198,15 @@ conceptually separate. For virtual patient $n$,
 $\boldsymbol\mu$ is the transformed population center, $\boldsymbol\omega$
 contains between-patient widths, and $\boldsymbol L_R$ encodes elicited
 between-patient correlation. The transform $h_j$ is log for positive parameters
-and logit for intrinsically bounded fractions. The submodel marginals and
-copula define uncertainty in $\boldsymbol\mu$ and are not treated as
-between-patient correlation. Prior widths are assigned by biological role
-class, and eight
-elicited latent axes define a sparse positive-definite between-patient
+and logit for intrinsically bounded fractions. In contrast to the Stage 1
+posterior uncertainty in $\boldsymbol\mu$, prior widths are assigned by
+biological role class, and eight elicited latent axes define a sparse
+positive-definite between-patient
 correlation $\boldsymbol L_R\boldsymbol L_R^{\mathsf T}$. The role rubric,
 loading construction, and width-update parameterization are given in
 Supplementary Methods.
 
-\subsection{Virtual-population calibration with vpop2}
-\label{sec:vpop-calibration}
-
-We used \texttt{vpop2} to fit the PDAC population under untreated baseline,
+We then used \texttt{vpop2} to update this population prior under untreated baseline,
 untreated progression, GVAX, and GVAX plus nivolumab scenarios. Scenario-specific
 neural-network emulators mapped the \VariedParameters{} patient parameters to the model readouts
 required by the corpus and were evaluated on held-out simulations. Population
