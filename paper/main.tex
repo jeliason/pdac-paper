@@ -587,9 +587,11 @@ was \NivoContrastMedian{} log$_2$ units (90\% posterior interval,
 \NivoFavorablePercent\% favorable under the 20\% threshold, although the
 corresponding 90\% posterior intervals allowed tails of up to
 \NivoUnfavorablePercentUpper\% unfavorable and \NivoFavorablePercentUpper\%
-favorable. Nested Monte Carlo checks using the first 125, 250, and 500 selected
-rows per posterior population gave consistent effect estimates and response
-fractions (Supplementary Table~S9). Sensitivity of both paired contrasts to
+favorable. To check whether the treatment summaries depended on the number of
+virtual patients sampled, we recalculated each contrast and its response-category
+fractions using nested subsets of 125, 250, and 500 patients from every
+posterior population. The estimates changed little as the subsets increased in
+size (Supplementary Table~S9). Sensitivity of both paired contrasts to
 10\%, 20\%, and 50\% practical-change thresholds is reported in Supplementary
 Table~S7.
 
@@ -808,7 +810,7 @@ integrations. Exact analysis was restricted to common successful trajectories:
 approximately \ExactDiagnosisWindowRejectionPercent\% of sampled rows were
 rejected because diagnosis time fell outside the defined admissibility window
 and \ExactIntegrationFailurePercent\% encountered an
-integration failure. Although nested patient-prefix analyses supported the
+integration failure. Although the virtual-patient sample-size check supported the
 reported aggregate treatment conclusions, this conditioning reduced some
 posterior populations substantially and may underrepresent difficult regions
 of parameter space.
@@ -1234,9 +1236,11 @@ target and the interval is short relative to durable tumor control.
 Exact treatment analysis used \ExactPosteriorPopulations{} posterior states
 balanced across the \PosteriorEnsembles{} ensembles and
 \ExactPatientsPerPopulation{} eligibility-proportionally sampled patients per state.
-This was the largest rung in a 125/250/500-patient convergence ladder, chosen to
-improve precision for population tails while keeping exact simulation
-tractable. Eligibility probabilities came from the same fixed diagnosis
+We used 500 patients for the reported analysis to improve precision for
+population tails while keeping exact simulation tractable, then repeated the
+summary calculations with nested 125- and 250-patient subsets to assess their
+sensitivity to virtual-patient sample size. Eligibility probabilities came from
+the same fixed diagnosis
 classifier used during fitting; they supplied sampling weights, not a hard
 guarantee that every row would satisfy the exact simulator's diagnosis-time
 admissibility rules. The
@@ -1247,8 +1251,9 @@ rules. Repeated selections from systematic resampling were
 simulated once and restored through an explicit patient-to-simulation mapping.
 The fused simulator shared initialization and diagnosis evolution before
 branching into the three day-21 scenarios. Within each posterior population,
-patients were deterministically shuffled and nested prefixes of 125, 250, and
-\ExactPatientsPerPopulation{} were analyzed to assess Monte Carlo stability. Further computational and
+patients were deterministically shuffled; the first 125, 250, and
+\ExactPatientsPerPopulation{} patients formed the nested sample-size subsets.
+Further computational and
 provenance details are given in Supplementary Methods.
 
 \subsection{Independent publication-level assessment}

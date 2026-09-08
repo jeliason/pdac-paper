@@ -2038,9 +2038,10 @@ resampling according to Equation~\eqref{eq:diagnosis-weighted-sampling}.
 Systematic resampling can select one candidate more than once. We therefore
 simulated every distinct parameter vector once and retained a lossless mapping
 from each of the \ExactSampledRows{} patient rows to its exact simulation. The selected
-patient order was deterministically shuffled within each population so the
-first 125, 250, and \ExactPatientsPerPopulation{} rows formed nested,
-representative Monte Carlo subsets.
+patient order was deterministically shuffled within each population. We then
+recomputed the treatment contrasts and response-category fractions using the
+first 125, 250, and \ExactPatientsPerPopulation{} patients as nested subsets to
+assess sensitivity to virtual-patient sample size.
 All random seeds, posterior draw locations, source-code revisions, artifact
 hashes, patient mappings, and reduced-output hashes were retained in generated
 machine-readable records.
@@ -2062,15 +2063,16 @@ successful status and finite endpoints in all three arms. Summaries were first
 calculated within each posterior population and then aggregated across the
 \ExactPosteriorPopulations{}
 posterior states; no patient rows were pooled across posterior states. We
-compared the nested 125-, 250-, and \ExactPatientsPerPopulation-patient estimates
-before retaining the \ExactPatientsPerPopulation-patient analysis. Of the
+compared the resulting 125-, 250-, and
+\ExactPatientsPerPopulation-patient estimates before retaining the
+\ExactPatientsPerPopulation-patient analysis. Of the
 \ExactSampledRows{} mapped patient rows, \ExactDiagnosisWindowRejections{} were rejected
 because the exact diagnosis trajectory reached the target outside the
 defined admissibility-time window, \ExactIntegrationFailureRejections{}
 encountered an integration failure in at least one arm, and
 \ExactNonfiniteRejections{} additional rows lacked one or more finite endpoints.
 The resulting common-complete set contained \ExactCompleteRows{} rows. Complete
-counts and key conclusions across nested prefixes are reported in
+counts and key conclusions across sample sizes are reported in
 Supplementary Table~\ref{tab:exact-treatment-convergence}.
 
 \subsection{Posterior reconstruction and parameter-learning summaries}

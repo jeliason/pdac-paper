@@ -398,13 +398,13 @@ def write_convergence_table(convergence: dict[str, object], path: Path) -> None:
     lines = [
         r"\begin{table}[htbp]",
         r"\centering",
-        r"\caption{Nested Monte Carlo check for the exact paired treatment analysis. Complete is the minimum number of common successful patients across reported endpoints and posterior populations. Contrast and response entries are posterior medians.}",
+        r"\caption{Virtual-patient sample-size check for the exact paired treatment analysis. Treatment contrasts and response-category fractions were recalculated using nested subsets of 125, 250, and 500 sampled patients per posterior population. Complete is the minimum number of common successful patients across reported endpoints and posterior populations. Contrast and response entries are posterior medians.}",
         r"\label{tab:exact-treatment-convergence}",
         r"\footnotesize",
         r"\setlength{\tabcolsep}{3.5pt}",
         r"\begin{tabular}{rrrrrrrrrr}",
         r"\toprule",
-        r"Nominal & Complete & $\Delta_G$ & $U_G$ & $N_G$ & $F_G$ & $\Delta_N$ & $U_N$ & $N_N$ & $F_N$ \\",
+        r"Patients & Complete & $\Delta_G$ & $U_G$ & $N_G$ & $F_G$ & $\Delta_N$ & $U_N$ & $N_N$ & $F_N$ \\",
         r"\midrule",
     ]
     for size in sorted(convergence, key=int):
