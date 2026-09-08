@@ -57,8 +57,10 @@ with nivolumab. In vitro and other targeted mechanistic evidence was first
 converted into Bayesian parameter priors. All 219 varied parameters then entered
 a single simultaneous population calibration against the full clinical corpus,
 with an elicited correlation structure defining plausible between-patient
-dependence. The fitted
-population reproduced 84 of 93 statistics within 90\% posterior-predictive
+dependence. Rather than producing one fixed target-matching virtual population,
+the inference retained posterior uncertainty in population centers,
+between-patient widths, and the resulting predictions. The fitted population
+reproduced 84 of 93 statistics within 90\% posterior-predictive
 intervals. Most population centers remained close to their mechanistic priors,
 whereas inferred between-patient widths increased broadly, with prominent
 updates in macrophage, T-cell-trafficking, exhaustion, and dendritic-cell
@@ -132,9 +134,10 @@ rather than patient-level trajectories. A single nominal parameter set can
 therefore reproduce a central tendency while failing to represent the observed
 population range or the
 co-occurrence of stromal, myeloid, dendritic-cell, and T-cell phenotypes.
-Conversely, fitting a high-dimensional population without biologically informed
-constraints can attribute sparse clinical evidence to many equally plausible
-parameter combinations. Population priors and source-specific observable
+Conversely, when sparse clinical data are used to calibrate a high-dimensional
+population without biological constraints, many different parameter
+combinations can fit the data equally well, making the inferred mechanisms
+difficult to identify. Population priors and source-specific observable
 definitions are thus central to the biological interpretation of the virtual
 population generated from a mechanistic model.
 
@@ -164,7 +167,10 @@ all 219 varied parameters entered one correlated population model, and the full
 set of 93 clinical statistics simultaneously updated its identifiable joint
 center and width directions. This coherent evidence hierarchy gives targeted
 experiments and clinical population data distinct but connected roles in the
-same inference.
+same inference. The fitted object was therefore a posterior ensemble of
+population distributions, preserving uncertainty in both population centers
+and between-patient heterogeneity rather than returning one fixed virtual
+population.
 Our objectives were to determine whether the calibrated population reproduces
 the retained clinical evidence, identify the biological dimensions of PDAC
 heterogeneity supported by those data, and use paired virtual-patient
@@ -349,7 +355,11 @@ through the mechanistic model. Data-informed updates were represented by the 20
 retained center and 12 retained width sensitivity directions. Consequently,
 each posterior update is conditional on the other varied mechanisms and on the
 complete retained corpus, rather than arising from a collection of
-one-parameter or one-cohort fits.
+one-parameter or one-cohort fits. The fitted object was a posterior distribution
+over population centers and between-patient widths, not a single set of virtual
+patients. Posterior predictive and treatment intervals therefore propagate
+uncertainty across plausible populations as well as heterogeneity among
+patients within each population.
 
 The whole-model evidence did not move all parameters uniformly away from their
 literature-informed priors (Figure~\ref{fig:parameter-learning}). Of the 218
@@ -625,6 +635,15 @@ no module was fitted in isolation and every posterior shift was conditional on
 the full evidence system. This preserves targeted information in directions
 that the clinical corpus cannot identify while allowing coherent,
 multimechanism changes where the population data are informative.
+
+Virtual-population methodologies vary widely \citep{cheng2022virtual}, and
+quantitative treatment of model uncertainty remains an acknowledged gap in QSP
+practice \citep{bai2019translational}. Here, the inferred object was itself a
+posterior distribution over population centers and between-patient widths,
+which generated an ensemble of plausible correlated virtual populations rather
+than one target-matching population. This joint, uncertainty-preserving
+population inference is therefore a distinguishing feature of the present
+workflow.
 
 The prior-to-posterior comparison demonstrates why this hierarchy is central to
 the application. Ninety-three population statistics cannot identify arbitrary
