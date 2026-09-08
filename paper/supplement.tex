@@ -1974,18 +1974,29 @@ finite-cohort covariance and the linearized covariance from omitted parameter
 directions. Emulator error was evaluated on held-out simulations rather than
 added as a separate discrepancy parameter.
 
-Posterior sampling used the gradient-free affine-invariant ensemble sampler
-(AIES) implemented in NumPyro. Four independent ensembles each contained 64
-walkers, 4,000 warm-up iterations, and 2,000 retained iterations per walker.
-Mean acceptance was 0.241. The maximum rank $\widehat R$ calculated across
-corresponding independent walkers was 1.011, and independent ensemble means
-differed by no more than 0.24 pooled posterior standard deviations. An
-ensemble-average summary diagnostic reached $\widehat R=1.30$ because it first
-averages the dependent walkers within each ensemble; this more sensitive
-between-ensemble diagnostic is reported separately rather than interpreted as
-64 independent chains. Posterior draws were converted to fresh virtual
-populations for posterior predictive checks and paired comparisons among
-treatment scenarios.
+Posterior sampling used the gradient-free differential-evolution
+affine-invariant ensemble sampler (AIES) implemented in NumPyro. Four
+independent ensembles each contained 64 walkers, 4,000 warm-up iterations, and
+20,000 retained iterations per walker; slim analysis archives retained every
+tenth iteration. Mean acceptance was 0.099. The maximum ensemble-summary rank
+$\widehat R$ was 1.33. The largest between-ensemble mean range was 0.11 pooled
+posterior standard deviations, and the maximum estimated mean Monte Carlo
+standard error was 0.018 posterior standard deviations. Autocorrelation-time
+estimates were not fully stable: the worst estimated time was 2,545 iterations,
+and the weakest coordinate had approximately 71 effective ensemble iterations
+in total.
+
+Because the manuscript reports biological outputs rather than individual
+reduced parameter coordinates, we separately evaluated the 10th, 50th, and
+90th patient percentiles of eight baseline and seven treatment outputs using
+200 time-ordered posterior populations per ensemble. Across these output
+summaries, the maximum rank $\widehat R$ was 1.007, the maximum mean range was
+0.19 posterior standard deviations, the maximum mean Monte Carlo standard
+error was 0.043 posterior standard deviations, and the minimum pairwise overlap
+of ensemble-specific 90\% intervals was 0.924. Thus reported outputs were stable
+across ensembles even though some weak parameter directions mixed slowly.
+Posterior draws were converted to fresh virtual populations for posterior
+predictive checks and paired comparisons among treatment scenarios.
 
 Algorithm derivation, benchmark validation, and general convergence assessment
 of \texttt{vpop2} are reported separately. Here we report only the

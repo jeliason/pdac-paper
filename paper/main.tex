@@ -55,7 +55,7 @@ virtual population using a source-backed corpus of 93 clinical statistics
 spanning diagnosis, untreated progression, neoadjuvant GVAX, and GVAX combined
 with nivolumab. Literature-derived parameter priors and an elicited correlation
 structure regularized 219 dimensions of between-patient biology. The fitted
-population reproduced 83 of 93 statistics within 90\% posterior-predictive
+population reproduced 84 of 93 statistics within 90\% posterior-predictive
 intervals. Most population centers remained close to their mechanistic priors,
 whereas inferred between-patient widths increased broadly, with prominent
 updates in macrophage, T-cell-trafficking, exhaustion, and dendritic-cell
@@ -304,11 +304,11 @@ evidence}
 Posterior predictive assessment reproduced the statistic type, cohort size,
 transformation, and within-cohort dependence used for each calibration target.
 Across 100 posterior population draws sampled evenly from the four fitted
-ensembles, 83 of 93 reported statistics (89\%) fell within their 90\%
+ensembles, 84 of 93 reported statistics (90\%) fell within their 90\%
 posterior predictive intervals (Figure~\ref{fig:posterior-predictive-check}).
-Coverage was 43 of 52 diagnosis-time statistics, both untreated-progression
+Coverage was 44 of 52 diagnosis-time statistics, both untreated-progression
 statistics, all 18 GVAX statistics, and 20 of 21 GVAX plus nivolumab
-statistics. Nine of the ten misses were in the heterogeneous multi-study
+statistics. Eight of the nine misses were in the heterogeneous multi-study
 baseline corpus; the remaining miss was in the combination arm.
 
 The observed values occupied a broad range of their predictive distributions
@@ -335,35 +335,37 @@ increasing inferred patient variation}
 
 The whole-model evidence did not move all parameters uniformly away from their
 literature-informed priors (Figure~\ref{fig:parameter-learning}). Of the 218
-estimated population centers, 16 shifted by at least one marginal prior
-standard deviation, 27 shifted by 0.5--1 prior standard deviation, and 175
+estimated population centers, 14 shifted by at least one marginal prior
+standard deviation, 31 shifted by 0.5--1 prior standard deviation, and 173
 shifted by less than 0.5 prior standard deviation. The median variance
-contraction across center coordinates was only 0.089. Thus most population
+contraction across center coordinates was only 0.078. Thus most population
 centers remained substantially regularized by their source-backed priors,
 whereas a smaller set of mechanisms was materially revised by the whole-model
 PDAC corpus.
 
 The largest center updates were concentrated in connected immune and growth
 mechanisms rather than one isolated module. The progenitor-exhausted CD8 niche
-capacity shifted downward by 3.23 prior standard deviations, while the
-progenitor-to-terminal exhaustion rate shifted upward by 1.97. The
-terminally-exhausted CD8 loss rate and IL-2 contribution to CD4 division both
-shifted downward by approximately 1.8 prior standard deviations. Tumor-cell
-growth and the tumor cDC1 recruitment set point shifted upward by 1.47 and
-1.39 prior standard deviations, respectively, whereas tumor-local CD8
-proliferation, the Treg niche capacity, and the tumor cDC2 recruitment set
-point shifted downward by 1.19--1.25. These coordinated changes should be
+capacity shifted downward by 2.82 prior standard deviations, while the
+progenitor-to-terminal exhaustion rate shifted upward by 2.03. The
+terminally-exhausted CD8 loss rate and IL-2 contribution to CD4 division
+shifted downward by 1.88 and 1.92 prior standard deviations, respectively, and
+the tumor extracellular-volume fraction shifted downward by 1.77. Tumor-cell
+growth and the tumor cDC1 recruitment set point shifted upward by 1.43 and
+1.30 prior standard deviations, whereas naive-CD8 peripheral egress, the Treg
+niche capacity, the tumor cDC2 recruitment set point, and tumor-local CD8
+proliferation shifted downward by 1.07--1.18. These coordinated changes should be
 interpreted as an identified parameter combination that reconciles the
 cross-sectional readouts, not as independent measurements of every rate.
 
 Calibration learned a different pattern for between-patient variation. The
-median posterior width across parameters was 1.31 times its prior value, and
-the central 90\% of parameter-specific median width factors ranged from 1.20 to
-1.42. Width variance contracted by a median of 0.483. The strongest specific
-increase was macrophage recruitment, whose posterior median width was 2.51
-times its prior value; M1 and M2 polarization widths increased 1.75- and
-1.88-fold. Naive-CD8 egress, progenitor-exhaustion differentiation, cDC2
-recruitment, and vaccine-dependent CD8 proliferation also showed prominent
+median posterior width across parameters was 1.37 times its prior value, and
+the central 90\% of parameter-specific median width factors ranged from 1.25 to
+1.50. Width variance contracted by a median of 0.453. The strongest specific
+increase was macrophage recruitment, whose posterior median width was 2.63
+times its prior value; naive-CD8 peripheral egress and M2 and M1 polarization
+widths increased 1.85-, 1.87-, and 1.78-fold, respectively.
+Progenitor-exhaustion differentiation, vascular degradation, basal CD8
+exhaustion, and vaccine-dependent CD8 proliferation also showed prominent
 width increases. The aggregate result is that the clinical corpus primarily
 required broader coordinated patient heterogeneity while preserving many
 literature-supported population centers. A complete inventory is provided in
@@ -392,22 +394,22 @@ The calibrated population retained substantial patient heterogeneity along
 immune, myeloid, stromal, and growth dimensions
 (Figure~\ref{fig:baseline-heterogeneity}). For a typical posterior population,
 the patient-level 10th percentile, median, and 90th percentile of the CD8/Treg
-ratio were 0.058, 1.92, and 27.2, respectively. Uncertainty about these
+ratio were 0.054, 1.85, and 36.0, respectively. Uncertainty about these
 population features also remained appreciable: the 90\% posterior interval was
-0.0015--0.51 for the patient 10th percentile, 0.31--8.56 for the population
-median, and 7.85--85.7 for the patient 90th percentile. Thus neither one
+0.00012--0.41 for the patient 10th percentile, 0.40--6.38 for the population
+median, and 10.5--86.0 for the patient 90th percentile. Thus neither one
 representative ratio nor one fixed empirical virtual population adequately
 describes the inferred effector--regulatory balance.
 
 The inferred heterogeneity was coordinated across additional mechanisms.
-Posterior-median patient 10th, 50th, and 90th percentiles were 9.7\%, 25.3\%,
-and 53.2\% for the terminally exhausted fraction of CD8 cells and 1.5\%,
-3.6\%, and 8.5\% for the progenitor-exhausted fraction. The corresponding
-M1/M2 ratios were 0.15, 0.61, and 2.51; collagen volume fractions were 4.1\%,
-16.9\%, and 38.9\%; and iCAF fractions of total CAFs were 14.3\%, 28.0\%,
-and 51.4\%. Signed annualized diameter growth likewise ranged from a
-posterior-median patient 10th percentile of 0.69~cm/year to a 90th percentile
-of 9.46~cm/year. These distributions describe variation within a posterior
+Posterior-median patient 10th, 50th, and 90th percentiles were 9.9\%, 26.8\%,
+and 55.6\% for the terminally exhausted fraction of CD8 cells and 1.34\%,
+3.37\%, and 7.88\% for the progenitor-exhausted fraction. The corresponding
+M1/M2 ratios were 0.142, 0.619, and 2.79; collagen volume fractions were 3.76\%,
+16.3\%, and 40.0\%; and iCAF fractions of total CAFs were 14.2\%, 28.4\%,
+and 52.3\%. Signed annualized diameter growth likewise ranged from a
+posterior-median patient 10th percentile of 0.70~cm/year to a 90th percentile
+of 9.51~cm/year. These distributions describe variation within a posterior
 population, whereas the horizontal intervals in the figure describe
 uncertainty across posterior populations.
 
@@ -525,20 +527,20 @@ approximate publication-level assessment (Figure~\ref{fig:external-sivakumar}).
 The external CD8 mean was consistent with the calibrated population, but its
 distributional shape was only partly reproduced. The digitized mean was
 259~cells/mm$^2$, compared with a posterior-predictive median of
-244~cells/mm$^2$ (90\% interval, 93--733). The observed standard deviation of
-229~cells/mm$^2$ was at the lower edge of the predictive distribution
-(229--2,234), whereas the observed median of 188~cells/mm$^2$ was just above
-the predictive interval of 9.5--162. Thus the model recovered the mean CD8
+281~cells/mm$^2$ (90\% interval, 95--626). The observed standard deviation of
+229~cells/mm$^2$ was below the predictive distribution
+(276--3,441), whereas the observed median of 188~cells/mm$^2$ was above
+the predictive interval of 10.5--139. Thus the model recovered the mean CD8
 density while producing a more strongly right-skewed population.
 
 The macrophage comparison showed a clear scale discrepancy. Observed CD163
 quartiles were 256, 399, and 589~cells/mm$^2$, whereas posterior-median M2
-quartiles were 18, 42, and 90~cells/mm$^2$. Comparing CD163 directly with total
-modeled TAM density increased the corresponding predictions to 38, 78, and
-151~cells/mm$^2$ but did not resolve the mismatch. The observed Pearson
+quartiles were 17, 42, and 97~cells/mm$^2$. Comparing CD163 directly with total
+modeled TAM density increased the corresponding predictions to 36, 83, and
+159~cells/mm$^2$ but did not resolve the mismatch. The observed Pearson
 correlation between log CD8 and log CD163 density was 0.496; posterior
-predictive cohorts were centered near zero (median $-0.038$; 90\% interval,
-$-0.187$ to 0.233). This external check therefore supports the scale of mean
+predictive cohorts were centered near zero (median $-0.002$; 90\% interval,
+$-0.159$ to 0.191). This external check therefore supports the scale of mean
 CD8 infiltration but not the CD163 density, CD8 distributional shape, or their
 cross-patient association. The macrophage result is assay-sensitive: the
 calibration source used hierarchical lineage phenotyping, whereas the external
@@ -569,7 +571,7 @@ central 99\% of the pooled observed and simulated values.}
 This study develops a population-level mechanistic account of PDAC in which
 tumor growth, stromal remodeling, antigen presentation, T-cell state, and
 myeloid regulation vary jointly across patients. Three findings emerge. First,
-the calibrated population reproduced 83 of 93 retained clinical statistics
+the calibrated population reproduced 84 of 93 retained clinical statistics
 within 90\% posterior predictive intervals despite their origin in multiple
 studies, assays, and measurement scales. Second, calibration preserved most
 literature-informed population centers but increased patient-level variation
@@ -949,17 +951,24 @@ The likelihood compared the resulting 1,000 bootstrap replicates of each
 cohort with the reported transformed statistics and propagated finite-cohort
 and omitted-coordinate uncertainty. Emulator error was assessed on held-out
 simulations rather than introduced as a separate discrepancy parameter.
-Posterior sampling used four independent affine-invariant ensemble-sampling
-(AIES) runs, each with 64 walkers, 4,000 warm-up iterations, and 2,000 retained
-iterations per walker. Mean acceptance was 0.241. The maximum rank
-$\widehat R$ calculated across corresponding independent walkers was 1.011,
-and independent ensemble means differed by no more than 0.24 pooled posterior
-standard deviations. The more conservative diagnostic calculated after
-averaging the dependent walkers within each ensemble reached
-$\widehat R=1.30$; we report both because the latter is sensitive to
-between-ensemble mean differences but does not treat the ensemble walkers as
-independent chains. Posterior draws generate fresh virtual populations for
-posterior predictive checks and paired treatment comparisons.
+Posterior sampling used four independent differential-evolution
+affine-invariant ensemble-sampling (AIES) runs, each with 64 walkers, 4,000
+warm-up iterations, and 20,000 retained iterations per walker; slim analysis
+archives retained every tenth iteration. Mean acceptance was 0.099. The
+maximum ensemble-summary rank $\widehat R$ was 1.33, the largest
+between-ensemble mean range was 0.11 pooled posterior standard deviations, and
+the maximum estimated mean Monte Carlo standard error was 0.018 posterior
+standard deviations. Autocorrelation-time estimates were not fully stable; the
+weakest coordinate had approximately 71 effective ensemble iterations in
+total. We therefore also assessed the reported biological outputs using 200
+time-ordered posterior populations per ensemble. Their maximum rank
+$\widehat R$ was 1.007, maximum mean range was 0.19 posterior standard
+deviations, maximum mean Monte Carlo standard error was 0.043 posterior
+standard deviations, and minimum pairwise overlap of 90\% intervals was 0.924.
+These output-level diagnostics support the stability of the reported summaries
+while the parameter-level result retains a weak-direction mixing limitation.
+Posterior draws generate fresh virtual populations for posterior predictive
+checks and paired treatment comparisons.
 
 Algorithm derivation, benchmark validation, and general convergence assessment
 of \texttt{vpop2} are reported in its separate methods paper. The present study

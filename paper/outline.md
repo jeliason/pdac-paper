@@ -22,7 +22,7 @@ not the scientific subject.
 - We constructed a mechanistic QSP model and a source-backed calibration corpus
   spanning untreated PDAC, tumor progression, GVAX, and GVAX plus nivolumab.
 - We calibrated a virtual population rather than a single nominal patient.
-- The fitted population reproduces 83 of 93 statistics within 90% posterior-
+- The fitted population reproduces 84 of 93 statistics within 90% posterior-
   predictive intervals.
 - Calibration preserves most literature-informed centers while broadly
   increasing inferred between-patient variation.
