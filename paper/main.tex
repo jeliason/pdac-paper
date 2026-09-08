@@ -595,6 +595,24 @@ size (Supplementary Table~S9). Sensitivity of both paired contrasts to
 10\%, 20\%, and 50\% practical-change thresholds is reported in Supplementary
 Table~S7.
 
+Relative to each patient's diagnosis state, both treated arms shifted most
+patients into the greater-than-20\% increase category, whereas untreated
+progression was predominantly within $\pm20\%$ (Figure~\ref{fig:treatment-response}D).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.99\linewidth]{figures/treatment_response.pdf}
+\caption{Exact paired treatment projections at day 21. (A--C) Patient 10th
+percentile, median, and 90th percentile for tumor CD8, Treg, and exhausted-CD8
+fractions in each arm; points and bars show posterior medians and 90\%
+intervals. (D) Posterior-median fractions of patients whose CD8/Treg ratio
+decreased by more than 20\%, remained within $\pm20\%$, or increased by more than
+20\% from diagnosis to day 21. Stacked segments are normalized to 100\% for
+display.}
+\label{fig:treatment-response}
+\end{figure}
+\FloatBarrier
+
 The component distributions are necessary for interpreting the CD8/Treg ratio,
 because a similar ratio can arise from different changes in its numerator and
 denominator. Posterior medians of the
@@ -620,20 +638,6 @@ finite outputs in all three treatment arms. The median complete count was
 \ExactCompleteMedianPerPopulation{} patients per posterior population (range,
 \ExactCompleteMinimumPerPopulation--\ExactCompleteMaximumPerPopulation); detailed
 exclusion counts are reported in Supplementary Methods.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.99\linewidth]{figures/treatment_response.pdf}
-\caption{Exact paired treatment projections at day 21. (A--C) Patient-level
-quantiles of tumor CD8, Treg, and exhausted-CD8 fractions under untreated
-progression, GVAX plus cyclophosphamide, and addition of nivolumab. Points are
-posterior medians and bars are 90\% posterior intervals. (D) Posterior medians
-and 90\% intervals for the within-population fractions classified as
-unfavorable ($<0.8$-fold), neutral (0.8--1.2-fold), or favorable
-($>1.2$-fold) changes in CD8/Treg ratio.}
-\label{fig:treatment-response}
-\end{figure}
-\FloatBarrier
 
 \subsection{An independent cohort reveals an assay-sensitive macrophage
 mismatch}
@@ -670,16 +674,22 @@ The observed Pearson correlation between log CD8 and log CD163 density was
 \ExternalCorrelationObserved; posterior predictive cohorts were centered near
 zero (median \ExternalCorrelationPredicted; 90\% interval,
 \ExternalCorrelationLower{} to \ExternalCorrelationUpper).
-Because cross-patient CD8--macrophage correlation was not a calibration target,
-this comparison is an out-of-sample diagnostic of the fixed covariance
-structure rather than a failure to reproduce a fitted statistic.
+Because the fitting method does not estimate cross-patient correlations from
+the calibration corpus, this comparison evaluates the elicited, fixed
+between-patient covariance structure out of sample rather than testing
+reproduction of a fitted statistic.
+The discrepancy illustrates why paired patient-level measurements are needed
+to estimate and test population correlation structure; collections of
+separately reported marginal summaries cannot identify these relationships.
 This external check therefore supports the scale of mean
 CD8 infiltration but not the CD163 density, CD8 distributional shape, or their
-cross-patient association. The macrophage scale discrepancy must be interpreted
-as assay-sensitive: the
-calibration source used hierarchical lineage phenotyping, whereas the external
-study classified marker-positive cells in registered serial sections using a
-separate HALO pipeline.
+cross-patient association. The macrophage scale discrepancy should also be
+interpreted in light of measurement differences. The calibration source used
+hierarchical lineage phenotyping, whereas the external study counted
+CD163-positive cells in registered serial sections using a separate HALO
+pipeline. CD163 positivity is not identical to the model's M2 lineage, and
+differences in phenotype definitions, regions of interest, and image analysis
+can therefore shift the apparent macrophage density even for similar tissue.
 
 \begin{figure}[htbp]
 \centering
@@ -799,8 +809,9 @@ aggregate, mostly cross-sectional measurements assembled across studies rather
 than longitudinal multivariate patient profiles. Assay denominators, tissue
 regions, preservation, and phenotyping differ among sources even when their
 biological labels appear similar. The between-patient correlation structure is
-fixed from elicited latent biological axes because the available studies do not
-identify a \VariedParameters-dimensional patient covariance matrix. Structural uncertainty,
+fixed from elicited latent biological axes and is not estimated during
+calibration because the available studies do not identify a
+\VariedParameters-dimensional patient covariance matrix. Structural uncertainty,
 including omitted spatial organization and biology absent from the ODE model,
 is not eliminated by posterior calibration. Neural-network emulators and the
 sensitivity reduction introduce approximations into fitting, although the

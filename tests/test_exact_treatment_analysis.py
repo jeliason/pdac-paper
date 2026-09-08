@@ -24,8 +24,10 @@ def synthetic_exact_frame() -> pd.DataFrame:
                 "population_id": population_id,
                 "patient_id": patient_id,
                 "sample_index": 4 * population_id + patient_id,
+                "status__diagnosis": 0,
             }
             untreated = 1.0 + population_id + patient_id
+            row["cd8_treg_ratio__diagnosis"] = untreated
             for arm, multiplier in (("untreated", 1.0), ("gvax", 2.0), ("nivo", 4.0)):
                 row[f"status__{arm}"] = 0
                 for endpoint in ENDPOINTS:
@@ -41,6 +43,8 @@ def test_exact_prefix_preserves_pairing_and_both_contrasts():
     assert np.allclose(summary["contrast_quantiles"]["nivo_vs_gvax"], 1.0)
     favorable = summary["response_categories"]["gvax_vs_untreated"]["20pct"][:, 2]
     assert np.allclose(favorable, 1.0)
+    assert np.allclose(summary["diagnosis_change_categories"]["untreated"][:, 1], 1.0)
+    assert np.allclose(summary["diagnosis_change_categories"]["gvax"][:, 2], 1.0)
 
 
 def test_exact_prefix_uses_common_complete_patients():
@@ -85,6 +89,16 @@ def test_exact_outputs_are_generated_from_summary(tmp_path):
     assert (
         record["paired_cd8_treg_log2_fold_change"]["nivo_vs_gvax"]
         ["patient_quantiles"]["median"]["posterior_median"]
+        == 1.0
+    )
+    assert (
+        record["cd8_treg_change_from_diagnosis_20pct"]["untreated"]
+        ["within_20pct"]["posterior_median"]
+        == 1.0
+    )
+    assert (
+        record["cd8_treg_change_from_diagnosis_20pct"]["untreated"]
+        ["within_20pct"]["posterior_mean"]
         == 1.0
     )
 

@@ -1136,7 +1136,7 @@
   "treatment_analysis": {
     "status": "exact_qsp_treatment_analysis",
     "numerical_record": "paper/exact_treatment_numbers.json",
-    "sha256": "71f88e62531281d21e589c46f36efde6b6003dec5bc7c909ca6133e5d3e03226",
+    "sha256": "6e3c6e18c96944ed0e2fbc152d30f8e128708246733264dd26479ff1c4a02983",
     "campaign_tag": "pdac_paper_exact_day21_corrected_de_4k20k",
     "population_size_per_draw": 500,
     "n_posterior_populations": 100

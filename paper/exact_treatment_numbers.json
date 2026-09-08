@@ -1777,6 +1777,68 @@
       }
     }
   },
+  "cd8_treg_change_from_diagnosis_20pct": {
+    "untreated": {
+      "decreased": {
+        "posterior_mean": 0.07338682562450831,
+        "posterior_q05": 0.01705232436939754,
+        "posterior_median": 0.06702133347591296,
+        "posterior_q95": 0.1547479674796748
+      },
+      "within_20pct": {
+        "posterior_mean": 0.6386636840058039,
+        "posterior_q05": 0.47768547036256553,
+        "posterior_median": 0.6459149491852609,
+        "posterior_q95": 0.79471638296193
+      },
+      "increased": {
+        "posterior_mean": 0.28794949036968776,
+        "posterior_q05": 0.12863046722534727,
+        "posterior_median": 0.2801110432602687,
+        "posterior_q95": 0.46934326710816776
+      }
+    },
+    "gvax": {
+      "decreased": {
+        "posterior_mean": 0.06532358330520863,
+        "posterior_q05": 0.007818152798467759,
+        "posterior_median": 0.04898114698577557,
+        "posterior_q95": 0.18506769346484556
+      },
+      "within_20pct": {
+        "posterior_mean": 0.11777252071249525,
+        "posterior_q05": 0.04245678191489362,
+        "posterior_median": 0.10874125874125873,
+        "posterior_q95": 0.2149824001559017
+      },
+      "increased": {
+        "posterior_mean": 0.8169038959822958,
+        "posterior_q05": 0.6234704228617801,
+        "posterior_median": 0.8230323247741205,
+        "posterior_q95": 0.9384856002588717
+      }
+    },
+    "nivo": {
+      "decreased": {
+        "posterior_mean": 0.06715551940348945,
+        "posterior_q05": 0.007818152798467759,
+        "posterior_median": 0.05179670338883579,
+        "posterior_q95": 0.18049514887922383
+      },
+      "within_20pct": {
+        "posterior_mean": 0.11784382213611087,
+        "posterior_q05": 0.0400933908045977,
+        "posterior_median": 0.10949016418441519,
+        "posterior_q95": 0.22796482196482196
+      },
+      "increased": {
+        "posterior_mean": 0.8150006584603995,
+        "posterior_q05": 0.6354201603202894,
+        "posterior_median": 0.820661034533867,
+        "posterior_q95": 0.9405316633579442
+      }
+    }
+  },
   "convergence": {
     "125": {
       "minimum_complete_patients": {

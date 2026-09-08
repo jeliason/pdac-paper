@@ -43,6 +43,7 @@ PAPER = ROOT / "paper"
 BLUE = "#1769C2"
 ORANGE = "#E67E22"
 GREEN = "#16856B"
+RED = "#C44E52"
 GRAY = "#6E7781"
 ARM_COLORS = {"untreated": GRAY, "gvax": BLUE, "nivo": ORANGE}
 ENDPOINT_LABELS = {
@@ -155,6 +156,16 @@ def build_record(
                 for threshold, categories in summary["response_categories"][contrast].items()
             },
         }
+    diagnosis_change_record = {
+        arm: {
+            label: {
+                "posterior_mean": float(np.mean(values[:, index])),
+                **interval_record(values[:, index]),
+            }
+            for index, label in enumerate(("decreased", "within_20pct", "increased"))
+        }
+        for arm, values in summary["diagnosis_change_categories"].items()
+    }
     return {
         "schema_version": 1,
         "status": "exact_qsp_treatment_analysis",
@@ -164,6 +175,7 @@ def build_record(
         "provenance": provenance,
         "endpoint_patient_quantiles": endpoint_record,
         "paired_cd8_treg_log2_fold_change": contrast_record,
+        "cd8_treg_change_from_diagnosis_20pct": diagnosis_change_record,
         "convergence": convergence,
         "analysis_counts": analysis_counts,
     }
@@ -255,7 +267,7 @@ def draw_arm_intervals(ax, arms: dict[str, np.ndarray]) -> None:
 def figure_treatment(summary: dict[str, object], output: Path) -> None:
     output = Path(output)
     set_style()
-    fig, axes = plt.subplots(2, 2, figsize=(7.2, 6.1))
+    fig, axes = plt.subplots(2, 2, figsize=(7.2, 5.6))
     for number, (ax, endpoint) in enumerate(zip(axes.flat[:3], PRIMARY_ENDPOINTS)):
         draw_arm_intervals(ax, summary["endpoints"][endpoint])
         ax.set_yticks((2, 1, 0), ("q10", "median", "q90"))
@@ -268,39 +280,55 @@ def figure_treatment(summary: dict[str, object], output: Path) -> None:
     axes[0, 0].legend(frameon=False, loc="upper right", handletextpad=0.35)
 
     ax = axes[1, 1]
-    category_labels = ("Unfavorable", "Neutral", "Favorable")
-    y = np.arange(len(category_labels))[::-1]
-    for contrast, color, label in (
-        ("gvax_vs_untreated", GREEN, "GVAX vs untreated"),
-        ("nivo_vs_gvax", BLUE, "Nivolumab vs GVAX"),
-    ):
-        values = np.asarray(summary["response_categories"][contrast]["20pct"])
-        interval = posterior_interval(values)
-        offset = 0.10 if contrast == "gvax_vs_untreated" else -0.10
-        errors = np.vstack((interval[1] - interval[0], interval[2] - interval[1]))
-        ax.errorbar(
-            interval[1],
-            y + offset,
-            xerr=errors,
-            fmt="o",
-            markersize=3.8,
-            linewidth=1.4,
+    arm_order = ("untreated", "gvax", "nivo")
+    arm_tick_labels = ("Untreated", "GVAX\n+ Cy", "GVAX + Cy\n+ nivolumab")
+    category_labels = ("Decrease", "Within 20%", "Increase")
+    category_colors = (RED, "#A0A6AD", GREEN)
+    bottoms = np.zeros(len(arm_order))
+    fractions_by_arm = np.asarray(
+        [
+            np.mean(summary["diagnosis_change_categories"][arm], axis=0)
+            for arm in arm_order
+        ]
+    )
+    for index, (category, color) in enumerate(zip(category_labels, category_colors)):
+        widths = fractions_by_arm[:, index]
+        ax.bar(
+            np.arange(len(arm_order)),
+            widths,
+            width=0.62,
+            bottom=bottoms,
             color=color,
-            label=label,
+            edgecolor="white",
+            linewidth=0.8,
+            label=category,
             zorder=3,
         )
-    ax.set_xlim(0, 1.04)
-    ax.set_ylim(-0.45, 2.45)
-    ax.xaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
-    ax.set_yticks(y, category_labels)
-    ax.tick_params(axis="y", length=0)
-    ax.set_xlabel("Patient fraction")
-    ax.set_title("Response categories (20% threshold)", loc="left", pad=3)
-    ax.legend(frameon=False, loc="upper right", fontsize=7)
+        for x, (bottom, width) in enumerate(zip(bottoms, widths)):
+            if width >= 0.045:
+                ax.text(
+                    x,
+                    bottom + width / 2,
+                    f"{100 * width:.0f}%",
+                    ha="center",
+                    va="center",
+                    fontsize=7,
+                    color="white" if color in (RED, GREEN) else "#202124",
+                )
+        bottoms += widths
+    ax.set_xlim(-0.55, 2.55)
+    ax.set_ylim(0, 1.2)
+    ax.set_xticks(np.arange(3), arm_tick_labels)
+    ax.tick_params(axis="x", length=0, labelsize=7)
+    ax.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+    ax.set_yticks((0, 0.25, 0.5, 0.75, 1.0))
+    ax.set_ylabel("Patient fraction")
+    ax.set_title("CD8/Treg change from diagnosis", loc="left", pad=3)
+    ax.legend(frameon=False, loc="upper center", ncol=3, fontsize=6.5)
     ax.text(-0.11, 1.02, "D", transform=ax.transAxes, fontweight="bold", fontsize=10)
-    clean_axis(ax, "x")
+    clean_axis(ax, "y")
 
-    fig.subplots_adjust(left=0.105, right=0.985, bottom=0.075, top=0.955, hspace=0.60, wspace=0.34)
+    fig.subplots_adjust(left=0.105, right=0.985, bottom=0.08, top=0.95, hspace=0.52, wspace=0.34)
     output.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output)
     plt.close(fig)

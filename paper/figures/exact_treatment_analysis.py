@@ -15,6 +15,7 @@ ARM_SCENARIOS = {
     "gvax": "gvax_neoadjuvant_zheng2022",
     "nivo": "gvax_nivo_neoadjuvant_zheng2022",
 }
+DIAGNOSIS_SCENARIO = "baseline_no_treatment"
 ARM_LABELS = {
     "untreated": "Untreated",
     "gvax": "GVAX + Cy",
@@ -113,7 +114,31 @@ def load_campaign(
             table, on="sample_index", how="left", validate="many_to_one"
         )
 
-    if restored[[f"status__{arm}" for arm in ARM_SCENARIOS]].isna().any().any():
+    diagnosis_path = reduced_dir / f"exact_{DIAGNOSIS_SCENARIO}.parquet"
+    diagnosis_record = summary["arms"][DIAGNOSIS_SCENARIO]
+    if diagnosis_record["sha256"] != sha256(diagnosis_path):
+        raise ValueError("diagnosis-state reduced-file hash does not match summary")
+    diagnosis = pd.read_parquet(diagnosis_path)
+    if len(diagnosis) != expected or diagnosis["sample_index"].duplicated().any():
+        raise ValueError("diagnosis state does not contain one row per exact simulation")
+    diagnosis_columns = ["sample_index", "status", "cd8_treg_ratio@0"]
+    missing = [column for column in diagnosis_columns if column not in diagnosis]
+    if missing:
+        raise ValueError(f"diagnosis state is missing exact endpoints: {missing}")
+    diagnosis = diagnosis[diagnosis_columns].rename(
+        columns={
+            "status": "status__diagnosis",
+            "cd8_treg_ratio@0": "cd8_treg_ratio__diagnosis",
+        }
+    )
+    restored = restored.merge(
+        diagnosis, on="sample_index", how="left", validate="many_to_one"
+    )
+
+    status_columns = [f"status__{arm}" for arm in ARM_SCENARIOS] + [
+        "status__diagnosis"
+    ]
+    if restored[status_columns].isna().any().any():
         raise ValueError("one or more mapped patients are absent from a treatment arm")
     provenance = {
         "pool_meta": pool_meta,
@@ -142,6 +167,7 @@ def summarize_population_prefix(frame: pd.DataFrame, size: int) -> dict[str, obj
         "contrasts": {},
         "contrast_quantiles": {},
         "response_categories": {},
+        "diagnosis_change_categories": {},
     }
     status_ok = np.logical_and.reduce(
         [selected[f"status__{arm}"].to_numpy() == 0 for arm in ARM_SCENARIOS]
@@ -181,6 +207,33 @@ def summarize_population_prefix(frame: pd.DataFrame, size: int) -> dict[str, obj
     balance_valid = status_ok & np.logical_and.reduce(
         [np.isfinite(values) & (values > 0) for values in balance.values()]
     )
+    diagnosis_balance = selected["cd8_treg_ratio__diagnosis"].to_numpy(dtype=float)
+    diagnosis_valid = (
+        balance_valid
+        & (selected["status__diagnosis"].to_numpy() == 0)
+        & np.isfinite(diagnosis_balance)
+        & (diagnosis_balance > 0)
+    )
+    for arm in ARM_SCENARIOS:
+        categories = []
+        for population_id in population_ids:
+            usable = (
+                (selected["population_id"].to_numpy() == population_id)
+                & diagnosis_valid
+            )
+            fold_change = balance[arm][usable] / diagnosis_balance[usable]
+            if not len(fold_change):
+                raise ValueError(
+                    f"no complete diagnosis-to-day-21 patients in population {population_id}"
+                )
+            categories.append(
+                (
+                    np.mean(fold_change < 0.8),
+                    np.mean((fold_change >= 0.8) & (fold_change <= 1.2)),
+                    np.mean(fold_change > 1.2),
+                )
+            )
+        summaries["diagnosis_change_categories"][arm] = np.asarray(categories)
     for contrast, (numerator, denominator) in CONTRASTS.items():
         patient_deltas = []
         quantiles = []
