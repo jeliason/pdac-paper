@@ -575,8 +575,10 @@ practical-change threshold, posterior-median patient fractions were
 \GvaxFavorablePercentLower--\GvaxFavorablePercentUpper\%.
 
 In contrast, the incremental addition of nivolumab produced little day-21
-% is this unbiological? i thought adding nivo would have helped
-change in most patients. The posterior median of the patient-median $\Delta_N$
+change in most patients. This result indicates little additional remodeling of
+the modeled CD8/Treg composition by that early time point; it does not imply an
+absence of functional T-cell reinvigoration or later clinical benefit. The
+posterior median of the patient-median $\Delta_N$
 was \NivoContrastMedian{} log$_2$ units (90\% posterior interval,
 \NivoContrastMedianLower--\NivoContrastMedianUpper), and the typical-population
 10th and 90th patient percentiles were \NivoContrastQTen{} and
@@ -585,15 +587,15 @@ was \NivoContrastMedian{} log$_2$ units (90\% posterior interval,
 \NivoFavorablePercent\% favorable under the 20\% threshold, although the
 corresponding 90\% posterior intervals allowed tails of up to
 \NivoUnfavorablePercentUpper\% unfavorable and \NivoFavorablePercentUpper\%
-favorable. These conclusions were stable across the nested 125-, 250-, and
-500-patient analyses;
-% what are these analyses?
-both paired contrasts are reported across all three
-thresholds in Supplementary Table~S7.
+favorable. Nested Monte Carlo checks using the first 125, 250, and 500 selected
+rows per posterior population gave consistent effect estimates and response
+fractions (Supplementary Table~S9). Sensitivity of both paired contrasts to
+10\%, 20\%, and 50\% practical-change thresholds is reported in Supplementary
+Table~S7.
 
-The component distributions show why the integrative balance should not be
-% what is the integrative balance?
-interpreted without its numerator and denominator. Posterior medians of the
+The component distributions are necessary for interpreting the CD8/Treg ratio,
+because a similar ratio can arise from different changes in its numerator and
+denominator. Posterior medians of the
 within-population patient-median tumor CD8 fraction were
 \TreatmentCDEightUntreatedMedianPercent\% untreated,
 \TreatmentCDEightGvaxMedianPercent\% with GVAX, and
@@ -603,13 +605,19 @@ fractions were \TreatmentTregUntreatedMedianPercent\%,
 Exhausted-CD8 fractions were \TreatmentExhaustedCDEightUntreatedMedianPercent\%,
 \TreatmentExhaustedCDEightGvaxMedianPercent\%, and
 \TreatmentExhaustedCDEightNivoMedianPercent\%, respectively. The complete exact
-endpoint inventory is provided in Supplementary Table~S8. Of
-\ExactSampledRows{} sampled patient rows, \ExactCompleteRows{} had successful,
-% what are these samplied patient rows? why is it so low? i thought the filtering would ensure the cohorts were eligible during fitting
-finite exact outputs in all three arms and entered paired analysis. The median
+endpoint inventory is provided in Supplementary Table~S8. The exact treatment
+analysis comprised \ExactSampledRows{} virtual-patient assignments:
+\ExactPatientsPerPopulation{} patients sampled from each of
+\ExactPosteriorPopulations{} posterior populations. Of these, \ExactCompleteRows{}
+had successful, finite exact outputs in all three arms and entered paired
+analysis. Sampling was proportional to the diagnosis classifier's eligibility
+probability rather than restricted to rows guaranteed to pass the exact model's
+deterministic diagnosis criteria. Consequently, exact re-execution excluded
+\ExactDiagnosisWindowRejections{} assignments outside those criteria,
+\ExactIntegrationFailureRejections{} with integration failures, and
+\ExactNonfiniteRejections{} with a nonfinite endpoint. The median
 complete count was \ExactCompleteMedianPerPopulation{} patients per posterior
 population (range, \ExactCompleteMinimumPerPopulation--\ExactCompleteMaximumPerPopulation).
-% how are we determining the number of patients per posterior population?
 
 \begin{figure}[htbp]
 \centering
@@ -617,13 +625,12 @@ population (range, \ExactCompleteMinimumPerPopulation--\ExactCompleteMaximumPerP
 \caption{Exact paired treatment projections at day 21. (A--C) Patient-level
 quantiles of tumor CD8, Treg, and exhausted-CD8 fractions under untreated
 progression, GVAX plus cyclophosphamide, and addition of nivolumab. Points are
-posterior medians and bars are 90\% posterior intervals. (D) Posterior median
-and 90\% posterior bands for the within-population cumulative distributions of
-$\Delta_G$ and $\Delta_N$. Dashed lines mark the 0.8- and 1.2-fold
-practical-change thresholds.}
+posterior medians and bars are 90\% posterior intervals. (D) Posterior medians
+and 90\% intervals for the within-population fractions classified as
+unfavorable ($<0.8$-fold), neutral (0.8--1.2-fold), or favorable
+($>1.2$-fold) changes in CD8/Treg ratio.}
 \label{fig:treatment-response}
 \end{figure}
-% I don't really understand panel D. Like what is the point of showing it? Also I don't want text just floating at the bottom. Such text should only be in captions. Figures should generally be pretty sparse of text, in my taste.
 \FloatBarrier
 
 \subsection{An independent cohort reveals an assay-sensitive macrophage
@@ -661,11 +668,13 @@ The observed Pearson correlation between log CD8 and log CD163 density was
 \ExternalCorrelationObserved; posterior predictive cohorts were centered near
 zero (median \ExternalCorrelationPredicted; 90\% interval,
 \ExternalCorrelationLower{} to \ExternalCorrelationUpper).
-% We didn't fit correlation, so this result is not too surprising at this stage.
+Because cross-patient CD8--macrophage correlation was not a calibration target,
+this comparison is an out-of-sample diagnostic of the fixed covariance
+structure rather than a failure to reproduce a fitted statistic.
 This external check therefore supports the scale of mean
 CD8 infiltration but not the CD163 density, CD8 distributional shape, or their
-% might be good to say that macro results are likely assay-sensitive
-cross-patient association. The macrophage result is assay-sensitive: the
+cross-patient association. The macrophage scale discrepancy must be interpreted
+as assay-sensitive: the
 calibration source used hierarchical lineage phenotyping, whereas the external
 study classified marker-positive cells in registered serial sections using a
 separate HALO pipeline.
@@ -680,13 +689,11 @@ posterior-predictive cohort of the same size; modeled M2 density is reconstructe
 from total TAM and the M1/M2 ratio. (C) Observed summaries (black diamonds) and
 90\% posterior-predictive intervals (blue points and bars). Green intervals
 compare observed CD163 with total modeled TAM as a sensitivity mapping.
-(D) Posterior-predictive distribution of the cross-patient Pearson correlation
-between log densities and the digitized observed value. The digitization
-recovered \ExternalDigitizedPairs{} pairs and its summaries are approximate. Scatter axes show the
-central 99\% of the pooled observed and simulated values.}
+The digitization recovered \ExternalDigitizedPairs{} pairs and its summaries
+are approximate. Scatter axes show the central 99\% of the pooled observed and
+simulated values.}
 \label{fig:external-sivakumar}
 \end{figure}
-% I don't think we need figure d. ar we need something better to replace it. just seems like a space consumer atp.
 \FloatBarrier
 
 \section{Discussion}
@@ -1226,7 +1233,13 @@ target and the interval is short relative to durable tumor control.
 
 Exact treatment analysis used \ExactPosteriorPopulations{} posterior states
 balanced across the \PosteriorEnsembles{} ensembles and
-\ExactPatientsPerPopulation{} eligibility-proportionally sampled patients per state. The
+\ExactPatientsPerPopulation{} eligibility-proportionally sampled patients per state.
+This was the largest rung in a 125/250/500-patient convergence ladder, chosen to
+improve precision for population tails while keeping exact simulation
+tractable. Eligibility probabilities came from the same fixed diagnosis
+classifier used during fitting; they supplied sampling weights, not a hard
+guarantee that every row would satisfy the exact simulator's diagnosis-time
+admissibility rules. The
 same reconstructed patient parameter vector was simulated under $U$, $G$, and
 $N$, and paired contrasts were retained only when all three exact trajectories
 completed successfully and passed the model's diagnosis-time admissibility

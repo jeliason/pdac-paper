@@ -913,7 +913,7 @@ def figure_external_validation(external, output: Path):
         )
         clean_axis(ax, grid_axis="both")
 
-    ax = fig.add_subplot(grid[1, 0])
+    ax = fig.add_subplot(grid[1, :])
     labels = ("CD8 mean", "CD8 SD", "CD8 median", "CD163 Q1", "CD163 median", "CD163 Q3")
     y = np.arange(len(labels))[::-1]
     posterior = np.quantile(
@@ -961,31 +961,6 @@ def figure_external_validation(external, output: Path):
     ax.set_xlabel(r"Cell density (cells/mm$^2$)")
     ax.set_title("External density summaries", loc="left", pad=4)
     ax.text(-0.13, 1.02, "C", transform=ax.transAxes, fontweight="bold", fontsize=10)
-    clean_axis(ax, grid_axis="x")
-
-    ax = fig.add_subplot(grid[1, 1])
-    correlations = external["posterior_correlation"]
-    ax.hist(
-        correlations,
-        bins=14,
-        density=True,
-        color=LIGHT_BLUE,
-        edgecolor="white",
-        linewidth=0.5,
-    )
-    ax.axvline(np.median(correlations), color=BLUE, linewidth=1.7, label="Posterior median")
-    ax.axvline(
-        external["observed_correlation"],
-        color="#202124",
-        linewidth=1.5,
-        linestyle="--",
-        label="Observed",
-    )
-    ax.set_xlabel("Pearson correlation of log densities")
-    ax.set_ylabel("Posterior density")
-    ax.set_title("CD8-CD163 association", loc="left", pad=4)
-    ax.legend(frameon=False, fontsize=7)
-    ax.text(-0.13, 1.02, "D", transform=ax.transAxes, fontweight="bold", fontsize=10)
     clean_axis(ax, grid_axis="x")
 
     fig.subplots_adjust(left=0.125, right=0.985, bottom=0.09, top=0.965)

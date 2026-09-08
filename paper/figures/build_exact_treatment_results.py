@@ -268,44 +268,39 @@ def figure_treatment(summary: dict[str, object], output: Path) -> None:
     axes[0, 0].legend(frameon=False, loc="upper right", handletextpad=0.35)
 
     ax = axes[1, 1]
-    contrasts = summary["contrasts"]
-    pooled = np.concatenate([delta for rows in contrasts.values() for delta in rows])
-    low, high = np.quantile(pooled, (0.0025, 0.9975))
-    padding = max(0.05, 0.08 * (high - low))
-    grid = np.linspace(low - padding, high + padding, 350)
+    category_labels = ("Unfavorable", "Neutral", "Favorable")
+    y = np.arange(len(category_labels))[::-1]
     for contrast, color, label in (
         ("gvax_vs_untreated", GREEN, "GVAX vs untreated"),
         ("nivo_vs_gvax", BLUE, "Nivolumab vs GVAX"),
     ):
-        cdfs = np.asarray(
-            [
-                np.searchsorted(np.sort(delta), grid, side="right") / len(delta)
-                for delta in contrasts[contrast]
-            ]
+        values = np.asarray(summary["response_categories"][contrast]["20pct"])
+        interval = posterior_interval(values)
+        offset = 0.10 if contrast == "gvax_vs_untreated" else -0.10
+        errors = np.vstack((interval[1] - interval[0], interval[2] - interval[1]))
+        ax.errorbar(
+            interval[1],
+            y + offset,
+            xerr=errors,
+            fmt="o",
+            markersize=3.8,
+            linewidth=1.4,
+            color=color,
+            label=label,
+            zorder=3,
         )
-        interval = posterior_interval(cdfs)
-        ax.fill_between(grid, interval[0], interval[2], color=color, alpha=0.15)
-        ax.plot(grid, interval[1], color=color, linewidth=1.7, label=label)
-    for fold in (0.8, 1.2):
-        ax.axvline(np.log2(fold), color=GRAY, linewidth=0.8, linestyle="--")
-    ax.set_ylim(0, 1)
-    ax.set_xlim(grid[0], grid[-1])
-    ax.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
-    ax.set_xlabel(r"Paired $\log_2$ fold change in CD8/Treg")
-    ax.set_ylabel("Cumulative patient fraction")
-    ax.set_title("Paired immune-balance contrasts", loc="left", pad=3)
-    ax.legend(frameon=False, loc="lower right")
+    ax.set_xlim(0, 1.04)
+    ax.set_ylim(-0.45, 2.45)
+    ax.xaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+    ax.set_yticks(y, category_labels)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlabel("Patient fraction")
+    ax.set_title("Response categories (20% threshold)", loc="left", pad=3)
+    ax.legend(frameon=False, loc="upper right", fontsize=7)
     ax.text(-0.11, 1.02, "D", transform=ax.transAxes, fontweight="bold", fontsize=10)
-    clean_axis(ax, "both")
+    clean_axis(ax, "x")
 
-    fig.text(
-        0.5,
-        0.018,
-        "A-C: within-population patient quantiles; points are posterior medians and bars are 90% intervals",
-        ha="center",
-        fontsize=8,
-    )
-    fig.subplots_adjust(left=0.105, right=0.985, bottom=0.09, top=0.955, hspace=0.60, wspace=0.34)
+    fig.subplots_adjust(left=0.105, right=0.985, bottom=0.075, top=0.955, hspace=0.60, wspace=0.34)
     output.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output)
     plt.close(fig)
