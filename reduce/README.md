@@ -36,6 +36,10 @@ python ../pdac-paper/reduce/submit.py \
 `qsp-hpc-tools`. Each parameter vector is evolved once to the common diagnosis
 state, then that state is branched into baseline, untreated progression, GVAX
 plus low-dose cyclophosphamide, and GVAX plus cyclophosphamide plus nivolumab.
+The untreated progression branch uses the paper-specific
+`reduce/scenarios/clinical_progression_day21.yaml`, which stops at the paired
+day-21 endpoint rather than continuing through the model's one-year
+natural-history scenario.
 Do not replace this with separate per-arm submissions, which repeat the costly
 initialization and weaken the paired-run audit trail.
 

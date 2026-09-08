@@ -28,6 +28,11 @@ ARMS = [
     "gvax_nivo_neoadjuvant_zheng2022",
 ]
 CADENCE_HOURS = 12.0
+PAPER_SCENARIO_OVERRIDES = {
+    "clinical_progression": Path(__file__).resolve().parent
+    / "scenarios"
+    / "clinical_progression_day21.yaml",
+}
 
 
 def main() -> None:
@@ -62,7 +67,12 @@ def main() -> None:
     for a in arms:
         if a not in ARMS:
             raise SystemExit(f"unknown arm {a!r}; known: {ARMS}")
-    scen_yamls = {a: Path(args.scenarios_dir) / f"{a}.yaml" for a in arms}
+    scen_yamls = {
+        arm: PAPER_SCENARIO_OVERRIDES.get(
+            arm, Path(args.scenarios_dir) / f"{arm}.yaml"
+        )
+        for arm in arms
+    }
     for p in [drug_yaml, healthy_yaml, model_structure, *scen_yamls.values()]:
         if not p.exists():
             raise SystemExit(f"missing {p}; run from the pdac-build repo root")

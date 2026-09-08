@@ -1,0 +1,27 @@
+scenario_id: "clinical_progression_day21_exact"
+
+scenario_context: |
+  Untreated PDAC progression from the shared diagnosis state through the
+  prespecified day-21 treatment-comparison endpoint. This paper-specific
+  scenario truncates the model's one-year clinical-progression scenario because
+  later natural-history outcomes are not part of the treatment analysis.
+
+sim_config:
+  start_time: 0
+  stop_time: 21
+  time_units: "day"
+  solver: "sundials"
+  abs_tolerance: 1.0e-9
+  rel_tolerance: 1.0e-6
+  initialization_function: "evolve_to_diagnosis"
+
+dosing:
+  drugs: []
+
+indication: "PDAC"
+
+notes: |
+  Exact untreated comparator for the PDAC paper. The fused runner evolves each
+  patient to diagnosis once and branches this no-treatment trajectory alongside
+  the two neoadjuvant treatment trajectories. Stop at day 21 so failures or
+  stiffness after the reported endpoint cannot invalidate a usable paired run.
