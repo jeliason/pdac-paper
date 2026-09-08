@@ -62,15 +62,15 @@ def sha256(path: Path) -> str:
 
 
 def git_state(path: Path) -> dict[str, object]:
+    dirty_paths = subprocess.check_output(
+        ["git", "-C", str(path), "status", "--porcelain"], text=True
+    ).splitlines()
     return {
         "commit": subprocess.check_output(
             ["git", "-C", str(path), "rev-parse", "HEAD"], text=True
         ).strip(),
-        "dirty": bool(
-            subprocess.check_output(
-                ["git", "-C", str(path), "status", "--porcelain"], text=True
-            ).strip()
-        ),
+        "dirty": bool(dirty_paths),
+        "dirty_paths": dirty_paths,
     }
 
 
@@ -205,6 +205,10 @@ def main() -> None:
         "source": {
             "pdac_paper": git_state(ROOT),
             "vpop2": git_state(vpop2_root),
+            "posterior_reconstruction_code": {
+                "path": "tools/pdac_numpy.py",
+                "sha256": sha256(vpop2_root / "tools" / "pdac_numpy.py"),
+            },
             "qspio_pdac": git_state(model_root),
             "posterior_artifacts": artifact_hashes,
         },
