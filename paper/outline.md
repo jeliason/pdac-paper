@@ -99,17 +99,17 @@ not the scientific subject.
 - Identify coherent biological phenotypes or axes only if they are robust and
   interpretable.
 
-### 6. Paired virtual-patient simulations reveal heterogeneous immunotherapy responses
+### 6. Exact paired virtual-patient simulations reveal heterogeneous immunotherapy responses
 
-- Compare GVAX versus GVAX plus nivolumab in the same virtual patients.
+- Compare untreated progression, GVAX, and GVAX plus nivolumab in the same
+  virtual patients using exact QSP simulations.
 - Define response using prespecified biological or tumor endpoints.
 - Quantify the fraction and range of patients with favorable, neutral, and
   unfavorable responses.
 - Relate baseline biological features to treatment response without claiming
   causal biomarkers unless the analysis supports that interpretation.
-- State explicitly that untreated day-21 immune outputs were not retained by
-  the production emulator, so GVAX versus untreated is not approximated by a
-  diagnosis-time comparison.
+- Report nested 125-, 250-, and 500-patient checks and retain the largest
+  population only if the conclusions are stable.
 
 ### 7. Predictive evaluation tests the population outside its calibration data
 

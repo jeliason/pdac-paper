@@ -158,11 +158,6 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=PAPER / "tables" / "external_sivakumar.tex",
     )
-    parser.add_argument(
-        "--response-sensitivity-table",
-        type=Path,
-        default=PAPER / "tables" / "response_threshold_sensitivity.tex",
-    )
     return parser.parse_args()
 
 
@@ -1370,20 +1365,16 @@ def main():
         args.output_dir / "posterior_predictive_check.pdf",
         args.output_dir / "parameter_learning.pdf",
         args.output_dir / "baseline_heterogeneity.pdf",
-        args.output_dir / "treatment_response.pdf",
         args.output_dir / "external_sivakumar.pdf",
     )
     figure_ppc(ppc_rows, outputs[0])
     figure_parameter_learning(learning, outputs[1])
     figure_baseline(baseline, outputs[2])
-    figure_treatment(treatment, deltas, categories, outputs[3])
-    figure_external_validation(external, outputs[4])
+    figure_external_validation(external, outputs[3])
     write_learning_csv(learning, args.learning_csv)
     write_learning_table(learning, args.learning_table)
     write_external_table(external, args.external_table)
     write_external_tex(external, args.external_tex)
-    write_response_sensitivity(categories, args.response_sensitivity_table)
-
     summary = build_summary(
         post,
         posterior_release,
@@ -1398,6 +1389,40 @@ def main():
         learning,
         external,
     )
+    summary["emulator_treatment_screening"] = {
+        "status": "not_used_for_manuscript_treatment_results",
+        "treated_patient_quantiles": summary.pop("treated_patient_quantiles"),
+        "incremental_nivolumab_cd8_treg_log2_fold_change": summary.pop(
+            "incremental_nivolumab_cd8_treg_log2_fold_change"
+        ),
+    }
+    summary["limitations"] = [
+        limitation
+        for limitation in summary["limitations"]
+        if "untreated day-21 immune readouts" not in limitation
+    ]
+    exact_numbers = PAPER / "exact_treatment_numbers.json"
+    if exact_numbers.exists():
+        exact_record = json.loads(exact_numbers.read_text())
+        exact_fit_tag = exact_record.get("posterior_release", {}).get("fit_tag")
+        if exact_fit_tag != posterior_release["fit_tag"]:
+            raise ValueError(
+                "existing exact treatment record belongs to a different posterior"
+            )
+        summary["treatment_analysis"] = {
+            "status": "exact_qsp_treatment_analysis",
+            "numerical_record": str(exact_numbers.relative_to(ROOT)),
+            "sha256": sha256(exact_numbers),
+            "campaign_tag": exact_record["provenance"]["reduction_summary"][
+                "campaign_tag"
+            ],
+            "population_size_per_draw": exact_record["population_size_per_draw"],
+            "n_posterior_populations": exact_record["n_posterior_populations"],
+        }
+    else:
+        summary["treatment_analysis"] = {
+            "status": "pending_exact_qsp_treatment_analysis"
+        }
     args.summary.parent.mkdir(parents=True, exist_ok=True)
     args.summary.write_text(json.dumps(summary, indent=2) + "\n")
     print(
@@ -1410,7 +1435,6 @@ def main():
                 args.learning_table,
                 args.external_table,
                 args.external_tex,
-                args.response_sensitivity_table,
                 args.summary,
             )
         ),

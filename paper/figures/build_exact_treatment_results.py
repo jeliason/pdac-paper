@@ -363,6 +363,11 @@ def main() -> None:
     manuscript_numbers = json.loads(args.manuscript_numbers.read_text())
     manuscript_numbers.pop("treated_patient_quantiles", None)
     manuscript_numbers.pop("incremental_nivolumab_cd8_treg_log2_fold_change", None)
+    manuscript_numbers["limitations"] = [
+        limitation
+        for limitation in manuscript_numbers.get("limitations", [])
+        if "untreated day-21 immune readouts" not in limitation
+    ]
     manuscript_numbers["treatment_analysis"] = {
         "status": "exact_qsp_treatment_analysis",
         "numerical_record": str(args.numbers.relative_to(ROOT)),
