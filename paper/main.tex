@@ -610,16 +610,16 @@ Exhausted-CD8 fractions were \TreatmentExhaustedCDEightUntreatedMedianPercent\%,
 endpoint inventory is provided in Supplementary Table~S8. The exact treatment
 analysis comprised \ExactSampledRows{} virtual-patient assignments:
 \ExactPatientsPerPopulation{} patients sampled from each of
-\ExactPosteriorPopulations{} posterior populations. Of these, \ExactCompleteRows{}
-had successful, finite exact outputs in all three arms and entered paired
-analysis. Sampling was proportional to the diagnosis classifier's eligibility
-probability rather than restricted to rows guaranteed to pass the exact model's
-deterministic diagnosis criteria. Consequently, exact re-execution excluded
-\ExactDiagnosisWindowRejections{} assignments outside those criteria,
-\ExactIntegrationFailureRejections{} with integration failures, and
-\ExactNonfiniteRejections{} with a nonfinite endpoint. The median
-complete count was \ExactCompleteMedianPerPopulation{} patients per posterior
-population (range, \ExactCompleteMinimumPerPopulation--\ExactCompleteMaximumPerPopulation).
+\ExactPosteriorPopulations{} posterior populations. Candidate patients were
+sampled using the same classifier employed during fitting, which estimates the
+probability that a parameter set will produce a valid diagnosis trajectory.
+Because the classifier is an approximation rather than the QSP simulator
+itself, diagnosis eligibility and successful integration were verified again
+during exact simulation. This yielded \ExactCompleteRows{} assignments with
+finite outputs in all three treatment arms. The median complete count was
+\ExactCompleteMedianPerPopulation{} patients per posterior population (range,
+\ExactCompleteMinimumPerPopulation--\ExactCompleteMaximumPerPopulation); detailed
+exclusion counts are reported in Supplementary Methods.
 
 \begin{figure}[htbp]
 \centering
