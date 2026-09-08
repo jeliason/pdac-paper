@@ -968,7 +968,8 @@ standard deviations, and minimum pairwise overlap of 90\% intervals was 0.924.
 These output-level diagnostics support the stability of the reported summaries
 while the parameter-level result retains a weak-direction mixing limitation.
 Posterior draws generate fresh virtual populations for posterior predictive
-checks and paired treatment comparisons.
+checks. Treatment comparisons were evaluated subsequently with the exact QSP
+simulator rather than the calibration emulators.
 
 Algorithm derivation, benchmark validation, and general convergence assessment
 of \texttt{vpop2} are reported in its separate methods paper. The present study
@@ -1055,6 +1056,18 @@ clustering is considered exploratory. Day-21 tumor-volume change is retained
 as a mechanistic projection, not a primary response, because the neoadjuvant
 corpus contains immune measurements at resection but no treated tumor-burden
 target and the interval is short relative to durable tumor control.
+
+Exact treatment analysis used 100 posterior states balanced across the four
+ensembles and 500 eligibility-proportionally sampled patients per state. The
+same reconstructed patient parameter vector was simulated under $U$, $G$, and
+$N$, and paired contrasts were retained only when all three exact trajectories
+completed successfully. Repeated selections from systematic resampling were
+simulated once and restored through an explicit patient-to-simulation mapping.
+The fused simulator shared initialization and diagnosis evolution before
+branching into the three day-21 scenarios. Within each posterior population,
+patients were deterministically shuffled and nested prefixes of 125, 250, and
+500 were analyzed to assess Monte Carlo stability. Further computational and
+provenance details are given in Supplementary Methods.
 
 \subsection{Independent publication-level assessment}
 \label{sec:external-assessment-methods}

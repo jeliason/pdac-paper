@@ -32,6 +32,7 @@ from paper.figures.exact_treatment_analysis import (  # noqa: E402
     convergence_record,
     load_campaign,
     posterior_interval,
+    sha256,
     summarize_population_prefix,
 )
 from scripts.check_posterior_status import require_ready  # noqa: E402
@@ -90,6 +91,12 @@ def parse_args() -> argparse.Namespace:
         "--numbers",
         type=Path,
         default=PAPER / "exact_treatment_numbers.json",
+    )
+    parser.add_argument(
+        "--manuscript-numbers",
+        type=Path,
+        default=PAPER / "numbers.json",
+        help="posterior results record in which stale emulator treatment fields are retired",
     )
     parser.add_argument(
         "--endpoint-table",
@@ -353,6 +360,18 @@ def main() -> None:
     record = build_record(final, convergence, provenance, release)
     args.numbers.parent.mkdir(parents=True, exist_ok=True)
     args.numbers.write_text(json.dumps(record, indent=2) + "\n")
+    manuscript_numbers = json.loads(args.manuscript_numbers.read_text())
+    manuscript_numbers.pop("treated_patient_quantiles", None)
+    manuscript_numbers.pop("incremental_nivolumab_cd8_treg_log2_fold_change", None)
+    manuscript_numbers["treatment_analysis"] = {
+        "status": "exact_qsp_treatment_analysis",
+        "numerical_record": str(args.numbers.relative_to(ROOT)),
+        "sha256": sha256(args.numbers),
+        "campaign_tag": provenance["reduction_summary"]["campaign_tag"],
+        "population_size_per_draw": int(final["population_size"]),
+        "n_posterior_populations": len(final["population_ids"]),
+    }
+    args.manuscript_numbers.write_text(json.dumps(manuscript_numbers, indent=2) + "\n")
     print(
         "saved exact treatment outputs:\n  "
         + "\n  ".join(

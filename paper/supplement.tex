@@ -2004,6 +2004,48 @@ application-specific design, emulator accuracy, retained dimensions, sampling
 settings, fit diagnostics, and posterior predictive adequacy needed to
 interpret the PDAC results.
 
+\subsection{Exact paired treatment simulations}
+\label{sec:exact-treatment-simulations}
+
+Treatment results were generated with exact integrations of the QSP ordinary
+differential equations, not with the neural-network emulators used inside the
+population likelihood. We selected 25 retained posterior states from each of
+the four ensembles, for 100 posterior populations in total. Omitted center and
+width coordinates were reconstructed under the same conditional linear model
+used for posterior summaries. For posterior population $p$, the reconstructed
+center and widths transformed one fixed set of 2,000 correlated residual
+vectors into candidate patients. Candidate $n$ was assigned selection weight
+$p_{\chi}(D=1\mid\boldsymbol\eta_n)$, and 500 patients were drawn by systematic
+resampling according to Equation~\eqref{eq:diagnosis-weighted-sampling}.
+
+Systematic resampling can select one candidate more than once. We therefore
+simulated every distinct parameter vector once and retained a lossless mapping
+from each of the 50,000 patient rows to its exact simulation. The selected
+patient order was deterministically shuffled within each population so the
+first 125, 250, and 500 rows formed nested, representative Monte Carlo subsets.
+All random seeds, posterior draw locations, source-code revisions, artifact
+hashes, patient mappings, and reduced-output hashes were retained in generated
+machine-readable records.
+
+For each distinct parameter vector, the fused C++ simulator performed model
+initialization and evolution to the diagnosis state once, then branched that
+state into untreated clinical progression ($U$), GVAX plus low-dose
+cyclophosphamide ($G$), and GVAX plus low-dose cyclophosphamide plus nivolumab
+($N$). Each branch was integrated independently to day 21 using the protocol in
+the main text. The shared pre-branch evolution improves efficiency without
+altering the paired counterfactual design: all three arms use exactly the same
+patient parameters and diagnosis state.
+
+The reducer evaluated tumor CD8, Treg, and exhausted-CD8 fractions, CD8/Treg
+balance, tumor volume, exhausted-CD8 composition, M1/M2 ratio, cDC abundance
+and maturation, collagen volume fraction, and iCAF fraction at day 21. A
+patient contributed to a paired contrast only if the simulator returned a
+successful status and finite endpoints in all three arms. Summaries were first
+calculated within each posterior population and then aggregated across the 100
+posterior states; no patient rows were pooled across posterior states. We
+compared the nested 125-, 250-, and 500-patient estimates before retaining the
+500-patient analysis.
+
 \subsection{Posterior reconstruction and parameter-learning summaries}
 \label{sec:posterior-learning-methods}
 
