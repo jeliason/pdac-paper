@@ -366,18 +366,19 @@ literature-informed priors (Figure~\ref{fig:parameter-learning}). Of the 218
 estimated population centers, 14 shifted by at least one marginal prior
 standard deviation, 31 shifted by 0.5--1 prior standard deviation, and 173
 shifted by less than 0.5 prior standard deviation. The median variance
-contraction across center coordinates was only 0.078. Thus most population
-centers remained substantially regularized by their source-backed priors,
-whereas a smaller set of mechanisms was materially revised by the whole-model
-PDAC corpus.
+contraction across center coordinates was only 0.078. Thus the clinical data
+left most population centers close to priors constructed from targeted
+experimental measurements, whereas a smaller set of mechanisms was materially
+revised by the whole-model PDAC corpus.
 
-The interpretation of this selective learning depends on the priors themselves
-encoding source-level evidence and its uncertainty. With only weak priors or
-broad admissibility bounds, the same sparse corpus would allow many weakly
-identified parameter combinations to move substantially while retaining
-similar fits to the observable data. Evidence-derived priors therefore
-determine both what the analysis can learn and what it appropriately leaves
-unchanged.
+Because the clinical corpus contains limited information about many parameters
+and parameter combinations, their posterior estimates remain dominated by the
+priors. The quality of those priors is therefore consequential. When a prior is
+grounded in relevant experimental measurements and preserves their uncertainty,
+a prior-dominated posterior estimate still has an empirical basis. If priors
+instead consist mainly of weakly justified values or arbitrary ranges, the
+fitted population and any predictions sensitive to those parameters inherit
+those assumptions and may not generalize beyond the calibration data.
 
 The largest center updates were concentrated in connected immune and growth
 mechanisms rather than one isolated module. The progenitor-exhausted CD8 niche
@@ -640,20 +641,24 @@ not merely supply fixed nominal values: their uncertainty-bearing results
 became priors for the complete population model. Whole-model calibration then
 updated all varied mechanisms simultaneously against all retained cohorts, so
 no module was fitted in isolation and every posterior shift was conditional on
-the full evidence system. This preserves targeted information in directions
-that the clinical corpus cannot identify while allowing coherent,
-multimechanism changes where the population data are informative.
+the full evidence system. This preserves targeted information for parameters
+that the clinical corpus does not strongly constrain while allowing coherent
+changes across mechanisms where the population data are informative.
 
 Virtual-population methodologies vary widely, and many established workflows
 generate plausible patients within broad parameter ranges before selecting or
 weighting them to match clinical targets \citep{cheng2022virtual}. Quantitative
 treatment of model uncertainty remains an acknowledged gap in QSP practice
-\citep{bai2019translational}. By contrast, the inferred object here was itself a
-posterior distribution over population centers and between-patient widths,
-which generated an ensemble of plausible correlated virtual populations rather
-than one target-matching population. This joint, uncertainty-preserving
-population inference is therefore a distinguishing feature of the present
-workflow.
+\citep{bai2019translational}. Broad bounds can define an admissible parameter
+space, but they do not by themselves encode the relative empirical support for
+values within it. When clinical targets weakly constrain a parameter, the
+resulting virtual population and its predictions can therefore depend strongly
+on the chosen ranges and fitting procedure. By contrast, targeted evidence here
+supplied probability distributions rather than only bounds, and the inferred
+object was itself a posterior distribution over population centers and
+between-patient widths. This generated an ensemble of plausible correlated
+virtual populations rather than one target-matching population and is a
+distinguishing feature of the present workflow.
 
 The prior-to-posterior comparison demonstrates why this hierarchy is central to
 the application. Ninety-three population statistics cannot identify arbitrary
