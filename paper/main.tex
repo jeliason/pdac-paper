@@ -394,13 +394,21 @@ proliferation shifted downward by 1.07--1.18. These coordinated changes should b
 interpreted as an identified parameter combination that reconciles the
 cross-sectional readouts, not as independent measurements of every rate.
 
-Calibration learned a different pattern for between-patient variation. The
-median posterior width across parameters was 1.37 times its prior value, and
-the central 90\% of parameter-specific median width factors ranged from 1.25 to
-1.50. Width variance contracted by a median of 0.453. The strongest specific
-increase was macrophage recruitment, whose posterior median width was 2.63
-times its prior value; naive-CD8 peripheral egress and M2 and M1 polarization
-widths increased 1.85-, 1.87-, and 1.78-fold, respectively.
+Calibration learned a different pattern for between-patient variation. For
+parameter $j$, the width $\omega_j$ describes the spread of patient values
+within one population, and $\omega_{0j}$ denotes its prior value. Across
+parameters, the median of the posterior-median
+ratios $\omega_j/\omega_{0j}$ was 1.37, and the central 90\% of these
+parameter-specific ratios ranged from 1.25 to 1.50. Thus inferred
+within-population heterogeneity generally increased. Separately, the posterior
+variance of the fitted log-width coordinate across posterior population draws
+contracted relative to its prior variance by a median of 0.453, or 45.3\%.
+This variance measures uncertainty about the width, not the width itself:
+calibration inferred broader patient distributions while reducing uncertainty
+about how broad they were. The strongest specific width increase was macrophage
+recruitment, for which the posterior-median ratio $\omega_j/\omega_{0j}$ was
+2.63; the corresponding ratios for naive-CD8 peripheral egress and M2 and M1
+polarization were 1.85, 1.87, and 1.78, respectively.
 Progenitor-exhaustion differentiation, vascular degradation, basal CD8
 exhaustion, and vaccine-dependent CD8 proliferation also showed prominent
 width increases. The aggregate result is that the clinical corpus primarily
