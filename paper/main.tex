@@ -53,8 +53,11 @@ immune heterogeneity and generally poor response to immunotherapy. We developed
 a mechanistic quantitative systems pharmacology model of PDAC and calibrated a
 virtual population using a source-backed corpus of 93 clinical statistics
 spanning diagnosis, untreated progression, neoadjuvant GVAX, and GVAX combined
-with nivolumab. Literature-derived parameter priors and an elicited correlation
-structure regularized 219 dimensions of between-patient biology. The fitted
+with nivolumab. In vitro and other targeted mechanistic evidence was first
+converted into Bayesian parameter priors. All 219 varied parameters then entered
+a single simultaneous population calibration against the full clinical corpus,
+with an elicited correlation structure defining plausible between-patient
+dependence. The fitted
 population reproduced 84 of 93 statistics within 90\% posterior-predictive
 intervals. Most population centers remained close to their mechanistic priors,
 whereas inferred between-patient widths increased broadly, with prominent
@@ -152,9 +155,15 @@ dendritic-cell, T-cell-state, myeloid, cytokine, and GVAX mechanisms. We then
 assembled a source-backed calibration corpus spanning untreated PDAC, clinical
 progression, GVAX with low-dose cyclophosphamide, and the addition of nivolumab.
 Because the clinical corpus is sparse relative to the number of varied
-mechanisms, we used targeted experimental evidence to constrain individual
-parameter values and separately specified the plausible structure of
-between-patient variation before calibrating the joint virtual population.
+mechanisms, we used in vitro and other targeted mechanistic measurements to
+construct uncertainty-bearing parameter priors and separately specified the
+plausible structure of between-patient variation. These priors were not treated
+as fixed point estimates, nor were modules calibrated sequentially. Instead,
+all 219 varied parameters entered one correlated population model, and the full
+set of 93 clinical statistics simultaneously updated its identifiable joint
+center and width directions. This coherent evidence hierarchy gives targeted
+experiments and clinical population data distinct but connected roles in the
+same inference.
 Our objectives were to determine whether the calibrated population reproduces
 the retained clinical evidence, identify the biological dimensions of PDAC
 heterogeneity supported by those data, and use paired virtual-patient
@@ -332,6 +341,14 @@ the dashed line marks the nominal 90\% level. Cy, cyclophosphamide.}
 
 \subsection{Calibration selectively updates biological centers while broadly
 increasing inferred patient variation}
+
+Calibration was joint rather than module-by-module: all 93 clinical statistics
+entered one likelihood, and all 219 varying parameters were propagated together
+through the mechanistic model. Data-informed updates were represented by the 20
+retained center and 12 retained width sensitivity directions. Consequently,
+each posterior update is conditional on the other varied mechanisms and on the
+complete retained corpus, rather than arising from a collection of
+one-parameter or one-cohort fits.
 
 The whole-model evidence did not move all parameters uniformly away from their
 literature-informed priors (Figure~\ref{fig:parameter-learning}). Of the 218
@@ -598,18 +615,28 @@ reason for caution. A shifted parameter is not itself a directly observed
 biological discovery; it is one element of a posterior combination that makes
 the modeled system consistent with the available evidence.
 
-The prior-to-posterior comparison demonstrates why evidence-derived priors are
-central to this application. Ninety-three population statistics cannot identify
-arbitrary changes in 219 biological parameters, particularly when many rows
-are correlated summaries from the same cohorts. Submodel evidence and
-biological role assignments therefore define what remains plausible when the
-whole-model corpus is silent. Most center coordinates moved less than half a
-prior standard deviation, while a relatively small group was materially
-updated. In contrast, the clinical corpus supported a broad increase in
-between-patient widths. The inference therefore adds patient heterogeneity to
-the literature-derived mechanistic baseline rather than replacing that baseline
-with an unconstrained fit. This distinction also prevents uncertainty about a
-population mean from being mistaken for biological variation among patients.
+A distinguishing methodological feature of this study is the continuity
+between evidence levels. In vitro and other targeted mechanistic analyses did
+not merely supply fixed nominal values: their uncertainty-bearing results
+became priors for the complete population model. Whole-model calibration then
+updated all varied mechanisms simultaneously against all retained cohorts, so
+no module was fitted in isolation and every posterior shift was conditional on
+the full evidence system. This preserves targeted information in directions
+that the clinical corpus cannot identify while allowing coherent,
+multimechanism changes where the population data are informative.
+
+The prior-to-posterior comparison demonstrates why this hierarchy is central to
+the application. Ninety-three population statistics cannot identify arbitrary
+changes in 219 biological parameters, particularly when many rows are
+correlated summaries from the same cohorts. Submodel evidence and biological
+role assignments therefore define what remains plausible when the whole-model
+corpus is silent. Most center coordinates moved less than half a prior standard
+deviation, while a relatively small group was materially updated. In contrast,
+the clinical corpus supported a broad increase in between-patient widths. The
+inference therefore adds patient heterogeneity to the literature-derived
+mechanistic baseline rather than replacing that baseline with an unconstrained
+fit. This distinction also prevents uncertainty about a population mean from
+being mistaken for biological variation among patients.
 
 The exact counterfactual simulations separate two mechanistically distinct
 treatment conclusions. GVAX plus low-dose cyclophosphamide increased CD8/Treg
