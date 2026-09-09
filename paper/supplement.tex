@@ -67,7 +67,7 @@ GitHub repository}.
 
 \label{sec:methods}
 
-\subsection{Model lineage and scope}
+\subsection{Cumulative QSP framework and PDAC scope}
 \label{sec:model-lineage}
 
 We developed the pancreatic ductal adenocarcinoma (PDAC) model as a cumulative
@@ -2079,7 +2079,7 @@ compared the resulting 125-, 250-, and
 \ExactPatientsPerPopulation-patient estimates before retaining the
 \ExactPatientsPerPopulation-patient analysis. Of the
 \ExactSampledRows{} mapped patient rows, \ExactDiagnosisWindowRejections{} were rejected
-because the exact diagnosis trajectory reached the target outside the
+because the full-QSP diagnosis trajectory reached the target outside the
 defined admissibility-time window, \ExactIntegrationFailureRejections{}
 encountered an integration failure in at least one arm, and
 \ExactNonfiniteRejections{} additional rows lacked one or more finite endpoints.
@@ -2218,9 +2218,10 @@ transformations, model mappings, and review annotations---are available in the
 \href{https://github.com/jeliason/pdac-paper/tree/main/corpus}{\texttt{corpus/}
 directory of the \texttt{pdac-paper} repository}. The complete evidence,
 submodel-prior, and posterior-learning inventories are reproduced here as
-Supplementary Tables S1--S3. Generated posterior and full-QSP treatment numerical
-records, the exact campaign manifest, and the external-assessment statistics
-are distributed with the versioned manuscript source.
+Supplementary Tables S1--S3. Generated posterior summaries, full-QSP treatment
+numerical records, the full-QSP simulation campaign manifest, and the
+external-assessment statistics are distributed with the versioned manuscript
+source.
 
 \section*{Code availability}
 
@@ -2237,6 +2238,9 @@ record stores the source revisions and cryptographic hashes of the frozen
 artifacts used for every reported posterior result.
 
 \bibliographystyle{plainnat}
+\begingroup
+\small
 \bibliography{references}
+\endgroup
 
 \end{document}

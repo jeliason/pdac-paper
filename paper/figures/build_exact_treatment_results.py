@@ -359,7 +359,7 @@ def write_endpoint_table(summary: dict[str, object], path: Path) -> None:
         r"\footnotesize",
         r"\setlength{\tabcolsep}{3pt}",
         r"\begin{longtable}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{3.65cm}>{\raggedright\arraybackslash}p{3.65cm}>{\raggedright\arraybackslash}p{3.65cm}}",
-        r"\caption{Exact-simulation day-21 treatment endpoint inventory. Entries are posterior medians (90\% intervals) of the within-population patient median.}\label{tab:exact-treatment-summary}\\",
+        r"\caption{Full-QSP day-21 treatment endpoint inventory. Entries are posterior medians (90\% intervals) of the within-population patient median.}\label{tab:exact-treatment-summary}\\",
         r"\toprule",
         r"Endpoint & Untreated & GVAX + Cy & + nivolumab \\",
         r"\midrule",
@@ -426,7 +426,7 @@ def write_convergence_table(convergence: dict[str, object], path: Path) -> None:
     lines = [
         r"\begin{table}[htbp]",
         r"\centering",
-        r"\caption{Virtual-patient sample-size check for the exact paired treatment analysis. Treatment contrasts and response-category fractions were recalculated using nested subsets of 125, 250, and 500 sampled patients per posterior population. Complete is the minimum number of common successful patients across reported endpoints and posterior populations. Contrast and response entries are posterior medians.}",
+        r"\caption{Virtual-patient sample-size check for the full-QSP paired treatment analysis. Treatment contrasts and response-category fractions were recalculated using nested subsets of 125, 250, and 500 sampled patients per posterior population. Complete is the minimum number of common successful patients across reported endpoints and posterior populations. Contrast and response entries are posterior medians.}",
         r"\label{tab:exact-treatment-convergence}",
         r"\footnotesize",
         r"\setlength{\tabcolsep}{3.5pt}",

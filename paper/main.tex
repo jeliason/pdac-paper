@@ -173,10 +173,10 @@ estimates, nor were modules calibrated sequentially. Instead, all
 set of \CalibrationStatistics{} clinical statistics simultaneously updated its identifiable joint
 center and width directions. This coherent evidence hierarchy gives targeted
 experiments and clinical population data distinct but connected roles in the
-same inference. The fitted object was therefore a posterior ensemble of
-population distributions, preserving uncertainty in both population centers
-and between-patient heterogeneity rather than returning one fixed virtual
-population.
+same inference. The fitted object was therefore a posterior distribution over
+plausible correlated virtual populations, preserving uncertainty in both
+population centers and between-patient heterogeneity rather than returning one
+fixed virtual population.
 Our objectives were to determine whether the calibrated population reproduces
 the retained clinical evidence, identify the biological dimensions of PDAC
 heterogeneity supported by those data, and use paired virtual-patient
@@ -330,7 +330,7 @@ evidence}
 Posterior predictive assessment reproduced the statistic type, cohort size,
 transformation, and within-cohort dependence used for each calibration target.
 Across \PosteriorPopulationDraws{} posterior population draws sampled evenly
-from the \PosteriorEnsembles{} independent posterior-sampling runs,
+from the \PosteriorEnsembles{} independent sampler runs,
 \PpcOverallCovered{} of
 \PpcOverallTotal{} reported statistics (\PpcOverallPercent\%) fell within their 90\%
 posterior predictive intervals (Figure~\ref{fig:posterior-predictive-check}).
@@ -719,7 +719,7 @@ within 90\% posterior predictive intervals despite their origin in multiple
 studies, assays, and measurement scales. Second, calibration preserved most
 literature-informed population centers but increased patient-level variation
 across many mechanisms, with the strongest width changes in macrophage,
-T-cell-trafficking, exhaustion, and dendritic-cell processes. Third, exact
+T-cell-trafficking, exhaustion, and dendritic-cell processes. Third, full-QSP
 paired simulations projected that GVAX improves CD8/Treg balance for most
 patients at day 21, whereas adding nivolumab produces little further shift.
 These results support a view
@@ -759,9 +759,9 @@ resulting virtual population and its predictions can therefore depend strongly
 on the chosen ranges and fitting procedure. By contrast, targeted evidence here
 supplied probability distributions rather than only bounds, and the inferred
 object was itself a posterior distribution over population centers and
-between-patient widths. This generated an ensemble of plausible correlated
-virtual populations rather than one target-matching population and is a
-distinguishing feature of the present workflow.
+between-patient widths. This retained a posterior distribution over plausible
+correlated virtual populations rather than one target-matching population and
+is a distinguishing feature of the present workflow.
 
 The prior-to-posterior comparison demonstrates why this hierarchy is central to
 the application. \CalibrationStatistics{} population statistics cannot identify
@@ -776,7 +776,7 @@ mechanistic baseline rather than replacing that baseline with an unconstrained
 fit. This distinction also prevents uncertainty about a population mean from
 being mistaken for biological variation among patients.
 
-The exact counterfactual simulations separate two mechanistically distinct
+The full-QSP counterfactual simulations separate two mechanistically distinct
 treatment conclusions. GVAX plus low-dose cyclophosphamide increased CD8/Treg
 balance primarily through greater CD8 abundance while leaving the
 patient-median Treg fraction nearly unchanged. The broad $\Delta_G$
@@ -1420,9 +1420,10 @@ transformations, model mappings, and review annotations---are available in the
 \href{https://github.com/jeliason/pdac-paper/tree/main/corpus}{\texttt{corpus/}
 directory of the \texttt{pdac-paper} repository}. The complete evidence,
 submodel-prior, and posterior-learning inventories are reproduced in
-Supplementary Tables S1--S3. Generated posterior and full-QSP treatment numerical
-records, the full-QSP simulation campaign manifest, and the external-assessment
-statistics are distributed with the versioned manuscript source.
+Supplementary Tables S1--S3. Generated posterior summaries, full-QSP treatment
+numerical records, the full-QSP simulation campaign manifest, and the
+external-assessment statistics are distributed with the versioned manuscript
+source.
 
 \section*{Code availability}
 
@@ -1439,6 +1440,9 @@ record stores the source revisions and cryptographic hashes of the frozen
 artifacts used for every reported posterior result.
 
 \bibliographystyle{plainnat}
+\begingroup
+\small
 \bibliography{references}
+\endgroup
 
 \end{document}
