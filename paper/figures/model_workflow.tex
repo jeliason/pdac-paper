@@ -1,33 +1,82 @@
+\definecolor{FigInk}{HTML}{36454F}
+\definecolor{TumorBorder}{HTML}{667E8C}
+\definecolor{TumorFill}{HTML}{E8EEF1}
+\definecolor{StromaBorder}{HTML}{71805A}
+\definecolor{StromaFill}{HTML}{ECEFDF}
+\definecolor{ImmuneBorder}{HTML}{9B793F}
+\definecolor{ImmuneFill}{HTML}{F3E9D3}
+\definecolor{MyeloidBorder}{HTML}{7A6878}
+\definecolor{MyeloidFill}{HTML}{EDE7EC}
+\definecolor{TreatmentBorder}{HTML}{9E5547}
+\definecolor{TreatmentFill}{HTML}{F1E2DE}
+\definecolor{NeutralBorder}{HTML}{6F7471}
+\definecolor{NeutralFill}{HTML}{F1EFE9}
+\definecolor{TreatmentArrow}{HTML}{B44732}
+
 \begin{tikzpicture}[
   font=\sffamily\scriptsize,
+  text=FigInk,
   >={Latex[length=2mm]},
-  module/.style={draw=black!65, rounded corners=2pt, minimum height=1.05cm,
-    align=center, inner sep=5pt, line width=0.45pt},
-  core/.style={module, fill=blue!12, text width=3.25cm},
-  stroma/.style={module, fill=green!13, text width=3.25cm},
-  immune/.style={module, fill=orange!15, text width=3.25cm},
-  myeloid/.style={module, fill=violet!11, text width=3.25cm},
-  treatment/.style={module, fill=red!8, text width=2.45cm, minimum height=0.82cm},
-  flowbox/.style={module, fill=black!3, text width=2.25cm, minimum height=1.15cm},
-  priorbox/.style={module, fill=green!10, text width=2.35cm, minimum height=1.15cm},
-  fitbox/.style={module, fill=blue!10, text width=2.25cm, minimum height=1.15cm},
-  arrow/.style={-{Latex[length=2mm]}, line width=0.55pt, draw=black!70},
+  module/.style={draw=FigInk, rounded corners=2pt, minimum height=1.55cm,
+    align=center, inner sep=5pt, line width=0.65pt},
+  core/.style={module, draw=TumorBorder, fill=TumorFill, text width=3.25cm},
+  stroma/.style={module, draw=StromaBorder, fill=StromaFill, text width=3.25cm},
+  immune/.style={module, draw=ImmuneBorder, fill=ImmuneFill, text width=3.25cm},
+  myeloid/.style={module, draw=MyeloidBorder, fill=MyeloidFill, text width=3.25cm},
+  treatment/.style={module, draw=TreatmentBorder, fill=TreatmentFill,
+    text width=2.45cm, minimum height=1.18cm},
+  flowbox/.style={module, draw=NeutralBorder, fill=NeutralFill,
+    text width=2.25cm, minimum height=1.55cm, inner sep=4pt},
+  priorbox/.style={module, draw=StromaBorder, fill=StromaFill,
+    text width=2.35cm, minimum height=1.55cm, inner sep=4pt},
+  fitbox/.style={module, draw=TumorBorder, fill=TumorFill,
+    text width=2.25cm, minimum height=1.55cm, inner sep=4pt},
+  arrow/.style={-{Latex[length=2mm]}, line width=0.55pt, draw=FigInk},
   biarrow/.style={{Latex[length=2mm]}-{Latex[length=2mm]}, line width=0.55pt,
-    draw=black!70},
+    draw=FigInk},
   edgelabel/.style={fill=white, inner sep=1.3pt, rounded corners=1pt,
     align=center},
   treatmentarrow/.style={-{Latex[length=2mm]}, line width=0.6pt,
-    draw=red!65!black, preaction={draw=white, line width=2.2pt, -}}
+    draw=TreatmentArrow, preaction={draw=white, line width=2.2pt, -}}
 ]
 
 % Panel A: mechanistic organization.
 \node[anchor=west, font=\sffamily\bfseries\small] at (-7.9,5.55) {(A) Mechanistic PDAC model};
 
-\node[core] (tumor) at (0,2.10) {PDAC tumor growth\\vasculature and death\\antigen release};
-\node[stroma] (caf) at (-5.75,2.10) {qPSC, iCAF,\\myCAF and apCAF\\collagen mechanics\\immune exclusion};
-\node[immune] (dc) at (0,4.70) {cDC1 and cDC2\\recruitment and maturation\\migration and presentation};
-\node[immune] (tcell) at (5.75,2.10) {CD8, CD4 and Treg\\priming and trafficking\\niches, killing, exhaustion};
-\node[myeloid] (myeloid) at (0,-0.70) {M1, M2 and MDSC states\\cytokines and phagocytosis\\suppression and checkpoints};
+\node[core] (tumor) at (0,2.10) {\textbf{PDAC tumor}\\[1.5pt]
+  \begin{tabular}{@{}l@{}}
+  \textbullet\ growth and capacity\\
+  \textbullet\ vasculature\\
+  \textbullet\ cell death\\
+  \textbullet\ antigen release
+  \end{tabular}};
+\node[stroma] (caf) at (-5.75,2.10) {\textbf{Stroma and ECM}\\[1.5pt]
+  \begin{tabular}{@{}l@{}}
+  \textbullet\ qPSC and CAF states\\
+  \textbullet\ collagen mechanics\\
+  \textbullet\ immune exclusion
+  \end{tabular}};
+\node[immune] (dc) at (0,4.70) {\textbf{cDC1 and cDC2}\\[1.5pt]
+  \begin{tabular}{@{}l@{}}
+  \textbullet\ recruitment\\
+  \textbullet\ maturation\\
+  \textbullet\ migration\\
+  \textbullet\ antigen presentation
+  \end{tabular}};
+\node[immune] (tcell) at (5.75,2.10) {\textbf{T-cell states}\\[1.5pt]
+  \begin{tabular}{@{}l@{}}
+  \textbullet\ CD8, CD4, and Treg\\
+  \textbullet\ priming and trafficking\\
+  \textbullet\ niches and killing\\
+  \textbullet\ exhaustion
+  \end{tabular}};
+\node[myeloid, text width=3.45cm] (myeloid) at (0,-0.70) {\textbf{Myeloid regulation}\\[1.5pt]
+  \begin{tabular}{@{}l@{}}
+  \textbullet\ M1, M2, and MDSC\\
+  \textbullet\ cytokine regulation\\
+  \textbullet\ phagocytosis\\
+  \textbullet\ suppression/checkpoints
+  \end{tabular}};
 
 % Draw the interaction lines first. Their opaque labels are added after the
 % treatment arrows so red routes always pass underneath the label text.
@@ -40,17 +89,30 @@
 \draw[arrow] (caf.south east) to[bend right=9] (myeloid.west);
 \draw[arrow] (myeloid.east) to[bend right=9] (tcell.south west);
 
-\node[treatment, text width=2.65cm] (gvax) at (-4.90,-2.45)
-  {GVAX injection site\\antigen transfer and priming};
-\node[treatment] (cy) at (3.30,-2.45) {Cyclophosphamide\\acute and durable Treg effects};
-\node[treatment] (nivo) at (6.30,-2.45) {Nivolumab\\PD-1 blockade and reinvigoration};
+\node[treatment, text width=2.75cm] (gvax) at (-4.90,-2.45)
+  {\textbf{GVAX}\\[1.5pt]
+  \begin{tabular}{@{}l@{}}
+  \textbullet\ injection-site depot\\
+  \textbullet\ antigen handoff\\
+  \textbullet\ T-cell priming
+  \end{tabular}};
+\node[treatment, text width=2.85cm] (cy) at (3.20,-2.45) {\textbf{Cyclophosphamide}\\[1.5pt]
+  \begin{tabular}{@{}l@{}}
+  \textbullet\ acute Treg loss\\
+  \textbullet\ durable suppression
+  \end{tabular}};
+\node[treatment] (nivo) at (6.30,-2.45) {\textbf{Nivolumab}\\[1.5pt]
+  \begin{tabular}{@{}l@{}}
+  \textbullet\ PD-1 blockade\\
+  \textbullet\ reinvigoration
+  \end{tabular}};
 \coordinate (dc-gvax) at ($(dc.south west)!0.28!(dc.north west)$);
 \coordinate (tcell-cy) at ($(tcell.south west)!0.34!(tcell.south east)$);
 \coordinate (tcell-nivo) at ($(tcell.south west)!0.76!(tcell.south east)$);
 \draw[treatmentarrow, rounded corners=4pt]
   (gvax.north east) -- (-3.15,-1.55) -- (-3.15,4.25) -- (dc-gvax);
 \draw[treatmentarrow, rounded corners=4pt]
-  (cy.north) -- (3.30,-1.55) -- (tcell-cy);
+  (cy.north) -- (3.20,-1.55) -- (tcell-cy);
 \draw[treatmentarrow] (nivo.north) -- (tcell-nivo);
 
 % Foreground interaction labels mask every underlying line, including the red
@@ -70,17 +132,55 @@
 \path (myeloid.east) to[bend right=9]
   node[edgelabel, below, sloped] {suppression} (tcell.south west);
 
-\draw[black!25, line width=0.45pt] (-8.0,-3.35) -- (8.0,-3.35);
+\draw[NeutralBorder!45, line width=0.45pt] (-8.0,-3.35) -- (8.0,-3.35);
 
 % Panel B: evidence-to-population workflow.
 \node[anchor=west, font=\sffamily\bfseries\small] at (-8.0,-3.85) {(B) Evidence-to-population workflow};
 
-\node[priorbox, text width=2.5cm] (submodel) at (-6.65,-5.25) {Submodel evidence\\\SubmodelEvidenceTargets{} targets\\\SubmodelPriorMarginals{} prior marginals};
-\node[flowbox, text width=2.5cm] (clinical) at (-6.65,-7.25) {Clinical PDAC evidence\\\CalibrationStudies{} studies, \CalibrationCohorts{} cohorts\\\CalibrationTargets{} targets, \CalibrationStatistics{} statistics};
-\node[priorbox, text width=2.7cm] (prior) at (-2.95,-6.25) {Population prior\\\VariedParameters{} varied parameters\\correlated centers, widths, axes};
-\node[flowbox] (scenarios) at (0.35,-6.25) {\CalibrationScenarios{} QSP scenarios\\baseline, progression,\\GVAX, GVAX + nivolumab};
-\node[fitbox] (fit) at (3.45,-6.25) {\texttt{vpop2} calibration\\emulator and reduced\\population coordinates};
-\node[fitbox, text width=2.55cm] (posterior) at (6.55,-6.25) {Posterior virtual patients\\predictive checks\\paired treatment contrasts};
+\node[priorbox, text width=2.75cm] (submodel) at (-6.65,-5.25)
+  {\textbf{Submodel evidence}\\[1.5pt]
+  \begin{tabular}{@{}l@{}}
+  \textbullet\ \SubmodelEvidenceTargets{} targets\\
+  \textbullet\ \SubmodelPriorMarginals{} prior marginals
+  \end{tabular}};
+\node[flowbox, text width=2.55cm] (clinical) at (-6.65,-7.25)
+  {\textbf{Clinical PDAC evidence}\\[1.5pt]
+  \begin{tabular}{@{}l@{}}
+  \textbullet\ \CalibrationStudies{} studies\\
+  \textbullet\ \CalibrationCohorts{} cohorts\\
+  \textbullet\ \CalibrationTargets{} targets\\
+  \textbullet\ \CalibrationStatistics{} statistics
+  \end{tabular}};
+\node[priorbox, text width=2.75cm] (prior) at (-2.95,-6.25)
+  {\textbf{Population prior}\\[1.5pt]
+  \begin{tabular}{@{}l@{}}
+  \textbullet\ \VariedParameters{} parameters\\
+  \textbullet\ center correlation\\
+  \textbullet\ patient widths\\
+  \textbullet\ latent axes
+  \end{tabular}};
+\node[flowbox, text width=2.4cm] (scenarios) at (0.35,-6.25)
+  {\textbf{QSP scenarios}\\[1.5pt]
+  \begin{tabular}{@{}l@{}}
+  \textbullet\ baseline\\
+  \textbullet\ progression\\
+  \textbullet\ GVAX\\
+  \textbullet\ GVAX +\\
+  \phantom{\textbullet\ }nivolumab
+  \end{tabular}};
+\node[fitbox, text width=2.55cm] (fit) at (3.45,-6.25)
+  {\textbf{\texttt{vpop2} calibration}\\[1.5pt]
+  \begin{tabular}{@{}l@{}}
+  \textbullet\ emulators\\
+  \textbullet\ reduced space
+  \end{tabular}};
+\node[fitbox, text width=2.55cm] (posterior) at (6.55,-6.25)
+  {\textbf{Posterior analysis}\\[1.5pt]
+  \begin{tabular}{@{}l@{}}
+  \textbullet\ virtual patients\\
+  \textbullet\ predictive checks\\
+  \textbullet\ paired treatments
+  \end{tabular}};
 
 \draw[arrow] (submodel.east) -- (prior.north west);
 \draw[arrow] (clinical.east) -- (prior.south west);
