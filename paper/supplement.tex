@@ -1995,47 +1995,50 @@ directions. Emulator and classifier approximation errors were evaluated on
 held-out simulations rather than added as separate discrepancy parameters.
 
 Posterior sampling used the gradient-free differential-evolution
-affine-invariant ensemble sampler (AIES) implemented in NumPyro. Four
-independent ensembles each contained \FitWalkersPerEnsemble{} walkers, 4,000
-warm-up iterations, and \FitDrawsPerWalker{} retained iterations per walker;
-every tenth retained iteration was saved for downstream analysis. Mean acceptance was
-\FitMeanAcceptance. The maximum ensemble-summary rank $\widehat R$ was
-\FitMaxRhat. The largest between-ensemble mean range was
+affine-invariant ensemble sampler (AIES) implemented in NumPyro. We initialized
+four independent sampler runs with distinct random seeds. Each contained
+\FitWalkersPerEnsemble{} interacting walkers, 4,000 warm-up iterations, and
+\FitDrawsPerWalker{} retained iterations per walker. Every tenth retained
+iteration was saved for downstream analysis. Mean acceptance was
+\FitMeanAcceptance. The maximum rank $\widehat R$
+across the independent runs was \FitMaxRhat. The largest between-run mean range was
 \FitMaxMeanRangeSD{} pooled
 posterior standard deviations, and the maximum estimated mean Monte Carlo
 standard error was \FitMaxMeanMcseSD{} posterior standard deviations.
 Autocorrelation-time estimates were not fully stable: the worst estimated time
 was \FitWorstAutocorrelationTime{} iterations, and the weakest coordinate had
-approximately \FitMinimumEffectiveIterations{} effective ensemble iterations
-in total.
+approximately \FitMinimumEffectiveIterations{} effective iterations across the
+four runs in total.
 
 Because the manuscript reports biological outputs rather than individual
 reduced parameter coordinates, we separately evaluated the 10th, 50th, and
 90th patient percentiles of eight baseline and seven treatment outputs using
-200 time-ordered posterior populations per ensemble. Across these output
+200 time-ordered posterior populations per independent run. Across these output
 summaries, the maximum rank $\widehat R$ was \OutputMaxRhat, the maximum mean
 range was \OutputMaxMeanRangeSD{} posterior standard deviations, the maximum
 mean Monte Carlo standard error was \OutputMaxMeanMcseSD{} posterior standard
-deviations, and the minimum pairwise overlap of ensemble-specific 90\% intervals
+deviations, and the minimum pairwise overlap of run-specific 90\% intervals
 was \OutputMinimumIntervalOverlap. Thus reported outputs were stable
-across ensembles even though some weak parameter directions mixed slowly.
+across runs even though some weak parameter directions mixed slowly.
 Posterior draws were converted to fresh virtual populations for posterior
 predictive checks and paired comparisons among treatment scenarios.
 
 Algorithm derivation, emulator and classifier architecture and training,
 held-out predictive accuracy and probability-calibration diagnostics,
 benchmark validation, and general convergence assessment of \texttt{vpop2} are
-reported separately. Here we report only the application-specific design,
-retained dimensions, sampling settings, fit diagnostics, and posterior
-predictive adequacy needed to interpret the PDAC results.
+reported separately \citep{eliason2026vpop2}. Here we report only the
+application-specific design, retained dimensions, sampling settings, fit
+diagnostics, and posterior predictive adequacy needed to interpret the PDAC
+results.
 
-\subsection{Exact paired treatment simulations}
+\subsection{Paired treatment simulations with the full QSP model}
 \label{sec:exact-treatment-simulations}
 
-Treatment results were generated with exact integrations of the QSP ordinary
-differential equations, not with the neural-network emulators used inside the
+Treatment results were generated with the full QSP ordinary differential
+equations, not with the neural-network emulators used inside the
 population likelihood. We selected 25 retained posterior states from each of
-the \PosteriorEnsembles{} ensembles, for \ExactPosteriorPopulations{} posterior
+the \PosteriorEnsembles{} independent sampler runs, for
+\ExactPosteriorPopulations{} posterior
 populations in total. Omitted center and
 width coordinates were reconstructed under the same conditional linear model
 used for posterior summaries. For posterior population $p$, the reconstructed
@@ -2046,7 +2049,7 @@ resampling according to Equation~\eqref{eq:diagnosis-weighted-sampling}.
 
 Systematic resampling can select one candidate more than once. We therefore
 simulated every distinct parameter vector once and retained a lossless mapping
-from each of the \ExactSampledRows{} patient rows to its exact simulation. The selected
+from each of the \ExactSampledRows{} patient rows to its full-QSP simulation. The selected
 patient order was deterministically shuffled within each population. We then
 recomputed the treatment contrasts and response-category fractions using the
 first 125, 250, and \ExactPatientsPerPopulation{} patients as nested subsets to
@@ -2127,8 +2130,8 @@ F_{\omega j}=\frac{\omega_j}{\omega_{0j}}
 \end{equation}
 
 The analysis used 25 deterministically spaced retained states from each of the
-four ensembles and one reproducibly seeded omitted-coordinate reconstruction
-per state. The main-text figure selects the ten center and ten width
+four independent sampler runs and one reproducibly seeded omitted-coordinate
+reconstruction per state. The main-text figure selects the ten center and ten width
 coordinates with the largest
 $|\operatorname{E}_{\mathrm{post}}d|+\max(C,0)$ only to keep the display
 legible. Supplementary Table~\ref{tab:posterior-parameter-learning} reports all
@@ -2215,7 +2218,7 @@ transformations, model mappings, and review annotations---are available in the
 \href{https://github.com/jeliason/pdac-paper/tree/main/corpus}{\texttt{corpus/}
 directory of the \texttt{pdac-paper} repository}. The complete evidence,
 submodel-prior, and posterior-learning inventories are reproduced here as
-Supplementary Tables S1--S3. Generated posterior and exact-treatment numerical
+Supplementary Tables S1--S3. Generated posterior and full-QSP treatment numerical
 records, the exact campaign manifest, and the external-assessment statistics
 are distributed with the versioned manuscript source.
 

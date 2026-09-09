@@ -66,7 +66,8 @@ reproduced \PpcOverallCovered{} of \PpcOverallTotal{} statistics within 90\% pos
 intervals. Most population centers remained close to their mechanistic priors,
 whereas inferred between-patient widths increased broadly, with prominent
 updates in macrophage, T-cell-trafficking, exhaustion, and dendritic-cell
-processes. Paired exact simulations predicted a favorable GVAX-associated shift
+processes. Paired simulations with the full QSP model predicted a favorable
+GVAX-associated shift
 in CD8/Treg balance for a posterior-median \GvaxFavorablePercent\% of patients, whereas
 \NivoNeutralPercent\% were
 neutral to the incremental addition of nivolumab under a 20\%
@@ -328,8 +329,9 @@ evidence}
 
 Posterior predictive assessment reproduced the statistic type, cohort size,
 transformation, and within-cohort dependence used for each calibration target.
-Across \PosteriorPopulationDraws{} posterior population draws sampled evenly from the
-\PosteriorEnsembles{} fitted ensembles, \PpcOverallCovered{} of
+Across \PosteriorPopulationDraws{} posterior population draws sampled evenly
+from the \PosteriorEnsembles{} independent posterior-sampling runs,
+\PpcOverallCovered{} of
 \PpcOverallTotal{} reported statistics (\PpcOverallPercent\%) fell within their 90\%
 posterior predictive intervals (Figure~\ref{fig:posterior-predictive-check}).
 Coverage was \PpcBaselineCovered{} of \PpcBaselineTotal{} diagnosis-time statistics,
@@ -509,7 +511,7 @@ cancer-associated fibroblast.}
 \end{figure}
 \FloatBarrier
 
-\subsection{Exact paired virtual-patient simulations reveal heterogeneous
+\subsection{Paired virtual-patient simulations reveal heterogeneous
 immunotherapy responses}
 
 Treatment effects were evaluated using the pharmacodynamic and
@@ -553,16 +555,12 @@ CAF composition & $G$ versus $U$, and $N$ versus $G$, day 21 \\
 Tumor burden & Paired log$_2$ tumor-volume change; reported
 as a model projection rather than clinical response & $G$ versus $U$, and $N$
 versus $G$, day 21 \\
-Baseline-response relationship & Baseline feature
-panel associated with $\Delta_G$ and $\Delta_N$; interpreted as
-model-derived associations, not causal or predictive biomarkers & Baseline
-features versus paired day-21 effects \\
 \bottomrule
 \end{tabular}
 \end{table}
 \FloatBarrier
 
-Exact paired simulations predicted a substantial but heterogeneous improvement
+Paired full-QSP simulations predicted a substantial but heterogeneous improvement
 in CD8/Treg balance with GVAX plus low-dose cyclophosphamide relative to
 untreated progression (Figure~\ref{fig:treatment-response}). Across posterior
 populations, the posterior median of the patient-median contrast $\Delta_G$ was
@@ -605,7 +603,7 @@ progression was predominantly within $\pm20\%$ (Figure~\ref{fig:treatment-respon
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.99\linewidth]{figures/treatment_response.pdf}
-\caption{Exact paired treatment projections at day 21. (A--C) Patient 10th
+\caption{Full-QSP paired treatment projections at day 21. (A--C) Patient 10th
 percentile, median, and 90th percentile for tumor CD8, Treg, and exhausted-CD8
 fractions in each arm. Points and bars show posterior medians and 90\%
 intervals. (D) Posterior-mean fractions of patients whose CD8/Treg ratio
@@ -626,8 +624,8 @@ fractions were \TreatmentTregUntreatedMedianPercent\%,
 \TreatmentTregGvaxMedianPercent\%, and \TreatmentTregNivoMedianPercent\%.
 Exhausted-CD8 fractions were \TreatmentExhaustedCDEightUntreatedMedianPercent\%,
 \TreatmentExhaustedCDEightGvaxMedianPercent\%, and
-\TreatmentExhaustedCDEightNivoMedianPercent\%, respectively. The complete exact
-endpoint inventory is provided in Supplementary Table~S8. The exact treatment
+\TreatmentExhaustedCDEightNivoMedianPercent\%, respectively. The complete
+endpoint inventory is provided in Supplementary Table~S8. The full-QSP treatment
 analysis comprised \ExactSampledRows{} virtual-patient assignments:
 \ExactPatientsPerPopulation{} patients sampled from each of
 \ExactPosteriorPopulations{} posterior populations. Candidate patients were
@@ -635,7 +633,7 @@ sampled using the same classifier employed during fitting, which estimates the
 probability that a parameter set will produce a valid diagnosis trajectory.
 Because the classifier is an approximation rather than the QSP simulator
 itself, diagnosis eligibility and successful integration were verified again
-during exact simulation. This yielded \ExactCompleteRows{} assignments with
+during full-QSP simulation. This yielded \ExactCompleteRows{} assignments with
 finite outputs in all three treatment arms. The median complete count was
 \ExactCompleteMedianPerPopulation{} patients per posterior population (range,
 \ExactCompleteMinimumPerPopulation--\ExactCompleteMaximumPerPopulation). Detailed
@@ -823,8 +821,8 @@ is not eliminated by posterior calibration. Neural-network emulators, the fixed
 diagnosis classifier, and the sensitivity reduction introduce approximations
 into fitting, although both learned approximations were checked on held-out QSP
 simulations, omitted-coordinate uncertainty was propagated, and all reported
-posterior-predictive treatment projections were recomputed with exact QSP
-integrations. Exact analysis was restricted to
+posterior-predictive treatment projections were recomputed with the full QSP
+model. The full-QSP analysis was restricted to
 common successful trajectories:
 approximately \ExactDiagnosisWindowRejectionPercent\% of sampled rows were
 rejected because diagnosis time fell outside the defined admissibility window
@@ -1246,29 +1244,33 @@ The likelihood compared 1,000 bootstrap replicates of each cohort with the
 reported transformed statistics while propagating finite-cohort and
 omitted-coordinate uncertainty. Emulator and classifier approximation errors
 were assessed externally rather than estimated jointly in the likelihood.
-Posterior sampling used
-\PosteriorEnsembles{} independent
-differential-evolution AIES runs with \FitWalkersPerEnsemble{} walkers, 4,000
-warm-up iterations, and \FitDrawsPerWalker{} retained iterations per walker.
+Posterior sampling used \PosteriorEnsembles{} independently initialized runs of
+the differential-evolution affine-invariant ensemble sampler (AIES). Each run
+used a distinct random seed and contained \FitWalkersPerEnsemble{} interacting
+walkers, with 4,000 warm-up iterations and \FitDrawsPerWalker{} retained
+iterations per walker.
 For storage and downstream analysis, every tenth retained iteration was saved,
 and mean acceptance was
-\FitMeanAcceptance. Convergence was assessed across ensembles for both fitted
-coordinates and reported biological outputs. Output summaries were stable,
+\FitMeanAcceptance. Convergence was assessed across the independent runs for
+both fitted coordinates and reported biological outputs. Output summaries were stable,
 with a maximum rank $\widehat R$ of \OutputMaxRhat{} and minimum pairwise
 overlap of 90\% intervals of \OutputMinimumIntervalOverlap. Autocorrelation
 estimates nevertheless identified weakly mixed parameter directions. Complete
 parameter- and output-level diagnostics, including Monte Carlo errors and
 effective iteration counts, are reported in Supplementary Methods. Posterior
 draws generated fresh virtual populations for posterior predictive checks, and
-treatment comparisons were evaluated with the exact QSP simulator rather than
+treatment comparisons were evaluated with the full QSP ODE simulator rather than
 the calibration emulators.
 
 Algorithm derivation, architecture and training choices, held-out emulator
 accuracy and classifier probability-calibration diagnostics, benchmark
 validation, and general convergence assessment of \texttt{vpop2} are reported
-in its separate methods paper. The present study reports the
-application-specific design and diagnostics needed to interpret the PDAC
-results. Additional implementation detail is retained in Supplementary Methods.
+in its separate methods paper \citep{eliason2026vpop2}. The present study
+reports the application-specific design and diagnostics needed to interpret
+the PDAC results. Supplementary Methods report how these procedures were
+instantiated for the PDAC analysis, including the eligibility-weighted cohort
+definition, retained dimensions, finite-cohort resampling, sampling settings,
+and fit-specific convergence diagnostics.
 
 Prior-to-posterior learning was summarized on the transformed population
 coordinates. For parameter $j$, we calculated
@@ -1277,20 +1279,28 @@ coordinates. For parameter $j$, we calculated
 d_{\mu j}=\frac{\mu_j-\mu_{0j}}{\sqrt{\Sigma_{\mu,jj}}},\qquad
 d_{\omega j}=\frac{\log\omega_j-\log\omega_{0j}}
 {\sqrt{\Sigma_{\omega,jj}}},\qquad
-C_j=1-\frac{\operatorname{Var}_{\mathrm{post}}}
-{\operatorname{Var}_{\mathrm{prior}}},
+C_{qj}=1-\operatorname{Var}_{\mathrm{post}}(d_{qj}),
+\quad q\in\{\mu,\omega\},
 \label{eq:parameter-learning-summary}
 \end{equation}
 
 where $d$ is a marginal-prior-standardized shift and $C$ is variance
-contraction. Negative $C$ denotes posterior variance expansion. Omitted
-coordinates were drawn conditionally under the same linearized approximation
-used in the reduced likelihood. Summaries used \PosteriorPopulationDraws{}
-posterior states balanced across the \PosteriorEnsembles{} ensembles. The initial
-tumor diameter was held fixed and
-excluded. Main-text display coordinates were ranked by
-$|\operatorname{E}_{\mathrm{post}}d|+\max(C,0)$, while the complete inventory
-was retained without thresholding.
+contraction. The standardized marginal prior variance is one, so negative $C$
+denotes posterior variance expansion. Because calibration estimated
+only the retained sensitivity directions, we reconstructed the full parameter
+coordinates before calculating these summaries. Components outside the
+retained subspaces were sampled from their conditional distribution under the
+same linearized approximation used in the reduced likelihood.
+
+The summaries used \PosteriorPopulationDraws{} posterior states sampled evenly
+across the \PosteriorEnsembles{} independent runs so that no run dominated the
+result. The initial tumor-diameter distribution was fixed during calibration
+and was therefore excluded from the learning analysis. To select a legible set
+of coordinates for the main-text figure without manual curation, center and
+width coordinates were ranked separately by
+$|\operatorname{E}_{\mathrm{post}}d|+\max(C,0)$. This ranking affected display
+only. The complete, unthresholded inventory is reported in Supplementary
+Table~S3.
 
 \subsection{Biological endpoints and paired treatment contrasts}
 \label{sec:biological-endpoints}
@@ -1344,35 +1354,30 @@ For each posterior population draw, contrasts are computed within virtual
 patient before calculating the population median, interval, and fractions in
 the three descriptive response categories. Those draw-level summaries are then
 aggregated across the posterior. Virtual patients from different population
-draws are not pooled and treated as independent observations. Any additional
-endpoint search, multivariable response model, or unsupervised phenotype
-clustering is considered exploratory. Day-21 tumor-volume change is retained
-as a mechanistic projection, not a primary response, because the neoadjuvant
-corpus contains immune measurements at resection but no treated tumor-burden
-target and the interval is short relative to durable tumor control.
+draws are not pooled and treated as independent observations. Day-21
+tumor-volume change is retained as a mechanistic projection, not a primary
+response, because the neoadjuvant corpus contains immune measurements at
+resection but no treated tumor-burden target and the interval is short relative
+to durable tumor control.
 
-Exact treatment analysis used \ExactPosteriorPopulations{} posterior states
-balanced across the \PosteriorEnsembles{} ensembles and
-\ExactPatientsPerPopulation{} eligibility-proportionally sampled patients per state.
-We used 500 patients for the reported analysis to improve precision for
-population tails while keeping exact simulation tractable, then repeated the
-summary calculations with nested 125- and 250-patient subsets to assess their
-sensitivity to virtual-patient sample size. Eligibility probabilities came from
-the same fixed diagnosis
-classifier used during fitting. They supplied sampling weights, not a hard
-guarantee that every row would satisfy the exact simulator's diagnosis-time
-admissibility rules. The
-same reconstructed patient parameter vector was simulated under $U$, $G$, and
-$N$, and paired contrasts were retained only when all three exact trajectories
+To avoid relying on the calibration emulators for the reported treatment
+comparisons, we reran the selected virtual patients with the full QSP ODE
+model. We selected \PosteriorDrawsPerEnsemble{} posterior states from each of
+the \PosteriorEnsembles{} independent sampler runs, yielding
+\ExactPosteriorPopulations{} posterior populations. Within each population,
+\ExactPatientsPerPopulation{} virtual patients were sampled in proportion to
+their predicted diagnosis eligibility. This patient count improved precision
+for population tails while remaining computationally tractable. We repeated
+the summaries with nested 125- and 250-patient subsets to assess sensitivity to
+virtual-patient sample size. Eligibility probabilities came from the same fixed
+diagnosis classifier used during fitting. They supplied sampling weights, not a
+hard guarantee that every row would satisfy the full simulator's diagnosis-time
+admissibility rules. The same reconstructed patient parameter vector was
+simulated under $U$, $G$, and $N$, and paired contrasts were retained only when
+all three full-QSP trajectories
 completed successfully and passed the model's diagnosis-time admissibility
-rules. Repeated selections from systematic resampling were
-simulated once and restored through an explicit patient-to-simulation mapping.
-The fused simulator shared initialization and diagnosis evolution before
-branching into the three day-21 scenarios. Within each posterior population,
-patients were deterministically shuffled. The first 125, 250, and
-\ExactPatientsPerPopulation{} patients formed the nested sample-size subsets.
-Further computational and
-provenance details are given in Supplementary Methods.
+rules. Computational and provenance details are given in Supplementary
+Methods.
 
 \subsection{Independent publication-level assessment}
 \label{sec:external-assessment-methods}
@@ -1385,8 +1390,9 @@ the printed log$_{10}$ density axes. Because image extraction does not recover
 every plotted point exactly, all derived statistics are reported as
 approximate.
 
-For each of the \PosteriorPopulationDraws{} balanced posterior states, we
-generated a fresh diagnosed virtual cohort of size \ExternalDigitizedPairs{}
+Using \PosteriorPopulationDraws{} posterior states, with equal numbers selected
+from each of the \PosteriorEnsembles{} independent sampler runs, we generated a
+fresh diagnosed virtual cohort of size \ExternalDigitizedPairs{} for each state
 using eligibility-proportional sampling. Model CD8
 density was compared directly with the CD8-positive density. The primary
 macrophage mapping reconstructed M2 density from total TAM density $N_M$ and
@@ -1402,8 +1408,7 @@ also compared CD163 with total TAM as a sensitivity mapping. Assessment
 statistics included the CD8 mean, standard deviation, and median, the CD163
 first quartile, median, and third quartile, and the Pearson correlation of paired
 log$_{10}$ densities. Posterior predictive intervals summarize these
-statistics across posterior population draws and fresh finite cohorts. They do
-not reuse the calibration likelihood or refit the population.
+statistics across posterior population draws and fresh finite cohorts.
 
 \section*{Data availability}
 
@@ -1415,9 +1420,9 @@ transformations, model mappings, and review annotations---are available in the
 \href{https://github.com/jeliason/pdac-paper/tree/main/corpus}{\texttt{corpus/}
 directory of the \texttt{pdac-paper} repository}. The complete evidence,
 submodel-prior, and posterior-learning inventories are reproduced in
-Supplementary Tables S1--S3. Generated posterior and exact-treatment numerical
-records, the exact campaign manifest, and the external-assessment statistics
-are distributed with the versioned manuscript source.
+Supplementary Tables S1--S3. Generated posterior and full-QSP treatment numerical
+records, the full-QSP simulation campaign manifest, and the external-assessment
+statistics are distributed with the versioned manuscript source.
 
 \section*{Code availability}
 
