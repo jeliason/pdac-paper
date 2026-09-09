@@ -1954,7 +1954,9 @@ scenarios: untreated baseline, untreated clinical progression, neoadjuvant
 GVAX, and neoadjuvant GVAX plus nivolumab. Scenario-specific neural-network
 emulators mapped the \VariedParameters{} patient parameters to the model readouts required by
 the calibration corpus. A separately held-out portion of the simulation design
-was used to quantify prediction error before whole-model fitting.
+was used to quantify prediction error before whole-model fitting, with an
+additional held-out sample drawn from a broader parameter region used to assess
+performance away from the fitting region.
 
 The fit estimated changes in the population center and between-patient widths
 relative to their priors. These changes were represented in sensitivity-based
@@ -1966,7 +1968,11 @@ coordinates. For each proposal, a fixed cloud of $N=2{,}000$ correlated
 standard-normal residuals generated candidate patients. Let
 $p_{\chi}(D=1\mid\boldsymbol{\eta}_n)$ be the probability assigned by the
 fixed diagnosis classifier that candidate $n$ reaches the defined
-diagnosis state. Cohort members were sampled with probabilities
+diagnosis state. Before whole-model calibration, the classifier was trained on
+QSP simulations labeled by whether the sampled diagnosis diameter fell within
+the trajectory's admissible diagnosis interval; simulations with numerical
+failures were excluded from these biological eligibility labels. Cohort members
+were sampled with probabilities
 \begin{equation}
 \Pr(I=n\mid D=1,\boldsymbol{\mu},\boldsymbol{\omega})
 =\frac{p_{\chi}(D=1\mid\boldsymbol{\eta}_n)}
@@ -1977,20 +1983,22 @@ The candidate residuals and uniform variates used for weighted resampling were
 fixed across proposals as common random numbers. Eligibility therefore entered
 as proportional sampling rather than a hard patient-level threshold,
 likelihood gate, or post-fit reweighting.
+The classifier was evaluated against independent QSP simulations from both the
+fitting region and a deliberately broader parameter region.
 
 The selected candidates were propagated through the emulators and reduced to
 the same cohort-level summary statistics as the empirical corpus. For each
 cohort, 1,000 fixed bootstrap replicates estimated the mean and covariance of
 its transformed finite-cohort statistics. The likelihood propagated that
 finite-cohort covariance and the linearized covariance from omitted parameter
-directions. Emulator error was evaluated on held-out simulations rather than
-added as a separate discrepancy parameter.
+directions. Emulator and classifier approximation errors were evaluated on
+held-out simulations rather than added as separate discrepancy parameters.
 
 Posterior sampling used the gradient-free differential-evolution
 affine-invariant ensemble sampler (AIES) implemented in NumPyro. Four
 independent ensembles each contained \FitWalkersPerEnsemble{} walkers, 4,000
 warm-up iterations, and \FitDrawsPerWalker{} retained iterations per walker;
-slim analysis archives retained every tenth iteration. Mean acceptance was
+every tenth retained iteration was saved for downstream analysis. Mean acceptance was
 \FitMeanAcceptance. The maximum ensemble-summary rank $\widehat R$ was
 \FitMaxRhat. The largest between-ensemble mean range was
 \FitMaxMeanRangeSD{} pooled
@@ -2014,11 +2022,12 @@ across ensembles even though some weak parameter directions mixed slowly.
 Posterior draws were converted to fresh virtual populations for posterior
 predictive checks and paired comparisons among treatment scenarios.
 
-Algorithm derivation, benchmark validation, and general convergence assessment
-of \texttt{vpop2} are reported separately. Here we report only the
-application-specific design, emulator accuracy, retained dimensions, sampling
-settings, fit diagnostics, and posterior predictive adequacy needed to
-interpret the PDAC results.
+Algorithm derivation, emulator and classifier architecture and training,
+held-out predictive accuracy and probability-calibration diagnostics,
+benchmark validation, and general convergence assessment of \texttt{vpop2} are
+reported separately. Here we report only the application-specific design,
+retained dimensions, sampling settings, fit diagnostics, and posterior
+predictive adequacy needed to interpret the PDAC results.
 
 \subsection{Exact paired treatment simulations}
 \label{sec:exact-treatment-simulations}

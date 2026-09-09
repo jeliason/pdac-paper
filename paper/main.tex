@@ -819,11 +819,12 @@ fixed from elicited latent biological axes and is not estimated during
 calibration because the available studies do not identify a
 \VariedParameters-dimensional patient covariance matrix. Structural uncertainty,
 including omitted spatial organization and biology absent from the ODE model,
-is not eliminated by posterior calibration. Neural-network emulators and the
-sensitivity reduction introduce approximations into fitting, although the
-emulators were checked on held-out simulations, omitted-coordinate uncertainty
-was propagated, and all reported posterior-predictive treatment projections
-were recomputed with exact QSP integrations. Exact analysis was restricted to
+is not eliminated by posterior calibration. Neural-network emulators, the fixed
+diagnosis classifier, and the sensitivity reduction introduce approximations
+into fitting, although both learned approximations were checked on held-out QSP
+simulations, omitted-coordinate uncertainty was propagated, and all reported
+posterior-predictive treatment projections were recomputed with exact QSP
+integrations. Exact analysis was restricted to
 common successful trajectories:
 approximately \ExactDiagnosisWindowRejectionPercent\% of sampled rows were
 rejected because diagnosis time fell outside the defined admissibility window
@@ -1227,16 +1228,8 @@ Supplementary Methods.
 We then used \texttt{vpop2} to update this population prior under untreated baseline,
 untreated progression, GVAX, and GVAX plus nivolumab scenarios. Scenario-specific
 neural-network emulators mapped the \VariedParameters{} patient parameters to the model readouts
-required by the corpus. On independent held-out draws from the reference
-population-prior region, the scenario-level median readout $R^2$ on the training
-scale ranged from \EmulatorReferenceMedianRtwoMinimum{} to
-\EmulatorReferenceMedianRtwoMaximum, and the lowest individual-readout $R^2$
-was \EmulatorReferenceMinimumRtwo. The maximum absolute mean bias was
-\EmulatorReferenceMaximumMeanBiasSD{} observed standard deviations. On a
-deliberately broader hedge set, scenario-level median $R^2$ ranged from
-\EmulatorHedgeMedianRtwoMinimum{} to \EmulatorHedgeMedianRtwoMaximum, and the
-lowest individual-readout $R^2$ was \EmulatorHedgeMinimumRtwo. Population
-center and width changes were represented by \RetainedCenterDirections{} and
+required by the corpus. Population center and width changes were represented by
+\RetainedCenterDirections{} and
 \RetainedWidthDirections{} sensitivity-based reduced coordinates, respectively.
 For each proposed population, \PosteriorCandidatePatients{} fixed
 correlated candidate-patient draws were propagated through the emulators.
@@ -1244,16 +1237,21 @@ Patients entered the finite-cohort calculation in proportion to the probability
 that a fixed diagnosis classifier assigned them to the diagnosed population.
 The same candidate draws and resampling uniforms were used at every proposal.
 This eligibility-proportional construction conditions the fit on diagnosis
-without a discontinuous accept/reject gate.
+without a discontinuous accept/reject gate. Both the outcome emulators and the
+fixed diagnosis classifier were evaluated against independent QSP simulations
+from the population-prior region used for fitting and from a deliberately
+broader parameter region.
 
 The likelihood compared 1,000 bootstrap replicates of each cohort with the
 reported transformed statistics while propagating finite-cohort and
-omitted-coordinate uncertainty. Emulator error was assessed externally rather
-than estimated jointly in the likelihood. Posterior sampling used
+omitted-coordinate uncertainty. Emulator and classifier approximation errors
+were assessed externally rather than estimated jointly in the likelihood.
+Posterior sampling used
 \PosteriorEnsembles{} independent
 differential-evolution AIES runs with \FitWalkersPerEnsemble{} walkers, 4,000
 warm-up iterations, and \FitDrawsPerWalker{} retained iterations per walker.
-Slim archives retained every tenth iteration, and mean acceptance was
+For storage and downstream analysis, every tenth retained iteration was saved,
+and mean acceptance was
 \FitMeanAcceptance. Convergence was assessed across ensembles for both fitted
 coordinates and reported biological outputs. Output summaries were stable,
 with a maximum rank $\widehat R$ of \OutputMaxRhat{} and minimum pairwise
@@ -1265,11 +1263,12 @@ draws generated fresh virtual populations for posterior predictive checks, and
 treatment comparisons were evaluated with the exact QSP simulator rather than
 the calibration emulators.
 
-Algorithm derivation, benchmark validation, and general convergence assessment
-of \texttt{vpop2} are reported in its separate methods paper. The present study
-reports the application-specific design and diagnostics needed to interpret the
-PDAC results. Additional implementation detail is retained in Supplementary
-Methods.
+Algorithm derivation, architecture and training choices, held-out emulator
+accuracy and classifier probability-calibration diagnostics, benchmark
+validation, and general convergence assessment of \texttt{vpop2} are reported
+in its separate methods paper. The present study reports the
+application-specific design and diagnostics needed to interpret the PDAC
+results. Additional implementation detail is retained in Supplementary Methods.
 
 Prior-to-posterior learning was summarized on the transformed population
 coordinates. For parameter $j$, we calculated

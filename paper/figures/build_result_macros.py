@@ -48,29 +48,16 @@ def make_macros(model_root: Path) -> str:
     evidence_path = PAPER / "evidence_numbers.json"
     posterior_path = PAPER / "numbers.json"
     exact_path = PAPER / "exact_treatment_numbers.json"
-    emulator_accuracy_path = PAPER / "emulator_accuracy.json"
     release_path = PAPER / "posterior_status.json"
     evidence = load_json(evidence_path)
     posterior = load_json(posterior_path)
     exact = load_json(exact_path)
-    emulator_accuracy = load_json(emulator_accuracy_path)
     release = load_json(release_path)
 
     require(release["status"] == "ready", "posterior release is not ready")
     require(posterior["valid_for_inference"] is True, "posterior results are not valid")
     fit_tag = release["fit_tag"]
     require(posterior["fit_tag"] == fit_tag, "posterior numbers use another fit")
-    require(
-        emulator_accuracy["used_by_fit_tag"] == fit_tag,
-        "emulator accuracy record belongs to another fit",
-    )
-    emulator_provenance = emulator_accuracy["provenance"]
-    emulator_path = ROOT / emulator_provenance["emulator_artifact"]
-    require(emulator_path.exists(), f"missing emulator artifact: {emulator_path}")
-    require(
-        sha256(emulator_path) == emulator_provenance["emulator_sha256"],
-        "emulator accuracy record belongs to another emulator artifact",
-    )
     require(
         exact["posterior_release"]["fit_tag"] == fit_tag,
         "exact-treatment numbers use another fit",
@@ -202,25 +189,6 @@ def make_macros(model_root: Path) -> str:
     add("SubmodelCopulaBlocks", evidence["submodel_priors"]["copula_blocks"])
     add("RetainedCenterDirections", retained_centers)
     add("RetainedWidthDirections", retained_widths)
-
-    emulator_sets = emulator_accuracy["scoring_sets"]
-    reference_scores = list(emulator_sets["reference_prior"]["scenarios"].values())
-    hedge_scores = list(emulator_sets["hedge"]["scenarios"].values())
-    add("EmulatorReferenceMedianRtwoMinimum",
-        min(row["median_r2"] for row in reference_scores), ".3f")
-    add("EmulatorReferenceMedianRtwoMaximum",
-        max(row["median_r2"] for row in reference_scores), ".3f")
-    add("EmulatorReferenceMinimumRtwo",
-        min(row["minimum_r2"] for row in reference_scores), ".3f")
-    add("EmulatorReferenceMaximumMeanBiasSD",
-        max(row["maximum_absolute_mean_bias_sd"]
-            for row in reference_scores), ".3f")
-    add("EmulatorHedgeMedianRtwoMinimum",
-        min(row["median_r2"] for row in hedge_scores), ".3f")
-    add("EmulatorHedgeMedianRtwoMaximum",
-        max(row["median_r2"] for row in hedge_scores), ".3f")
-    add("EmulatorHedgeMinimumRtwo",
-        min(row["minimum_r2"] for row in hedge_scores), ".3f")
 
     ppc = posterior["posterior_predictive_coverage_90pct"]
     evaluation = posterior["posterior_evaluation"]

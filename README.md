@@ -27,10 +27,8 @@ The manuscript does not maintain a second, hand-copied set of fit results.
 posterior figures and numerical record, exact-QSP treatment analysis, generated
 LaTeX macros, and both manuscript PDFs in dependency order. The final macro
 step verifies the released fit tag and SHA-256 hashes of the posterior summary,
-output diagnostics, exact-treatment record, fitted emulator, reduction basis,
-prior, and model structure before formatting any reported value. Held-out
-emulator scores and their Rockfish-log provenance are retained in
-`paper/emulator_accuracy.json`.
+output diagnostics, exact-treatment record, reduction basis, prior, and model
+structure before formatting any reported value.
 
 For a quick manuscript-only rebuild after editing prose, use `make paper-pdfs`.
 It regenerates `paper/generated/results_macros.tex` from the existing validated
