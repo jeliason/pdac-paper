@@ -3,7 +3,7 @@
 
 The posterior archives and their exact reconstruction artifacts are local,
 ignored inputs under ``artifacts/``.  The population reconstruction algorithm
-is imported from the sibling ``vpop2`` checkout so that this application paper
+is imported from the ``bayes-vpop-paper`` checkout so that this application paper
 does not fork the inference implementation.
 """
 
@@ -44,7 +44,7 @@ from scripts.check_posterior_status import require_ready  # noqa: E402
 
 PAPER = ROOT / "paper"
 LOCAL_ARTIFACTS = ROOT / "artifacts"
-FIT_TAG = "eligibility_weighted_delta_corrected_de_4k20k_slim"
+FIT_TAG = "eligibility_weighted_de_4k100k_from_saved"
 CHAIN_COUNT = 4
 SUPPORT_ARTIFACTS = (
     "prior.npz",
@@ -88,6 +88,7 @@ TREATMENT_ENDPOINTS = (
 )
 
 PARAMETER_LABELS = {
+    "n_pore": "Pore-size exclusion steepness",
     "rho_pex_max": "Progenitor-exhausted CD8 niche",
     "k_CD8_exh_death": "Terminally exhausted CD8 loss",
     "N_IL2_CD4": "IL-2-driven CD4 divisions",
@@ -127,12 +128,21 @@ POSTERIOR_INTERVAL = np.asarray((0.05, 0.50, 0.95))
 EXTERNAL_QUANTILES = np.asarray((0.25, 0.50, 0.75))
 
 
+def default_bayes_vpop_paper() -> Path:
+    """Find the split analysis project, including the transitional workspace."""
+    if os.environ.get("BAYES_VPOP_PAPER_ROOT"):
+        return Path(os.environ["BAYES_VPOP_PAPER_ROOT"]).expanduser()
+    sibling = ROOT.parent / "bayes-vpop-paper"
+    return sibling
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--vpop2-root",
+        "--bayes-vpop-paper-root",
+        dest="bayes_vpop_paper_root",
         type=Path,
-        default=ROOT.parent / "vpop2",
+        default=default_bayes_vpop_paper(),
         help="checkout providing tools/pdac_numpy.py",
     )
     parser.add_argument("--draws-per-chain", type=int, default=25)
@@ -170,12 +180,10 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def require_inputs(vpop2_root: Path) -> dict[str, str]:
+def require_inputs(bayes_vpop_paper_root: Path) -> dict[str, str]:
     required = list(SUPPORT_ARTIFACTS) + [CALIBRATION_TABLE]
     required += [
-        f"posterior_{FIT_TAG}_slim_chain{chain}.npz"
-        if not FIT_TAG.endswith("slim")
-        else f"posterior_{FIT_TAG}_chain{chain}.npz"
+        f"posterior_{FIT_TAG}_chain{chain}.npz"
         for chain in range(CHAIN_COUNT)
     ]
     required += [
@@ -189,23 +197,23 @@ def require_inputs(vpop2_root: Path) -> dict[str, str]:
         raise FileNotFoundError(f"missing local analysis inputs:\n  - {joined}")
 
     for name in SUPPORT_ARTIFACTS:
-        source = vpop2_root / "artifacts" / name
+        source = bayes_vpop_paper_root / "artifacts" / name
         local = LOCAL_ARTIFACTS / name
         if not source.exists():
             raise FileNotFoundError(source)
         if sha256(source) != sha256(local):
-            raise ValueError(f"local {name} does not match the vpop2 reconstruction input")
+            raise ValueError(f"local {name} does not match the Bayes-VPop reconstruction input")
 
-    source_table = vpop2_root / "data" / CALIBRATION_TABLE
+    source_table = bayes_vpop_paper_root / "data" / CALIBRATION_TABLE
     local_table = LOCAL_ARTIFACTS / CALIBRATION_TABLE
     if sha256(source_table) != sha256(local_table):
-        raise ValueError("local calibration table does not match the fitted vpop2 table")
+        raise ValueError("local calibration table does not match the fitted Bayes-VPop table")
 
     return {name: sha256(LOCAL_ARTIFACTS / name) for name in required}
 
 
-def import_vpop2(vpop2_root: Path):
-    sys.path.insert(0, str(vpop2_root.resolve()))
+def import_bayes_vpop_paper(bayes_vpop_paper_root: Path):
+    sys.path.insert(0, str(bayes_vpop_paper_root.resolve()))
     from calibration_data import load_calibration_data  # noqa: PLC0415
     from tools import pdac_numpy as post  # noqa: PLC0415
 
@@ -367,7 +375,7 @@ def write_learning_csv(rows, path: Path):
     fields = [key for key in rows[0] if not key.endswith("_score")]
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows({key: row[key] for key in fields} for row in rows)
 
@@ -502,7 +510,7 @@ def write_external_table(external, path: Path):
     )
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="") as stream:
-        writer = csv.writer(stream)
+        writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(
             (
                 "metric",
@@ -1130,7 +1138,7 @@ def build_summary(
     post,
     posterior_release,
     artifact_hashes,
-    vpop2_root,
+    bayes_vpop_paper_root,
     locations,
     ppc_rows,
     baseline,
@@ -1185,10 +1193,10 @@ def build_summary(
         "fit_tag": FIT_TAG,
         "posterior_release": posterior_release,
         "source": {
-            "vpop2": git_state(vpop2_root),
-            "pdac_numpy_sha256": sha256(vpop2_root / "tools" / "pdac_numpy.py"),
+            "bayes_vpop_paper": git_state(bayes_vpop_paper_root),
+            "pdac_numpy_sha256": sha256(bayes_vpop_paper_root / "tools" / "pdac_numpy.py"),
             "external_sivakumar_digitization_sha256": sha256(
-                vpop2_root / "data" / "fig6_savikumar.csv"
+                bayes_vpop_paper_root / "data" / "fig6_savikumar.csv"
             ),
             "artifacts": artifact_hashes,
         },
@@ -1319,9 +1327,9 @@ def build_summary(
 def main():
     posterior_release = require_ready()
     args = parse_args()
-    vpop2_root = args.vpop2_root.resolve()
-    hashes = require_inputs(vpop2_root)
-    post = import_vpop2(vpop2_root)
+    bayes_vpop_paper_root = args.bayes_vpop_paper_root.resolve()
+    hashes = require_inputs(bayes_vpop_paper_root)
+    post = import_bayes_vpop_paper(bayes_vpop_paper_root)
     draws, locations = posterior_draws(post, args.draws_per_chain)
     print(f"loaded {len(draws)} balanced posterior states from four chains", flush=True)
 
@@ -1329,7 +1337,7 @@ def main():
     populations, recovered = reconstructed_populations(post, draws)
     learning = parameter_learning(post, recovered)
     external = external_validation(
-        post, recovered, vpop2_root / "data" / "fig6_savikumar.csv"
+        post, recovered, bayes_vpop_paper_root / "data" / "fig6_savikumar.csv"
     )
     baseline, treatment, deltas, delta_quantiles, categories = population_results(
         populations
@@ -1355,7 +1363,7 @@ def main():
         post,
         posterior_release,
         hashes,
-        vpop2_root,
+        bayes_vpop_paper_root,
         locations,
         ppc_rows,
         baseline,

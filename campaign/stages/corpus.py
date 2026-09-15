@@ -1,38 +1,4 @@
-"""Stage 5. The published summaries, as a vpop corpus.
-
-This project's calibration targets are extraction records: one YAML per measured
-quantity carrying the source, the reading, the assumptions behind it, the code
-that derives a patient-level distribution, and the observable body that says what
-the model must compute. A fit reads a small part of that. This stage is the
-adapter, and it is the ONLY stage that opens ``corpus/``.
-
-That containment is the same rule stage 0 follows. :mod:`vpop.corpus` is a schema
-and says so -- a target is an id, a cohort, a readout, a kind, an assay and the
-statistics a source printed -- so *how a project arrives at one is its own
-business*. Everything downstream reads ``corpus.yaml``, which is a vpop
-:class:`~vpop.corpus.Corpus` and nothing else. It is also the corpus table of the
-paper, which is why it is written out rather than held in memory.
-
-Almost every check a corpus needs is already in vpop and is not repeated here: a
-duplicate target id, a quantity kind with no scale, a statistic with no
-evaluator, a target naming a cohort the registry does not have, an ``n`` above
-its cohort's ``n_c``, a quantile with no ``p``. Two checks are this project's and
-so live here, and both are about a stale declaration rather than a malformed one.
-
-**The cohort registry is the gate.** A target with no ``cohort_id`` is skipped
-in silence. A target that names a cohort the registry does not have is REFUSED,
-because that is a misspelling or a registry edit, and skipping it would drop a
-published row and reweight the fit with nothing to see. Historical mechanistic,
-prediction, excluded, and submodel target collections live in Git history rather
-than beside the active corpus.
-
-**A readout is not a target.** vpop lets two cohorts reporting one quantity read
-one column of the surrogate; this project happens not to use that, so a target's
-readout is its own id. The exception is ``precomposed`` in ``campaign.yaml``,
-where a target reads a column the reduce composed rather than a body compiled
-from species. In vpop that distinction is only a name, which is why it is a
-two-line mapping here and not a mechanism.
-"""
+"""Validate canonical PDAC summaries and resolve their model readouts."""
 from __future__ import annotations
 
 import hashlib
@@ -42,7 +8,7 @@ from pathlib import Path
 import yaml
 
 from campaign.config import Config
-from vpop.ladder import sha256_config, sha256_file, stage_dir, write_meta
+from campaign.artifacts import sha256_config, sha256_file, stage_dir, write_meta
 
 __all__ = ["build", "load", "run"]
 
@@ -103,7 +69,7 @@ def _auxiliary(cfg: Config, declared: dict[str, str]) -> dict:
 
 def build(cfg: Config):
     """The corpus and the observable specs. Returns ``(Corpus, readouts, aux)``."""
-    from vpop.corpus import Corpus, Statistic, Target, load_cohorts
+    from campaign.evidence import Corpus, Statistic, Target, load_cohorts
 
     registry = load_cohorts(cfg.inputs.cohorts)
     known = set(registry.as_dict())
@@ -166,7 +132,7 @@ def build(cfg: Config):
         if readout in readouts:
             raise SystemExit(
                 f"{tid} and {readouts[readout]['target_id']} both read "
-                f"{readout!r}. vpop allows that -- two cohorts reporting one "
+                f"{readout!r}. The schema allows that -- two cohorts reporting one "
                 f"quantity are two rows of Z reading one column of the cloud -- "
                 f"but then one observable body has to define it, and this loader "
                 f"has no rule for choosing between two.")
@@ -227,7 +193,7 @@ def run(cfg: Config) -> Path:
     out = stage_dir(cfg, "corpus")
 
     # The whole schema, round-trippable: `load` below reads it back through
-    # vpop's own loader, so every stage after this one revalidates it.
+    # the local evidence loader, so every stage after this one revalidates it.
     text = yaml.safe_dump(corpus.model_dump(mode="json", exclude_none=True),
                           sort_keys=False, width=88)
     (out / "corpus.yaml").write_text(text)
@@ -286,9 +252,9 @@ def run(cfg: Config) -> Path:
 
 def load(cfg: Config):
     """The frozen corpus. Every stage after 5 comes through here."""
-    from vpop.corpus import load_corpus
+    from campaign.evidence import load_corpus
 
-    from vpop.ladder import read_meta
+    from campaign.artifacts import read_meta
 
     read_meta(cfg, "corpus")               # refuses with the stage to run
     return load_corpus(cfg.out / "corpus" / "corpus.yaml")
@@ -296,7 +262,7 @@ def load(cfg: Config):
 
 def load_readouts(cfg: Config) -> dict:
     """The observable specs, which the mechanism stage compiles."""
-    from vpop.ladder import read_meta
+    from campaign.artifacts import read_meta
 
     read_meta(cfg, "corpus")
     return json.loads((cfg.out / "corpus" / "readouts.json").read_text())

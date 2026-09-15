@@ -1,43 +1,33 @@
 # Python requirements for pdac-paper — the corpus, the priors and the campaign.
 #
 # Derived from what the tracked Python imports. The active posterior fitter is
-# vpop2, while this environment supports the canonical prior, corpus, staging,
-# reduction, and retained reproducibility ladder.
+# bayes-vpop-paper using bayes-vpop. This environment supports canonical
+# prior/corpus preparation, simulation staging, and reduction.
 
-# --- the reusable ladder ---------------------------------------------------
-# vpop supplies the prior, pool, corpus, and ladder primitives imported here
-# and by vpop2/tools/make_pool.py. It is pre-release and not on PyPI, so use an
-# editable local checkout while the projects move together:
-#     pip install -e ../vpop
-vpop @ git+ssh://git@github.com/popellab/vpop.git@main
+# --- canonical preparation ---------------------------------------------------
+# From this repository root, install the sibling model package.
+-e ../bayes-vpop
+pydantic>=2.0
 
 numpy>=1.20.0
 matplotlib>=3.7
 scipy>=1.7.0
 pandas>=1.5.0
 PyYAML>=6.0
-arviz>=0.17            # the posterior is InferenceData; vpop writes NetCDF
 jax>=0.4.30            # the forward pass and its gradients
 ruamel.yaml>=0.18      # elicitation/copula.py, which round-trips comments
 
 # --- reading across to the model checkout ----------------------------------
 # emit_observables.py and tests/test_cpp_xml_sync.py compare this repo against
 # qspio-pdac. See scripts/model_root.py for how that checkout is located.
-qsp-codegen @ git+ssh://git@github.com/popellab/qsp-codegen.git@main
+qsp-codegen @ git+https://github.com/popellab/qsp-codegen.git@main
 
 # --- the cluster rungs -----------------------------------------------------
 # reduce/ submits the simulator and reduces its output. Pulls pyarrow, which is
 # what the pools are written as.
-qsp-hpc-tools @ git+ssh://git@github.com/popellab/qsp-hpc-tools.git@main
+qsp-hpc-tools @ git+https://github.com/popellab/qsp-hpc-tools.git@main
 
 pytest>=7.0.0
 
-# NOT a dependency any more, deliberately: maple. The extraction pipeline that
-# used it was cut on 2026-08-19, and neither the campaign nor vpop reads a
-# target's `distribution_code` -- the fit reads the corpus through vpop.corpus.
-# 41 corpus YAMLs still carry `from maple.core.calibration import population`
-# inside that stored derivation code, so RE-DERIVING a patient-level
-# distribution needs maple installed; reading the corpus does not. Worth
-# keeping out: on 2026-08-19 this laptop and Rockfish both reported maple-qsp
-# 0.8.0 with different schemas, so the same corpus validated on one and not
-# the other.
+# Historical distribution_code fields may mention maple; canonical preparation
+# reads the extracted observations, not those stored extraction programs.

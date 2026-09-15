@@ -1,41 +1,4 @@
-"""Stage 0. The submodel elicitation, reduced to the five arrays eq:pop needs.
-
-What a campaign starts from is not a prior object, it is a pile of project
-inputs: fitted submodel marginals, a derived-parameter YAML, a role table for
-between-patient widths, and an axis loading file. This stage is the only one that
-reads any of them. Everything after it reads the artifact written here.
-
-That containment is deliberate and it is the point of the whole folder.
-:class:`vpop.prior.Prior` is five arrays and says so: *how a project arrives at
-them is its own business, so nothing here reads a file or fits a marginal*. So
-the parsing lives in :mod:`elicitation`, beside the files it parses, and this
-stage is composition only -- it calls that, calls vpop, and writes one artifact.
-
-The arithmetic that is NOT project-specific went to vpop rather than being
-copied: eq:crn's ``R`` is :func:`vpop.prior.correlation_from_loadings`, and what
-stays here is the vocabulary it resolves (which word means which loading, and how
-much of a parameter the axes may explain), because that is an elicitation
-protocol and not mathematics.
-
-**The reduction is where a fitted marginal's shape stops.** eq:muprior is
-Gaussian, so a composite copula marginal enters as its median and its log sd and
-nothing else survives. That is a modelling claim, not a convenience, and it is
-worth stating in the paper: the stage-1 posterior's skew is discarded here.
-
-**Two correlations, and they are different claims.**
-
-``L_sigma_1`` carries the stage-1 copula's ``R``. That one is EPISTEMIC -- the
-same data constrained these parameters jointly -- so it belongs on ``mu``, which
-is what eq:muprior is uncertain about.
-
-``L_R`` carries ``R_bp`` from the axis loadings. That one is BETWEEN-PATIENT: a
-patient high on the desmoplasia axis is high in every parameter loading on it.
-164 of 271 parameters load on nothing and are independent, which is the honest
-default. Using the epistemic ``R`` here instead -- which an earlier version of
-this pipeline did for 66 parameters while asserting independence for the other
-205 -- is worse than either choice made consistently, and it is invisible: every
-marginal stays right and only the joint moves.
-"""
+"""Construct the PDAC population prior from elicited marginals, widths, and axes."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -43,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 from campaign.config import Config
-from vpop.ladder import (sha256_array, sha256_config, sha256_file, stage_dir,
+from campaign.artifacts import (sha256_array, sha256_config, sha256_file, stage_dir,
                          write_meta)
 
 __all__ = ["build", "load", "run"]
@@ -59,8 +22,8 @@ def build(cfg: Config):
     # whole convention exists to prevent.
     jax.config.update("jax_enable_x64", True)
 
-    from vpop.model.predict import logit_median_coords
-    from vpop.prior import Prior
+    from bayes_vpop.population import logit_median_coords
+    from campaign.prior import Prior
 
     from elicitation.copula import load_composite_prior_log
     from elicitation.loadings import build_correlation
@@ -164,7 +127,7 @@ def build(cfg: Config):
 
 def run(cfg: Config) -> Path:
     """Build the prior and freeze it. Returns the artifact directory."""
-    from vpop.prior import save_prior
+    from campaign.prior import save_prior
 
     prior, prov = build(cfg)
     out = stage_dir(cfg, "prior")
@@ -198,29 +161,23 @@ def run(cfg: Config) -> Path:
         "reads": {**{f"file:{k}": sha256_file(inp[k]) for k in
                      ("priors_csv", "submodel_priors", "derived_priors",
                       "omega_roles", "omega_axes", "omega_loadings")},
-                  # Not read by build(), but recorded below, and a meta.json
-                  # asserting hyperparameters the config no longer holds is a
-                  # provenance record that lies. Seconds to redo.
-                  "config:prior": sha256_config(cfg, "prior"),
                   "config:asserted": sha256_config(cfg, "asserted")},
         "n_params": prov["P"],
         "n_logit_margins": prov["n_logit"],
         "n_independent_patients": prov["n_independent"],
-        "hyperparameters": dict(cfg.prior),
     })
     print(f"prior          {prov['P']} parameters, {prov['n_logit']} on a logit "
           f"margin, {prov['n_independent']} independent between patients")
     if prior.asserted:
-        print(f"  asserted     {', '.join(prior.asserted)}"
-              f"{'  (gated: ' + cfg.gated + ')' if cfg.gated else ''}")
+        print(f"  asserted     {', '.join(prior.asserted)}")
     print(f"  -> {out}")
     return out
 
 
 def load(cfg: Config):
     """The frozen prior. Every stage after 0 comes through here."""
-    from vpop.ladder import read_meta
-    from vpop.prior import read_prior
+    from campaign.artifacts import read_meta
+    from campaign.prior import read_prior
 
     read_meta(cfg, "prior")            # refuses with the stage to run
     return read_prior(cfg.out / "prior" / "prior.npz")

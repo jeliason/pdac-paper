@@ -1,7 +1,7 @@
 # PDAC virtual population paper — manuscript map
 
 This is the PDAC application paper. The statistical validation and benchmarking
-of vpop2 belong in the separate methods paper. Here, vpop2 is the fitting engine,
+of Bayes-VPop belong in the separate methods paper. Here, Bayes-VPop is the fitting engine,
 not the scientific subject.
 
 ## Working paper question
@@ -197,10 +197,10 @@ not the scientific subject.
     and independence as the default when no correlation was justified.
   - Global and relative-width hyperpriors, followed by sensitivity-based
     restriction to directions supported by the limited calibration corpus.
-- Brief PDAC-specific application of vpop2: the four simulated scenarios,
+- Brief PDAC-specific application of Bayes-VPop: the four simulated scenarios,
   training and held-out designs, emulator adequacy, retained center/width
   dimensions, fitting settings, and production-fit quality checks.
-- Explicitly refer the vpop2 derivation, benchmark studies, general convergence
+- Explicitly refer the Bayes-VPop derivation, benchmark studies, general convergence
   assessment, and dimension-reduction validation to its separate methods paper.
 - Posterior predictive checks and biological population summaries.
 - Paired treatment contrasts.

@@ -1944,10 +1944,10 @@ center and width changes to directions that the \CalibrationStatistics-statistic
 meaningfully constrain; that calibration parameterization is described in the
 following subsection.
 
-\subsection{Virtual-population calibration with vpop2}
+\subsection{Virtual-population calibration with Bayes-VPop}
 \label{sec:vpop-calibration}
 
-We used \texttt{vpop2} as the inference engine for the PDAC application. A
+We used Bayes-VPop as the inference engine for the PDAC application. A
 training design was sampled from the population prior in
 Section~\ref{sec:population-prior} and evaluated with the QSP model under four
 scenarios: untreated baseline, untreated clinical progression, neoadjuvant
@@ -1998,35 +1998,38 @@ Posterior sampling used the gradient-free differential-evolution
 affine-invariant ensemble sampler (AIES) implemented in NumPyro. We initialized
 four independent sampler runs with distinct random seeds. Each contained
 \FitWalkersPerEnsemble{} interacting walkers, 4,000 warm-up iterations, and
-\FitDrawsPerWalker{} retained iterations per walker. Every tenth retained
-iteration was saved for downstream analysis. Mean acceptance was
+\FitDrawsPerWalker{} retained iterations per walker. Each run started from
+its corresponding preliminary run's final saved walker positions, with fresh random
+seeds and a new warm-up; earlier draws were not appended. All retained
+iterations were saved. Mean acceptance was
 \FitMeanAcceptance. The maximum rank $\widehat R$
+for ensemble mean, median, and SD series of the sampled coordinates
 across the independent runs was \FitMaxRhat. The largest between-run mean range was
 \FitMaxMeanRangeSD{} pooled
 posterior standard deviations, and the maximum estimated mean Monte Carlo
 standard error was \FitMaxMeanMcseSD{} posterior standard deviations.
 Autocorrelation-time estimates were not fully stable: the worst estimated time
 was \FitWorstAutocorrelationTime{} iterations, and the weakest coordinate had
-approximately \FitMinimumEffectiveIterations{} effective iterations across the
+approximately \FitMinimumEffectiveIterations{} effective ensemble-mean iterations across the
 four runs in total.
 
 Because the manuscript reports biological outputs rather than individual
 reduced parameter coordinates, we separately evaluated the 10th, 50th, and
 90th patient percentiles of eight baseline and seven treatment outputs using
-200 time-ordered posterior populations per independent run. Across these output
+the calibration emulators and \OutputDiagnosticDrawsPerEnsemble{} time-ordered posterior populations per independent run. Across these output
 summaries, the maximum rank $\widehat R$ was \OutputMaxRhat, the maximum mean
 range was \OutputMaxMeanRangeSD{} posterior standard deviations, the maximum
 mean Monte Carlo standard error was \OutputMaxMeanMcseSD{} posterior standard
 deviations, and the minimum pairwise overlap of run-specific 90\% intervals
-was \OutputMinimumIntervalOverlap. Thus reported outputs were stable
+was \OutputMinimumIntervalOverlap. These emulator-derived summaries agreed
 across runs even though some weak parameter directions mixed slowly.
 Posterior draws were converted to fresh virtual populations for posterior
 predictive checks and paired comparisons among treatment scenarios.
 
 Algorithm derivation, emulator and classifier architecture and training,
 held-out predictive accuracy and probability-calibration diagnostics,
-benchmark validation, and general convergence assessment of \texttt{vpop2} are
-reported separately \citep{eliason2026vpop2}. Here we report only the
+benchmark validation, and general convergence assessment of Bayes-VPop are
+reported separately \citep{eliason2026bayesvpop}. Here we report only the
 application-specific design, retained dimensions, sampling settings, fit
 diagnostics, and posterior predictive adequacy needed to interpret the PDAC
 results.
@@ -2232,8 +2235,8 @@ manuscript sources, and figure and table generation code are available in
 \href{https://github.com/jeliason/pdac-paper}{\texttt{pdac-paper}}. The
 submodel-fitting software is available in
 \href{https://github.com/popellab/qsp-submodel}{\texttt{qsp-submodel}}, and the
-virtual-population inference software is available in
-\href{https://github.com/jeliason/vpop2}{\texttt{vpop2}}. The generated analysis
+Bayes-VPop inference software is maintained in \texttt{bayes-vpop}, with
+methods-paper analyses in \texttt{bayes-vpop-paper}. The generated analysis
 record stores the source revisions and cryptographic hashes of the frozen
 artifacts used for every reported posterior result.
 

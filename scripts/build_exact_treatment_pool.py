@@ -43,7 +43,8 @@ def parse_args() -> argparse.Namespace:
         default=ROOT / "artifacts" / "exact_treatment_pool",
     )
     parser.add_argument(
-        "--vpop2-root", type=Path, default=ROOT.parent / "vpop2"
+        "--bayes-vpop-paper-root", dest="bayes_vpop_paper_root",
+        type=Path, default=results.default_bayes_vpop_paper()
     )
     parser.add_argument(
         "--model-root", type=Path, default=ROOT.parent / "qspio-pdac"
@@ -91,10 +92,10 @@ def main() -> None:
     if args.patients_per_population <= 0:
         raise ValueError("patients-per-population must be positive")
 
-    vpop2_root = args.vpop2_root.resolve()
+    bayes_vpop_paper_root = args.bayes_vpop_paper_root.resolve()
     model_root = args.model_root.resolve()
-    artifact_hashes = results.require_inputs(vpop2_root)
-    post = results.import_vpop2(vpop2_root)
+    artifact_hashes = results.require_inputs(bayes_vpop_paper_root)
+    post = results.import_bayes_vpop_paper(bayes_vpop_paper_root)
     draws, locations = results.posterior_draws(post, args.draws_per_chain)
     if args.patients_per_population > post.N_PATIENTS:
         raise ValueError(
@@ -204,10 +205,10 @@ def main() -> None:
         ),
         "source": {
             "pdac_paper": git_state(ROOT),
-            "vpop2": git_state(vpop2_root),
+            "bayes_vpop_paper": git_state(bayes_vpop_paper_root),
             "posterior_reconstruction_code": {
                 "path": "tools/pdac_numpy.py",
-                "sha256": sha256(vpop2_root / "tools" / "pdac_numpy.py"),
+                "sha256": sha256(bayes_vpop_paper_root / "tools" / "pdac_numpy.py"),
             },
             "qspio_pdac": git_state(model_root),
             "posterior_artifacts": artifact_hashes,

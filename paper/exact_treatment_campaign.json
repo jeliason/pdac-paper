@@ -1,19 +1,26 @@
 {
   "schema_version": 1,
   "status": "complete",
-  "campaign_tag": "pdac_paper_exact_day21_corrected_de_4k20k",
-  "completed_date": "2026-09-07",
+  "campaign_tag": "pdac_paper_exact_de_4k100k_20260914",
+  "completed_date": "2026-09-14",
   "slurm": {
-    "fused_simulation_job": "30724901",
-    "array_tasks": 489,
+    "fused_simulation_job": "30892197",
+    "array_tasks": 487,
     "simulations_per_task": 100,
-    "dependent_reduction_job": "30725066"
+    "dependent_reduction_job": "30892371",
+    "smoke_job": "30892094",
+    "smoke_reduction_job": "30892129",
+    "automatic_node_failure_requeues": [
+      103,
+      125
+    ],
+    "final_state": "all 487 tasks completed successfully"
   },
   "design": {
     "posterior_populations": 100,
     "sampled_patients_per_population": 500,
     "mapped_patient_rows": 50000,
-    "unique_parameter_vectors": 48900,
+    "unique_parameter_vectors": 48636,
     "scenarios": [
       "baseline_no_treatment",
       "clinical_progression_day21",
@@ -23,30 +30,60 @@
     "execution": "fused exact C++ simulation with shared initialization and diagnosis evolution"
   },
   "source": {
-    "pdac_paper_pool_commit": "81910983a129e8e476020df08ec010a4750f434e",
+    "pdac_paper_pool_commit": "b40216be3c9bcfc81402c056d5afb5bd29b33f5a",
     "pdac_paper_simulation_and_reduction_commit": "7dba47c4b83859280e7f0e2606384e4a25ae9b1a",
     "qspio_pdac_commit": "f09759068c4843e4383e72d863f8e4c29c291653",
-    "vpop2_commit": "2d220da025eb48236e3b6decdea9ba3e70fbb526",
+    "simulator_binary_sha256": "0d8b6b2ceff982bd5993f8270b38c52bb124e2a05d76989e030028e1cc889288",
+    "vpop2_commit": "15335dfb7ae7d8b366353800f5321a4797248015",
+    "fit_source_commit": "7b57bc2e9816852ccc8cd85fc8defbb252c9f696",
+    "fit_tag": "eligibility_weighted_de_4k100k_from_saved",
     "vpop2_reconstruction_code_sha256": "991b6ebfae2565df178e37b51382c8f8ea4b3bd1f2d94e55e1bf20661725a83c",
-    "vpop2_dirty_path_at_pool_creation": "manuscript/main.tex",
-    "vpop2_dirty_path_relevance": "unrelated manuscript source; reconstruction code and posterior artifact hashes were recorded independently"
+    "working_tree_note": "The pool was generated in an isolated manuscript-update worktree. Its exact draw locations, seeds, working-tree state and fit/input hashes are preserved in the pool metadata and exact-treatment record.",
+    "release_analysis_code_sha256": {
+      "scripts/build_exact_treatment_pool.py": "b1f662765a07ade981f65f7e20e3d2eae091fdcb8df6202555caf2a8ceabace6",
+      "paper/figures/build_posterior_results.py": "48aba198c5109d3baade3496b1f0fd0376b8026ca685e6f82b31c5a30a23cdf8",
+      "paper/figures/build_exact_treatment_results.py": "b28bf5d3ee8920e84c35f35949b29947fff477a705ff86a89e5b568b5d074a11",
+      "paper/figures/exact_treatment_analysis.py": "b6ddbbdbc58752249a12087e0e6983d224d5c2e338a8156f7e2f8670de6fbcbf"
+    }
   },
   "inputs": {
-    "pool_meta_sha256": "e6c62a9e1c2908c49daca13d28dccba38cf0780ecc92235d7603e60a3409c574",
-    "patient_index_sha256": "e64072060f914fb59a6a580b8b5199aee3fe5891b59e66e2fb44cf322663d142"
+    "pool_meta_sha256": "edf3478707b703d8889def3c32aedb9cfa7837d6143005a429b01e1f73339581",
+    "patient_index_sha256": "07f8f0c3b6930ce5064b845d2470927538efae9b384a0a502294d12b8c013580"
   },
   "reduction": {
-    "summary_sha256": "9fa7235a1a0d034d1557037ab9779d8030a09a0f3f1bd794101c5143b5376d48",
-    "baseline_no_treatment_sha256": "404b64d7a74db3148b4ae21fc039a24d3698861ed7a5d3998807ddeb74d86463",
-    "clinical_progression_sha256": "0ed7be87f6ecbb2fcf78b68542172bb2db4813454575d5797620384a4a15e26b",
-    "gvax_neoadjuvant_zheng2022_sha256": "34489a3f0f0f854bf54c5fe07b3827cc38fcbfc649e14bc53ffda28671bcf797",
-    "gvax_nivo_neoadjuvant_zheng2022_sha256": "b89214e433c062ec1b926b038161702d68d7e51031992ecb45db915c7408c6ca"
+    "summary_sha256": "c8b68f378dec4b0d25b044605fd28455a23c05c02ac91bef4302600e7eab4b1f",
+    "baseline_no_treatment_sha256": "54767b8a8d73ed30e216a0c3fbabfd116cdb707b67f2d3805c149e29954c6232",
+    "clinical_progression_sha256": "7f1f8d2380917cf30aeda3c13ad2a18a397e6a21f0a73fb30a658294f4bb0457",
+    "gvax_neoadjuvant_zheng2022_sha256": "b6ab96231b23c6acdde0c4f3970440e322e90a88c203459856572412650d5845",
+    "gvax_nivo_neoadjuvant_zheng2022_sha256": "95e7f2e23add5c7630b107839f3f8828f9f03deaaa88b398cc94696c5bf3c5e8"
   },
   "versioned_outputs": {
-    "exact_treatment_numbers.json_sha256": "bf36463eb6a6efb163d2b450b464b30d4374e227a7599d71b7fe188448f582ec",
-    "treatment_response.pdf_sha256": "0d70499e63753e64a9321a1f420d6936a125dfd7a1f57e3dcfae186031c83901",
-    "exact_treatment_summary.tex_sha256": "07598276c918262bd5d630f66c4d8b07e7845e6504ead10c8e748662de6ec8e3",
-    "response_threshold_sensitivity.tex_sha256": "c468ce3075a3ff04a16e9cf9b50d8fc86a67a3197988012869eb262047a3e256",
-    "exact_treatment_convergence.tex_sha256": "97188dd8ba1fb34c186e852217b1cb4893d3d218eff5533c842712c2053a9d07"
+    "exact_treatment_numbers.json_sha256": "89e0897ed51c7223757437b44ef374eb56d598ccb077bb6041e8be63add47edb",
+    "treatment_response.pdf_sha256": "5236d94f1095219e72e33dfc6a584ff872d269b993ff0efdad9c80baeb2fb5e3",
+    "exact_treatment_summary.tex_sha256": "d76811d48762aa4c8df301e240ec83981497b63164d450949d9f2f6c3cbc60dd",
+    "response_threshold_sensitivity.tex_sha256": "dca2f86c0c446a8dc4d205354d2a3cfbf9c9074578511b84237986d135b7625d",
+    "exact_treatment_convergence.tex_sha256": "d928ee3a953b70286a4a72a672d6bc9f108b2a5d1dee51e6174972516315b1b9"
+  },
+  "analysis_counts": {
+    "sampled_patient_rows": 50000,
+    "diagnosis_window_rejections": 21434,
+    "integration_failure_rejections": 2394,
+    "nonfinite_endpoint_rejections": 4,
+    "common_complete_rows": 26168,
+    "complete_patients_per_population": {
+      "minimum": 61,
+      "median": 268.5,
+      "maximum": 420
+    }
+  },
+  "patient_count_review": {
+    "sizes": [
+      125,
+      250,
+      500
+    ],
+    "decision": "Retain 500 sampled patients per population; primary contrast and response-category conclusions persist across the nested subsets.",
+    "maximum_contrast_median_range_log2": 0.04648859119066939,
+    "maximum_response_category_median_range_percentage_points": 1.1385815467960247
   }
 }

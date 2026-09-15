@@ -32,9 +32,15 @@ currently released for inference, and the complete release and regeneration
 procedure is in
 [`POSTERIOR_REFIT_CHECKLIST.md`](POSTERIOR_REFIT_CHECKLIST.md).
 
+The current fit release retains 100,000 iterations per walker after a new
+4,000-iteration warm-up from saved preliminary-ensemble positions with fresh
+seeds. Parameter mixing remains imperfect; the reviewed diagnostics accompany
+the fit release. Exact treatment simulations must use patients from that same
+release.
+
 `make paper-results` reads the copied, Git-ignored posterior and reconstruction
 inputs under `../artifacts/`. It verifies the supporting reconstruction inputs
-against the active `vpop2` copies and records hashes for every frozen input,
+against the active `bayes-vpop-paper` copies and records hashes for every frozen input,
 posterior draw locations, random seeds, and the source revision in
 [`numbers.json`](numbers.json).
 The independent Sivakumar comparison and response-threshold analysis appear as
@@ -46,7 +52,7 @@ application paper. The model description treats the Wang et al.
 foundation and reserves full mathematical exposition for new or materially
 modified PDAC mechanisms.
 
-The vpop2 methods paper is separate. Its synthetic benchmarks, likelihood
+The Bayes-VPop methods paper is separate. Its synthetic benchmarks, likelihood
 comparisons, and general computational validation are intentionally not part of
 this manuscript; only the PDAC application design and diagnostics are reported
 here.

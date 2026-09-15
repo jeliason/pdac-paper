@@ -118,7 +118,7 @@ many estimands, while one estimand may use several linked asset fields.
 
 ## 6. Model mapping
 
-The Maple/vpop-facing layer. It is versioned separately because model outputs
+The model-facing evidence layer. It is versioned separately because model outputs
 can change without altering the evidence record.
 
 | Field | Meaning |
@@ -130,7 +130,7 @@ can change without altering the evidence record.
 | `observable` | State/readout expression with units |
 | `virtual_population_scope` | Eligibility or covariate constraints on simulated patients |
 | `prediction_transform` | Aggregation, normalization, response rule, event definition |
-| `likelihood` | Family and parameters consumed by vpop2 |
+| `likelihood` | Family and parameters consumed by Bayes-VPop |
 | `nuisance_parameters` | Study bias, assay scaling, background, frailty, etc. |
 | `applicability` | Assumptions required for this mapping to be valid |
 | `role` | Calibration, validation, prediction-only, contextual |

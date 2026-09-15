@@ -1,19 +1,12 @@
-"""pdac's between-patient axis elicitation: the vocabulary, and where it is read.
+"""PDAC axis vocabulary, loading validation, and factor correlation construction."""
 
-The arithmetic -- ``R = Lambda Lambda' + diag(psi^2)``, the communality clamp,
-the dropped-axis report -- is :func:`vpop.prior.correlation_from_loadings` and is
-not repeated here. What lives here is the part that is pdac's own: which words an
-elicitor is allowed to say, what magnitude each word means, and how much of a
-parameter the axes may explain. None of that is mathematics, so none of it
-belongs in vpop.
-"""
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
 import yaml
-from vpop.prior import correlation_from_loadings
+import numpy as np
 
 __all__ = ["STRENGTH", "MAX_COMMUNALITY", "load_axes", "load_loadings",
            "build_correlation"]
@@ -42,10 +35,10 @@ def load_axes(path: Path | str) -> tuple[str, ...]:
 
 def load_loadings(path: Path | str) -> dict[str, list[dict]]:
     """``parameters/elicitation/drivers/loadings.json``, with this project's
-    ``{strength, sign}`` vocabulary resolved to the signed number vpop takes.
+    ``{strength, sign}`` vocabulary resolved to the signed number the factor construction takes.
 
     Resolved here rather than passed through, so a strength nobody defined is
-    refused at the file that declared it. Left to vpop it would arrive as a
+    refused at the file that declared it. Left to the arithmetic it would arrive as a
     ``KeyError`` on a dict the elicitor never saw.
     """
     # A list of per-parameter records, each carrying the elicitors' reasoning and
@@ -76,7 +69,7 @@ def build_correlation(names, *, axes_path: Path | str, loadings_path: Path | str
     reviewable in a diff and would drift from the loadings that justify it; the
     two files are what a reader can actually argue with.
 
-    An undeclared axis is FATAL here, where vpop only reports it. That split is
+    An undeclared axis is FATAL here, where the arithmetic only reports it. That split is
     deliberate: dropping the loading is the right arithmetic for a library, since
     inventing a factor nobody declared would be worse, but for this project an
     axis name that is not in ``omega_axes.yaml`` is a typo, and silently dropping
@@ -92,3 +85,26 @@ def build_correlation(names, *, axes_path: Path | str, loadings_path: Path | str
             f"{unknown}. An undeclared axis is a typo, and dropping it silently "
             f"would remove a correlation someone asserted.")
     return R, list(axes)
+
+
+def correlation_from_loadings(names, loadings, axes, *, max_communality: float):
+    if not 0.0 < max_communality < 1.0:
+        raise ValueError(f'max_communality is {max_communality}, and it has to be inside (0, 1). At 1 a fully-loaded parameter keeps no idiosyncratic variance, R is singular rather than positive definite, and the Cholesky in Prior.cloud fails on a matrix nobody wrote.')
+    idx = {a: k for k, a in enumerate(axes)}
+    names = list(names)
+    lam = np.zeros((len(names), len(idx)), dtype=float)
+    unknown: set[str] = set()
+    for j, name in enumerate(names):
+        for load in loadings.get(name) or ():
+            if load['axis'] not in idx:
+                unknown.add(load['axis'])
+                continue
+            lam[j, idx[load['axis']]] = float(load['loading'])
+    communality = (lam ** 2).sum(axis=1)
+    over = communality > max_communality
+    if over.any():
+        lam[over] *= np.sqrt(max_communality / communality[over])[:, None]
+        communality = (lam ** 2).sum(axis=1)
+    R = lam @ lam.T + np.diag(1.0 - communality)
+    np.fill_diagonal(R, 1.0)
+    return (R, lam, sorted(unknown))

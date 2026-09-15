@@ -242,6 +242,13 @@ def make_macros(model_root: Path) -> str:
     ):
         add(macro, width_updates[parameter]["width_factor_median"], ".2f")
 
+    grouped_shifts = [
+        abs(center_updates[name]["standardized_shift"])
+        for name in ("q_nCD8_P_out", "rho_Treg_max", "cDC2_recruit_target_T", "k_CD8_T_pro")
+    ]
+    add("OtherImmuneCenterShiftMin", min(grouped_shifts), ".2f")
+    add("OtherImmuneCenterShiftMax", max(grouped_shifts), ".2f")
+
     baseline = posterior["baseline_patient_quantiles"]
     def b(name: str, feature: str, patient_quantile: str, posterior_quantile: str, fmt: str) -> None:
         add(name, baseline[feature][patient_quantile][posterior_quantile], fmt)
@@ -322,7 +329,7 @@ def make_macros(model_root: Path) -> str:
     add("FitWalkersPerEnsemble", diagnostics["walkers_per_ensemble"])
     add("FitDrawsPerWalker", diagnostics["draws_per_walker"], "comma")
     add("FitMeanAcceptance", diagnostics["mean_acceptance"], ".3f")
-    add("FitMaxRhat", diagnostics["maximum_ensemble_summary_rhat"], ".2f")
+    add("FitMaxRhat", diagnostics["maximum_ensemble_summary_rhat"], ".3f")
     add("FitMaxMeanRangeSD", diagnostics["maximum_run_mean_range_sd"], ".2f")
     add("FitMaxMeanMcseSD", diagnostics["maximum_mean_mcse_pooled_sd"], ".3f")
     add("FitWorstAutocorrelationTime", max(diagnostics["per_ensemble_maximum_tau"]), ",.0f")

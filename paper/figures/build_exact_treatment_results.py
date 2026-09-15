@@ -397,7 +397,7 @@ def write_sensitivity_table(summary: dict[str, object], path: Path) -> None:
     lines = [
         r"\begin{table}[htbp]",
         r"\centering",
-        r"\caption{Sensitivity of paired CD8/Treg response categories to the practical-change threshold. Entries are posterior medians of the patient fraction with 90\% posterior intervals.}",
+        r"\caption{Sensitivity of paired CD8/Treg response categories to the practical-change threshold. Entries are posterior-median patient percentages with 90\% posterior intervals.}",
         r"\label{tab:response-threshold-sensitivity}",
         r"\begin{tabular}{llrrr}",
         r"\toprule",

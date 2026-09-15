@@ -1,4 +1,5 @@
 #!/bin/bash
+# Source your local .env before sbatch; account/partition come from SBATCH_* settings.
 # Run a campaign post-processing step on a compute node.
 #
 #   MODULE=reduce.reduce_species ARGS="--pool-root ... --out ..." \
@@ -12,9 +13,7 @@
 # 0.78G on 139,264 rows and 1,168 chunks per arm, and was being given 64G. On a
 # shared partition the request is what is reserved. Override on the command line
 # for a step that genuinely needs more.
-#SBATCH --job-name=vpop_campaign
-#SBATCH --partition=shared
-#SBATCH --account=apopel1
+#SBATCH --job-name=pdac_reduce
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
@@ -23,30 +22,25 @@
 #SBATCH --output=%x-%j.out
 
 set -euo pipefail
+if [[ -n "${QSP_MODULES:-}" ]]; then
+    read -r -a modules <<< "$QSP_MODULES"
+    module load "${modules[@]}"
+fi
 
 export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-8}
 export MKL_NUM_THREADS=${SLURM_CPUS_PER_TASK:-8}
 export OPENBLAS_NUM_THREADS=${SLURM_CPUS_PER_TASK:-8}
 export NUMEXPR_NUM_THREADS=${SLURM_CPUS_PER_TASK:-8}
 
-REPO=${REPO:-/home/jeliaso2/qsp-projects/pdac-build}
-VENV=${VENV:-/home/jeliaso2/qsp-projects/.venv/hpc-qsp-312}
+REPO=${REPO:-${SLURM_SUBMIT_DIR:-$PWD}}
+VENV=${VENV:-$REPO/.venv}
 MODULE=${MODULE:?set MODULE}
-# qsp-inference is a dependency of both scripts here, and since the pool started
-# being drawn through the fit's own apply_margins and correlation, WHICH branch of
-# it is installed changes the pool. Point QSPI at a checkout to shadow whatever
-# the venv has; leave it unset to use the venv's copy.
-QSPI=${QSPI:-}
-PYTHONPATH="$REPO${QSPI:+:$QSPI/src}"
+PYTHONPATH="$REPO"
 
 # The pool feeds the emulator, the emulator feeds the fit, and nothing downstream
 # records which code drew it. Print both commits so the job log does.
 echo "pdac-build   $(git -C "$REPO" rev-parse --short HEAD) $(git -C "$REPO" rev-parse --abbrev-ref HEAD)"
-if [ -n "$QSPI" ]; then
-  echo "qsp-inference $(git -C "$QSPI" rev-parse --short HEAD) $(git -C "$QSPI" rev-parse --abbrev-ref HEAD)"
-else
-  echo "qsp-inference (venv copy, not a checkout: set QSPI to pin a branch)"
-fi
+
 
 ARGS=${ARGS:-}
 

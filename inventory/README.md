@@ -4,6 +4,13 @@ This directory defines a reproducible, API-driven search for datasets that can
 constrain the PDAC QSP model. It is deliberately separate from `corpus/`:
 records produced here are **candidates**, not calibration targets.
 
+## Scope
+
+The round reports preserve candidate discovery and source-verification history.
+They are not inputs to the released fit or manuscript build. Retain them as
+research provenance; admission to `corpus/` requires a separate extraction and
+review. The runnable discovery tools remain separate from canonical preparation.
+
 ## Design
 
 The first pass fans out overlapping scout assignments along two axes:

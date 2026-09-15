@@ -1,4 +1,4 @@
 # Optional environment for regenerating parameters/submodel_priors.yaml.
 # These revisions are the versions used to validate the committed target corpus.
-maple-qsp @ git+ssh://git@github.com/popellab/maple.git@bee99cbf77db017ffb228b61999ca00489b1d525
-qsp-submodel[fit,npe] @ git+ssh://git@github.com/popellab/qsp-submodel.git@7870dca9bdd97323a6ae60c94fc42b34b5d8a472
+maple-qsp @ git+https://github.com/popellab/maple.git@bee99cbf77db017ffb228b61999ca00489b1d525
+qsp-submodel[fit,npe] @ git+https://github.com/popellab/qsp-submodel.git@7870dca9bdd97323a6ae60c94fc42b34b5d8a472

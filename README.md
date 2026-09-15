@@ -2,7 +2,7 @@
 
 The canonical PDAC calibration corpus, population prior, and QSP staging
 pipeline for the application paper. The active posterior fitter is
-[`vpop2`](../vpop2); the QSP model lives in
+**bayes-vpop-paper**, using the **bayes-vpop** package; the QSP model lives in
 [`qspio-pdac`](https://github.com/popellab/qspio-pdac).
 
 This repository was split from `qspio-pdac` on 2026-08-19 with history
@@ -15,9 +15,10 @@ preserved.
 | `corpus/` | Source-backed extraction records and the cohort registry |
 | `parameters/` | Marginal priors, submodel posteriors, and between-patient width inputs |
 | `elicitation/` | Composite prior, loading, and omega-role assembly |
-| `campaign/` | The content-fingerprinted preparation and legacy end-to-end ladder |
+| `campaign/` | Canonical prior/corpus preparation and QSP simulation stages |
 | `reduce/` | QSP submission and simulation-output reduction |
 | `scripts/` | Prior/model synchronization and observable generation |
+| `inventory/` | Evidence discovery and verification history, separate from calibration |
 | `paper/` | Manuscript, independent supplement, references, generated results, and figure code |
 
 ## Reproducible manuscript build
@@ -41,46 +42,48 @@ posterior chains. Figure 7 is generated from the reduced exact QSP simulations.
 Figure 1 is source-controlled TikZ, and Figure 2 is rebuilt from the D2 model
 schematic in `qspio-pdac`; these two describe structure rather than fit results.
 
-## The `vpop2` boundary
+## Boundary with Bayes-VPop
 
-`vpop2/tools/make_pool.py` imports `campaign.config.load_config` and
-`campaign.stages.prior.build` from this checkout. The prior builder consumes the
-canonical `campaign/campaign.yaml`, `parameters/`, and `elicitation/` inputs.
-The simulator staging and reductions here supply the QSP data used to train the
-new emulator.
+This repository owns canonical evidence and prior preparation, QSP staging,
+bundle export and application-paper figures. `bayes-vpop` owns generic inference,
+population transforms and training-pool sampling. `bayes-vpop-paper` reproduces
+the methods-paper analyses from a pinned PDAC bundle, without this checkout or
+the legacy `vpop` framework at runtime.
 
-**Planned `vpop2` cleanup:** load the whole-model corpus through this
-repository's canonical corpus loader, just as the prior is loaded here, instead
-of maintaining `vpop2/data/calibration_targets.csv` as a separate hardcoded
-table. Until that refactor is complete, the table is a temporary compatibility
-artifact and must be regenerated and parity-checked before a production fit,
-including target identifiers, statistic and cohort counts, observable mappings,
-and counted patient-sharing blocks.
+Export a new bundle from the selected analysis artifacts:
 
-From sibling checkouts, the current pool build is:
-
-```bash
-cd ../vpop2
-python -m tools.make_pool
+```sh
+python -m scripts.export_bayes_bundle \
+  --analysis-root ../bayes-vpop-paper \
+  --output artifacts/bayes_bundles/NEW_RELEASE
 ```
 
-The reusable campaign stages remain available for validating or rebuilding the
-inputs:
+The exporter uses the canonical corpus loader to check all 93 calibration rows,
+then copies the historical prior, emulators, reduction inputs, short/long fits and
+PDAC reports unchanged. It records file hashes and canonical-source provenance.
+It refuses to overwrite a bundle. Review the resulting `manifest.json` before
+selecting it as `bayes-vpop-paper/config/pdac_bundle.json`.
 
-```bash
-PYTHONPATH=.:../vpop/src python -m campaign.run emit --replan
-PYTHONPATH=.:../vpop/src python -m campaign.run corpus
-```
+The current local export is `artifacts/bayes_bundles/pdac-methods-2026-09-14`.
+Bundles remain ignored release artifacts. Full methods-paper reproduction also
+needs the separate synthetic benchmark/eligibility artifact release.
 
-Each stage fingerprints the files and configuration it reads. Generated pools,
-simulations, emulators, and fits are intentionally ignored by Git; active
-`vpop2` outputs belong under `../vpop2/artifacts/` and `../vpop2/data/`.
+Raw prior/corpus rebuilding uses this repository’s local evidence and prior
+loaders, `bayes-vpop` population transforms and sampler, and the QSP tooling.
+Neither preparation nor reproduction requires the legacy `vpop` checkout. Cross-cohort patient sharing
+in the canonical registry remains unmodeled in the released methods-paper fits;
+exporting a bundle does not change that scientific limitation.
+
+The application-paper posterior and exact-treatment builders accept
+`--bayes-vpop-paper-root PATH`, and
+`BAYES_VPOP_PAPER_ROOT` overrides discovery. They share the methods project's
+posterior reconstruction code rather than maintaining a second implementation.
 
 ## Exact posterior treatment simulations
 
 Posterior-dependent targets are fail-closed through
 `paper/posterior_status.json`. The corrected four-ensemble posterior was
-released on 2026-09-07; `paper/POSTERIOR_REFIT_CHECKLIST.md` records the release
+updated on 2026-09-14; `paper/POSTERIOR_REFIT_CHECKLIST.md` records the release
 and exact-analysis checks.
 
 The manuscript treatment analysis can be recalculated with the mechanistic QSP
@@ -139,3 +142,41 @@ make check-observables-sync
 
 `MODEL_ROOT` defaults to `../qspio-pdac`; both the Makefile and Python tooling
 use the same setting. Run `make help` for the remaining maintenance commands.
+
+## Rebuild the Bayes methods-paper inputs
+
+`scripts/prepare_bayes_inputs.py` rebuilds the prior, canonical calibration table,
+and generated observables. `scripts/build_bayes_simulator.py` compiles the pinned
+simulator; `scripts/bayes_simulations.py` stages Rockfish arrays. The complete
+[Bayes rebuild workflow](../bayes-vpop-paper/PDAC_REBUILD.md) owns stage receipts
+and the transfer to Delta. `export_bayes_bundle.py` remains the historical
+snapshot exporter.
+
+For standalone prior/corpus and simulation preparation, see
+[`campaign/README.md`](campaign/README.md). The retired inference stages are
+recoverable from Git history.
+
+## Local machine settings
+
+Copy `.env.example` to `.env`, edit it, then run `source .env` before submitting
+batch scripts from this repository root. `SBATCH_ACCOUNT` and `SBATCH_PARTITION`
+configure Slurm; `REPO` and `VENV` locate this checkout and its preparation
+environment. Without overrides, batch jobs use the submission directory and its
+`.venv`. `.env` and `.env.<site>` are ignored; examples contain no personal values.
+
+SSH-based `reduce/submit.py` and `reduce/submit_bounds.py` use the existing
+`qsp-hpc setup` configuration in `~/.config/qsp-hpc/credentials.yaml`, with optional
+ignored `.qsp-hpc/credentials.yaml` project overrides. Those remote submissions
+use that tool's scheduler settings rather than local `SBATCH_*` variables.
+Keep SSH configuration there instead of duplicating it in `.env`.
+
+Dependency URLs use HTTPS. Private repositories still require access through
+your normal Git authentication; no credentials belong in requirements files.
+
+## Selected artifact release
+
+`paper/artifacts.json` pins the small application supplement: reduced exact-treatment
+outputs, patient pairing and application reports. Shared Bayes posteriors and
+emulators are staged with `python scripts/stage_bayes_inputs.py` after installing
+the matching Bayes bundle. See [the artifact guide](../bayes-vpop-paper/ARTIFACTS.md).
+No full simulation trajectories or duplicate posterior release are added to Git.

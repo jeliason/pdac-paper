@@ -1,17 +1,18 @@
 # Posterior refit release checklist
 
-The posterior used for the current manuscript figures and numerical summaries
-was superseded on 2026-09-07 after a sampler bug was identified. The corrected
-four-ensemble fit and exact treatment campaign completed this release checklist
-on 2026-09-07. The accepted fit tag is
-`eligibility_weighted_delta_corrected_de_4k20k_slim`.
+The September 14, 2026 update selects
+`eligibility_weighted_de_4k100k_from_saved`: four 64-walker ensembles, 4,000 new
+warm-up iterations and 100,000 retained iterations per walker, initialized from
+the corresponding preliminary runs with fresh seeds. Parameter diagnostics use
+all retained iterations; output diagnostics use 800 reconstructed draws per
+ensemble. Residual parameter mixing remains an explicit limitation.
 
 ## Release the corrected fit
 
-- [x] Complete the corrected `vpop2` fit and retain all independent chains.
-- [x] Review the fit diagnostics in `vpop2`, including convergence, acceptance,
+- [x] Complete the corrected Bayes-VPop fit and retain all independent chains.
+- [x] Review the fit diagnostics in Bayes-VPop, including convergence, acceptance,
       mixing, and agreement among independent chains.
-- [x] Copy the slim chains, fit summary, and every reconstruction dependency
+- [x] Copy the full chains, fit summary, and every reconstruction dependency
       named by `paper/figures/build_posterior_results.py` into this workspace.
 - [x] Update the fit tag and artifact names in the analysis code if they changed.
 - [x] Set `paper/posterior_status.json` to `ready` and record the corrected fit
@@ -20,14 +21,14 @@ on 2026-09-07. The accepted fit tag is
 ## Regenerate posterior-dependent manuscript outputs
 
 - [x] Run `make paper-results` to replace the posterior predictive check,
-      parameter-learning, baseline-heterogeneity, external-assessment, treatment,
+      parameter-learning, baseline-heterogeneity, external-assessment,
       table, and `paper/numbers.json` outputs.
 - [x] Review every posterior-derived number in the abstract, Results, Discussion,
       Methods diagnostics, figure captions, and Supplementary Information.
 - [x] Confirm that all output manifests identify the corrected posterior and
-      source revisions. The exact campaign manifest documents the unrelated
-      dirty `vpop2/manuscript/main.tex` path present during pool creation and
-      separately hashes the reconstruction code.
+      source revisions. The exact campaign manifest documents the
+      working-tree state present during pool creation and separately hashes
+      the reconstruction code and fit artifacts.
 
 ## Run the exact treatment analysis
 
@@ -49,8 +50,11 @@ on 2026-09-07. The accepted fit tag is
 
 ## Final reproducibility checks
 
-- [x] Run the full test suite.
+- [x] Run the posterior-release and exact-treatment analysis tests.
 - [x] Compile `paper/main.tex` and `paper/supplement.tex` from clean auxiliary
       files and inspect unresolved-reference, bibliography, and layout warnings.
-- [x] Review both rendered PDFs, then commit and push the corrected generated
-      figures, tables, numerical record, manuscript text, and provenance files.
+- [x] Review both rendered PDFs and generated figures, tables, numerical records,
+      manuscript text, and provenance files.
+
+The completed fit predates the repository rename; archived provenance retains
+its original repository names and revisions.

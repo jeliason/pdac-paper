@@ -125,3 +125,8 @@ paper/*.out
 paper/*.fls
 paper/*.fdb_latexmk
 paper/*.synctex.gz
+
+# Machine-specific shell settings (source before submitting jobs).
+.env
+.env.*
+!.env.example

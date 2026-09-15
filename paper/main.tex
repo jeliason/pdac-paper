@@ -241,7 +241,7 @@ injection site, cyclophosphamide-dependent Treg perturbation, and nivolumab
 checkpoint blockade. (B) Source-backed submodel evidence defines parameter
 priors, while clinical PDAC cohorts define whole-model observables. These inputs
 are combined in a correlated \VariedParameters-parameter population prior, evaluated under
-\CalibrationScenarios{} scenarios, and calibrated with \texttt{vpop2}. Posterior virtual patients
+\CalibrationScenarios{} scenarios, and calibrated with Bayes-VPop. Posterior virtual patients
 are then simulated in paired treatment scenarios.}
 \label{fig:model-workflow}
 \end{figure}
@@ -410,7 +410,7 @@ cDC1 recruitment set point shifted upward by \TumorGrowthCenterShift{} and
 \CDConeRecruitCenterShift{} prior standard deviations, whereas naive-CD8 peripheral egress, the Treg
 niche capacity, the tumor cDC2 recruitment set point, and tumor-local CD8
 proliferation shifted downward by
-\TumorCDEightProliferationCenterShift--\NaiveCDEightEgressCenterShift. These coordinated changes should be
+\OtherImmuneCenterShiftMin--\OtherImmuneCenterShiftMax. These coordinated changes should be
 interpreted as an identified parameter combination that reconciles the
 cross-sectional readouts, not as independent measurements of every rate.
 
@@ -1224,7 +1224,7 @@ the sensitivity-based directions described below. The complete role rubric,
 loading rationales, and width-update parameterization are given in
 Supplementary Methods.
 
-We then used \texttt{vpop2} to update this population prior under untreated baseline,
+We then used Bayes-VPop to update this population prior under untreated baseline,
 untreated progression, GVAX, and GVAX plus nivolumab scenarios. Scenario-specific
 neural-network emulators mapped the \VariedParameters{} patient parameters to the model readouts
 required by the corpus. Population center and width changes were represented by
@@ -1245,15 +1245,15 @@ The likelihood compared 1,000 bootstrap replicates of each cohort with the
 reported transformed statistics while propagating finite-cohort and
 omitted-coordinate uncertainty. Emulator and classifier approximation errors
 were assessed externally rather than estimated jointly in the likelihood.
-Posterior sampling used \PosteriorEnsembles{} independently initialized runs of
+Posterior sampling used \PosteriorEnsembles{} independent runs of
 the differential-evolution affine-invariant ensemble sampler (AIES). Each run
 used a distinct random seed and contained \FitWalkersPerEnsemble{} interacting
 walkers, with 4,000 warm-up iterations and \FitDrawsPerWalker{} retained
-iterations per walker.
-For storage and downstream analysis, every tenth retained iteration was saved,
-and mean acceptance was
+iterations per walker. Each run started from its corresponding preliminary run's
+final saved walker positions with fresh random seeds and a new warm-up. All
+retained iterations were saved; mean acceptance was
 \FitMeanAcceptance. Convergence was assessed across the independent runs for
-both fitted coordinates and reported biological outputs. Output summaries were stable,
+both fitted coordinates and emulator-derived biological summaries. The latter agreed across runs,
 with a maximum rank $\widehat R$ of \OutputMaxRhat{} and minimum pairwise
 overlap of 90\% intervals of \OutputMinimumIntervalOverlap. Autocorrelation
 estimates nevertheless identified weakly mixed parameter directions. Complete
@@ -1265,8 +1265,8 @@ the calibration emulators.
 
 Algorithm derivation, architecture and training choices, held-out emulator
 accuracy and classifier probability-calibration diagnostics, benchmark
-validation, and general convergence assessment of \texttt{vpop2} are reported
-in its separate methods paper \citep{eliason2026vpop2}. The present study
+validation, and general convergence assessment of Bayes-VPop are reported
+in its separate methods paper \citep{eliason2026bayesvpop}. The present study
 reports the application-specific design and diagnostics needed to interpret
 the PDAC results. Supplementary Methods report how these procedures were
 instantiated for the PDAC analysis, including the eligibility-weighted cohort
@@ -1435,8 +1435,8 @@ manuscript sources, and figure and table generation code are available in
 \href{https://github.com/jeliason/pdac-paper}{\texttt{pdac-paper}}. The
 submodel-fitting software is available in
 \href{https://github.com/popellab/qsp-submodel}{\texttt{qsp-submodel}}, and the
-virtual-population inference software is available in
-\href{https://github.com/jeliason/vpop2}{\texttt{vpop2}}. The generated analysis
+Bayes-VPop inference software is maintained in \texttt{bayes-vpop}, with
+methods-paper analyses in \texttt{bayes-vpop-paper}. The generated analysis
 record stores the source revisions and cryptographic hashes of the frozen
 artifacts used for every reported posterior result.
 

@@ -1,0 +1,52 @@
+{
+  "files": {
+    "artifacts/exact_treatment_pool/patient_index.csv": {
+      "profile": "reports",
+      "sha256": "07f8f0c3b6930ce5064b845d2470927538efae9b384a0a502294d12b8c013580",
+      "size": 1892092
+    },
+    "artifacts/exact_treatment_pool/pool_meta.json": {
+      "profile": "reports",
+      "sha256": "edf3478707b703d8889def3c32aedb9cfa7837d6143005a429b01e1f73339581",
+      "size": 16856
+    },
+    "artifacts/exact_treatment_reduced/exact_baseline_no_treatment.parquet": {
+      "profile": "reports",
+      "sha256": "54767b8a8d73ed30e216a0c3fbabfd116cdb707b67f2d3805c149e29954c6232",
+      "size": 3368431
+    },
+    "artifacts/exact_treatment_reduced/exact_clinical_progression.parquet": {
+      "profile": "reports",
+      "sha256": "7f1f8d2380917cf30aeda3c13ad2a18a397e6a21f0a73fb30a658294f4bb0457",
+      "size": 6432737
+    },
+    "artifacts/exact_treatment_reduced/exact_gvax_neoadjuvant_zheng2022.parquet": {
+      "profile": "reports",
+      "sha256": "b6ab96231b23c6acdde0c4f3970440e322e90a88c203459856572412650d5845",
+      "size": 6432641
+    },
+    "artifacts/exact_treatment_reduced/exact_gvax_nivo_neoadjuvant_zheng2022.parquet": {
+      "profile": "reports",
+      "sha256": "95e7f2e23add5c7630b107839f3f8828f9f03deaaa88b398cc94696c5bf3c5e8",
+      "size": 6432449
+    },
+    "artifacts/exact_treatment_reduced/summary.json": {
+      "profile": "reports",
+      "sha256": "c8b68f378dec4b0d25b044605fd28455a23c05c02ac91bef4302600e7eab4b1f",
+      "size": 5261
+    },
+    "artifacts/posterior_eligibility_weighted_de_4k100k_from_saved_output_diagnostics.json": {
+      "profile": "reports",
+      "sha256": "0defd3d254419f3bb7b1d8dc6fed414538f703b3511ae15acadb2b6b9d0849a0",
+      "size": 850
+    },
+    "artifacts/posterior_eligibility_weighted_de_4k100k_from_saved_summary.json": {
+      "profile": "reports",
+      "sha256": "a78e689b2ec5150fe1c11c3243cb096983691ea79bcd81193ecc39204295d928",
+      "size": 1129
+    }
+  },
+  "release": "pdac-application-2026-09-15",
+  "schema_version": 1,
+  "scope": "Application-specific manuscript inputs. Shared prior/emulators/posteriors come from the separate PDAC bundle via stage_bayes_inputs.py. Raw trajectories and regenerable theta.csv are excluded."
+}
