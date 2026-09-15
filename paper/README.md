@@ -46,12 +46,6 @@ posterior draw locations, random seeds, and the source revision in
 The independent Sivakumar comparison and response-threshold analysis appear as
 Supplementary Tables S6 and S7.
 
-[`outline.md`](outline.md) records the structure of the PDAC virtual-population
-application paper. The model description treats the Wang et al.
-(iScience, 2022) and Zhang et al. (PNAS, 2026) models as the cumulative
-foundation and reserves full mathematical exposition for new or materially
-modified PDAC mechanisms.
-
 The Bayes-VPop methods paper is separate. Its synthetic benchmarks, likelihood
 comparisons, and general computational validation are intentionally not part of
 this manuscript; only the PDAC application design and diagnostics are reported

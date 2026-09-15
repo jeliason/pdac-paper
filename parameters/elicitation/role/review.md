@@ -1,6 +1,13 @@
-# omega role elicitation: what needs a human
+# Historical width-role elicitation review
 
-model gpt-5.5, 271 parameters, personas: pathologist, biochemist, oncologist, systems_modeller, immunologist
+This report records an earlier 271-parameter elicitation round using gpt-5.5
+and five personas: pathologist, biochemist, oncologist, systems modeller, and
+immunologist. It is retained with the raw responses as provenance, not as an
+outstanding review checklist or a description of the current model. References
+to “now” below describe the decisions at the time of that round.
+
+Current width declarations are in [omega_priors.csv](../../omega_priors.csv);
+[votes.json](votes.json) preserves the underlying role votes.
 
 ## No consensus across personas
 
@@ -8,9 +15,6 @@ model gpt-5.5, 271 parameters, personas: pathologist, biochemist, oncologist, sy
 - `k_Cy_eff_decay` (now default): {'pathologist': 'lumped', 'biochemist': 'lumped', 'oncologist': 'patient_trait', 'systems_modeller': 'default', 'immunologist': 'default'} -- The decay of a durable cyclophosphamide PD effect compartment is an effective memory/reconstitution timescale, not a molecular clearance constant, and absorbs unresolved mechanisms of prolonged Treg suppression.
 - `CCL5_50_Treg` (now default): {'pathologist': 'material_constant', 'biochemist': 'material_constant', 'oncologist': 'default', 'systems_modeller': 'lumped', 'immunologist': 'default'} -- This is anchored to the CCR5-CCL5 binding potency/Kd, which is a ligand-receptor property rather than a patient-specific histologic feature.
 - `rho_Thexh_max` (now packing_limit): {'pathologist': 'structural', 'biochemist': 'packing_limit', 'oncologist': 'lumped', 'systems_modeller': 'packing_limit', 'immunologist': 'patient_trait'} -- This is used as a high-tail exhausted-Th reservoir capacity cap with headroom, not as an observed patient TIL-density trait.
-
-## Returned `other` (the table could not express it)
-
 
 ## Margin changes: parameters the personas call bounded on (0,1)
 

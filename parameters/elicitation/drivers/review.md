@@ -1,6 +1,12 @@
-# axis loadings: what needs a human
+# Historical axis-loading review
 
-107 of 271 parameters loaded on at least one axis.
+This report records the earlier 271-parameter elicitation round; 107 parameters
+received at least one loading in that round. It is retained with the raw responses
+as provenance, not as an outstanding review checklist or a description of the
+current model. The comments and parameter names below are historical.
+
+Current preparation uses [loadings.json](loadings.json) and
+[omega_axes.yaml](../../omega_axes.yaml), restricted to the active prior names.
 
 ## Proposed by some personas, dropped for lack of majority
 

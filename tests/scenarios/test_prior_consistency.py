@@ -14,13 +14,13 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 
+from scripts.model_root import require
+
 
 REPO_ROOT = Path(__file__).parent.parent.parent
 PRIORS_FILES = [
     REPO_ROOT / "parameters" / "pdac_priors.csv",
 ]
-PARAMS_FILE = REPO_ROOT / "parameters" / "parameters_PDAC.m"
-SBML_FILE = REPO_ROOT / "PDAC_model.sbml"
 
 
 def parse_parameters_pdac_values(filepath: Path) -> dict[str, float]:
@@ -88,8 +88,6 @@ class TestPriorConsistency:
     def priors_df(cls, request) -> pd.DataFrame:
         """Load each priors CSV file."""
         priors_file = request.param
-        if not priors_file.exists():
-            pytest.skip(f"Priors file not found: {priors_file}")
         return pd.read_csv(priors_file)
 
     def test_lognormal_median_matches_exp_mu(self, priors_df: pd.DataFrame):
@@ -99,8 +97,7 @@ class TestPriorConsistency:
         """
         lognormal_priors = priors_df[priors_df["distribution"] == "lognormal"].copy()
 
-        if lognormal_priors.empty:
-            pytest.skip("No lognormal priors found")
+        assert not lognormal_priors.empty, "The canonical prior has no lognormal rows"
 
         lognormal_priors["computed_median"] = np.exp(lognormal_priors["dist_param1"])
 
@@ -131,10 +128,9 @@ class TestPriorConsistency:
         This catches drift between the priors CSV and the MATLAB parameter file
         (e.g. median=3.2 in CSV vs Value=3 in .m file).
         """
-        if not PARAMS_FILE.exists():
-            pytest.skip(f"Parameters file not found: {PARAMS_FILE}")
+        params_file = require("parameters/parameters_PDAC.m")
 
-        matlab_params = parse_parameters_pdac_values(PARAMS_FILE)
+        matlab_params = parse_parameters_pdac_values(params_file)
 
         mismatches = []
         for _, row in priors_df.iterrows():
@@ -174,15 +170,14 @@ class TestPriorConsistency:
         Checking against SBML (not parameters_PDAC.m) is stricter and
         matches what actually propagates to the simulator.
         """
-        if not SBML_FILE.exists():
-            pytest.skip(f"SBML not found: {SBML_FILE}")
+        sbml_file = require("PDAC_model.sbml")
 
-        sbml_names = parse_sbml_parameter_names(SBML_FILE)
+        sbml_names = parse_sbml_parameter_names(sbml_file)
         orphans = sorted(set(priors_df["name"]) - sbml_names)
         if orphans:
             pytest.fail(
                 f"\n{len(orphans)} prior row(s) not present as <parameter id> "
-                f"in {SBML_FILE.name}:\n\n"
+                f"in {sbml_file.name}:\n\n"
                 f"  {orphans[:20]}{'...' if len(orphans) > 20 else ''}\n\n"
                 f"These priors reference MATLAB parameters whose module has "
                 f"been removed from the SimBiology model (the decl in "
@@ -197,10 +192,9 @@ class TestPriorConsistency:
         Mismatched units (e.g. 'nanomole/cell/day' vs 'nanomolarity*liter/(cell*day)')
         cause silent value errors when priors override model defaults.
         """
-        if not PARAMS_FILE.exists():
-            pytest.skip(f"Parameters file not found: {PARAMS_FILE}")
+        params_file = require("parameters/parameters_PDAC.m")
 
-        matlab_units = parse_parameters_pdac_units(PARAMS_FILE)
+        matlab_units = parse_parameters_pdac_units(params_file)
 
         mismatches = []
         for _, row in priors_df.iterrows():
