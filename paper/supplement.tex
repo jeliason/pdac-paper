@@ -67,6 +67,20 @@ Table~\ref{tab:full-evidence} are available in the
 \href{https://github.com/jeliason/pdac-paper/tree/main/corpus}{\texttt{pdac-paper}
 GitHub repository}.
 
+\medskip
+\noindent\revision{Reading guide. The supplement follows the path from model
+mechanisms to evidence, inference, and supporting results.}
+\begin{itemize}
+\item \revision{Model equations and treatments:
+Sections~\ref{sec:model-lineage}--\ref{sec:review-nivolumab}.}
+\item \revision{Clinical measurements and parameter priors:
+Sections~\ref{sec:calibration-corpus}--\ref{sec:population-prior}.}
+\item \revision{Population calibration and posterior analysis:
+Sections~\ref{sec:vpop-calibration}--\ref{sec:posterior-learning-methods}.}
+\item \revision{Evidence and parameter inventories: Tables~\ref{tab:full-evidence}--\ref{tab:posterior-parameter-learning}.
+Supporting summaries and checks: Tables~\ref{tab:whole-model-corpus}--\ref{tab:exact-treatment-convergence}.}
+\end{itemize}
+
 \section{Detailed mathematical and computational methods}
 \label{sec:supplementary-methods}
 
@@ -1382,6 +1396,7 @@ resection on day 21 without assigning cyclophosphamide a direct cancer-cell
 killing effect.
 
 \subsection{Nivolumab dosing and inherited checkpoint pharmacology}
+\label{sec:review-nivolumab}
 \label{sec:nivolumab}
 
 The combination-treatment scenario represents the neoadjuvant GVAX plus
@@ -1419,6 +1434,10 @@ clearance, dendritic-cell recruitment, or tumor growth.
 
 \subsection{Whole-model calibration \revision{dataset} and model-observable mapping}
 \label{sec:calibration-corpus}
+
+\revision{The preceding sections define the model dynamics. We next describe
+how the simulated states are mapped to clinical measurements, followed by the
+construction of parameter priors and population calibration.}
 
 The whole-model calibration \revision{dataset} was restricted to quantitative summaries
 from human PDAC cohorts that could be assigned to a defined simulation
@@ -1552,6 +1571,8 @@ targets. Its purpose is to translate heterogeneous experimental and clinical
 measurements into biologically supported prior distributions for individual
 QSP parameters and small, jointly identifiable parameter groups.
 
+\subsubsection{\revision{Evidence extraction and review}}
+
 Literature evidence was identified and codified using MAPLE (Model-Aware
 Parameterization from Literature Evidence) \citep{eliason2026maple}. Its
 model-aware, LLM-assisted workflow supported literature search, paper
@@ -1576,6 +1597,8 @@ the observation and its uncertainty. The forward models range from direct
 algebraic inversions and dose-response relationships to accumulation models and
 small ODE systems. Excluded and retired targets are retained separately so that
 changes in evidence use are auditable rather than silently removed.
+
+\subsubsection{\revision{Observation uncertainty and likelihoods}}
 
 Let $\boldsymbol{x}_j$ denote the extracted inputs for observation $j$, and let
 $g_j$ denote its recorded derivation. Bootstrap replication of the reported
@@ -1645,6 +1668,8 @@ $\mathcal{S}_j$. The 0.15 floor represents irreducible uncertainty in mapping a
 reduced submodel to the corresponding full-model parameter. The individual
 penalties and their justifications remain attached to the target records.
 
+\subsubsection{\revision{Joint inference and partial pooling}}
+
 Broad starting distributions $p_0(\boldsymbol{\theta})$ were specified before
 conditioning on the submodel evidence. Parameters shared by two targets are
 sampled once. In addition, six biological families were partially pooled:
@@ -1686,6 +1711,8 @@ effective sample size, and posterior predictive coverage. Neural posterior
 components additionally used held-out simulation-based calibration and prior
 and posterior predictive checks.
 
+\subsubsection{\revision{Posterior aggregation and transfer to population priors}}
+
 The component posteriors were aggregated without forcing them into a single
 parametric family. For parameter $i$, \SubmodelQuantileGridPoints{} interior quantiles of
 $\log\theta_i$ were stored against standard-normal scores:
@@ -1718,10 +1745,7 @@ therefore block diagonal by evidence-connected component. The current
 aggregate contains empirical marginals for \SubmodelPriorMarginals{} parameters,
 of which \SubmodelCopulaParameters{} participate in
 \SubmodelCopulaBlocks{} retained within-component copula blocks (Supplementary
-Table~S2). Content hashes of every
-target file, prior row, relevant configuration slice, reference-value file,
-and software version are stored for each component; the aggregate used here
-passes that freshness check against the restored \revision{dataset}.
+Table~S2).
 
 One parameter without a direct quantitative target was encoded as a structural
 child rather than assigned an invented observation. In general, a derived
@@ -1739,6 +1763,9 @@ In the present model, the vaccine-dependent intratumoral CD8 proliferation
 increment is a noisy fraction of the constitutive intratumoral CD8
 proliferation rate.
 
+\revision{These submodel results describe uncertainty about parameter values.
+To use them in population inference, we first construct the prior for the
+population center. The next section then introduces variation among patients.}
 For virtual-population inference, the empirical submodel marginals are reduced
 to their log-space median vector $\boldsymbol{\mu}_0$ and log-space standard
 deviations, and their copula supplies the epistemic correlation of the
@@ -1759,6 +1786,10 @@ submodel copula represents parameters jointly constrained by the same evidence
 and is therefore epistemic. It is not used as the correlation of parameters
 across virtual patients. Between-patient widths and correlations are specified
 separately in the population prior described below.
+
+\revision{Component records retain hashes of targets, priors, configuration,
+reference values, and software versions. These records were used to check that
+the aggregate matched the evidence and settings used for inference.}
 
 \subsection{Construction of the virtual-population prior}
 \label{sec:population-prior}
@@ -1969,6 +2000,8 @@ was used to quantify prediction error before whole-model fitting, with an
 additional held-out sample drawn from a broader parameter region used to assess
 performance away from the fitting region.
 
+\subsubsection{\revision{Reduced coordinates and eligibility}}
+
 The fit estimated changes in the population center and between-patient widths
 relative to their priors. These changes were represented in sensitivity-based
 reduced coordinates so that the calibration did not attempt to identify
@@ -1997,6 +2030,8 @@ likelihood gate, or post-fit reweighting.
 The classifier was evaluated against independent QSP simulations from both the
 fitting region and a deliberately broader parameter region.
 
+\subsubsection{\revision{Cohort likelihood}}
+
 The selected candidates were propagated through the emulators and reduced to
 the same cohort-level summary statistics as the empirical \revision{dataset}. For each
 cohort, 1,000 fixed bootstrap replicates estimated the mean and covariance of
@@ -2004,6 +2039,8 @@ its transformed finite-cohort statistics. The likelihood propagated that
 finite-cohort covariance and the linearized covariance from omitted parameter
 directions. Emulator and classifier approximation errors were evaluated on
 held-out simulations rather than added as separate discrepancy parameters.
+
+\subsubsection{\revision{Posterior sampling and diagnostics}}
 
 Posterior sampling used the gradient-free differential-evolution
 affine-invariant ensemble sampler (AIES) implemented in NumPyro. We initialized
@@ -2068,10 +2105,6 @@ patient order was deterministically shuffled within each population. We then
 recomputed the treatment contrasts and response-category fractions using the
 first 125, 250, and \ExactPatientsPerPopulation{} patients as nested subsets to
 assess sensitivity to virtual-patient sample size.
-All random seeds, posterior draw locations, source-code revisions, artifact
-hashes, patient mappings, and reduced-output hashes were retained in generated
-machine-readable records.
-
 For each distinct parameter vector, the fused C++ simulator performed model
 initialization and evolution to the diagnosis state once, then branched that
 state into untreated clinical progression ($U$), GVAX plus low-dose
@@ -2100,9 +2133,15 @@ encountered an integration failure in at least one arm, and
 The resulting common-complete set contained \ExactCompleteRows{} rows. Complete
 counts and key conclusions across sample sizes are reported in
 Supplementary Table~\ref{tab:exact-treatment-convergence}.
+\revision{The accompanying simulation records preserve seeds, posterior draw
+locations, code revisions, patient mappings, and input and output hashes.}
 
 \subsection{Posterior reconstruction and parameter-learning summaries}
 \label{sec:posterior-learning-methods}
+
+\revision{To relate the reduced calibration coordinates back to individual
+biological parameters, we reconstructed full population centers and widths
+before calculating the learning summaries below.}
 
 The posterior archives retain the 20 center and 12 log-width coordinates in
 the sensitivity bases. For each reported posterior state, omitted coordinates
