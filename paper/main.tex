@@ -16,6 +16,9 @@
 \usepackage{array}
 \usepackage{graphicx}
 \usepackage{xcolor}
+% Blue marks manuscript revisions made during the Sasha review session.
+% For a clean copy, redefine \revision to return #1 without textcolor.
+\DeclareRobustCommand{\revision}[1]{\textcolor{blue}{#1}}
 \usepackage{caption}
 \captionsetup[table]{skip=8pt}
 \usepackage{placeins}
@@ -30,6 +33,7 @@
   citecolor=PaperLinkBlue,
   urlcolor=PaperLinkBlue
 ]{hyperref}
+\pdfstringdefDisableCommands{\def\revision#1{#1}}
 \input{generated/results_macros.tex}
 
 \title{A calibrated virtual population model of pancreatic cancer
@@ -38,10 +42,10 @@ heterogeneity and neoadjuvant immunotherapy response}
 % TODO: Confirm affiliations for Christenson, Downing, Jaffee, and Deshpande
 % with the co-authors before submission; do not infer current affiliations.
 \author{\parbox{0.95\textwidth}{\centering
-Joel Eliason\textsuperscript{1}, Chase Christenson, Samantha Downing,\\
+\revision{Joel Eliason\textsuperscript{1}, Chase Christenson, Samantha Downing,\\
 Elizabeth M. Jaffee, Atul Deshpande, and Aleksander Popel\textsuperscript{1}\\[4pt]
 \small \textsuperscript{1}Department of Biomedical Engineering, Johns Hopkins University,\\
-Baltimore, Maryland, USA}}
+Baltimore, Maryland, USA}}}
 \date{}
 
 \hypersetup{
@@ -57,13 +61,13 @@ Baltimore, Maryland, USA}}
 \begin{abstract}
 Pancreatic ductal adenocarcinoma (PDAC) is characterized by marked stromal and
 immune heterogeneity and generally poor response to immunotherapy. We developed
-a mechanistic quantitative systems pharmacology model of PDAC and calibrated a
-virtual population using a source-backed corpus of \CalibrationStatistics{} clinical statistics
+a mechanistic quantitative systems pharmacology \revision{(QSP)} model of PDAC and calibrated a
+virtual population using a source-backed \revision{dataset} of \CalibrationStatistics{} clinical statistics
 spanning diagnosis, untreated progression, neoadjuvant GVAX, and GVAX combined
 with nivolumab. In vitro and other targeted mechanistic evidence was first
 analyzed in Bayesian submodels. The resulting parameter posteriors became priors
 for a second-stage population calibration in which all \VariedParameters{}
-varied parameters entered simultaneously against the full clinical corpus,
+varied parameters entered simultaneously against the full clinical \revision{dataset},
 with an elicited correlation structure defining plausible between-patient
 dependence. Rather than producing one fixed target-matching virtual population,
 the inference retained posterior uncertainty in population centers,
@@ -101,6 +105,9 @@ described by labeling PDAC as uniformly ``cold.'' Resected tumors differ in
 their immune-cell composition, antigen-presenting-cell abundance, stromal
 architecture, and degree of T-cell dysfunction, creating biologically distinct
 contexts in which the same intervention may act differently.
+\revision{The resulting therapeutic question is how to recruit and sustain
+antitumor T cells in a tissue environment that can continue to suppress their
+activity even after immune infiltration increases.}
 
 The stromal and immune systems that shape this variation are themselves
 heterogeneous. Pancreatic tumors contain inflammatory, myofibroblastic, and
@@ -135,26 +142,46 @@ study treatment-induced immune changes in paired mechanistic simulations, while
 their small cohorts and endpoint-specific assays make direct empirical
 stratification difficult.
 
-A quantitative model can connect these measurements only if it represents both
-the relevant mechanisms and the heterogeneity of the patient population.
-Published PDAC data are fragmented across studies, assays, tissue regions, and
-clinical settings, and few biological features are measured jointly in the
-same patients. Most measurements provide cross-sectional cohort summaries
-rather than patient-level trajectories. A single nominal parameter set can
-therefore reproduce a central tendency while failing to represent the observed
-population range or the
-co-occurrence of stromal, myeloid, dendritic-cell, and T-cell phenotypes.
-Conversely, when sparse clinical data are used to calibrate a high-dimensional
-population without biological constraints, many different parameter
-combinations can fit the data equally well, making the inferred mechanisms
-difficult to identify. Population priors and source-specific observable
-definitions are thus central to the biological interpretation of the virtual
-population generated from a mechanistic model.
+\revision{Clinical combination studies illustrate why immune activation and
+tumor control need to be evaluated separately. In first-line metastatic PDAC,
+the PRINCE trial identified treatment-specific immune features associated with
+survival during chemotherapy combined with nivolumab and/or the CD40 agonist
+sotigalimab \citep{padron2022prince}. In previously treated metastatic PDAC,
+CRS-207 vaccination with nivolumab and ipilimumab, with or without GVAX,
+induced tumor-infiltrating T-cell clones recognizing mesothelin or mutant KRAS.
+Objective responses were uncommon, however, and myeloid enrichment and high
+regulatory-T-cell signatures accompanied resistance \citep{bever2026vaccine}.
+These different regimens and disease settings provide biological context for
+studying immune remodeling, rather than direct tests of the neoadjuvant
+GVAX--nivolumab regimen modeled here.}
 
-The present model builds on a cumulative quantitative systems pharmacology
-(QSP) lineage. The systemic model of \citet{wang2022macrophages} linked tumor
+\revision{Quantitative systems pharmacology (QSP) connects drug action to
+interacting biological mechanisms. A virtual patient is one parameterization
+of that mechanistic model; a virtual population represents variation across
+such patients. Established approaches generate biologically plausible patients
+and select or weight them to reproduce clinical population measurements
+\citep{allen2016virtual,cheng2022virtual}. For PDAC, this representation can
+connect stromal, myeloid, dendritic-cell, and T-cell measurements that are
+rarely available together in the same patients. A single nominal patient can
+match an average while missing the variation that determines which biological
+contexts respond to treatment. Yet sparse cohort summaries cannot identify
+all of the parameters or their relationships. Mechanistic evidence must
+therefore constrain plausible patient variation, and predictions must retain
+uncertainty about the populations compatible with the data.}
+
+\revision{The biological question also determines what evidence is needed to
+evaluate the model. QSP workflows distinguish data used to construct and
+calibrate a model from data used to test its predictions
+\citep{gadkar2016workflow}. Here, the intended use is to investigate
+heterogeneous, early immune remodeling and prioritize mechanistic hypotheses
+and measurements. This scope calls for assessing immune-cell distributions
+and their joint behavior, while keeping changes in tissue composition
+distinct from demonstrated effects on recurrence or survival.}
+
+\revision{The present model builds on a cumulative QSP lineage.} The systemic model of \citet{wang2022macrophages} linked tumor
 growth, antigen presentation, T-cell dynamics, macrophage polarization,
-checkpoint binding, and antibody pharmacokinetics. The subsequent spatial QSP
+checkpoint binding, and antibody pharmacokinetics\revision{ in triple-negative
+breast cancer}. The subsequent spatial QSP
 model of \citet{zhang2026hcc} coupled that systemic framework to fibroblast and
 extracellular-matrix regulation in hepatocellular carcinoma. These studies
 provide a mechanistic foundation, but they do not by themselves represent the
@@ -163,31 +190,20 @@ niches, or neoadjuvant GVAX protocol needed here. Nor does calibration of a
 nominal median patient answer the population-level question of how those mechanisms
 vary together and shape heterogeneous treatment response.
 
-In this study, we extended the inherited systemic QSP framework with
-PDAC-specific tumor, stellate-cell and fibroblast, extracellular-matrix,
-dendritic-cell, T-cell-state, myeloid, cytokine, and GVAX mechanisms. We then
-assembled a source-backed calibration corpus spanning untreated PDAC, clinical
-progression, GVAX with low-dose cyclophosphamide, and the addition of nivolumab.
-Because the clinical corpus is sparse relative to the number of varied
-mechanisms, we first used in vitro and other targeted mechanistic measurements
-to infer uncertainty-bearing parameter posteriors. These first-stage posteriors
-became priors on the population center in the second-stage whole-model
-calibration. We separately specified the plausible structure of
-between-patient variation. The resulting priors were not treated as fixed point
-estimates, nor were modules calibrated sequentially. Instead, all
-\VariedParameters{} varied parameters entered one correlated population model, and the full
-set of \CalibrationStatistics{} clinical statistics simultaneously updated its identifiable joint
-center and width directions. This coherent evidence hierarchy gives targeted
-experiments and clinical population data distinct but connected roles in the
-same inference. The fitted object was therefore a posterior distribution over
-plausible correlated virtual populations, preserving uncertainty in both
-population centers and between-patient heterogeneity rather than returning one
-fixed virtual population.
-Our objectives were to determine whether the calibrated population reproduces
-the retained clinical evidence, identify the biological dimensions of PDAC
-heterogeneity supported by those data, and use paired virtual-patient
-simulations to characterize heterogeneous responses to GVAX and incremental
-PD-1 blockade.
+\revision{In this study, we extended an inherited QSP framework to represent
+PDAC-specific stromal, immune, and vaccine mechanisms and assembled a
+source-backed dataset spanning untreated disease, progression, and neoadjuvant
+GVAX with low-dose cyclophosphamide, with or without nivolumab. Targeted
+mechanistic experiments informed parameter distributions before the clinical
+data were used to calibrate population characteristics. The inference retained
+multiple plausible populations, preserving uncertainty in both typical
+parameter values and variation among patients. We asked whether this model
+could reproduce the retained clinical measurements, which dimensions of PDAC
+heterogeneity those data constrain, and how the same virtual patients respond
+to the two treatment regimens. An independent tissue dataset then tested
+whether predicted immune-cell distributions and associations transferred to
+another cohort.}
+
 
 \section{Results}
 \label{sec:results}
@@ -273,9 +289,9 @@ species.}
 \end{landscape}
 \FloatBarrier
 
-\subsection{A source-backed evidence corpus defines the calibratable population}
+\subsection{A source-backed evidence \revision{dataset} defines the calibratable population}
 
-The whole-model corpus contains \CalibrationTargets{} targets contributing
+The whole-model \revision{dataset} contains \CalibrationTargets{} targets contributing
 \CalibrationStatistics{} statistics from \CalibrationCohorts{} cohorts in
 \CalibrationStudies{} source studies (Figure~\ref{fig:evidence-corpus}). Evidence was
 most extensive for the untreated tumor microenvironment: \BaselineTargets{} baseline targets
@@ -286,11 +302,11 @@ platform study. Thus baseline calibration draws on multiple independent studies,
 whereas treatment calibration is concentrated in one small clinical trial and
 must be interpreted accordingly.
 
-The corpus spans immune composition, stromal composition, collagen, soluble
-mediators, circulating CD8 abundance, and tumor growth. Fractions were the most
-common target type (\FractionTargets{} of \CalibrationTargets), followed by cell densities
+The \revision{dataset} spans immune composition, stromal composition, collagen, soluble
+mediators, circulating CD8 abundance, and tumor growth. \revision{Cell fractions and
+collagen area fractions} were the most common target type (\FractionTargets{} of \CalibrationTargets), followed by cell densities
 (\DensityTargets), concentrations (\ConcentrationTargets), cellular ratios
-(\RatioTargets), and a signed diameter-growth rate (\GrowthTargets). Multiplex
+(\RatioTargets), and a \revision{diameter-change rate} (\GrowthTargets). Multiplex
 immunohistochemistry supplied \MihcTargets{} targets, flow cytometry supplied
 \FlowTargets, multiplex immunoassays and multiplex immunofluorescence supplied
 \ImmunoassayTargets{} each, and imaging, digital histopathology, and multiphoton
@@ -307,13 +323,13 @@ cohort, and all rows from a cohort were resampled jointly. Executable observable
 definitions mapped model states to the reported denominator, units, scenario,
 and time point. This design preserves the empirical information actually
 reported by each source while making the limitations of the evidence explicit.
-In particular, the corpus is sparse relative to the \VariedParameters{} varied parameters and
+In particular, the \revision{dataset} is sparse relative to the \VariedParameters{} varied parameters and
 is unevenly distributed across scenarios and biological processes. The
 source-backed parameter and population priors are therefore integral to the
 analysis rather than weak initialization choices.
 
 A row-level listing is provided in Supplementary Table~S1. The complete
-source-annotated published-evidence corpus underlying these summaries can be
+source-annotated published-evidence \revision{dataset} underlying these summaries can be
 viewed in the
 \href{https://github.com/jeliason/pdac-paper/tree/main/corpus}{\texttt{pdac-paper}
 GitHub repository}.
@@ -321,7 +337,7 @@ GitHub repository}.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.99\linewidth]{figures/evidence_corpus.pdf}
-\caption{Composition of the whole-model calibration corpus. (A) Statistic rows
+\caption{Composition of the whole-model calibration \revision{dataset}. (A) Statistic rows
 by scenario. Targets by (B) quantity and (C) assay. (D) Reported summary types.
 Counts come from the validated fitting-campaign loader. Cy, cyclophosphamide;
 mIHC, multiplex immunohistochemistry; IQR, interquartile range; SD, standard
@@ -343,8 +359,8 @@ posterior predictive intervals (Figure~\ref{fig:posterior-predictive-check}).
 Coverage was \PpcBaselineCovered{} of \PpcBaselineTotal{} diagnosis-time statistics,
 both untreated-progression statistics, all \PpcGvaxTotal{} GVAX statistics, and
 \PpcCombinationCovered{} of \PpcCombinationTotal{} GVAX plus nivolumab
-statistics. All \PpcMisses{} misses were in the heterogeneous multi-study
-baseline corpus.
+statistics. \revision{All \PpcMisses{} misses were in the heterogeneous multi-study
+baseline \revision{dataset}.}
 
 The observed values occupied a broad range of their predictive distributions
 rather than clustering at a common percentile. This is consistent with a
@@ -355,7 +371,7 @@ external validation.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.99\linewidth]{figures/posterior_predictive_check.pdf}
-\caption{Posterior predictive adequacy for the whole-model calibration corpus.
+\caption{Posterior predictive adequacy for the whole-model calibration \revision{dataset}.
 (A) Each point represents one reported statistic, ordered by scenario. The
 vertical coordinate is the percentile of the observed value in its posterior
 predictive distribution. The shaded region denotes the central 90\% interval.
@@ -374,7 +390,7 @@ parameters were propagated together through the mechanistic model. Data-informed
 updates were represented by the \RetainedCenterDirections{} retained center and
 \RetainedWidthDirections{} retained width sensitivity directions. Consequently,
 each posterior update is conditional on the other varied mechanisms and on the
-complete retained corpus, rather than arising from a collection of
+complete retained \revision{dataset}, rather than arising from a collection of
 one-parameter or one-cohort fits. The fitted object was a posterior distribution
 over population centers and between-patient widths, not a single set of virtual
 patients. Posterior predictive and treatment intervals therefore propagate
@@ -390,11 +406,11 @@ shifted by at least one marginal prior standard deviation,
 shifted by less than 0.5 prior standard deviation. The median variance
 contraction across center coordinates was only \MedianCenterVarianceContraction.
 Thus the whole-model PDAC
-corpus materially revised only a smaller set of mechanisms. Most population
+\revision{dataset} materially revised only a smaller set of mechanisms. Most population
 centers remained close to priors constructed from targeted experimental
 measurements.
 
-This reliance on the priors is expected because the clinical corpus contains
+This reliance on the priors is expected because the clinical \revision{dataset} contains
 limited information about many parameters and parameter combinations. The
 quality of those priors is therefore consequential. When a prior is grounded in
 relevant experimental measurements and preserves their uncertainty, a
@@ -439,7 +455,7 @@ and M2 and M1 polarization were \NaiveCDEightEgressWidthFactor,
 \MtwoPolarizationWidthFactor, and \MonePolarizationWidthFactor, respectively.
 Progenitor-exhaustion differentiation, vascular degradation, basal CD8
 exhaustion, and vaccine-dependent CD8 proliferation also showed prominent
-width increases. The aggregate result is that the clinical corpus primarily
+width increases. The aggregate result is that the clinical \revision{dataset} primarily
 required broader coordinated patient heterogeneity while preserving many
 literature-supported population centers. A complete inventory is provided in
 Supplementary Table~S3.
@@ -494,8 +510,7 @@ were \BaselineCollagenQTenPercent\%, \BaselineCollagenMedianPercent\%, and
 \BaselineICafQNinetyPercent\%. Subsequent untreated tumor growth also varied. Tumor-compartment
 volume was converted to an equivalent spherical diameter, and its change from
 the first to the last available simulated observation through day 90 was
-divided by elapsed time and annualized. This signed rate is negative for tumor
-shrinkage and positive for growth. Its posterior-median patient 10th and 90th
+divided by elapsed time and annualized. \revision{Negative rates indicate tumor shrinkage, and positive rates indicate growth.} Its posterior-median patient 10th and 90th
 percentiles were \BaselineGrowthQTen{} and \BaselineGrowthQNinety~cm/year,
 respectively. These distributions
 describe variation within a posterior population, whereas the horizontal
@@ -528,7 +543,9 @@ mechanistic endpoints in Table~\ref{tab:biological-endpoints}.
 \caption{Biological endpoints and reporting hierarchy. Primary
 immune endpoints are pharmacodynamic measures of tumor-microenvironment
 remodeling, not validated clinical-response surrogates. All treatment contrasts
-are paired within virtual patient.}
+are paired within virtual patient. \revision{$U$ denotes untreated progression, $G$ denotes
+GVAX plus low-dose cyclophosphamide, and $N$ denotes GVAX plus low-dose
+cyclophosphamide plus nivolumab.}}
 \label{tab:biological-endpoints}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -660,9 +677,9 @@ distributional shape was only partly reproduced. The digitized mean was
 \ExternalCDEightMeanObserved~cells/mm$^2$, compared with a posterior-predictive
 median of \ExternalCDEightMeanPredicted~cells/mm$^2$ (90\% interval,
 \ExternalCDEightMeanLower--\ExternalCDEightMeanUpper). The observed standard deviation
-of \ExternalCDEightSDObserved~cells/mm$^2$ was near the lower edge of the 90\%
+of \ExternalCDEightSDObserved~cells/mm$^2$ \revision{was near the lower edge of the 90\%
 predictive interval (\ExternalCDEightSDLower--\ExternalCDEightSDUpper), well below
-the predictive median of \ExternalCDEightSDPredicted~cells/mm$^2$, whereas the observed median of
+the predictive median of \ExternalCDEightSDPredicted~cells/mm$^2$}, whereas the observed median of
 \ExternalCDEightMedianObserved~cells/mm$^2$ was above the predictive interval of
 \ExternalCDEightMedianLower--\ExternalCDEightMedianUpper. Thus the model recovered the mean CD8
 density while producing a more strongly right-skewed population.
@@ -682,7 +699,7 @@ The observed Pearson correlation between log CD8 and log CD163 density was
 zero (median \ExternalCorrelationPredicted, 90\% interval
 \ExternalCorrelationLower{} to \ExternalCorrelationUpper).
 Because the fitting method does not estimate cross-patient correlations from
-the calibration corpus, this comparison evaluates the elicited, fixed
+the calibration \revision{dataset}, this comparison evaluates the elicited, fixed
 between-patient covariance structure out of sample rather than testing
 reproduction of a fitted statistic.
 The discrepancy illustrates why paired patient-level measurements are needed
@@ -752,12 +769,16 @@ became priors for the complete population model. Whole-model calibration then
 updated all varied mechanisms simultaneously against all retained cohorts, so
 no module was fitted in isolation and every posterior shift was conditional on
 the full evidence system. This preserves targeted information for parameters
-that the clinical corpus does not strongly constrain while allowing coherent
+that the clinical \revision{dataset} does not strongly constrain while allowing coherent
 changes across mechanisms where the population data are informative.
 
 Virtual-population methodologies vary widely, and many established workflows
 generate plausible patients within broad parameter ranges before selecting or
-weighting them to match clinical targets \citep{cheng2022virtual}. Quantitative
+weighting them to match clinical targets
+\revision{\citep{allen2016virtual,cheng2022virtual}. In particular,
+\citet{allen2016virtual} select an unweighted virtual population from a larger
+plausible population using relative prevalence. Selection and prevalence
+weighting are therefore distinct ways to construct a representative population.} Quantitative
 treatment of model uncertainty remains an acknowledged gap in QSP practice
 \citep{bai2019translational}. Broad bounds can define an admissible parameter
 space, but they do not by themselves encode the relative empirical support for
@@ -774,10 +795,10 @@ The prior-to-posterior comparison demonstrates why this hierarchy is central to
 the application. \CalibrationStatistics{} population statistics cannot identify
 arbitrary changes in \VariedParameters{} biological parameters, particularly when many rows are
 correlated summaries from the same cohorts. Submodel evidence and biological
-role assignments therefore define what remains plausible when the whole-model
-corpus is silent. Most center coordinates moved less than half a prior standard
+role assignments therefore \revision{constrain parameters that the whole-model
+clinical \revision{dataset} does not identify precisely.} Most center coordinates moved less than half a prior standard
 deviation, while a relatively small group was materially updated. In contrast,
-the clinical corpus supported a broad increase in between-patient widths. The
+the clinical \revision{dataset} supported a broad increase in between-patient widths. The
 inference therefore adds patient heterogeneity to the literature-derived
 mechanistic baseline rather than replacing that baseline with an unconstrained
 fit. This distinction also prevents uncertainty about a population mean from
@@ -790,15 +811,29 @@ patient-median Treg fraction nearly unchanged. The broad $\Delta_G$
 distribution nevertheless predicts that this remodeling is not uniform. By
 comparison, nivolumab produced almost no additional day-21 shift in CD8/Treg
 balance for most patients, and the separate CD8, Treg, and exhausted-CD8
-medians were similarly stable. This does not imply that PD-1 blockade lacks a
-later clinical effect: these are pharmacodynamic projections at resection, not
-claims about recurrence or survival. Rather, the model predicts that the
-single neoadjuvant nivolumab dose does not broadly amplify the vaccine-induced
-composition change over this short interval.
+medians were similarly stable. \revision{This conclusion is specific to the
+modeled day-21 composition endpoints. The CD8/Treg ratio does not measure
+antigen specificity, activation state, or cytotoxic function, and little change
+in that ratio does not establish an absence of additional biological or
+clinical benefit. Indeed, \citet{li2022multiomic} reported nivolumab-associated
+changes in T-cell infiltration and phenotype after neoadjuvant treatment.
+Those observations warrant an explicit comparison of the measured cell subsets,
+spatial regions, and assay denominators with the model's aggregate readouts.
+Agreement with retained calibration summaries does not establish that the model
+reproduces all reported immune changes. The limited incremental effect should
+therefore be examined as a potential limitation of the selected endpoints and
+model representation, rather than attributed solely to the short observation
+window.}
 
 The independent Sivakumar comparison further illustrates the value of
 evaluating individual observables rather than assigning one validation label to
-the model. Mean CD8 density transferred reasonably to a large external cohort,
+the model. \revision{This interpretation follows model-credibility frameworks
+that tie evaluation to a stated context of use, the evidence supporting it,
+and the consequences of an incorrect prediction
+\citep{musuamba2020verification,musuamba2021credibility}. The present external
+assessment tests transfer of specific tissue observables; it does not establish
+fitness for individual treatment selection or prediction of survival.}
+Mean CD8 density transferred reasonably to a large external cohort,
 but its central distribution was too low and too right-skewed. CD163 density
 remained substantially underpredicted even when total TAM replaced modeled M2,
 and the positive cross-patient CD8--CD163 association was absent. The latter
@@ -844,7 +879,7 @@ toward parameter regions that more reliably satisfy those requirements.
 
 The present whole-model calibration was a pragmatic initial application
 restricted to publicly available, publication-level evidence. That choice
-simplified corpus
+simplified \revision{dataset}
 construction and made every target, transformation, and model mapping openly
 auditable. It was not an optimal evidence design for learning dependencies
 among patient-varying model parameters because aggregate marginal summaries do
@@ -852,14 +887,32 @@ not reveal which biological features co-occur within the same patients.
 Access-controlled multivariate patient-level datasets were not incorporated at
 this stage.
 
-The most informative next stage would combine independent sources covering
-overlapping readouts with patient-level data measuring stromal architecture,
-myeloid and dendritic-cell phenotypes, T-cell states, and treatment response
-jointly with harmonized spatial sampling. Paired pretreatment and post-treatment
-tissue would be especially valuable for separating baseline heterogeneity from
-biological response. Such data would constrain population covariance and joint
-response distributions, not be used to infer a complete parameter vector for
-each observed patient. Until such data are incorporated, the present virtual
+\revision{CD137 agonism is a concrete extension beyond the present treatment
+scope. The platform trial included urelumab in combination with GVAX,
+cyclophosphamide, and nivolumab \citep{heumann2023platform}, and subsequent
+single-cell and T-cell-receptor analyses associated its addition with increased
+abundance of clonally expanded CD8 T cells and changes in myeloid signaling
+\citep{montagne2025cd137}. The current model does not represent CD137 agonism;
+its omission does not imply that clinical measurements are unavailable.
+Extending the model would require specifying urelumab pharmacology and
+CD137-dependent mechanisms, mapping the available measurements to observables,
+and separating evidence used to calibrate the extension from evidence reserved
+to evaluate its predictions.}
+
+\revision{The next evidence-development step should first assess existing
+patient-level tissue, single-cell, and T-cell-receptor datasets from these
+studies \citep{li2022multiomic,montagne2025cd137}. Priorities include paired
+pretreatment and post-treatment measurements where available, activation and
+exhaustion phenotypes, myeloid states, and joint measurements within patients.
+This assessment should establish cohort overlap, access requirements, spatial
+sampling, and compatible assay definitions before identifying gaps that require
+new measurements. Combining suitable existing data with independent sources
+covering overlapping readouts would help distinguish baseline heterogeneity
+from treatment-associated change and constrain population covariance and joint
+response distributions. It would not identify a complete parameter vector for
+each observed patient.}
+
+Until such data are incorporated, the present virtual
 population is best used to make uncertainty-aware mechanistic projections,
 prioritize measurements, and test internally paired hypotheses rather than to
 assign clinical outcomes to individual patients. Within that scope, the
@@ -890,6 +943,7 @@ repeat the full cumulative model specification.
 \paragraph{Stroma and extracellular matrix.}
 The stromal extension resolves quiescent pancreatic stellate cells and
 inflammatory, myofibroblastic, and antigen-presenting CAF states
+\revision{(Figure~\ref{fig:model-workflow}A)}
 \citep{ohlund2017fibroblasts,elyada2019apcaf,biffi2019caf}. TGF-$\beta$ drives
 the myCAF program, whereas IL-1 drives the iCAF program, is antagonized by
 TGF-$\beta$, and is amplified by IL-6. Let $T$, $L_1$, and $L_6$ denote the
@@ -1005,6 +1059,11 @@ cross-compartment balances are reported in Supplementary Methods.
 \subsection{Treatment mechanisms}
 \label{sec:treatment-mechanisms-summary}
 
+\revision{The modeled neoadjuvant regimens are GVAX plus low-dose
+cyclophosphamide, with or without nivolumab. The urelumab-containing arm of the
+source platform trial is outside this model's treatment scope
+\citep{heumann2023platform}.}
+
 \paragraph{GVAX.}
 GVAX is represented as an intradermal depot of irradiated, GM-CSF-secreting
 allogeneic PDAC cells. A $5\times10^8$-cell dose is applied on day 7. Cleared
@@ -1035,8 +1094,11 @@ $\rho_{8,\max}V_T$.
 
 \paragraph{Low-dose cyclophosphamide.}
 Low-dose cyclophosphamide is modeled as Treg-directed immunomodulation rather
-than direct cancer cytotoxicity. A 380-mg dose is applied on day 6. Parent-drug
-exposure acutely depletes tumor Tregs and drives a slower indirect-response
+than direct cancer cytotoxicity. A 380-mg dose is applied on day 6.
+\revision{Parent-drug amount declines by first-order clearance in the central compartment.
+This simplified pharmacokinetic/pharmacodynamic (PK/PD) representation links
+drug exposure to an immediate Treg effect and a delayed indirect response.}
+Parent-drug exposure acutely depletes tumor Tregs and drives a slower indirect-response
 state that suppresses local Treg renewal after the parent drug has cleared:
 
 \begin{equation}
@@ -1066,7 +1128,7 @@ recruitment, or tumor growth was introduced.
 \subsection{Calibration evidence and model-observable mapping}
 \label{sec:calibration-corpus}
 
-The whole-model corpus was restricted to quantitative human-PDAC summaries for
+The whole-model \revision{dataset} was restricted to quantitative human-PDAC summaries for
 which the modeled scenario, cohort size, observation time, and corresponding
 model readout could all be specified. It contains \CalibrationTargets{} targets
 contributing \CalibrationStatistics{} statistics from \CalibrationCohorts{}
@@ -1100,7 +1162,7 @@ quantiles, and log for strictly positive measures of spread. Statistics
 reported from the same cohort were resampled together so that they were
 compared using the same virtual-patient sample. Two documented patient-sharing
 blocks likewise preserved known overlap between cohorts. Complete observation
-functions, comparison rules, and the row-level corpus are provided in
+functions, comparison rules, and the row-level \revision{dataset} are provided in
 Supplementary Methods and Supplementary Table~S1.
 
 \subsection{Stage 1: targeted-evidence parameter inference}
@@ -1214,8 +1276,10 @@ widths. These assignments describe expected variation among patients and are
 distinct from the Stage 1 uncertainty in $\boldsymbol\mu$.
 
 Between-patient correlations were not estimated from the aggregate clinical
-corpus. Instead, signed parameter loadings on eight elicited patient axes were
-used to construct the sparse positive-definite correlation
+\revision{dataset}. Instead, \revision{signed parameter coefficients, or loadings, were specified
+on eight elicited patient axes. A loading
+specifies the direction and strength of the parameter's standardized deviation
+as a shared patient axis increases. These coefficients were used to construct} the sparse positive-definite correlation
 $\boldsymbol L_R\boldsymbol L_R^{\mathsf T}$. The axes describe myCAF
 desmoplasia, iCAF chemokine exclusion, suppressive myeloid biology, Treg/apCAF
 tolerance, effector-T-cell inflammation, growth/angiogenesis,
@@ -1233,7 +1297,7 @@ Supplementary Methods.
 We then used Bayes-VPop to update this population prior under untreated baseline,
 untreated progression, GVAX, and GVAX plus nivolumab scenarios. Scenario-specific
 neural-network emulators mapped the \VariedParameters{} patient parameters to the model readouts
-required by the corpus. Population center and width changes were represented by
+required by the \revision{dataset}. Population center and width changes were represented by
 \RetainedCenterDirections{} and
 \RetainedWidthDirections{} sensitivity-based reduced coordinates, respectively.
 For each proposed population, \PosteriorCandidatePatients{} fixed
@@ -1345,7 +1409,7 @@ contrasts are
 \label{eq:primary-paired-contrasts}
 \end{equation}
 
-Because the treatment corpus reports marginal CD8 and Treg summaries rather
+Because the treatment \revision{dataset} reports marginal CD8 and Treg summaries rather
 than patient-level CD8/Treg ratios, the population distribution of $B$ is a
 model-derived quantity that depends partly on the inferred dependence
 structure. We therefore report $f_8$ and $f_R$ alongside every result for $B$.
@@ -1363,7 +1427,7 @@ the three descriptive response categories. Those draw-level summaries are then
 aggregated across the posterior. Virtual patients from different population
 draws are not pooled and treated as independent observations. Day-21
 tumor-volume change is retained as a mechanistic projection, not a primary
-response, because the neoadjuvant corpus contains immune measurements at
+response, because the neoadjuvant \revision{dataset} contains immune measurements at
 resection but no treated tumor-burden target and the interval is short relative
 to durable tumor control.
 
@@ -1392,7 +1456,7 @@ Methods.
 The external assessment used Figure~6a of \citet{sivakumar2025immune}, which
 reports paired CD8-positive and CD163-positive densities in treatment-naive,
 resected primary PDAC. This study and figure were not included in the
-whole-model calibration corpus. Digitization recovered \ExternalDigitizedPairs{} paired points on
+whole-model calibration \revision{dataset}. Digitization recovered \ExternalDigitizedPairs{} paired points on
 the printed log$_{10}$ density axes. Because image extraction does not recover
 every plotted point exactly, all derived statistics are reported as
 approximate.
@@ -1436,7 +1500,7 @@ source.
 
 The PDAC QSP model and simulation code are available in
 \href{https://github.com/popellab/qspio-pdac}{\texttt{qspio-pdac}}. The
-calibration corpus, prior construction, simulation staging and reduction,
+calibration \revision{dataset}, prior construction, simulation staging and reduction,
 manuscript sources, and figure and table generation code are available in
 \href{https://github.com/jeliason/pdac-paper}{\texttt{pdac-paper}}. The
 submodel-fitting software is available in
@@ -1449,6 +1513,18 @@ artifacts used for every reported posterior result.
 \bibliographystyle{plainnat}
 \begingroup
 \small
+% Keep newly introduced references blue in the review copy.
+\let\originalbibitem\bibitem
+\renewcommand{\bibitem}[2][]{%
+  \color{black}\originalbibitem[#1]{#2}%
+  \ifcsname revisionbib@#2\endcsname\color{blue}\fi}
+\expandafter\def\csname revisionbib@allen2016virtual\endcsname{}
+\expandafter\def\csname revisionbib@gadkar2016workflow\endcsname{}
+\expandafter\def\csname revisionbib@musuamba2020verification\endcsname{}
+\expandafter\def\csname revisionbib@musuamba2021credibility\endcsname{}
+\expandafter\def\csname revisionbib@padron2022prince\endcsname{}
+\expandafter\def\csname revisionbib@bever2026vaccine\endcsname{}
+\expandafter\def\csname revisionbib@montagne2025cd137\endcsname{}
 \bibliography{references}
 \endgroup
 
