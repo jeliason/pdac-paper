@@ -181,9 +181,11 @@ distinct from demonstrated effects on recurrence or survival.}
 \revision{The present model builds on a cumulative QSP lineage.} The systemic model of \citet{wang2022macrophages} linked tumor
 growth, antigen presentation, T-cell dynamics, macrophage polarization,
 checkpoint binding, and antibody pharmacokinetics\revision{ in triple-negative
-breast cancer}. The subsequent spatial QSP
-model of \citet{zhang2026hcc} coupled that systemic framework to fibroblast and
-extracellular-matrix regulation in hepatocellular carcinoma. These studies
+breast cancer}. \revision{The spatial HCC model of
+\citet{zhang2024spatial} connected nivolumab/cabozantinib simulations with
+clinical spatial multi-omics measurements. The subsequent work of
+\citet{zhang2026hcc} added fibroblast mechanisms and spatial calibration to
+investigate stromal regulation of immunotherapy response.} These studies
 provide a mechanistic foundation, but they do not by themselves represent the
 PDAC-specific stromal states, dendritic-cell specialization, local exhaustion
 niches, or neoadjuvant GVAX protocol needed here. Nor does calibration of a
@@ -936,8 +938,8 @@ population-level account of neoadjuvant immune remodeling.
 \label{sec:model-lineage}
 
 The PDAC model extends the tumor--immune QSP framework of
-\citet{wang2022macrophages} and the subsequent HCC implementation of
-\citet{zhang2026hcc}. Compartments, trafficking conventions, receptor-binding
+\citet{wang2022macrophages} \revision{and the subsequent spatial HCC
+implementations of \citet{zhang2024spatial,zhang2026hcc}.} Compartments, trafficking conventions, receptor-binding
 pharmacology, and mechanisms inherited without material change were retained.
 The present work adds or substantially revises the PDAC stroma, extracellular
 matrix (ECM), subtype-resolved conventional dendritic cells (cDCs), local
@@ -1130,8 +1132,14 @@ balance are given in Supplementary Methods.
 \paragraph{Nivolumab.}
 Nivolumab is administered on day 6 at 3 mg/kg for a standardized 70-kg virtual
 patient, matching the predominant weight-based regimen in the source trial
-\citep{li2022multiomic,heumann2023platform}. Its pharmacokinetics and bivalent
-PD-1 binding are inherited from the antecedent model. Occupancy acts only by
+\citep{li2022multiomic,heumann2023platform}. \revision{The antibody-distribution and bivalent PD-1-binding
+structure follows the inherited QSP framework \citep{wang2022macrophages}.
+Related HCC applications modeled nivolumab in combination with cabozantinib
+\citep{zhang2024spatial,zhang2026hcc}. In the present implementation, the
+central clearance, central-to-peripheral exchange, and central and peripheral
+volume-fraction values are sourced to the population-PK analysis of
+\citet{bajaj2017nivolumab}; this does not import that study's full covariate or
+time-varying-clearance model.} Occupancy acts only by
 relieving checkpoint inhibition of CD8 killing and reinvigorating the
 progenitor-exhausted pool. No separate effect on priming, GVAX clearance, cDC
 recruitment, or tumor growth was introduced.
@@ -1536,6 +1544,8 @@ artifacts used for every reported posterior result.
 \expandafter\def\csname revisionbib@padron2022prince\endcsname{}
 \expandafter\def\csname revisionbib@bever2026vaccine\endcsname{}
 \expandafter\def\csname revisionbib@montagne2025cd137\endcsname{}
+\expandafter\def\csname revisionbib@zhang2024spatial\endcsname{}
+\expandafter\def\csname revisionbib@bajaj2017nivolumab\endcsname{}
 \bibliography{references}
 \endgroup
 

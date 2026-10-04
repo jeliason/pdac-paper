@@ -16,6 +16,8 @@
 \usepackage{longtable}
 \usepackage{graphicx}
 \usepackage{xcolor}
+% Keep session revisions blue in the review copy.
+\DeclareRobustCommand{\revision}[1]{\textcolor{blue}{#1}}
 \usepackage{caption}
 \captionsetup[table]{skip=8pt}
 \usepackage{placeins}
@@ -28,6 +30,7 @@
   citecolor=PaperLinkBlue,
   urlcolor=PaperLinkBlue
 ]{hyperref}
+\pdfstringdefDisableCommands{\def\revision#1{#1}}
 \input{generated/results_macros.tex}
 
 \hypersetup{
@@ -1396,9 +1399,14 @@ A_C(t_N^+)=A_C(t_N^-)+\frac{70D_N}{MW_N}.
 \label{eq:nivolumab-dose-jump}
 \end{equation}
 
-The four-compartment antibody pharmacokinetics and bivalent PD-1 binding are
-inherited unchanged from Wang et al. \citep{wang2022macrophages} and are not
-reproduced. Nivolumab affects the PDAC extension through two retained
+\revision{The four-compartment antibody-distribution and bivalent
+PD-1-binding structure follows the inherited QSP framework
+\citep{wang2022macrophages}. Related spatial HCC applications modeled nivolumab
+with cabozantinib \citep{zhang2024spatial,zhang2026hcc}. The current nivolumab
+parameter implementation attributes central clearance, central-to-peripheral
+exchange, and central and peripheral volume fractions to
+\citet{bajaj2017nivolumab}. It uses fixed parameter values rather than that
+study's full covariate and time-varying-clearance model.} Nivolumab affects the PDAC extension through two retained
 occupancy-dependent routes: relief of the $(1-H_{PD1})$ factor in
 Eq.~\eqref{eq:effective-tcell-killing} and reinvigoration of the progenitor
 exhausted pool through $\phi_{aPD1}$ in
@@ -2243,6 +2251,13 @@ artifacts used for every reported posterior result.
 \bibliographystyle{plainnat}
 \begingroup
 \small
+\let\originalbibitem\bibitem
+\renewcommand{\bibitem}[2][]{%
+  \color{black}\originalbibitem[#1]{#2}%
+  \ifcsname revisionbib@#2\endcsname\color{blue}\fi}
+\expandafter\def\csname revisionbib@zhang2024spatial\endcsname{}
+\expandafter\def\csname revisionbib@zhang2026hcc\endcsname{}
+\expandafter\def\csname revisionbib@bajaj2017nivolumab\endcsname{}
 \bibliography{references}
 \endgroup
 
