@@ -34,15 +34,20 @@
 
 \title{A calibrated virtual population model of pancreatic cancer
 heterogeneity and neoadjuvant immunotherapy response}
-\author{Joel Eliason and Aleksander Popel\\[4pt]
-\small Department of Biomedical Engineering, Johns Hopkins University,\\
-\small Baltimore, Maryland, USA}
+% Author order follows reports_and_slides/pdac_virtual_population/notes_from_sasha.md, slide 28.
+% TODO: Confirm affiliations for Christenson, Downing, Jaffee, and Deshpande
+% with the co-authors before submission; do not infer current affiliations.
+\author{\parbox{0.95\textwidth}{\centering
+Joel Eliason\textsuperscript{1}, Chase Christenson, Samantha Downing,\\
+Elizabeth M. Jaffee, Atul Deshpande, and Aleksander Popel\textsuperscript{1}\\[4pt]
+\small \textsuperscript{1}Department of Biomedical Engineering, Johns Hopkins University,\\
+Baltimore, Maryland, USA}}
 \date{}
 
 \hypersetup{
   pdftitle={A calibrated virtual population model of pancreatic cancer
     heterogeneity and neoadjuvant immunotherapy response},
-  pdfauthor={Joel Eliason and Aleksander Popel}
+  pdfauthor={Joel Eliason, Chase Christenson, Samantha Downing, Elizabeth M. Jaffee, Atul Deshpande, and Aleksander Popel}
 }
 
 \begin{document}
@@ -338,8 +343,8 @@ posterior predictive intervals (Figure~\ref{fig:posterior-predictive-check}).
 Coverage was \PpcBaselineCovered{} of \PpcBaselineTotal{} diagnosis-time statistics,
 both untreated-progression statistics, all \PpcGvaxTotal{} GVAX statistics, and
 \PpcCombinationCovered{} of \PpcCombinationTotal{} GVAX plus nivolumab
-statistics. \PpcBaselineMisses{} of the \PpcMisses{} misses were in the heterogeneous multi-study
-baseline corpus. The remaining miss was in the combination arm.
+statistics. All \PpcMisses{} misses were in the heterogeneous multi-study
+baseline corpus.
 
 The observed values occupied a broad range of their predictive distributions
 rather than clustering at a common percentile. This is consistent with a
@@ -655,8 +660,9 @@ distributional shape was only partly reproduced. The digitized mean was
 \ExternalCDEightMeanObserved~cells/mm$^2$, compared with a posterior-predictive
 median of \ExternalCDEightMeanPredicted~cells/mm$^2$ (90\% interval,
 \ExternalCDEightMeanLower--\ExternalCDEightMeanUpper). The observed standard deviation
-of \ExternalCDEightSDObserved~cells/mm$^2$ was below the predictive distribution
-(\ExternalCDEightSDLower--\ExternalCDEightSDUpper), whereas the observed median of
+of \ExternalCDEightSDObserved~cells/mm$^2$ was near the lower edge of the 90\%
+predictive interval (\ExternalCDEightSDLower--\ExternalCDEightSDUpper), well below
+the predictive median of \ExternalCDEightSDPredicted~cells/mm$^2$, whereas the observed median of
 \ExternalCDEightMedianObserved~cells/mm$^2$ was above the predictive interval of
 \ExternalCDEightMedianLower--\ExternalCDEightMedianUpper. Thus the model recovered the mean CD8
 density while producing a more strongly right-skewed population.
