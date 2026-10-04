@@ -268,13 +268,18 @@ def figure_treatment(summary: dict[str, object], output: Path) -> None:
     output = Path(output)
     set_style()
     fig, axes = plt.subplots(2, 2, figsize=(7.2, 5.6))
+    panel_titles = {
+        "cd8_fraction": "CD8 T cells",
+        "treg_fraction": "Regulatory T cells",
+        "exhausted_cd8_fraction": "Exhausted CD8 T cells",
+    }
     for number, (ax, endpoint) in enumerate(zip(axes.flat[:3], PRIMARY_ENDPOINTS)):
         draw_arm_intervals(ax, summary["endpoints"][endpoint])
         ax.set_yticks((2, 1, 0), ("q10", "median", "q90"))
         ax.set_ylim(-0.45, 2.45)
         ax.xaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
         ax.tick_params(axis="y", length=0)
-        ax.set_title(ENDPOINT_LABELS[endpoint], loc="left", pad=3)
+        ax.set_title(panel_titles[endpoint], loc="left", pad=3, color=BLUE)
         ax.text(-0.11, 1.02, "ABC"[number], transform=ax.transAxes, fontweight="bold", fontsize=10)
         clean_axis(ax)
     axes[0, 0].legend(frameon=False, loc="upper right", handletextpad=0.35)
