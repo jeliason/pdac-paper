@@ -532,6 +532,9 @@ immunotherapy responses}
 
 Treatment effects were evaluated using the pharmacodynamic and
 mechanistic endpoints in Table~\ref{tab:biological-endpoints}.
+\revision{Both treated arms contributed calibration data; these paired
+contrasts are model-based projections conditional on those data, not an
+independent test of treatment efficacy.}
 
 \begin{table}[htbp]
 \centering
@@ -657,8 +660,7 @@ finite outputs in all three treatment arms. The median complete count was
 \ExactCompleteMinimumPerPopulation--\ExactCompleteMaximumPerPopulation). Detailed
 exclusion counts are reported in Supplementary Methods.
 
-\subsection{An independent cohort reveals an assay-sensitive macrophage
-mismatch}
+\subsection{\revision{An independent cohort reveals macrophage and cross-cell covariance mismatches}}
 
 We next compared the diagnosed virtual population with an independent,
 treatment-naive resection cohort that was not used for calibration.
@@ -817,19 +819,12 @@ patient-median Treg fraction nearly unchanged. The broad $\Delta_G$
 distribution nevertheless predicts that this remodeling is not uniform. By
 comparison, nivolumab produced almost no additional day-21 shift in CD8/Treg
 balance for most patients, and the separate CD8, Treg, and exhausted-CD8
-medians were similarly stable. \revision{This conclusion is specific to the
-modeled day-21 composition endpoints. The CD8/Treg ratio does not measure
-antigen specificity, activation state, or cytotoxic function, and little change
-in that ratio does not establish an absence of additional biological or
-clinical benefit. Indeed, \citet{li2022multiomic} reported nivolumab-associated
-changes in T-cell infiltration and phenotype after neoadjuvant treatment.
-Those observations warrant an explicit comparison of the measured cell subsets,
-spatial regions, and assay denominators with the model's aggregate readouts.
-Agreement with retained calibration summaries does not establish that the model
-reproduces all reported immune changes. The limited incremental effect should
-therefore be examined as a potential limitation of the selected endpoints and
-model representation, rather than attributed solely to the short observation
-window.}
+medians were similarly stable. \revision{These projections concern day-21
+composition, not T-cell function or clinical benefit. In
+\citet{li2022multiomic}, the significant between-arm increase in CD8 infiltration
+was in lymphoid aggregates, whereas our CD8 calibration targets describe
+non-aggregate tumor regions. The model does not resolve those spatial niches
+or all measured activation phenotypes.}
 
 The independent Sivakumar comparison further illustrates the value of
 evaluating individual observables rather than assigning one validation label to
@@ -863,14 +858,19 @@ regions, preservation, and phenotyping differ among sources even when their
 biological labels appear similar. The between-patient correlation structure is
 fixed from elicited latent biological axes and is not estimated during
 calibration because the available studies do not identify a
-\VariedParameters-dimensional patient covariance matrix. Structural uncertainty,
+\VariedParameters-dimensional patient covariance matrix.
+\revision{Treatment-response fractions remain conditional on that correlation
+structure and the population-width priors; the threshold and sample-size checks
+do not test sensitivity to these assumptions.} Structural uncertainty,
 including omitted spatial organization and biology absent from the ODE model,
 is not eliminated by posterior calibration. Neural-network emulators, the fixed
 diagnosis classifier, and the sensitivity reduction introduce approximations
 into fitting, although both learned approximations were checked on held-out QSP
 simulations, omitted-coordinate uncertainty was propagated, and all reported
 posterior-predictive treatment projections were recomputed with the full QSP
-model. The full-QSP analysis was restricted to
+model. \revision{Eligibility is already included in the fitting likelihood;
+full-QSP screening verifies the classifier-based approximation and numerical
+integration.} The full-QSP analysis was restricted to
 common successful trajectories:
 approximately \ExactDiagnosisWindowRejectionPercent\% of sampled rows were
 rejected because diagnosis time fell outside the defined admissibility window
@@ -1132,9 +1132,9 @@ Related HCC applications modeled nivolumab in combination with cabozantinib
 central clearance, central-to-peripheral exchange, and central and peripheral
 volume-fraction values are sourced to the population-PK analysis of
 \citet{bajaj2017nivolumab}; this does not import that study's full covariate or
-time-varying-clearance model.} Occupancy acts only by
-relieving checkpoint inhibition of CD8 killing and reinvigorating the
-progenitor-exhausted pool. No separate effect on priming, GVAX clearance, cDC
+time-varying-clearance model.} \revision{PD-1 blockade modulates checkpoint
+inhibition of CD8 killing, entry into exhaustion, progenitor-exhausted
+reinvigoration, and inherited macrophage phagocytosis.} No separate effect on priming, GVAX clearance, cDC
 recruitment, or tumor growth was introduced.
 
 \subsection{Calibration evidence and model-observable mapping}
@@ -1396,8 +1396,10 @@ nivolumab scenarios, respectively. The untreated comparator at day 21 is taken
 from the clinical-progression trajectory. The baseline scenario is reserved for
 the diagnosis state at day 0.
 
-The directly observed primary endpoint family comprises the tumor fractions of
-total CD8 T cells, Tregs, and exhausted CD8 T cells at resection. If $N_8$ is
+\revision{The primary endpoint family maps measured CD8, Treg, and
+PD-1-positive CD8 fractions to modeled total CD8, Treg, and exhausted-CD8
+fractions at resection; PD-1 positivity is an imperfect proxy for functional
+exhaustion.} If $N_8$ is
 the sum of functional, progenitor-exhausted, and terminally exhausted CD8 cells,
 $N_R$ is the Treg count, $N_{8,p}$ and $N_{8,x}$ are the two exhausted CD8
 states, and $N_{\mathrm{nuc}}$ is the modeled nucleated-cell total, these

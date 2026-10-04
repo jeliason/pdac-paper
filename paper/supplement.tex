@@ -1408,11 +1408,12 @@ with cabozantinib \citep{zhang2024spatial,zhang2026hcc}. The current nivolumab
 parameter implementation attributes central clearance, central-to-peripheral
 exchange, and central and peripheral volume fractions to
 \citet{bajaj2017nivolumab}. It uses fixed parameter values rather than that
-study's full covariate and time-varying-clearance model.} Nivolumab affects the PDAC extension through two retained
-occupancy-dependent routes: relief of the $(1-H_{PD1})$ factor in
-Eq.~\eqref{eq:effective-tcell-killing} and reinvigoration of the progenitor
-exhausted pool through $\phi_{aPD1}$ in
-Eq.~\eqref{eq:tpex-balance}. The reduced model does not assign nivolumab a
+study's full covariate and time-varying-clearance model.}
+\revision{PD-1 blockade modulates CD8 killing
+(Eq.~\eqref{eq:effective-tcell-killing}), entry into exhaustion
+(Eqs.~\eqref{eq:tpex-antigen-flux} and \eqref{eq:tpex-pd1-flux}),
+progenitor-exhausted reinvigoration (Eq.~\eqref{eq:tpex-balance}), and inherited
+macrophage phagocytosis (Eq.~\eqref{eq:macrophage-checkpoint-gate}).} The reduced model does not assign nivolumab a
 separate priming-side costimulation multiplier or a direct effect on GVAX-cell
 clearance, dendritic-cell recruitment, or tumor growth.
 

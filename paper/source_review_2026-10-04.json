@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-04",
+  "scope": "Source-panel and denominator audit; sparse manuscript clarification, no refitting or new robustness simulations.",
+  "sources": {
+    "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9669212/",
+    "supplement": "https://ars.els-cdn.com/content/image/1-s2.0-S1535610822004925-mmc1.pdf",
+    "supplement_sha256": "db6a4e4e49d42fd879dfa42e33a19cee977cd28c578b3752e674eebc0a6f0d8f"
+  },
+  "panel_checks": {
+    "2E": "CD8, non-LA, percent all cells; visually checked.",
+    "3B": "M1/M2 and ratio, non-LA; fraction panels use all cells. Stored macrophage point ranges and patterns visually correspond to this panel, not S5S.",
+    "S3H_S3L": "CD4/Treg, non-LA, percent all cells; visually checked.",
+    "S4D": "CD8+PD-1+, non-LA, percent all cells; visually checked. Mapping to functional exhaustion remains an assumption.",
+    "S5S": "M1/M2, non-LA, percent CD45+ cells; directly verified axis and legend on PDF pages 13-14. This is not the all-cell panel."
+  },
+  "correction": {
+    "files": [
+      "corpus/gvax_neoadjuvant/m1tam_pct_nonLA_gvax_d21_PDAC_deriv001.yaml",
+      "corpus/gvax_neoadjuvant/m2tam_pct_nonLA_gvax_d21_PDAC_deriv001.yaml",
+      "corpus/gvax_nivo_neoadjuvant/m1tam_pct_nonLA_gvax_nivo_d21_PDAC_deriv001.yaml",
+      "corpus/gvax_nivo_neoadjuvant/m2tam_pct_nonLA_gvax_nivo_d21_PDAC_deriv001.yaml"
+    ],
+    "change": "Source locations Figure S5S -> Figure 3B only. No values, statistics, observable code, or denominator changes.",
+    "qualification": "Visual provenance verification, not a fresh point-by-point redigitization; digitization precision is unchanged.",
+    "history": [
+      "d3fcf5a changed all 12 percentage targets to immune-only denominator.",
+      "7aa8095 restored all-cell denominators to match metadata.",
+      "The figure-specific distinction resolves why a blanket CD45-only change is inappropriate."
+    ],
+    "validation": "Parsed numerical values, statistics and observables unchanged; generated full evidence table identical. Existing frozen fit manifests retained as historical provenance."
+  },
+  "eligibility": {
+    "source": "../bayes-vpop-paper/manuscript/main.tex: eligibility-conditioned patient populations",
+    "finding": "Eligibility-weighted cohort moments enter the fitting likelihood at each population proposal. Retraction of any implication that eligibility was omitted.",
+    "remaining_limit": "Classifier approximation and numerical integration failures are separate from whether eligibility is modeled; no new error or bias established by rejection counts alone."
+  },
+  "editorial_changes": [
+    "State treatment contrasts are conditional on fitted treatment data.",
+    "Shorten nivolumab discussion and distinguish LA vs non-LA observations.",
+    "Describe all documented PD-1 routes, including exhaustion entry and macrophage phagocytosis.",
+    "Mark PD-1-positive CD8 mapping as imperfect exhaustion proxy.",
+    "Clarify scope of threshold/sample-size checks versus untested prior/correlation alternatives.",
+    "Remove assay-sensitive attribution from external-assessment heading."
+  ],
+  "not_performed": [
+    "No denominator swap, target exclusion or refit.",
+    "No new sensitivity or flux simulations; no new mechanistic explanation asserted.",
+    "No figure redesign."
+  ]
+}

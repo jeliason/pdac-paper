@@ -1,5 +1,5 @@
 study_interpretation: |
-  Li et al. (Cancer Cell 2022) performed mIHC on resected PDAC tumors from patients treated with neoadjuvant GVAX + nivolumab in a randomized platform trial (NCT02451982). Figure S5S reports M1 TAM as percentage of all nucleated cells in non-LA tumor ROIs. Data points were digitized from the Arm B (GVAX+nivo) columns (n=10), pooling OS <2y and OS >2y subgroups.
+  Li et al. (Cancer Cell 2022) performed mIHC on resected PDAC tumors from patients treated with neoadjuvant GVAX + nivolumab in a randomized platform trial (NCT02451982). Figure 3B reports M1 TAM as percentage of all nucleated cells in non-LA tumor ROIs. Data points were digitized from the Arm B (GVAX+nivo) columns (n=10), pooling OS <2y and OS >2y subgroups.
 key_assumptions:
 - |
   mIHC M1 TAM classification corresponds to the model species V_T.Mac_M1.
@@ -97,12 +97,12 @@ empirical_data:
     units: dimensionless
     description: Patient 1 value (fraction of all nucleated cells)
     source_ref: Li2022_CancerCell_PDAC_AntiPD1
-    value_location: Figure S5S, GVAX+nivolumab arm, non-LA tumor
+    value_location: Figure 3B, GVAX+nivolumab arm, non-LA tumor
     value_snippet: M1 TAM = 0.0% of all cells
     input_type: inferred_estimate
     conversion_formula: null
     source_type: figure
-    figure_id: Figure S5S
+    figure_id: Figure 3B
     extraction_method: manual
     extraction_notes: null
     dispersion_type: null
@@ -112,12 +112,12 @@ empirical_data:
     units: dimensionless
     description: Patient 2 value (fraction of all nucleated cells)
     source_ref: Li2022_CancerCell_PDAC_AntiPD1
-    value_location: Figure S5S, GVAX+nivolumab arm, non-LA tumor
+    value_location: Figure 3B, GVAX+nivolumab arm, non-LA tumor
     value_snippet: M1 TAM = 0.04% of all cells
     input_type: inferred_estimate
     conversion_formula: null
     source_type: figure
-    figure_id: Figure S5S
+    figure_id: Figure 3B
     extraction_method: manual
     extraction_notes: null
     dispersion_type: null
@@ -127,12 +127,12 @@ empirical_data:
     units: dimensionless
     description: Patient 3 value (fraction of all nucleated cells)
     source_ref: Li2022_CancerCell_PDAC_AntiPD1
-    value_location: Figure S5S, GVAX+nivolumab arm, non-LA tumor
+    value_location: Figure 3B, GVAX+nivolumab arm, non-LA tumor
     value_snippet: M1 TAM = 0.25% of all cells
     input_type: inferred_estimate
     conversion_formula: null
     source_type: figure
-    figure_id: Figure S5S
+    figure_id: Figure 3B
     extraction_method: manual
     extraction_notes: null
     dispersion_type: null
@@ -142,12 +142,12 @@ empirical_data:
     units: dimensionless
     description: Patient 4 value (fraction of all nucleated cells)
     source_ref: Li2022_CancerCell_PDAC_AntiPD1
-    value_location: Figure S5S, GVAX+nivolumab arm, non-LA tumor
+    value_location: Figure 3B, GVAX+nivolumab arm, non-LA tumor
     value_snippet: M1 TAM = 0.26% of all cells
     input_type: inferred_estimate
     conversion_formula: null
     source_type: figure
-    figure_id: Figure S5S
+    figure_id: Figure 3B
     extraction_method: manual
     extraction_notes: null
     dispersion_type: null
@@ -157,12 +157,12 @@ empirical_data:
     units: dimensionless
     description: Patient 5 value (fraction of all nucleated cells)
     source_ref: Li2022_CancerCell_PDAC_AntiPD1
-    value_location: Figure S5S, GVAX+nivolumab arm, non-LA tumor
+    value_location: Figure 3B, GVAX+nivolumab arm, non-LA tumor
     value_snippet: M1 TAM = 0.32% of all cells
     input_type: inferred_estimate
     conversion_formula: null
     source_type: figure
-    figure_id: Figure S5S
+    figure_id: Figure 3B
     extraction_method: manual
     extraction_notes: null
     dispersion_type: null
@@ -172,12 +172,12 @@ empirical_data:
     units: dimensionless
     description: Patient 6 value (fraction of all nucleated cells)
     source_ref: Li2022_CancerCell_PDAC_AntiPD1
-    value_location: Figure S5S, GVAX+nivolumab arm, non-LA tumor
+    value_location: Figure 3B, GVAX+nivolumab arm, non-LA tumor
     value_snippet: M1 TAM = 0.74% of all cells
     input_type: inferred_estimate
     conversion_formula: null
     source_type: figure
-    figure_id: Figure S5S
+    figure_id: Figure 3B
     extraction_method: manual
     extraction_notes: null
     dispersion_type: null
@@ -187,12 +187,12 @@ empirical_data:
     units: dimensionless
     description: Patient 7 value (fraction of all nucleated cells)
     source_ref: Li2022_CancerCell_PDAC_AntiPD1
-    value_location: Figure S5S, GVAX+nivolumab arm, non-LA tumor
+    value_location: Figure 3B, GVAX+nivolumab arm, non-LA tumor
     value_snippet: M1 TAM = 0.87% of all cells
     input_type: inferred_estimate
     conversion_formula: null
     source_type: figure
-    figure_id: Figure S5S
+    figure_id: Figure 3B
     extraction_method: manual
     extraction_notes: null
     dispersion_type: null
@@ -202,12 +202,12 @@ empirical_data:
     units: dimensionless
     description: Patient 8 value (fraction of all nucleated cells)
     source_ref: Li2022_CancerCell_PDAC_AntiPD1
-    value_location: Figure S5S, GVAX+nivolumab arm, non-LA tumor
+    value_location: Figure 3B, GVAX+nivolumab arm, non-LA tumor
     value_snippet: M1 TAM = 1.09% of all cells
     input_type: inferred_estimate
     conversion_formula: null
     source_type: figure
-    figure_id: Figure S5S
+    figure_id: Figure 3B
     extraction_method: manual
     extraction_notes: null
     dispersion_type: null
@@ -217,12 +217,12 @@ empirical_data:
     units: dimensionless
     description: Patient 9 value (fraction of all nucleated cells)
     source_ref: Li2022_CancerCell_PDAC_AntiPD1
-    value_location: Figure S5S, GVAX+nivolumab arm, non-LA tumor
+    value_location: Figure 3B, GVAX+nivolumab arm, non-LA tumor
     value_snippet: M1 TAM = 1.22% of all cells
     input_type: inferred_estimate
     conversion_formula: null
     source_type: figure
-    figure_id: Figure S5S
+    figure_id: Figure 3B
     extraction_method: manual
     extraction_notes: null
     dispersion_type: null
@@ -232,12 +232,12 @@ empirical_data:
     units: dimensionless
     description: Patient 10 value (fraction of all nucleated cells)
     source_ref: Li2022_CancerCell_PDAC_AntiPD1
-    value_location: Figure S5S, GVAX+nivolumab arm, non-LA tumor
+    value_location: Figure 3B, GVAX+nivolumab arm, non-LA tumor
     value_snippet: M1 TAM = 1.47% of all cells
     input_type: inferred_estimate
     conversion_formula: null
     source_type: figure
-    figure_id: Figure S5S
+    figure_id: Figure 3B
     extraction_method: manual
     extraction_notes: null
     dispersion_type: null
