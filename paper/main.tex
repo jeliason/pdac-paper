@@ -58,37 +58,28 @@ Baltimore, Maryland, USA}}}
 
 \maketitle
 
+\noindent\revision{Correspondence: Aleksander Popel. Email: \href{mailto:apopel@jhu.edu}{\textcolor{blue}{apopel@jhu.edu}}.}
+
+\noindent\revision{[Author review: affiliations for C.C., S.D., E.M.J., and A.D.,
+and any additional affiliation for A.S.P., remain to be confirmed.]}
+
 \begin{abstract}
-Pancreatic ductal adenocarcinoma (PDAC) is characterized by marked stromal and
-immune heterogeneity and generally poor response to immunotherapy. We developed
-a mechanistic quantitative systems pharmacology \revision{(QSP)} model of PDAC and calibrated a
-virtual population using a source-backed \revision{dataset} of \CalibrationStatistics{} clinical statistics
-spanning diagnosis, untreated progression, neoadjuvant GVAX, and GVAX combined
-with nivolumab. In vitro and other targeted mechanistic evidence was first
-analyzed in Bayesian submodels. The resulting parameter posteriors became priors
-for a second-stage population calibration in which all \VariedParameters{}
-varied parameters entered simultaneously against the full clinical \revision{dataset},
-with an elicited correlation structure defining plausible between-patient
-dependence. Rather than producing one fixed target-matching virtual population,
-the inference retained posterior uncertainty in population centers,
-between-patient widths, and the resulting predictions. The fitted population
-reproduced \PpcOverallCovered{} of \PpcOverallTotal{} statistics within 90\% posterior-predictive
-intervals. Most population centers remained close to their mechanistic priors,
-whereas inferred between-patient widths increased broadly, with prominent
-updates in macrophage, T-cell-trafficking, exhaustion, and dendritic-cell
-processes. Paired simulations with the full QSP model predicted a favorable
-GVAX-associated shift
-in CD8/Treg balance for a posterior-median \GvaxFavorablePercent\% of patients, whereas
-\NivoNeutralPercent\% were
-neutral to the incremental addition of nivolumab under a 20\%
-practical-change threshold. In an independent publication-level assessment,
-mean CD8 density transferred to a large resected-PDAC cohort, but the model
-underpredicted central CD8 and macrophage densities and did not reproduce their
-positive cross-patient association. These results provide an uncertainty-aware
-mechanistic representation of PDAC heterogeneity while identifying broader
-priorities for continued refinement, including macrophage representation,
-cross-cell population covariance, and alignment between modeled and measured
-observables.
+\revision{Pancreatic ductal adenocarcinoma (PDAC) exhibits marked immune and stromal
+heterogeneity and limited immunotherapy response. We developed a quantitative
+systems pharmacology model and calibrated a virtual population using
+\CalibrationStatistics{} clinical statistics. Mechanistic evidence informed
+parameter priors, while Bayesian population calibration retained uncertainty in
+patient variability and predictions. The model reproduced \PpcOverallCovered{}
+of \PpcOverallTotal{} statistics within 90\% posterior-predictive intervals.
+Paired simulations predicted improved CD8/Treg balance with GVAX plus low-dose
+cyclophosphamide for a posterior-median \GvaxFavorablePercent\% of patients;
+\NivoNeutralPercent\% were neutral to added nivolumab under a 20\% practical-change
+threshold. Independent assessment reproduced mean CD8 density but underestimated
+central CD8 and macrophage densities and missed their positive association.
+These findings support an uncertainty-aware representation of PDAC heterogeneity
+and identify macrophage biology, cross-cell covariance, and alignment of modeled
+and measured observables as priorities for refinement. Treatment predictions
+concern short-term immune composition rather than clinical efficacy.}
 \end{abstract}
 
 \section{Introduction}
@@ -1502,6 +1493,20 @@ first quartile, median, and third quartile, and the Pearson correlation of paire
 log$_{10}$ densities. Posterior predictive intervals summarize these
 statistics across posterior population draws and fresh finite cohorts.
 
+\subsection{\revision{Use of artificial intelligence}}
+
+\revision{Claude Opus 4.6 (Anthropic; model identifier
+\texttt{claude-opus-4-6}) and GPT-5.1 (OpenAI; model identifier
+\texttt{gpt-5.1}) supported literature search, data extraction, and code
+generation. Claude Code assisted manuscript preparation and interactive
+curation. OpenAI Codex assisted manuscript revision, reference checking, and
+code and document editing. The evidence-curation and review procedures are
+described above. The authors retain responsibility for the scientific content.}
+
+\revision{[Author review: confirm this tool inventory and the extent of human
+verification before submission; the present draft does not certify that all
+AI-assisted content has completed author review.]}
+
 \section*{Data availability}
 
 No new primary human-participant data were generated in this study. The
@@ -1530,6 +1535,43 @@ Bayes-VPop inference software is maintained in \texttt{bayes-vpop}, with
 methods-paper analyses in \texttt{bayes-vpop-paper}. The generated analysis
 record stores the source revisions and cryptographic hashes of the frozen
 artifacts used for every reported posterior result.
+
+\section*{\revision{Acknowledgments}}
+
+\revision{This work was supported by the Lustgarten Foundation and in part by
+National Institutes of Health grant R21CA299548.}
+
+\revision{[Author review: confirm the funding attribution, grant recipients,
+and any additional support.]}
+
+\section*{\revision{Author contributions}}
+
+\revision{J.E. designed and performed the research, analyzed the data, and wrote
+the manuscript. A.S.P. designed the research and wrote the manuscript.}
+
+\revision{[Author review: confirm these roles and add the individual
+contributions of C.C., S.D., E.M.J., and A.D. Confirm manuscript review and
+approval by all authors before submission.]}
+
+\section*{\revision{Competing interests}}
+
+\revision{[Draft statements supplied by A.S.P.; each author must confirm their
+current disclosure before submission.]}
+
+\revision{A.S.P. receives research funding from Merck and Pfizer in QSP
+modeling, consults for Johnson \& Johnson/Innovative Medicine, and is a founder
+of and holds equity in OptaNova Pharma and Terebra Therapeutics, outside the
+work described here.}
+
+\revision{E.M.J. reports grants from Lustgarten, Genentech, BMS, NeoTx, and Break
+Through Cancer; other support from Abmeta and Adventris; and personal fees from
+Dragonfly, Neuvogen, STIMIT Tx, Mestag, Candel Therapeutics, and HDTbio.
+E.M.J. is a founder of, holds equity in, and consults for Adventris
+Pharmaceuticals. The terms of these arrangements are managed by Johns Hopkins
+University in accordance with its conflict-of-interest policies.}
+
+\revision{[Disclosures for J.E., C.C., S.D., and A.D. remain to be supplied;
+absence of a statement is not a declaration of no competing interests.]}
 
 \bibliographystyle{plainnat}
 \begingroup
