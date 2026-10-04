@@ -671,6 +671,13 @@ treatment-naive resection cohort that was not used for calibration.
 densities for 486 quality-controlled tumors from the APACT trial. Digitization
 of Figure~6a recovered \ExternalDigitizedPairs{} paired points and is therefore treated as an
 approximate publication-level assessment (Figure~\ref{fig:external-sivakumar}).
+\revision{The source study uses CD163 staining to identify M2 macrophages.
+We therefore compare its CD163-positive cell density primarily with the
+model's M2-like tumor-associated macrophages (TAMs). This is an observable
+mapping: positivity for a tissue marker is not necessarily equivalent to the
+model's functional macrophage classification. Comparing CD163-positive density
+with total modeled TAMs, including both M1-like and M2-like cells, tests how
+sensitive the discrepancy is to that mapping.}
 
 The external CD8 mean was consistent with the calibrated population, but its
 distributional shape was only partly reproduced. The digitized mean was
@@ -707,12 +714,16 @@ to estimate and test population correlation structure. Collections of
 separately reported marginal summaries cannot identify these relationships.
 This external check therefore supports the scale of mean
 CD8 infiltration but not the CD163 density, CD8 distributional shape, or their
-cross-patient association. The macrophage scale discrepancy likely reflects
-differences in macrophage segmentation and classification between studies. The
+cross-patient association. \revision{Differences in macrophage segmentation
+and classification between studies could contribute to the scale discrepancy.} The
 calibration source used hierarchical lineage phenotyping, whereas the external
 study counted CD163-positive cells in registered serial sections using a
 separate HALO pipeline. These procedures may assign different sets of cells to
 the macrophage compartment and thereby produce different apparent densities.
+\revision{However, the continued underprediction when CD163 is compared with
+total modeled TAMs means that changing the M2 mapping alone does not resolve
+the discrepancy. This comparison cannot separate assay effects from cohort
+differences or limitations in modeled macrophage abundance.}
 
 \begin{figure}[htbp]
 \centering
@@ -722,8 +733,8 @@ the macrophage compartment and thereby produce different apparent densities.
 densities digitized from their Figure~6a. (B) One representative
 posterior-predictive cohort of the same size. Modeled M2 density is reconstructed
 from total TAM and the M1/M2 ratio. (C) Observed summaries (black diamonds) and
-90\% posterior-predictive intervals (blue points and bars). Green intervals
-compare observed CD163 with total modeled TAM as a sensitivity mapping.
+90\% posterior-predictive intervals (blue points and bars). \revision{Orange intervals
+compare observed CD163 with total modeled TAM as a sensitivity mapping.}
 The digitization recovered \ExternalDigitizedPairs{} pairs and its summaries
 are approximate. Scatter axes show the central 99\% of the pooled observed and
 simulated values.}
@@ -838,8 +849,8 @@ but its central distribution was too low and too right-skewed. CD163 density
 remained substantially underpredicted even when total TAM replaced modeled M2,
 and the positive cross-patient CD8--CD163 association was absent. The latter
 result may reflect missing biological covariance, the fixed patient-axis
-structure, or study-specific spatial sampling. The magnitude discrepancy
-likely reflects differences in macrophage segmentation and classification:
+structure, or study-specific spatial sampling. \revision{Differences in macrophage segmentation and classification could
+contribute to the magnitude discrepancy:}
 marker positivity in registered serial sections is not the same observable as
 a hierarchically classified macrophage lineage in a different ROI scheme. The
 failed components are therefore informative both about model refinement and

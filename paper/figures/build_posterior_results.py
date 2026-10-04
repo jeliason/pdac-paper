@@ -948,7 +948,7 @@ def figure_external_validation(external, output: Path):
         y[3:] - 0.16,
         xerr=total_errors,
         fmt="o",
-        color=GREEN,
+        color=ORANGE,
         linewidth=1.5,
         markersize=4,
         label="Total-TAM sensitivity",
