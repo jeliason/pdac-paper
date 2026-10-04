@@ -225,9 +225,9 @@ whole-body structure while resolving processes that are especially prominent
 in the pancreatic tumor microenvironment.
 
 The new stromal layer distinguishes quiescent pancreatic stellate cells from
-iCAF, myCAF, and apCAF states and links these phenotypes to soluble mediators
+iCAF, myCAF, and apCAF states and links these phenotypes to soluble \revision{cytokine} mediators
 (such as IL-6 and CXCL12), collagen accumulation, tissue mechanics, immune
-exclusion, and local carrying capacity. The previous aggregate
+exclusion, and local \revision{tumor-}carrying capacity. The previous aggregate
 antigen-presenting-cell module is expanded
 into cDC1 and cDC2 lineages with distinct recruitment, maturation, migration,
 and antigen-presentation routes. T-cell dynamics distinguish functional,
@@ -245,7 +245,9 @@ baseline scenario represents the diagnosed PDAC state. The clinical-progression
 scenario follows untreated tumor growth. Both neoadjuvant arms include low-dose
 cyclophosphamide on day 6 and GVAX on day 7. The combination arm adds nivolumab
 on day 6. Tumor immune composition is evaluated at surgical resection on day 21
-(Table~\ref{tab:scenario-summary}). A virtual patient's biological parameter
+(Table~\ref{tab:scenario-summary}). \revision{Cyclophosphamide is represented by acute
+Treg depletion and delayed suppression of Treg renewal (Methods,
+Eq.~\eqref{eq:main-cyclophosphamide-summary}).} A virtual patient's biological parameter
 vector is held fixed across scenarios. Consequently, differences between
 scenarios are paired counterfactual treatment contrasts rather than comparisons
 between separately sampled populations.
@@ -1196,7 +1198,7 @@ because those population statistics cannot identify arbitrary directions in
 \VariedParameters{} varying parameters.
 
 Literature evidence was identified and codified with MAPLE
-\citep{eliason2026maple}. Modelers reviewed source fidelity, mechanistic
+\citep{eliason2026maple}. \revision{Investigators} reviewed source fidelity, mechanistic
 mapping, assumptions, and uncertainty. Bayesian inference and posterior
 aggregation were performed with \texttt{qsp-submodel}
 \citep{eliason2026qspsubmodel}. The retained library contains

@@ -36,7 +36,7 @@
 \hypersetup{
   pdftitle={Supplementary Information: A calibrated virtual population model
     of pancreatic cancer heterogeneity and neoadjuvant immunotherapy response},
-  pdfauthor={Joel Eliason and Aleksander Popel}
+  pdfauthor={Joel Eliason, Chase Christenson, Samantha Downing, Elizabeth M. Jaffee, Atul Deshpande, and Aleksander Popel}
 }
 
 \begin{document}
@@ -52,9 +52,11 @@
 {\large A calibrated virtual population model of pancreatic cancer
 heterogeneity and neoadjuvant immunotherapy response\par}
 \vspace{8pt}
-{\normalsize Joel Eliason and Aleksander Popel\par}
+% Affiliations pending confirmation as in the main manuscript.
+{\normalsize\revision{Joel Eliason\textsuperscript{1}, Chase Christenson, Samantha Downing,\\
+Elizabeth M. Jaffee, Atul Deshpande, and Aleksander Popel\textsuperscript{1}}\par}
 \vspace{3pt}
-{\small Department of Biomedical Engineering, Johns Hopkins University,\par}
+{\small\revision{\textsuperscript{1}Department of Biomedical Engineering, Johns Hopkins University,}\par}
 {\small Baltimore, Maryland, USA\par}
 \end{center}
 
@@ -1414,10 +1416,10 @@ Eq.~\eqref{eq:tpex-balance}. The reduced model does not assign nivolumab a
 separate priming-side costimulation multiplier or a direct effect on GVAX-cell
 clearance, dendritic-cell recruitment, or tumor growth.
 
-\subsection{Whole-model calibration corpus and model-observable mapping}
+\subsection{Whole-model calibration \revision{dataset} and model-observable mapping}
 \label{sec:calibration-corpus}
 
-The whole-model calibration corpus was restricted to quantitative summaries
+The whole-model calibration \revision{dataset} was restricted to quantitative summaries
 from human PDAC cohorts that could be assigned to a defined simulation
 scenario, cohort size, observation time, and model readout. Evidence from
 perturbation experiments or proxy systems that constrained an individual
@@ -1426,13 +1428,13 @@ construct parameter priors as described in
 Section~\ref{sec:submodel-priors}. Records awaiting review,
 records without a resolvable cohort, and explicitly excluded records were not
 available to the whole-model likelihood. No target-level sensitivity exclusion
-was applied in the primary corpus.
+was applied in the primary \revision{dataset}.
 
 Each retained target is a machine-readable extraction record containing the
 source and location of the reported values, units, cohort identifier,
 experimental context, assumptions and limitations, the reported summary
 statistics or executable derivation of them, and an executable definition of
-the corresponding model observable. The active corpus contains
+the corresponding model observable. The active \revision{dataset} contains
 \CalibrationTargets{} targets and \CalibrationStatistics{} reported statistics
 from \CalibrationCohorts{} contributing cohorts in \CalibrationStudies{} source studies
 (Table~\ref{tab:whole-model-corpus}). Six additional entries in the cohort
@@ -1522,7 +1524,7 @@ is approximately logarithmic at larger magnitudes. Spread statistics are
 positive and are compared on the log scale. This gives \LogitScaleRows{}
 logit-scale, \AsinhScaleRows{} inverse-hyperbolic-sine-scale,
 \LogScaleRows{} log-scale, and \RawScaleRows{} identity-scale rows in the active
-corpus.
+\revision{dataset}.
 
 Rows from the same cohort are not treated as independent merely because a paper
 reported several cell types or several summaries of one target. One set of
@@ -1555,7 +1557,7 @@ model-aware, LLM-assisted workflow supported literature search, paper
 assessment, and structured extraction into machine-readable submodel-target
 records. Extracted values were linked to source locations or text excerpts and
 were subjected to automated schema, unit, provenance, and executable-code
-checks. Modelers then reviewed the source fidelity, mechanistic mapping,
+checks. \revision{Investigators} then reviewed the source fidelity, mechanistic mapping,
 assumptions, and uncertainty model. MAPLE was used to construct and validate
 the evidence records; Bayesian parameter inference and posterior aggregation
 were performed subsequently with \texttt{qsp-submodel}
@@ -1718,7 +1720,7 @@ of which \SubmodelCopulaParameters{} participate in
 Table~S2). Content hashes of every
 target file, prior row, relevant configuration slice, reference-value file,
 and software version are stored for each component; the aggregate used here
-passes that freshness check against the restored corpus.
+passes that freshness check against the restored \revision{dataset}.
 
 One parameter without a direct quantitative target was encoded as a structural
 child rather than assigned an invented observation. In general, a derived
@@ -1762,7 +1764,7 @@ separately in the population prior described below.
 
 The population prior is a consequential part of the PDAC analysis rather than
 a diffuse initialization for whole-model fitting. The retained calibration
-corpus contains \CalibrationTargets{} empirical targets contributing
+\revision{dataset} contains \CalibrationTargets{} empirical targets contributing
 \CalibrationStatistics{} reported statistics from \CalibrationCohorts{}
 contributing cohorts, whereas the population model contains \VariedParameters{} varying
 parameters.
@@ -1770,7 +1772,7 @@ Several statistics also arise from the same cohorts or describe related
 quantities and therefore do not constitute independent information about
 \VariedParameters{}
 parameter directions. We consequently use the source-backed parameter priors
-to regularize directions that the whole-model corpus cannot identify and
+to regularize directions that the whole-model \revision{dataset} cannot identify and
 interpret the calibrated population as a posterior conditional on these
 biological assumptions. Parameters or parameter combinations that do not move
 away from their prior are not described as having been learned from the
@@ -1948,7 +1950,7 @@ s&\sim\mathcal{N}(0,\tau_s^2),
 Centering $u_j$ makes $s$ the unique global width level, while $u_j$ changes
 the relative width profile. The presentation-size parameter is excluded from
 both updates. The subsequent sensitivity reduction restricts the estimated
-center and width changes to directions that the \CalibrationStatistics-statistic corpus can
+center and width changes to directions that the \CalibrationStatistics-statistic \revision{dataset} can
 meaningfully constrain; that calibration parameterization is described in the
 following subsection.
 
@@ -1961,7 +1963,7 @@ Section~\ref{sec:population-prior} and evaluated with the QSP model under four
 scenarios: untreated baseline, untreated clinical progression, neoadjuvant
 GVAX, and neoadjuvant GVAX plus nivolumab. Scenario-specific neural-network
 emulators mapped the \VariedParameters{} patient parameters to the model readouts required by
-the calibration corpus. A separately held-out portion of the simulation design
+the calibration \revision{dataset}. A separately held-out portion of the simulation design
 was used to quantify prediction error before whole-model fitting, with an
 additional held-out sample drawn from a broader parameter region used to assess
 performance away from the fitting region.
@@ -1995,7 +1997,7 @@ The classifier was evaluated against independent QSP simulations from both the
 fitting region and a deliberately broader parameter region.
 
 The selected candidates were propagated through the emulators and reduced to
-the same cohort-level summary statistics as the empirical corpus. For each
+the same cohort-level summary statistics as the empirical \revision{dataset}. For each
 cohort, 1,000 fixed bootstrap replicates estimated the mean and covariance of
 its transformed finite-cohort statistics. The likelihood propagated that
 finite-cohort covariance and the linearized covariance from omitted parameter
@@ -2162,7 +2164,7 @@ neither its center nor width was fitted.
 \clearpage
 \begin{table}[htbp]
 \centering
-\caption{Composition of the whole-model calibration corpus. A statistic is one
+\caption{Composition of the whole-model calibration \revision{dataset}. A statistic is one
 reported scalar entering the observation vector; several statistics can
 describe one target.}
 \label{tab:whole-model-corpus}
@@ -2238,7 +2240,7 @@ source.
 
 The PDAC QSP model and simulation code are available in
 \href{https://github.com/popellab/qspio-pdac}{\texttt{qspio-pdac}}. The
-calibration corpus, prior construction, simulation staging and reduction,
+calibration \revision{dataset}, prior construction, simulation staging and reduction,
 manuscript sources, and figure and table generation code are available in
 \href{https://github.com/jeliason/pdac-paper}{\texttt{pdac-paper}}. The
 submodel-fitting software is available in
