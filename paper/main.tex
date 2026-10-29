@@ -16,9 +16,10 @@
 \usepackage{array}
 \usepackage{graphicx}
 \usepackage{xcolor}
-% Blue marks manuscript revisions made during the Sasha review session.
-% For a clean copy, redefine \revision to return #1 without textcolor.
-\DeclareRobustCommand{\revision}[1]{\textcolor{blue}{#1}}
+% Earlier session revisions are shown as ordinary manuscript text. Keep only
+% the newly added biomarker Results subsection and figure blue for review.
+\DeclareRobustCommand{\revision}[1]{#1}
+\DeclareRobustCommand{\newrevision}[1]{\textcolor{blue}{#1}}
 \usepackage{caption}
 \captionsetup[table]{skip=8pt}
 \usepackage{placeins}
@@ -33,7 +34,7 @@
   citecolor=PaperLinkBlue,
   urlcolor=PaperLinkBlue
 ]{hyperref}
-\pdfstringdefDisableCommands{\def\revision#1{#1}}
+\pdfstringdefDisableCommands{\def\revision#1{#1}\def\newrevision#1{#1}}
 \input{generated/results_macros.tex}
 
 \title{A calibrated virtual population model of pancreatic cancer
@@ -668,10 +669,10 @@ finite outputs in all three treatment arms. The median complete count was
 \ExactCompleteMinimumPerPopulation--\ExactCompleteMaximumPerPopulation). Detailed
 exclusion counts are reported in Supplementary Methods.
 
-\subsection{\revision{Baseline progenitor-exhausted CD8 state is associated with greater
+\subsection{\newrevision{Baseline progenitor-exhausted CD8 state is associated with greater
 GVAX plus cyclophosphamide immune remodeling}}
 
-\revision{We next asked whether diagnosis-time tumor phenotypes distinguished
+\newrevision{We next asked whether diagnosis-time tumor phenotypes distinguished
 virtual patients with greater or lesser paired immune remodeling. Associations
 were calculated separately within each posterior population so that patient
 assignments from distinct population states were not treated as independent
@@ -696,7 +697,7 @@ inconsistent associations. Together, the stable associations define a baseline
 immune phenotype with lower effector--regulatory balance and greater enrichment
 of exhausted CD8 states.}
 
-\revision{These baseline features describe correlated immune states rather than
+\newrevision{These baseline features describe correlated immune states rather than
 independent mechanisms. In a joint rank model containing all
 \BaselineResponseCandidateFeatures{} phenotypes,
 the progenitor-exhausted fraction retained the most stable association with
@@ -718,7 +719,7 @@ change. The baseline progenitor-exhausted state therefore identifies a
 CD8-centered remodeling pattern that expands both total and exhausted CD8
 compartments.}
 
-\revision{The longitudinal form of this association was illustrated in
+\newrevision{The longitudinal form of this association was illustrated in
 \TrajectoryDisplayPatients{}
 virtual patients from a representative posterior population
 (Figure~\ref{fig:baseline-biomarker-trajectories}). The median day-\TrajectoryEndpointDay{}
@@ -734,7 +735,7 @@ increment after adding GVAX (Supplementary Figure~S1).}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.92\linewidth]{figures/baseline_biomarker_trajectories.pdf}
-\caption{\revision{Longitudinal immune remodeling under GVAX plus low-dose
+\caption{\newrevision{Longitudinal immune remodeling under GVAX plus low-dose
 cyclophosphamide, stratified by baseline progenitor-exhausted CD8 fraction.
 Thin curves show paired log$_2$ CD8/Treg changes relative to untreated
 progression for individual virtual patients from one representative posterior
@@ -750,7 +751,7 @@ populations.}}
 \end{figure}
 \FloatBarrier
 
-\revision{These results account for uncertainty in posterior population centers
+\newrevision{These results account for uncertainty in posterior population centers
 and widths while remaining conditional on the elicited between-patient
 covariance structure. Baseline progenitor exhaustion was also associated with the small
 incremental nivolumab contrast. Its adjusted coefficient for $\Delta_N$ was
