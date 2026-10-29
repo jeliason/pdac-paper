@@ -189,11 +189,11 @@ def plot(
     lower, upper = np.quantile(pex, [1 / 3, 2 / 3])
     groups = ((pex <= lower, BLUE, "Lower baseline third"), (pex >= upper, ORANGE, "Upper baseline third"))
     panels = (
-        ("cy_vs_untreated", "A   Cyclophosphamide versus untreated"),
-        ("gvax_increment_vs_cy", "B   Adding GVAX to cyclophosphamide"),
+        ("cy_vs_untreated", "A"),
+        ("gvax_increment_vs_cy", "B"),
     )
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.25), sharey=True)
-    for ax, (contrast, title) in zip(axes, panels):
+    for ax, (contrast, panel_label) in zip(axes, panels):
         curves = contrasts[contrast]["cd8_treg"]
         for mask, color, label in groups:
             for curve in curves[mask]:
@@ -202,19 +202,45 @@ def plot(
         ax.axhline(0, color="#94A3B8", linewidth=0.8)
         if contrast == "cy_vs_untreated":
             ax.axvline(6, color="#8B5CF6", linestyle=(0, (2, 2)), linewidth=0.8)
-            ax.text(6, 3.48, "Cy", color="#7C3AED", ha="center", va="bottom", fontsize=7.5)
+            ax.text(
+                6,
+                0.025,
+                "Cy",
+                transform=ax.get_xaxis_transform(),
+                color="#7C3AED",
+                ha="center",
+                va="bottom",
+                fontsize=7.5,
+            )
         else:
             ax.axvline(7, color="#16A085", linestyle=(0, (2, 2)), linewidth=0.8)
-            ax.text(7, 3.48, "GVAX", color="#0F766E", ha="center", va="bottom", fontsize=7.5)
+            ax.text(
+                7,
+                0.025,
+                "GVAX",
+                transform=ax.get_xaxis_transform(),
+                color="#0F766E",
+                ha="center",
+                va="bottom",
+                fontsize=7.5,
+            )
         ax.set_xlim(0, 21)
         ax.set_xticks([0, 6, 7, 14, 21])
         ax.set_xlabel("Days after diagnosis")
-        ax.set_title(title, loc="left", fontsize=9.5, fontweight="bold")
+        ax.text(
+            0.02,
+            0.96,
+            panel_label,
+            transform=ax.transAxes,
+            ha="left",
+            va="top",
+            fontsize=9.5,
+            fontweight="bold",
+        )
         ax.grid(axis="y", color=GRID, linewidth=0.7)
     axes[0].set_ylabel("Paired CD8/Treg change (log$_2$ fold change)")
     axes[1].legend(frameon=False, loc="upper left", fontsize=7.5)
-    fig.suptitle("Separating cyclophosphamide and GVAX contributions", fontsize=12, fontweight="bold")
-    fig.subplots_adjust(left=0.10, right=0.98, bottom=0.18, top=0.79, wspace=0.12)
+    fig.subplots_adjust(left=0.10, right=0.98, bottom=0.18, top=0.96, wspace=0.12)
     stem = ROOT / "paper/figures/cy_only_biomarker_sensitivity"
     fig.savefig(stem.with_suffix(".png"), dpi=220)
     fig.savefig(stem.with_suffix(".pdf"))

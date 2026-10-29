@@ -104,8 +104,26 @@ def main() -> None:
     ax.axhline(0, color=NO_EFFECT, linewidth=0.9, zorder=0)
     ax.axvline(6, color="#8B5CF6", linestyle=(0, (2, 2)), linewidth=0.9, zorder=0)
     ax.axvline(7, color="#16A085", linestyle=(0, (2, 2)), linewidth=0.9, zorder=0)
-    ax.text(6, 3.52, "Cy", color="#7C3AED", ha="center", va="bottom", fontsize=8)
-    ax.text(7, 3.52, "GVAX", color="#0F766E", ha="center", va="bottom", fontsize=8)
+    ax.text(
+        6,
+        0.025,
+        "Cy",
+        transform=ax.get_xaxis_transform(),
+        color="#7C3AED",
+        ha="center",
+        va="bottom",
+        fontsize=8,
+    )
+    ax.text(
+        7,
+        0.025,
+        "GVAX",
+        transform=ax.get_xaxis_transform(),
+        color="#0F766E",
+        ha="center",
+        va="bottom",
+        fontsize=8,
+    )
     ax.set_xlim(0, 21)
     ax.set_ylim(-1.0, 3.75)
     ax.set_xticks([0, 3, 6, 7, 10, 14, 21])
@@ -116,14 +134,7 @@ def main() -> None:
     )
     ax.grid(axis="y", color="#E2E8F0", linewidth=0.7)
     ax.legend(frameon=False, loc="upper left", title="Progenitor-exhausted CD8 fraction")
-    ax.set_title(
-        "Baseline CD8 state distinguishes GVAX + Cy remodeling",
-        loc="left",
-        fontsize=10.5,
-        fontweight="bold",
-        pad=12,
-    )
-    fig.subplots_adjust(left=0.15, right=0.98, top=0.85, bottom=0.17)
+    fig.subplots_adjust(left=0.15, right=0.98, top=0.96, bottom=0.17)
 
     stem = ROOT / "paper/figures/baseline_biomarker_trajectories"
     fig.savefig(stem.with_suffix(".png"), dpi=220)
