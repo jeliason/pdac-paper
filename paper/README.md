@@ -26,6 +26,14 @@ validates campaign provenance, restores the patient mapping, evaluates the
 125/250/500 convergence ladder, and generates the exact treatment figure,
 endpoint inventory, response-threshold table, and numerical record.
 
+Run `make paper-baseline-response` to regenerate the posterior-wide baseline
+association record. Run `make paper-biomarker-trajectories` to select and rerun
+the representative longitudinal subset, evaluate the versioned
+cyclophosphamide-only counterfactual, and regenerate main Figure 8,
+Supplementary Figure S1, and their machine-readable numerical record. The
+complete `make paper-reproduce` target runs both steps before generating LaTeX
+macros.
+
 Posterior-dependent regeneration is fail-closed through
 [`posterior_status.json`](posterior_status.json). The corrected posterior is
 currently released for inference, and the complete release and regeneration

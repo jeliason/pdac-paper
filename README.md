@@ -37,10 +37,13 @@ analysis records before compiling in isolated build directories, so it does not
 race an IDE's background LaTeX process. `make check-paper-sync` is a non-writing
 CI check that fails when the committed macro file differs from those records.
 
-Figures 3--6 and 8 are generated from the canonical evidence corpus or released
+Figures 3--6 and 9 are generated from the canonical evidence corpus or released
 posterior chains. Figure 7 is generated from the reduced exact QSP simulations.
-Figure 1 is source-controlled TikZ, and Figure 2 is rebuilt from the D2 model
-schematic in `qspio-pdac`; these two describe structure rather than fit results.
+Figure 8 and Supplementary Figure S1 rerun a versioned representative subset
+with the full QSP simulator; the latter adds a versioned cyclophosphamide-only
+counterfactual. Figure 1 is source-controlled TikZ, and Figure 2 is rebuilt from
+the D2 model schematic in `qspio-pdac`; these two describe structure rather than
+fit results.
 
 ## Boundary with Bayes-VPop
 

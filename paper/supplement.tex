@@ -42,9 +42,11 @@
 \begin{document}
 
 \renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\theequation}{S\arabic{equation}}
 \renewcommand{\thesection}{S\arabic{section}}
 \setcounter{table}{0}
+\setcounter{figure}{0}
 
 \begin{center}
 {\LARGE\bfseries Supplementary Information\par}
@@ -2135,6 +2137,56 @@ counts and key conclusions across sample sizes are reported in
 Supplementary Table~\ref{tab:exact-treatment-convergence}.
 \revision{The accompanying simulation records preserve seeds, posterior draw
 locations, code revisions, patient mappings, and input and output hashes.}
+
+\subsubsection{\revision{Longitudinal display and cyclophosphamide-only sensitivity}}
+
+\revision{For the longitudinal display, we selected the posterior population
+whose median $\Delta_G$ and $\Delta_N$ were closest, after standardization, to
+the corresponding posterior medians. We then selected
+\TrajectoryDisplayPatients{} unique common-complete
+virtual patients by fixed-seed simple random sampling and reran their matched
+untreated and treatment scenarios with a maximum output interval of
+\TrajectoryOutputCadenceHours{} hours.
+The upper and lower thirds of diagnosis-time progenitor-exhausted CD8 fraction
+were displayed; this stratification was used for visualization and did not
+replace the continuous posterior-wide association analysis.}
+
+\revision{To distinguish the two components of the GVAX plus cyclophosphamide
+regimen, we also simulated an exploratory cyclophosphamide-only counterfactual
+in the same \TrajectoryDisplayPatients{} patients. This scenario retained the
+\TrajectoryCyclophosphamideDoseMg-mg cyclophosphamide dose on day
+\TrajectoryCyclophosphamideDay{} and omitted GVAX and nivolumab. It was not a
+calibrated clinical arm. At day \TrajectoryGvaxDay, the median CD8/Treg change
+was \CyOnlyDaySevenMedian{} log$_2$ units for cyclophosphamide versus untreated
+and \GvaxIncrementDaySevenMedian{} log$_2$ units for the incremental
+addition of GVAX, identifying the initial rise as the modeled
+cyclophosphamide effect. At day \TrajectoryEndpointDay, the corresponding medians were
+\CyOnlyDayTwentyOneMedian{} and \GvaxIncrementDayTwentyOneMedian{} log$_2$
+units. The incremental GVAX contrast was
+\GvaxIncrementLowerPexThirdMedian{} log$_2$ units in the lower
+baseline-progenitor-exhaustion third and
+\GvaxIncrementUpperPexThirdMedian{} log$_2$ units in the upper third. Its
+continuous association with baseline progenitor-exhausted CD8 was
+$\rho=\GvaxIncrementBaselinePexRho$ and was driven primarily by the CD8-fraction
+change ($\rho=\GvaxIncrementCDEightBaselinePexRho$). Thus, in this
+representative population, cyclophosphamide
+generated the early CD8/Treg increase, whereas most later biomarker-dependent
+separation emerged after adding GVAX.}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.99\linewidth]{figures/cy_only_biomarker_sensitivity.pdf}
+\caption{\revision{Cyclophosphamide-only sensitivity analysis in the
+representative posterior population used for the longitudinal display. (A)
+Paired CD8/Treg change under cyclophosphamide alone relative to untreated
+progression. (B) Incremental change after adding GVAX to cyclophosphamide.
+Thin curves show individual virtual patients and bold curves show medians for
+the upper and lower thirds of baseline progenitor-exhausted CD8 fraction
+($n=\TrajectoryDisplayPatientsPerThird$ each). The cyclophosphamide-only arm is an exploratory model
+counterfactual and was not calibrated to a clinical cohort.}}
+\label{fig:cy-only-biomarker-sensitivity}
+\end{figure}
+\FloatBarrier
 
 \subsection{Posterior reconstruction and parameter-learning summaries}
 \label{sec:posterior-learning-methods}

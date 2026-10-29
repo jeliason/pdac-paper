@@ -1,0 +1,30 @@
+scenario_id: "cyclophosphamide_only_day21"
+
+scenario_context: |
+  Exploratory counterfactual for mechanism attribution. Low-dose
+  cyclophosphamide is administered on day 6 without GVAX or nivolumab, and the
+  virtual patient is followed to day 21. This is not a clinical trial arm or a
+  calibration scenario.
+
+sim_config:
+  start_time: 0
+  stop_time: 21
+  time_units: "day"
+  solver: "sundials"
+  abs_tolerance: 1.0e-9
+  rel_tolerance: 1.0e-6
+  initialization_function: 'evolve_to_diagnosis'
+
+dosing:
+  drugs: ["cyclophosphamide"]
+  cyclophosphamide_dose: 380
+  cyclophosphamide_schedule: [6, 0, 1]
+  patientWeight: 70
+  patientBSA: 1.9
+
+indication: "PDAC"
+
+notes: |
+  Paper-only sensitivity scenario used to distinguish the modeled effect of
+  cyclophosphamide from the incremental effect of adding GVAX in the same
+  paired virtual patients.

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "exploratory_counterfactual",
+  "population_id": 60,
+  "n_patients": 60,
+  "n_per_displayed_third": 20,
+  "output_cadence_hours": 12,
+  "cyclophosphamide_dose_mg": 380.0,
+  "cyclophosphamide_day": 6.0,
+  "gvax_day": 7.0,
+  "endpoint_day": 21.0,
+  "scenario": "paper/figures/longitudinal_biomarker/cyclophosphamide_only_day21.yaml",
+  "main_display_day21": {
+    "lower_pex_third_median_log2_fold_change": 0.5098274626981132,
+    "upper_pex_third_median_log2_fold_change": 2.0919913911280363
+  },
+  "cy_only_sensitivity": {
+    "day7": {
+      "cy_vs_untreated_median_log2_fold_change": 0.14173346962211855,
+      "gvax_increment_vs_cy_median_log2_fold_change": 0.0005777631278469288
+    },
+    "day21": {
+      "cy_vs_untreated_median_log2_fold_change": 0.17015649380706105,
+      "gvax_increment_vs_cy_median_log2_fold_change": 0.8213171897126772,
+      "gvax_increment_lower_pex_third_median_log2_fold_change": 0.27093491692625893,
+      "gvax_increment_upper_pex_third_median_log2_fold_change": 1.8228050198209687,
+      "gvax_increment_baseline_pex_spearman_rho": 0.6213948318977495,
+      "gvax_increment_cd8_fraction_baseline_pex_spearman_rho": 0.7001389274798556
+    }
+  },
+  "provenance": {
+    "selection_record": "paper/analysis/longitudinal_biomarker_selection.json",
+    "selection_record_sha256": "a2b27e65f3d8fe39599d57b96c7dce173b461c9dfdab21f18810b859a619c1f9",
+    "scenario_sha256": "d113361c9a4c5a2f6d47185332ff73948b3576b44c592d00252837aa8c6edab7",
+    "gvax_scenario_sha256": "9aeb6dc9fbd062212b6ab5c3323d8bd695bb1fdc6c8c32ce80c8d8025c0a81f8",
+    "cy_only_trajectory_sha256": "ab669b8a8d64dffe4ee0ebfde37baabdbedae840e2d994f5e7de998a2aad86ca",
+    "summary_csv": "paper/analysis/cy_only_sensitivity.csv",
+    "summary_csv_sha256": "b3515e0318a99d656a80f33ea0cb07bb592420e56cb6c4f143831a60685cdda9"
+  },
+  "warning": "Cy-only is a model counterfactual, not a calibrated clinical arm."
+}

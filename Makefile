@@ -29,7 +29,8 @@ LIVE_ARMS   := baseline_no_treatment clinical_progression gvax_neoadjuvant \
 LIVE_TARGETS := $(shell find $(addprefix corpus/,$(LIVE_ARMS)) -name '*.yaml' 2>/dev/null)
 
 .PHONY: help check-model-root check-priors-sync check-posterior-ready \
-        paper-evidence paper-results paper-exact-treatment paper-model-schematic \
+        paper-evidence paper-results paper-exact-treatment paper-baseline-response \
+        paper-biomarker-trajectories paper-model-schematic \
         paper-macros check-paper-sync paper-pdfs paper-reproduce \
         exact-treatment-pool \
         refresh-observables check-observables-sync check-cpp-sync \
@@ -44,6 +45,8 @@ help:
 	@echo "  make paper-evidence           -- regenerate Figure 3 and evidence tables"
 	@echo "  make paper-results            -- regenerate posterior result figures/numbers"
 	@echo "  make paper-exact-treatment    -- analyze reduced exact paired treatment runs"
+	@echo "  make paper-baseline-response  -- analyze baseline correlates of treatment remodeling"
+	@echo "  make paper-biomarker-trajectories -- rerun and plot longitudinal biomarker subset"
 	@echo "  make paper-macros             -- validate records and emit LaTeX result macros"
 	@echo "  make check-paper-sync         -- fail if the committed result macros are stale"
 	@echo "  make paper-pdfs               -- refresh macros and compile main + supplement"
@@ -87,6 +90,14 @@ paper-results: check-posterior-ready
 paper-exact-treatment: check-posterior-ready
 	$(PY) paper/figures/build_exact_treatment_results.py
 
+paper-baseline-response: check-posterior-ready
+	$(PY) paper/analysis/baseline_response_analysis.py
+
+paper-biomarker-trajectories: check-model-root check-posterior-ready
+	$(PY) paper/figures/longitudinal_biomarker/build_trajectories.py
+	$(PY) paper/figures/longitudinal_biomarker/build_main_figure.py
+	$(PY) paper/figures/longitudinal_biomarker/build_cy_sensitivity.py
+
 paper-model-schematic: check-model-root
 	$(MAKE) -C $(MODEL_ROOT) schematic
 	cp $(MODEL_ROOT)/figures/qsp_schematic.pdf paper/figures/qsp_schematic.pdf
@@ -113,6 +124,8 @@ paper-reproduce: check-model-root check-posterior-ready
 	$(MAKE) paper-evidence
 	$(MAKE) paper-results
 	$(MAKE) paper-exact-treatment
+	$(MAKE) paper-baseline-response
+	$(MAKE) paper-biomarker-trajectories
 	$(MAKE) paper-pdfs
 
 exact-treatment-pool: check-posterior-ready

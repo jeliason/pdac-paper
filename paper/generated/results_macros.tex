@@ -3,6 +3,10 @@
 % sha256 paper/evidence_numbers.json: 97bb54e84de5dcb439c26a49a0043e13753542fe5ce8fdbabddf3c9390bea548
 % sha256 paper/numbers.json: 3aa429d49a20d959d9313e03d60c9d28bb92d39834e74df7879d5dda6d63d7da
 % sha256 paper/exact_treatment_numbers.json: 89e0897ed51c7223757437b44ef374eb56d598ccb077bb6041e8be63add47edb
+% sha256 paper/analysis/baseline_response_summary.json: dcc4a3b767e6baea1dea02b9f0510d8625756d114eef9a4192b247d777eeed14
+% sha256 paper/analysis/cy_only_sensitivity_summary.json: dff067e47528b5891d3fd19e29154cd9d6f5ac7d4af1be27a41aa4d9428e456a
+% sha256 paper/analysis/longitudinal_biomarker_selection.json: a2b27e65f3d8fe39599d57b96c7dce173b461c9dfdab21f18810b859a619c1f9
+% sha256 paper/analysis/cy_only_sensitivity.csv: b3515e0318a99d656a80f33ea0cb07bb592420e56cb6c4f143831a60685cdda9
 % sha256 paper/posterior_status.json: a37a936b309b45a301a9edf4a0317f5f456fb44b64a12e6ea954ad68c4cd2162
 % sha256 artifacts/posterior_eligibility_weighted_de_4k100k_from_saved_summary.json: a78e689b2ec5150fe1c11c3243cb096983691ea79bcd81193ecc39204295d928
 % sha256 artifacts/posterior_eligibility_weighted_de_4k100k_from_saved_output_diagnostics.json: 0defd3d254419f3bb7b1d8dc6fed414538f703b3511ae15acadb2b6b9d0849a0
@@ -193,6 +197,55 @@
 \newcommand{\ExactCompleteMaximumPerPopulation}{420}
 \newcommand{\ExactPosteriorPopulations}{100}
 \newcommand{\ExactPatientsPerPopulation}{500}
+\newcommand{\BaselineResponsePexGvaxRho}{0.48}
+\newcommand{\BaselineResponsePexGvaxRhoLower}{0.23}
+\newcommand{\BaselineResponsePexGvaxRhoUpper}{0.64}
+\newcommand{\BaselineResponsePexGvaxDirectionPercent}{100}
+\newcommand{\BaselineResponseCDEightTregGvaxRho}{-0.45}
+\newcommand{\BaselineResponseCDEightTregGvaxRhoLower}{-0.64}
+\newcommand{\BaselineResponseCDEightTregGvaxRhoUpper}{-0.19}
+\newcommand{\BaselineResponseCDEightTregGvaxDirectionPercent}{100}
+\newcommand{\BaselineResponseTerminalExhaustedGvaxRho}{0.40}
+\newcommand{\BaselineResponseTerminalExhaustedGvaxRhoLower}{0.12}
+\newcommand{\BaselineResponseTerminalExhaustedGvaxRhoUpper}{0.56}
+\newcommand{\BaselineResponseTerminalExhaustedGvaxDirectionPercent}{99}
+\newcommand{\BaselineResponseMoneMtwoGvaxRho}{-0.26}
+\newcommand{\BaselineResponseMoneMtwoGvaxRhoLower}{-0.41}
+\newcommand{\BaselineResponseMoneMtwoGvaxRhoUpper}{-0.09}
+\newcommand{\BaselineResponseMoneMtwoGvaxDirectionPercent}{100}
+\newcommand{\BaselineResponsePexAdjustedGvax}{0.31}
+\newcommand{\BaselineResponsePexAdjustedGvaxLower}{0.08}
+\newcommand{\BaselineResponsePexAdjustedGvaxUpper}{0.56}
+\newcommand{\BaselineResponsePexAdjustedGvaxPositivePercent}{97}
+\newcommand{\BaselineResponsePexGvaxCDEightRho}{0.60}
+\newcommand{\BaselineResponsePexGvaxExhaustedCDEightRho}{0.73}
+\newcommand{\BaselineResponsePexAdjustedNivo}{0.34}
+\newcommand{\BaselineResponsePexAdjustedNivoLower}{0.07}
+\newcommand{\BaselineResponsePexAdjustedNivoUpper}{0.64}
+\newcommand{\BaselineResponsePexAdjustedNivoPositivePercent}{98}
+\newcommand{\BaselineResponseNivoTwentyMedianPercent}{0}
+\newcommand{\BaselineResponseNivoTwentyUpperPercent}{3.1}
+\newcommand{\BaselineResponseNivoThresholdPercent}{20}
+\newcommand{\BaselineResponseCompleteAssignments}{26,168}
+\newcommand{\BaselineResponsePosteriorPopulations}{100}
+\newcommand{\BaselineResponseCandidateFeatures}{7}
+\newcommand{\TrajectoryDisplayPatients}{60}
+\newcommand{\TrajectoryDisplayPatientsPerThird}{20}
+\newcommand{\TrajectoryOutputCadenceHours}{12}
+\newcommand{\TrajectoryCyclophosphamideDoseMg}{380}
+\newcommand{\TrajectoryCyclophosphamideDay}{6}
+\newcommand{\TrajectoryGvaxDay}{7}
+\newcommand{\TrajectoryEndpointDay}{21}
+\newcommand{\TrajectoryGvaxCyLowerPexThirdMedian}{0.51}
+\newcommand{\TrajectoryGvaxCyUpperPexThirdMedian}{2.09}
+\newcommand{\CyOnlyDaySevenMedian}{0.142}
+\newcommand{\GvaxIncrementDaySevenMedian}{0.0006}
+\newcommand{\CyOnlyDayTwentyOneMedian}{0.170}
+\newcommand{\GvaxIncrementDayTwentyOneMedian}{0.821}
+\newcommand{\GvaxIncrementLowerPexThirdMedian}{0.271}
+\newcommand{\GvaxIncrementUpperPexThirdMedian}{1.823}
+\newcommand{\GvaxIncrementBaselinePexRho}{0.62}
+\newcommand{\GvaxIncrementCDEightBaselinePexRho}{0.70}
 \newcommand{\ExternalDigitizedPairs}{451}
 \newcommand{\ExternalCDEightMeanObserved}{259}
 \newcommand{\ExternalCDEightMeanLower}{97}

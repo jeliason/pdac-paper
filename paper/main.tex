@@ -669,7 +669,7 @@ finite outputs in all three treatment arms. The median complete count was
 exclusion counts are reported in Supplementary Methods.
 
 \subsection{\revision{Baseline progenitor-exhausted CD8 state is associated with greater
-GVAX-associated immune remodeling}}
+GVAX plus cyclophosphamide immune remodeling}}
 
 \revision{We next asked whether diagnosis-time tumor phenotypes distinguished
 virtual patients with greater or lesser paired immune remodeling. Associations
@@ -678,41 +678,91 @@ assignments from distinct population states were not treated as independent
 observations.
 The clearest correlate of the GVAX plus low-dose cyclophosphamide contrast was
 the baseline progenitor-exhausted fraction of CD8 cells. Its median
-within-population Spearman correlation with $\Delta_G$ was 0.48 (90\% posterior
-interval across population states, 0.23--0.64), and the association was positive
-in all 100 posterior populations. Larger $\Delta_G$ also occurred in patients
-with lower baseline CD8/Treg balance ($\rho=-0.45$, $-0.64$ to $-0.19$), a
-larger terminally exhausted fraction ($\rho=0.40$, 0.12--0.56), and a lower
-M1/M2 ratio ($\rho=-0.26$, $-0.41$ to $-0.09$). In contrast, baseline mature-cDC
+within-population Spearman correlation with $\Delta_G$ was
+\BaselineResponsePexGvaxRho{} (90\% posterior interval across population
+states, \BaselineResponsePexGvaxRhoLower--\BaselineResponsePexGvaxRhoUpper),
+and the association was positive in all \BaselineResponsePosteriorPopulations{}
+posterior populations. Larger $\Delta_G$ also occurred in patients with lower
+baseline CD8/Treg balance ($\rho=\BaselineResponseCDEightTregGvaxRho$,
+$\BaselineResponseCDEightTregGvaxRhoLower$ to
+$\BaselineResponseCDEightTregGvaxRhoUpper$), a larger terminally exhausted
+fraction ($\rho=\BaselineResponseTerminalExhaustedGvaxRho$,
+\BaselineResponseTerminalExhaustedGvaxRhoLower--\BaselineResponseTerminalExhaustedGvaxRhoUpper),
+and a lower M1/M2 ratio ($\rho=\BaselineResponseMoneMtwoGvaxRho$,
+$\BaselineResponseMoneMtwoGvaxRhoLower$ to
+$\BaselineResponseMoneMtwoGvaxRhoUpper$). In contrast, baseline mature-cDC
 fraction, collagen fraction, and iCAF composition had weak, directionally
 inconsistent associations. Together, the stable associations define a baseline
 immune phenotype with lower effector--regulatory balance and greater enrichment
 of exhausted CD8 states.}
 
 \revision{These baseline features describe correlated immune states rather than
-independent mechanisms. In a joint rank model containing all seven phenotypes,
+independent mechanisms. In a joint rank model containing all
+\BaselineResponseCandidateFeatures{} phenotypes,
 the progenitor-exhausted fraction retained the most stable association with
-$\Delta_G$: the median standardized coefficient was 0.31 (0.08--0.56) and was
-positive in 97\% of posterior populations. The intervals for the adjusted
+$\Delta_G$: the median standardized coefficient was
+\BaselineResponsePexAdjustedGvax{}
+(\BaselineResponsePexAdjustedGvaxLower--\BaselineResponsePexAdjustedGvaxUpper)
+and was positive in \BaselineResponsePexAdjustedGvaxPositivePercent\% of
+posterior populations. The intervals for the adjusted
 terminal-exhaustion, M1/M2, cDC, collagen, and iCAF coefficients included zero.
 Because the endpoint measures composition, this analysis does not determine
 effector function or tumor control.
 Component-wise analysis showed that baseline progenitor exhaustion was
-associated with the GVAX-induced change in total CD8 fraction ($\rho=0.60$) and
-even more strongly with the change in exhausted-CD8 fraction ($\rho=0.73$),
+associated with the change in total CD8 fraction under GVAX plus low-dose
+cyclophosphamide ($\rho=\BaselineResponsePexGvaxCDEightRho$) and
+even more strongly with the change in exhausted-CD8 fraction
+($\rho=\BaselineResponsePexGvaxExhaustedCDEightRho$),
 whereas no tested baseline phenotype consistently predicted the Treg-fraction
 change. The baseline progenitor-exhausted state therefore identifies a
 CD8-centered remodeling pattern that expands both total and exhausted CD8
 compartments.}
 
+\revision{The longitudinal form of this association was illustrated in
+\TrajectoryDisplayPatients{}
+virtual patients from a representative posterior population
+(Figure~\ref{fig:baseline-biomarker-trajectories}). The median day-\TrajectoryEndpointDay{}
+$\Delta_G$ was \TrajectoryGvaxCyLowerPexThirdMedian{} log$_2$ units in the
+lower baseline-progenitor-exhaustion third and
+\TrajectoryGvaxCyUpperPexThirdMedian{} log$_2$ units in the upper third. Both
+groups showed an initial increase after cyclophosphamide on day
+\TrajectoryCyclophosphamideDay, followed by progressive separation after GVAX
+on day \TrajectoryGvaxDay. A matched cyclophosphamide-only counterfactual separated
+the early Treg-directed cyclophosphamide effect from the later CD8-centered
+increment after adding GVAX (Supplementary Figure~S1).}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/baseline_biomarker_trajectories.pdf}
+\caption{\revision{Longitudinal immune remodeling under GVAX plus low-dose
+cyclophosphamide, stratified by baseline progenitor-exhausted CD8 fraction.
+Thin curves show paired log$_2$ CD8/Treg changes relative to untreated
+progression for individual virtual patients from one representative posterior
+population; bold curves show group medians. The upper and lower baseline
+thirds are displayed ($n=\TrajectoryDisplayPatientsPerThird$ each), with the
+middle third omitted for clarity. Cyclophosphamide was administered on day
+\TrajectoryCyclophosphamideDay{} and GVAX on day \TrajectoryGvaxDay. The trajectories
+illustrate the temporal form of the association; posterior-wide inference is
+based on the separate within-population analyses across all
+\BaselineResponsePosteriorPopulations{} posterior
+populations.}}
+\label{fig:baseline-biomarker-trajectories}
+\end{figure}
+\FloatBarrier
+
 \revision{These results account for uncertainty in posterior population centers
 and widths while remaining conditional on the elicited between-patient
 covariance structure. Baseline progenitor exhaustion was also associated with the small
 incremental nivolumab contrast. Its adjusted coefficient for $\Delta_N$ was
-0.34 (0.07--0.64), positive in 98\% of posterior populations. Nevertheless,
-the posterior-median fraction of patients with a greater-than-20\% incremental
-increase in CD8/Treg balance was 0\%, and the 90\% posterior interval extended
-only to 3.1\%, providing no clear separation into a nivolumab-responsive
+\BaselineResponsePexAdjustedNivo{}
+(\BaselineResponsePexAdjustedNivoLower--\BaselineResponsePexAdjustedNivoUpper),
+positive in \BaselineResponsePexAdjustedNivoPositivePercent\% of posterior
+populations. Nevertheless,
+the posterior-median fraction of patients with a
+greater-than-\BaselineResponseNivoThresholdPercent\% incremental
+increase in CD8/Treg balance was \BaselineResponseNivoTwentyMedianPercent\%,
+and the 90\% posterior interval extended only to
+\BaselineResponseNivoTwentyUpperPercent\%, providing no clear separation into a nivolumab-responsive
 subgroup. Across both treatment contrasts, baseline progenitor-exhausted
 abundance emerged as the most consistent marker of variation in short-term
 immune remodeling.}

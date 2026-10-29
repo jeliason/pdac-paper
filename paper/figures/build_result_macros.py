@@ -48,10 +48,14 @@ def make_macros(model_root: Path) -> str:
     evidence_path = PAPER / "evidence_numbers.json"
     posterior_path = PAPER / "numbers.json"
     exact_path = PAPER / "exact_treatment_numbers.json"
+    baseline_response_path = PAPER / "analysis" / "baseline_response_summary.json"
+    cy_sensitivity_path = PAPER / "analysis" / "cy_only_sensitivity_summary.json"
     release_path = PAPER / "posterior_status.json"
     evidence = load_json(evidence_path)
     posterior = load_json(posterior_path)
     exact = load_json(exact_path)
+    baseline_response = load_json(baseline_response_path)
+    cy_sensitivity = load_json(cy_sensitivity_path)
     release = load_json(release_path)
 
     require(release["status"] == "ready", "posterior release is not ready")
@@ -61,6 +65,40 @@ def make_macros(model_root: Path) -> str:
     require(
         exact["posterior_release"]["fit_tag"] == fit_tag,
         "exact-treatment numbers use another fit",
+    )
+    require(
+        baseline_response["provenance"]["pool_meta"]["fit_tag"] == fit_tag,
+        "baseline-response analysis uses another fit",
+    )
+    require(
+        baseline_response["provenance"]["patient_index_sha256"]
+        == exact["provenance"]["patient_index_sha256"],
+        "baseline-response analysis uses another patient index",
+    )
+    require(
+        baseline_response["provenance"]["reduction_summary_sha256"]
+        == exact["provenance"]["reduction_summary_sha256"],
+        "baseline-response analysis uses another exact-treatment reduction",
+    )
+    selection_path = ROOT / cy_sensitivity["provenance"]["selection_record"]
+    cy_summary_csv_path = ROOT / cy_sensitivity["provenance"]["summary_csv"]
+    require(
+        sha256(selection_path) == cy_sensitivity["provenance"]["selection_record_sha256"],
+        "longitudinal display selection record hash mismatch",
+    )
+    require(
+        sha256(cy_summary_csv_path) == cy_sensitivity["provenance"]["summary_csv_sha256"],
+        "cyclophosphamide-only summary table hash mismatch",
+    )
+    selection = load_json(selection_path)
+    require(
+        selection["source_patient_index_sha256"]
+        == exact["provenance"]["patient_index_sha256"],
+        "longitudinal display uses another patient index",
+    )
+    require(
+        cy_sensitivity["population_id"] == selection["population_id"],
+        "cyclophosphamide sensitivity and selection population differ",
     )
     require(
         posterior["treatment_analysis"]["sha256"] == sha256(exact_path),
@@ -304,6 +342,129 @@ def make_macros(model_root: Path) -> str:
     add("ExactPosteriorPopulations", exact["n_posterior_populations"])
     add("ExactPatientsPerPopulation", exact["population_size_per_draw"])
 
+    def association(
+        rows: list[dict[str, object]], outcome: str, feature: str
+    ) -> dict[str, object]:
+        matches = [
+            row
+            for row in rows
+            if row["outcome"] == outcome and row["feature"] == feature
+        ]
+        require(
+            len(matches) == 1,
+            f"expected one baseline-response association for {outcome}/{feature}",
+        )
+        return matches[0]
+
+    marginal = baseline_response["marginal_associations"]
+    adjusted = baseline_response["adjusted_associations"]
+    components = baseline_response["component_associations"]
+    gvax_outcome = "gvax_cd8_treg_log2_fc"
+    for prefix, feature in (
+        ("Pex", "progenitor_exhausted_fraction_of_cd8"),
+        ("CDEightTreg", "cd8_treg_ratio"),
+        ("TerminalExhausted", "terminally_exhausted_fraction_of_cd8"),
+        ("MoneMtwo", "m1_m2_ratio"),
+    ):
+        row = association(marginal, gvax_outcome, feature)
+        add(f"BaselineResponse{prefix}GvaxRho", row["median"], ".2f")
+        add(f"BaselineResponse{prefix}GvaxRhoLower", row["q05"], ".2f")
+        add(f"BaselineResponse{prefix}GvaxRhoUpper", row["q95"], ".2f")
+        add(
+            f"BaselineResponse{prefix}GvaxDirectionPercent",
+            row["sign_consistency"],
+            "pct0",
+        )
+    pex_adjusted_gvax = association(
+        adjusted, gvax_outcome, "progenitor_exhausted_fraction_of_cd8"
+    )
+    add("BaselineResponsePexAdjustedGvax", pex_adjusted_gvax["median"], ".2f")
+    add("BaselineResponsePexAdjustedGvaxLower", pex_adjusted_gvax["q05"], ".2f")
+    add("BaselineResponsePexAdjustedGvaxUpper", pex_adjusted_gvax["q95"], ".2f")
+    add(
+        "BaselineResponsePexAdjustedGvaxPositivePercent",
+        pex_adjusted_gvax["fraction_positive"],
+        "pct0",
+    )
+    pex_cd8 = association(
+        components, "gvax_cd8_log2_fc", "progenitor_exhausted_fraction_of_cd8"
+    )
+    pex_exhausted = association(
+        components,
+        "gvax_exhausted_log2_fc",
+        "progenitor_exhausted_fraction_of_cd8",
+    )
+    add("BaselineResponsePexGvaxCDEightRho", pex_cd8["median"], ".2f")
+    add(
+        "BaselineResponsePexGvaxExhaustedCDEightRho",
+        pex_exhausted["median"],
+        ".2f",
+    )
+    pex_adjusted_nivo = association(
+        adjusted, "nivo_cd8_treg_log2_fc", "progenitor_exhausted_fraction_of_cd8"
+    )
+    add("BaselineResponsePexAdjustedNivo", pex_adjusted_nivo["median"], ".2f")
+    add("BaselineResponsePexAdjustedNivoLower", pex_adjusted_nivo["q05"], ".2f")
+    add("BaselineResponsePexAdjustedNivoUpper", pex_adjusted_nivo["q95"], ".2f")
+    add(
+        "BaselineResponsePexAdjustedNivoPositivePercent",
+        pex_adjusted_nivo["fraction_positive"],
+        "pct0",
+    )
+    nivo_twenty = [
+        row
+        for row in baseline_response["nivolumab_thresholds"]
+        if row["threshold_percent"] == 20
+    ]
+    require(len(nivo_twenty) == 1, "expected one 20-percent nivolumab threshold row")
+    add(
+        "BaselineResponseNivoTwentyMedianPercent",
+        nivo_twenty[0]["median_patient_fraction"],
+        "pct0",
+    )
+    add(
+        "BaselineResponseNivoTwentyUpperPercent",
+        nivo_twenty[0]["q95_patient_fraction"],
+        "pct1",
+    )
+    add("BaselineResponseNivoThresholdPercent", nivo_twenty[0]["threshold_percent"])
+    response_counts = baseline_response["analysis_counts"]
+    add(
+        "BaselineResponseCompleteAssignments",
+        response_counts["complete_patient_assignments"],
+        "comma",
+    )
+    add("BaselineResponsePosteriorPopulations", response_counts["posterior_populations"])
+    add("BaselineResponseCandidateFeatures", response_counts["candidate_baseline_features"])
+
+    add("TrajectoryDisplayPatients", cy_sensitivity["n_patients"])
+    add("TrajectoryDisplayPatientsPerThird", cy_sensitivity["n_per_displayed_third"])
+    add("TrajectoryOutputCadenceHours", cy_sensitivity["output_cadence_hours"])
+    add("TrajectoryCyclophosphamideDoseMg", cy_sensitivity["cyclophosphamide_dose_mg"], ".0f")
+    add("TrajectoryCyclophosphamideDay", cy_sensitivity["cyclophosphamide_day"], ".0f")
+    add("TrajectoryGvaxDay", cy_sensitivity["gvax_day"], ".0f")
+    add("TrajectoryEndpointDay", cy_sensitivity["endpoint_day"], ".0f")
+    main_display = cy_sensitivity["main_display_day21"]
+    add(
+        "TrajectoryGvaxCyLowerPexThirdMedian",
+        main_display["lower_pex_third_median_log2_fold_change"],
+        ".2f",
+    )
+    add(
+        "TrajectoryGvaxCyUpperPexThirdMedian",
+        main_display["upper_pex_third_median_log2_fold_change"],
+        ".2f",
+    )
+    cy = cy_sensitivity["cy_only_sensitivity"]
+    add("CyOnlyDaySevenMedian", cy["day7"]["cy_vs_untreated_median_log2_fold_change"], ".3f")
+    add("GvaxIncrementDaySevenMedian", cy["day7"]["gvax_increment_vs_cy_median_log2_fold_change"], ".4f")
+    add("CyOnlyDayTwentyOneMedian", cy["day21"]["cy_vs_untreated_median_log2_fold_change"], ".3f")
+    add("GvaxIncrementDayTwentyOneMedian", cy["day21"]["gvax_increment_vs_cy_median_log2_fold_change"], ".3f")
+    add("GvaxIncrementLowerPexThirdMedian", cy["day21"]["gvax_increment_lower_pex_third_median_log2_fold_change"], ".3f")
+    add("GvaxIncrementUpperPexThirdMedian", cy["day21"]["gvax_increment_upper_pex_third_median_log2_fold_change"], ".3f")
+    add("GvaxIncrementBaselinePexRho", cy["day21"]["gvax_increment_baseline_pex_spearman_rho"], ".2f")
+    add("GvaxIncrementCDEightBaselinePexRho", cy["day21"]["gvax_increment_cd8_fraction_baseline_pex_spearman_rho"], ".2f")
+
     external = posterior["external_sivakumar_assessment"]
     add("ExternalDigitizedPairs", external["digitized_paired_points"])
     metrics = external["density_metrics"]
@@ -340,7 +501,8 @@ def make_macros(model_root: Path) -> str:
     add("OutputMaxMeanMcseSD", output_diagnostics["maximum_output_mean_mcse_sd"], ".3f")
     add("OutputMinimumIntervalOverlap", output_diagnostics["minimum_pairwise_90_interval_overlap"], ".3f")
 
-    sources = (evidence_path, posterior_path, exact_path, release_path,
+    sources = (evidence_path, posterior_path, exact_path, baseline_response_path,
+               cy_sensitivity_path, selection_path, cy_summary_csv_path, release_path,
                summary_path, output_diagnostics_path, model_path, basis_path, prior_path)
     def source_label(path: Path) -> str:
         try:
