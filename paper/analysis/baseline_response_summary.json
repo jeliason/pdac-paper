@@ -1,0 +1,1455 @@
+{
+  "schema_version": 1,
+  "status": "exploratory_model_derived_analysis",
+  "response_definition": {
+    "gvax": "log2(day-21 CD8/Treg under GVAX + Cy / untreated)",
+    "nivolumab": "log2(day-21 CD8/Treg under GVAX + Cy + nivolumab / GVAX + Cy)"
+  },
+  "provenance": {
+    "pool_meta": {
+      "schema_version": 1,
+      "purpose": "exact paired QSP treatment analysis",
+      "fit_tag": "eligibility_weighted_de_4k100k_from_saved",
+      "n_total": 48636,
+      "n_design": 48636,
+      "n_score": 0,
+      "n_populations": 100,
+      "n_candidate_patients_per_population": 2000,
+      "n_patients_per_population": 500,
+      "n_patient_rows": 50000,
+      "nested_convergence_sizes": [
+        125,
+        250,
+        500
+      ],
+      "n_unique_per_population": [
+        500,
+        350,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        490,
+        500,
+        500,
+        484,
+        500,
+        500,
+        457,
+        409,
+        500,
+        452,
+        500,
+        408,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        477,
+        500,
+        500,
+        500,
+        412,
+        500,
+        500,
+        431,
+        500,
+        500,
+        500,
+        500,
+        500,
+        470,
+        500,
+        365,
+        500,
+        500,
+        493,
+        490,
+        450,
+        451,
+        500,
+        500,
+        495,
+        471,
+        500,
+        453,
+        500,
+        500,
+        500,
+        500,
+        452,
+        500,
+        500,
+        500,
+        500,
+        500,
+        456,
+        465,
+        500,
+        500,
+        500,
+        500,
+        500,
+        491,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        372,
+        402,
+        500,
+        497,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        493
+      ],
+      "parameter_names": [
+        "k_Treg_pro",
+        "k_Treg_death",
+        "k_Treg_pro_tumor",
+        "rho_Treg_max",
+        "q_Treg_T_in",
+        "k_TGFb_Tsec",
+        "k_CCL2_sec",
+        "k_MDSC_rec",
+        "k_Mac_rec",
+        "k_M2_pol",
+        "k_M1_pol",
+        "k_C_CD8_exh",
+        "k_stiff_CD8_exh",
+        "k_C1_growth",
+        "K_initial",
+        "initial_tumour_diameter",
+        "N_IL2_CD4",
+        "N_IL2_CD8",
+        "n_CD8_clones",
+        "n_CD4_clones",
+        "phi_col_50_Kmax",
+        "k_col_myCAF_sec",
+        "f_col_basal",
+        "k_PSC_to_myCAF",
+        "k_PSC_to_iCAF",
+        "k_PSC_to_apCAF",
+        "phi_col_ref",
+        "phi_col_max",
+        "rho_collagen",
+        "d_pore_ref",
+        "n_pore",
+        "d_crit_T",
+        "E_ref",
+        "n_stiff",
+        "E_50_Texh",
+        "n_Texh",
+        "E_50_fib",
+        "n_fib",
+        "k_col_deg",
+        "k_MMP_M2",
+        "phi_cross_50",
+        "K_stiff_niche",
+        "k_qpsc_death",
+        "k_iCAF_death",
+        "k_myCAF_death",
+        "k_apCAF_death",
+        "R50_Treg",
+        "k_CAF_encounter",
+        "k_CAF_const",
+        "k_vas_Csec",
+        "k_vas_deg",
+        "VEGF_50",
+        "k_CD8_pro",
+        "k_CD8_death",
+        "k_TGFb_sec_myCAF",
+        "TGFb_baseline",
+        "k_CCL2_deg",
+        "k_C1_death",
+        "k_Th_to_Treg",
+        "Emax_ArgI_Treg",
+        "k_MDSC_death",
+        "cDC1_recruit_target_T",
+        "cDC2_recruit_target_T",
+        "APC0_cDC1_LN",
+        "APC0_cDC2_LN",
+        "k_APC_mat_cDC1",
+        "k_APC_mat_cDC2",
+        "HMGB1_50",
+        "HMGB1_50_ID",
+        "k_reinvig",
+        "TGFb_50_APC",
+        "k_IL6_sec_iCAF",
+        "k_Mac_death",
+        "rho_Mac_max",
+        "k_Treg_act",
+        "CCL2_50",
+        "TGFb_50_Th2Treg",
+        "TGFb_50_M2pol",
+        "k_APC_mig",
+        "EC50_GMCSF",
+        "r_PDL1_IFNg",
+        "k_IFNg_deg",
+        "k_IFNg_response",
+        "k_IL2_sec",
+        "k_IL2_deg",
+        "w_IL2_help",
+        "kappa_IL2_Treg",
+        "V_niche",
+        "k_IL10_sec",
+        "k_IL10_sec_Treg",
+        "k_IL10_sec_MDSC",
+        "k_IL10_deg",
+        "IL10_50_M2",
+        "IL10_50_APC",
+        "IL10_50_Treg",
+        "k_CD4_pro",
+        "k_CD4_death",
+        "k_M1_phago",
+        "k_myCAF_prolif",
+        "k_iCAF_prolif",
+        "k_apCAF_prolif",
+        "k_TGFb_Msec",
+        "k_Treg_CD8_exh",
+        "TGFb_50_Teff",
+        "K_M1_phago",
+        "k_IL12_sec",
+        "k_IL12_Msec",
+        "k_CXCL12_sec_iCAF",
+        "CXCL12_50_Texcl",
+        "k_cell_clear",
+        "N_div_base",
+        "N_div_costim",
+        "k_IL2_cons",
+        "IL2_50",
+        "Q_nCD8_thym",
+        "k_mAPC_death",
+        "k_NO_sec",
+        "k_ArgI_sec",
+        "ArgI_50_Teff",
+        "NO_50_Teff",
+        "ArgI_50_Treg",
+        "k_IFNg_Tsec",
+        "k_vas_growth",
+        "k_vas_decay",
+        "K_C2_recruit",
+        "k_vas_Msec",
+        "IL12_50",
+        "IL6_50_MDSC",
+        "IL6_50_M2",
+        "k_vas_myCAF_sec",
+        "k_GVAX_clearance",
+        "k_GMCSF_prod",
+        "k_GMCSF_deg",
+        "k_APC_recruit_ID",
+        "k_APC_mature_ID",
+        "EC50_P1_mature",
+        "k_APC_mig_ID_LN",
+        "K_APC_mig",
+        "y_Ag_per_cell",
+        "k_P1_deg_ID",
+        "k_GVAX_present",
+        "k_Cy_clear",
+        "k_Cy_Treg_deplete",
+        "Cy_50_Treg",
+        "k_Cy_eff_decay",
+        "Emax_Cy_Treg",
+        "k_T_activation_per_APC",
+        "f_epitope_spread",
+        "f_help_indep",
+        "Th_50_help",
+        "Th_50_div",
+        "v_T_search_volume",
+        "p_T_kill_per_contact",
+        "k_CD8_basal_exh",
+        "K_C_exh",
+        "q_nCD8_LN_in",
+        "q_nCD8_P_out",
+        "q_CD8_P_in",
+        "q_Treg_P_in",
+        "k_APC_recruit0",
+        "CD28_CD8X_50",
+        "k_APC_death",
+        "k_nCD8_death",
+        "k_nTreg_death",
+        "k_CD8_exh_death",
+        "k_iCAF_to_myCAF",
+        "k_myCAF_to_iCAF",
+        "IL6_50_iCAF",
+        "f_IL6_iCAF",
+        "k_apCAF_iTreg",
+        "k_stroma_support",
+        "k_stroma_myCAF",
+        "k_stroma_iCAF",
+        "k_stroma_apCAF",
+        "f_stroma_max",
+        "f_apCAF_of_total",
+        "f_iCAF_of_non_apCAF",
+        "k_CXCL12_sec_cancer",
+        "k_Th_pro_tumor",
+        "rho_Th_max",
+        "k_CD8_T_pro",
+        "rho_CD8_max",
+        "k_CD8_T_vac_pro",
+        "k_Th_seed",
+        "rho_pex_max",
+        "k_pex_diff",
+        "k_pex_death",
+        "k_pex_reflux",
+        "rho_Thexh_max",
+        "k_Th_reflux",
+        "f_nTreg",
+        "vol_qPSCcell",
+        "vol_iCAFcell",
+        "vol_myCAFcell",
+        "vol_apCAFcell",
+        "k_CXCL12_deg",
+        "k_IL6_deg",
+        "d_crit_APC",
+        "k_IL1_sec",
+        "k_IL1_deg",
+        "IL1_50",
+        "n_IL1",
+        "TGFb_50_IL1R1",
+        "Emax_IL1R1",
+        "TGFb_50_CAF_act",
+        "TGFb_50_col_sec",
+        "k_cDC1_Ag_transfer",
+        "p1_50",
+        "p1_II_50",
+        "f_active_TGFb",
+        "Ve_T",
+        "k_Th_basal_exh",
+        "k_TGFb_Th_exh",
+        "TGFb_50_Th_exh",
+        "IFNg_50_ind",
+        "PD1_50",
+        "n_PD1",
+        "k_P1_deg",
+        "APC_PDL1_base"
+      ],
+      "posterior_draw_locations": [
+        {
+          "chain": 0,
+          "walker": 0,
+          "iteration": 0
+        },
+        {
+          "chain": 0,
+          "walker": 2,
+          "iteration": 66666
+        },
+        {
+          "chain": 0,
+          "walker": 5,
+          "iteration": 33333
+        },
+        {
+          "chain": 0,
+          "walker": 7,
+          "iteration": 99999
+        },
+        {
+          "chain": 0,
+          "walker": 10,
+          "iteration": 66666
+        },
+        {
+          "chain": 0,
+          "walker": 13,
+          "iteration": 33333
+        },
+        {
+          "chain": 0,
+          "walker": 15,
+          "iteration": 99999
+        },
+        {
+          "chain": 0,
+          "walker": 18,
+          "iteration": 66666
+        },
+        {
+          "chain": 0,
+          "walker": 21,
+          "iteration": 33333
+        },
+        {
+          "chain": 0,
+          "walker": 23,
+          "iteration": 99999
+        },
+        {
+          "chain": 0,
+          "walker": 26,
+          "iteration": 66666
+        },
+        {
+          "chain": 0,
+          "walker": 29,
+          "iteration": 33332
+        },
+        {
+          "chain": 0,
+          "walker": 31,
+          "iteration": 99999
+        },
+        {
+          "chain": 0,
+          "walker": 34,
+          "iteration": 66666
+        },
+        {
+          "chain": 0,
+          "walker": 37,
+          "iteration": 33332
+        },
+        {
+          "chain": 0,
+          "walker": 39,
+          "iteration": 99999
+        },
+        {
+          "chain": 0,
+          "walker": 42,
+          "iteration": 66666
+        },
+        {
+          "chain": 0,
+          "walker": 45,
+          "iteration": 33332
+        },
+        {
+          "chain": 0,
+          "walker": 47,
+          "iteration": 99999
+        },
+        {
+          "chain": 0,
+          "walker": 50,
+          "iteration": 66665
+        },
+        {
+          "chain": 0,
+          "walker": 53,
+          "iteration": 33332
+        },
+        {
+          "chain": 0,
+          "walker": 55,
+          "iteration": 99999
+        },
+        {
+          "chain": 0,
+          "walker": 58,
+          "iteration": 66665
+        },
+        {
+          "chain": 0,
+          "walker": 61,
+          "iteration": 33332
+        },
+        {
+          "chain": 0,
+          "walker": 63,
+          "iteration": 99999
+        },
+        {
+          "chain": 1,
+          "walker": 0,
+          "iteration": 0
+        },
+        {
+          "chain": 1,
+          "walker": 2,
+          "iteration": 66666
+        },
+        {
+          "chain": 1,
+          "walker": 5,
+          "iteration": 33333
+        },
+        {
+          "chain": 1,
+          "walker": 7,
+          "iteration": 99999
+        },
+        {
+          "chain": 1,
+          "walker": 10,
+          "iteration": 66666
+        },
+        {
+          "chain": 1,
+          "walker": 13,
+          "iteration": 33333
+        },
+        {
+          "chain": 1,
+          "walker": 15,
+          "iteration": 99999
+        },
+        {
+          "chain": 1,
+          "walker": 18,
+          "iteration": 66666
+        },
+        {
+          "chain": 1,
+          "walker": 21,
+          "iteration": 33333
+        },
+        {
+          "chain": 1,
+          "walker": 23,
+          "iteration": 99999
+        },
+        {
+          "chain": 1,
+          "walker": 26,
+          "iteration": 66666
+        },
+        {
+          "chain": 1,
+          "walker": 29,
+          "iteration": 33332
+        },
+        {
+          "chain": 1,
+          "walker": 31,
+          "iteration": 99999
+        },
+        {
+          "chain": 1,
+          "walker": 34,
+          "iteration": 66666
+        },
+        {
+          "chain": 1,
+          "walker": 37,
+          "iteration": 33332
+        },
+        {
+          "chain": 1,
+          "walker": 39,
+          "iteration": 99999
+        },
+        {
+          "chain": 1,
+          "walker": 42,
+          "iteration": 66666
+        },
+        {
+          "chain": 1,
+          "walker": 45,
+          "iteration": 33332
+        },
+        {
+          "chain": 1,
+          "walker": 47,
+          "iteration": 99999
+        },
+        {
+          "chain": 1,
+          "walker": 50,
+          "iteration": 66665
+        },
+        {
+          "chain": 1,
+          "walker": 53,
+          "iteration": 33332
+        },
+        {
+          "chain": 1,
+          "walker": 55,
+          "iteration": 99999
+        },
+        {
+          "chain": 1,
+          "walker": 58,
+          "iteration": 66665
+        },
+        {
+          "chain": 1,
+          "walker": 61,
+          "iteration": 33332
+        },
+        {
+          "chain": 1,
+          "walker": 63,
+          "iteration": 99999
+        },
+        {
+          "chain": 2,
+          "walker": 0,
+          "iteration": 0
+        },
+        {
+          "chain": 2,
+          "walker": 2,
+          "iteration": 66666
+        },
+        {
+          "chain": 2,
+          "walker": 5,
+          "iteration": 33333
+        },
+        {
+          "chain": 2,
+          "walker": 7,
+          "iteration": 99999
+        },
+        {
+          "chain": 2,
+          "walker": 10,
+          "iteration": 66666
+        },
+        {
+          "chain": 2,
+          "walker": 13,
+          "iteration": 33333
+        },
+        {
+          "chain": 2,
+          "walker": 15,
+          "iteration": 99999
+        },
+        {
+          "chain": 2,
+          "walker": 18,
+          "iteration": 66666
+        },
+        {
+          "chain": 2,
+          "walker": 21,
+          "iteration": 33333
+        },
+        {
+          "chain": 2,
+          "walker": 23,
+          "iteration": 99999
+        },
+        {
+          "chain": 2,
+          "walker": 26,
+          "iteration": 66666
+        },
+        {
+          "chain": 2,
+          "walker": 29,
+          "iteration": 33332
+        },
+        {
+          "chain": 2,
+          "walker": 31,
+          "iteration": 99999
+        },
+        {
+          "chain": 2,
+          "walker": 34,
+          "iteration": 66666
+        },
+        {
+          "chain": 2,
+          "walker": 37,
+          "iteration": 33332
+        },
+        {
+          "chain": 2,
+          "walker": 39,
+          "iteration": 99999
+        },
+        {
+          "chain": 2,
+          "walker": 42,
+          "iteration": 66666
+        },
+        {
+          "chain": 2,
+          "walker": 45,
+          "iteration": 33332
+        },
+        {
+          "chain": 2,
+          "walker": 47,
+          "iteration": 99999
+        },
+        {
+          "chain": 2,
+          "walker": 50,
+          "iteration": 66665
+        },
+        {
+          "chain": 2,
+          "walker": 53,
+          "iteration": 33332
+        },
+        {
+          "chain": 2,
+          "walker": 55,
+          "iteration": 99999
+        },
+        {
+          "chain": 2,
+          "walker": 58,
+          "iteration": 66665
+        },
+        {
+          "chain": 2,
+          "walker": 61,
+          "iteration": 33332
+        },
+        {
+          "chain": 2,
+          "walker": 63,
+          "iteration": 99999
+        },
+        {
+          "chain": 3,
+          "walker": 0,
+          "iteration": 0
+        },
+        {
+          "chain": 3,
+          "walker": 2,
+          "iteration": 66666
+        },
+        {
+          "chain": 3,
+          "walker": 5,
+          "iteration": 33333
+        },
+        {
+          "chain": 3,
+          "walker": 7,
+          "iteration": 99999
+        },
+        {
+          "chain": 3,
+          "walker": 10,
+          "iteration": 66666
+        },
+        {
+          "chain": 3,
+          "walker": 13,
+          "iteration": 33333
+        },
+        {
+          "chain": 3,
+          "walker": 15,
+          "iteration": 99999
+        },
+        {
+          "chain": 3,
+          "walker": 18,
+          "iteration": 66666
+        },
+        {
+          "chain": 3,
+          "walker": 21,
+          "iteration": 33333
+        },
+        {
+          "chain": 3,
+          "walker": 23,
+          "iteration": 99999
+        },
+        {
+          "chain": 3,
+          "walker": 26,
+          "iteration": 66666
+        },
+        {
+          "chain": 3,
+          "walker": 29,
+          "iteration": 33332
+        },
+        {
+          "chain": 3,
+          "walker": 31,
+          "iteration": 99999
+        },
+        {
+          "chain": 3,
+          "walker": 34,
+          "iteration": 66666
+        },
+        {
+          "chain": 3,
+          "walker": 37,
+          "iteration": 33332
+        },
+        {
+          "chain": 3,
+          "walker": 39,
+          "iteration": 99999
+        },
+        {
+          "chain": 3,
+          "walker": 42,
+          "iteration": 66666
+        },
+        {
+          "chain": 3,
+          "walker": 45,
+          "iteration": 33332
+        },
+        {
+          "chain": 3,
+          "walker": 47,
+          "iteration": 99999
+        },
+        {
+          "chain": 3,
+          "walker": 50,
+          "iteration": 66665
+        },
+        {
+          "chain": 3,
+          "walker": 53,
+          "iteration": 33332
+        },
+        {
+          "chain": 3,
+          "walker": 55,
+          "iteration": 99999
+        },
+        {
+          "chain": 3,
+          "walker": 58,
+          "iteration": 66665
+        },
+        {
+          "chain": 3,
+          "walker": 61,
+          "iteration": 33332
+        },
+        {
+          "chain": 3,
+          "walker": 63,
+          "iteration": 99999
+        }
+      ],
+      "seeds": {
+        "omitted_coordinate_recovery": 20260906,
+        "patient_residuals": 20260906,
+        "within_population_patient_order": 20260907
+      },
+      "selection": "eligibility-proportional systematic resampling, followed by a deterministic within-population shuffle for nested-prefix convergence; distinct selected parameter vectors simulated once and expanded by patient_index.csv",
+      "source": {
+        "pdac_paper": {
+          "commit": "b40216be3c9bcfc81402c056d5afb5bd29b33f5a",
+          "dirty": true,
+          "dirty_paths": [
+            " D paper/exact_treatment_numbers.json",
+            " M paper/figures/build_posterior_results.py",
+            " M paper/figures/build_result_macros.py",
+            " M paper/main.tex",
+            " M paper/posterior_status.json",
+            " M paper/supplement.tex",
+            "?? paper/exact_treatment_numbers_previous.json"
+          ]
+        },
+        "vpop2": {
+          "commit": "15335dfb7ae7d8b366353800f5321a4797248015",
+          "dirty": true,
+          "dirty_paths": [
+            " M .gitignore",
+            " M manuscript/generated/figure_manifest.json",
+            " M manuscript/generated/numbers.json",
+            " M manuscript/generated/results_macros.tex",
+            " M manuscript/main.tex",
+            " M manuscript/pdac_fitting.json",
+            " M notes/pdac_long_run_2026-09-14.md",
+            " M tools/build_manuscript_results.py",
+            "?? artifacts/pdac_long_analysis/",
+            "?? artifacts/posterior_eligibility_weighted_de_4k100k_from_saved_output_diagnostics.json",
+            "?? artifacts/posterior_eligibility_weighted_de_4k100k_from_saved_summary.json",
+            "?? hpc/pdac_analysis_delta.sbatch",
+            "?? notes/pdac_long_comparison_2026-09-14.md",
+            "?? tools/analyze_pdac_long.py",
+            "?? tools/export_pdac_long_diagnostics.py",
+            "?? tools/pdac_numerical_outputs.py"
+          ]
+        },
+        "posterior_reconstruction_code": {
+          "path": "tools/pdac_numpy.py",
+          "sha256": "991b6ebfae2565df178e37b51382c8f8ea4b3bd1f2d94e55e1bf20661725a83c"
+        },
+        "qspio_pdac": {
+          "commit": "f09759068c4843e4383e72d863f8e4c29c291653",
+          "dirty": false,
+          "dirty_paths": []
+        },
+        "posterior_artifacts": {
+          "prior.npz": "baea3797ff5773f3b0a33ce8e6a0085014babb598bc125f409f42b6f04d3a3f5",
+          "reduction_basis.npz": "58a762fb225ec48c3617158220748c54af3874361079b11506ba59e60bc3360f",
+          "reduced_random_numbers.npz": "1c33a4836b36944faf154742c6f7e735996551be04b4b7d92f58182a8bd21c78",
+          "emulator_shared.npz": "a33e65c78acac6f16e4de6552318385715329f2375a118b7d56da49cc5ee1153",
+          "emulator_diagnosis_screen.npz": "53da2e580735e62f2911716985fa9e301c693e3f3224084b83d0df15a16df1bb",
+          "calibration_targets.csv": "e78456235cbc7636b29ce1766c441007fd06ac50ea9b26e80a1360fdce25d079",
+          "posterior_eligibility_weighted_de_4k100k_from_saved_chain0.npz": "f7b78ece3c4438acf70310a2686e3a7d620034586eafa4cb55b4a59323db77c4",
+          "posterior_eligibility_weighted_de_4k100k_from_saved_chain1.npz": "3afd2458fdfb3362126a213c98607c91c2af79b700bd42e591f9bea1dd3642a4",
+          "posterior_eligibility_weighted_de_4k100k_from_saved_chain2.npz": "d4248f395b8305fc34893bd6f3ce2dea5f8e71efa36e1a43b28f4a2024071e1f",
+          "posterior_eligibility_weighted_de_4k100k_from_saved_chain3.npz": "6327f78b2b7c50b8024a6c7c7ac90e71c629d9394efea49a64a2e98d757cfdf4",
+          "posterior_eligibility_weighted_de_4k100k_from_saved_summary.json": "a78e689b2ec5150fe1c11c3243cb096983691ea79bcd81193ecc39204295d928",
+          "posterior_eligibility_weighted_de_4k100k_from_saved_output_diagnostics.json": "0defd3d254419f3bb7b1d8dc6fed414538f703b3511ae15acadb2b6b9d0849a0"
+        }
+      }
+    },
+    "reduction_summary": {
+      "schema_version": 1,
+      "purpose": "exact paired QSP treatment analysis",
+      "campaign_tag": "pdac_paper_exact_de_4k100k_20260914",
+      "pool_root": "/home/jeliaso2/data-apopel1/jeliaso2/qsp_simulations",
+      "expected_rows_per_arm": 48636,
+      "pool_total_rows": 48636,
+      "pool_meta_sha256": "edf3478707b703d8889def3c32aedb9cfa7837d6143005a429b01e1f73339581",
+      "pool_fit_tag": "eligibility_weighted_de_4k100k_from_saved",
+      "pool_source": {
+        "pdac_paper": {
+          "commit": "b40216be3c9bcfc81402c056d5afb5bd29b33f5a",
+          "dirty": true,
+          "dirty_paths": [
+            " D paper/exact_treatment_numbers.json",
+            " M paper/figures/build_posterior_results.py",
+            " M paper/figures/build_result_macros.py",
+            " M paper/main.tex",
+            " M paper/posterior_status.json",
+            " M paper/supplement.tex",
+            "?? paper/exact_treatment_numbers_previous.json"
+          ]
+        },
+        "vpop2": {
+          "commit": "15335dfb7ae7d8b366353800f5321a4797248015",
+          "dirty": true,
+          "dirty_paths": [
+            " M .gitignore",
+            " M manuscript/generated/figure_manifest.json",
+            " M manuscript/generated/numbers.json",
+            " M manuscript/generated/results_macros.tex",
+            " M manuscript/main.tex",
+            " M manuscript/pdac_fitting.json",
+            " M notes/pdac_long_run_2026-09-14.md",
+            " M tools/build_manuscript_results.py",
+            "?? artifacts/pdac_long_analysis/",
+            "?? artifacts/posterior_eligibility_weighted_de_4k100k_from_saved_output_diagnostics.json",
+            "?? artifacts/posterior_eligibility_weighted_de_4k100k_from_saved_summary.json",
+            "?? hpc/pdac_analysis_delta.sbatch",
+            "?? notes/pdac_long_comparison_2026-09-14.md",
+            "?? tools/analyze_pdac_long.py",
+            "?? tools/export_pdac_long_diagnostics.py",
+            "?? tools/pdac_numerical_outputs.py"
+          ]
+        },
+        "posterior_reconstruction_code": {
+          "path": "tools/pdac_numpy.py",
+          "sha256": "991b6ebfae2565df178e37b51382c8f8ea4b3bd1f2d94e55e1bf20661725a83c"
+        },
+        "qspio_pdac": {
+          "commit": "f09759068c4843e4383e72d863f8e4c29c291653",
+          "dirty": false,
+          "dirty_paths": []
+        },
+        "posterior_artifacts": {
+          "prior.npz": "baea3797ff5773f3b0a33ce8e6a0085014babb598bc125f409f42b6f04d3a3f5",
+          "reduction_basis.npz": "58a762fb225ec48c3617158220748c54af3874361079b11506ba59e60bc3360f",
+          "reduced_random_numbers.npz": "1c33a4836b36944faf154742c6f7e735996551be04b4b7d92f58182a8bd21c78",
+          "emulator_shared.npz": "a33e65c78acac6f16e4de6552318385715329f2375a118b7d56da49cc5ee1153",
+          "emulator_diagnosis_screen.npz": "53da2e580735e62f2911716985fa9e301c693e3f3224084b83d0df15a16df1bb",
+          "calibration_targets.csv": "e78456235cbc7636b29ce1766c441007fd06ac50ea9b26e80a1360fdce25d079",
+          "posterior_eligibility_weighted_de_4k100k_from_saved_chain0.npz": "f7b78ece3c4438acf70310a2686e3a7d620034586eafa4cb55b4a59323db77c4",
+          "posterior_eligibility_weighted_de_4k100k_from_saved_chain1.npz": "3afd2458fdfb3362126a213c98607c91c2af79b700bd42e591f9bea1dd3642a4",
+          "posterior_eligibility_weighted_de_4k100k_from_saved_chain2.npz": "d4248f395b8305fc34893bd6f3ce2dea5f8e71efa36e1a43b28f4a2024071e1f",
+          "posterior_eligibility_weighted_de_4k100k_from_saved_chain3.npz": "6327f78b2b7c50b8024a6c7c7ac90e71c629d9394efea49a64a2e98d757cfdf4",
+          "posterior_eligibility_weighted_de_4k100k_from_saved_summary.json": "a78e689b2ec5150fe1c11c3243cb096983691ea79bcd81193ecc39204295d928",
+          "posterior_eligibility_weighted_de_4k100k_from_saved_output_diagnostics.json": "0defd3d254419f3bb7b1d8dc6fed414538f703b3511ae15acadb2b6b9d0849a0"
+        }
+      },
+      "allow_incomplete": false,
+      "arms": {
+        "baseline_no_treatment": {
+          "rows": 48636,
+          "status_ok": 25242,
+          "status_failed": 23394,
+          "complete_endpoint_rows": 25242,
+          "sha256": "54767b8a8d73ed30e216a0c3fbabfd116cdb707b67f2d3805c149e29954c6232",
+          "path": "/home/jeliaso2/data-apopel1/jeliaso2/pdac-paper/exact_treatment_de_4k100k_20260914/full_reduced/exact_baseline_no_treatment.parquet"
+        },
+        "clinical_progression": {
+          "rows": 48636,
+          "status_ok": 25242,
+          "status_failed": 23394,
+          "complete_endpoint_rows": 25239,
+          "sha256": "7f1f8d2380917cf30aeda3c13ad2a18a397e6a21f0a73fb30a658294f4bb0457",
+          "path": "/home/jeliaso2/data-apopel1/jeliaso2/pdac-paper/exact_treatment_de_4k100k_20260914/full_reduced/exact_clinical_progression.parquet"
+        },
+        "gvax_neoadjuvant_zheng2022": {
+          "rows": 48636,
+          "status_ok": 25242,
+          "status_failed": 23394,
+          "complete_endpoint_rows": 25238,
+          "sha256": "b6ab96231b23c6acdde0c4f3970440e322e90a88c203459856572412650d5845",
+          "path": "/home/jeliaso2/data-apopel1/jeliaso2/pdac-paper/exact_treatment_de_4k100k_20260914/full_reduced/exact_gvax_neoadjuvant_zheng2022.parquet"
+        },
+        "gvax_nivo_neoadjuvant_zheng2022": {
+          "rows": 48636,
+          "status_ok": 25241,
+          "status_failed": 23395,
+          "complete_endpoint_rows": 25237,
+          "sha256": "95e7f2e23add5c7630b107839f3f8828f9f03deaaa88b398cc94696c5bf3c5e8",
+          "path": "/home/jeliaso2/data-apopel1/jeliaso2/pdac-paper/exact_treatment_de_4k100k_20260914/full_reduced/exact_gvax_nivo_neoadjuvant_zheng2022.parquet"
+        }
+      }
+    },
+    "patient_index_sha256": "07f8f0c3b6930ce5064b845d2470927538efae9b384a0a502294d12b8c013580",
+    "reduction_summary_sha256": "c8b68f378dec4b0d25b044605fd28455a23c05c02ac91bef4302600e7eab4b1f",
+    "baseline_file_sha256": "54767b8a8d73ed30e216a0c3fbabfd116cdb707b67f2d3805c149e29954c6232",
+    "common_complete_assignments": 26168,
+    "unique_sample_indices": 25237,
+    "complete_assignments_per_population": {
+      "minimum": 61,
+      "median": 268.5,
+      "maximum": 420
+    }
+  },
+  "marginal_associations": [
+    {
+      "outcome": "gvax_cd8_treg_log2_fc",
+      "outcome_label": "GVAX + Cy vs untreated",
+      "feature": "cd8_treg_ratio",
+      "feature_label": "CD8/Treg balance",
+      "estimand": "marginal_spearman_weighted_assignments",
+      "q05": -0.6397283708257335,
+      "median": -0.45416970153136416,
+      "q95": -0.1883684423421671,
+      "fraction_positive": 0.0,
+      "fraction_negative": 1.0,
+      "sign_consistency": 1.0,
+      "direction": "negative"
+    },
+    {
+      "outcome": "gvax_cd8_treg_log2_fc",
+      "outcome_label": "GVAX + Cy vs untreated",
+      "feature": "progenitor_exhausted_fraction_of_cd8",
+      "feature_label": "Progenitor-exhausted CD8 fraction",
+      "estimand": "marginal_spearman_weighted_assignments",
+      "q05": 0.2286572624518717,
+      "median": 0.4837107867449283,
+      "q95": 0.6431433737673719,
+      "fraction_positive": 1.0,
+      "fraction_negative": 0.0,
+      "sign_consistency": 1.0,
+      "direction": "positive"
+    },
+    {
+      "outcome": "gvax_cd8_treg_log2_fc",
+      "outcome_label": "GVAX + Cy vs untreated",
+      "feature": "terminally_exhausted_fraction_of_cd8",
+      "feature_label": "Terminally exhausted CD8 fraction",
+      "estimand": "marginal_spearman_weighted_assignments",
+      "q05": 0.1223961309731403,
+      "median": 0.4029991174228402,
+      "q95": 0.5590757692927903,
+      "fraction_positive": 0.99,
+      "fraction_negative": 0.01,
+      "sign_consistency": 0.99,
+      "direction": "positive"
+    },
+    {
+      "outcome": "gvax_cd8_treg_log2_fc",
+      "outcome_label": "GVAX + Cy vs untreated",
+      "feature": "m1_m2_ratio",
+      "feature_label": "M1/M2 ratio",
+      "estimand": "marginal_spearman_weighted_assignments",
+      "q05": -0.41075895518976374,
+      "median": -0.2565980555850741,
+      "q95": -0.08751684375101175,
+      "fraction_positive": 0.0,
+      "fraction_negative": 1.0,
+      "sign_consistency": 1.0,
+      "direction": "negative"
+    },
+    {
+      "outcome": "gvax_cd8_treg_log2_fc",
+      "outcome_label": "GVAX + Cy vs untreated",
+      "feature": "mature_cdc_fraction",
+      "feature_label": "Mature cDC fraction",
+      "estimand": "marginal_spearman_weighted_assignments",
+      "q05": -0.33066298446729586,
+      "median": -0.1184822069506474,
+      "q95": 0.06985141489103824,
+      "fraction_positive": 0.13,
+      "fraction_negative": 0.87,
+      "sign_consistency": 0.87,
+      "direction": "negative"
+    },
+    {
+      "outcome": "gvax_cd8_treg_log2_fc",
+      "outcome_label": "GVAX + Cy vs untreated",
+      "feature": "collagen_volume_fraction",
+      "feature_label": "Collagen fraction",
+      "estimand": "marginal_spearman_weighted_assignments",
+      "q05": -0.18447095396106275,
+      "median": -0.02050407522079141,
+      "q95": 0.10770390166849218,
+      "fraction_positive": 0.43,
+      "fraction_negative": 0.57,
+      "sign_consistency": 0.57,
+      "direction": "negative"
+    },
+    {
+      "outcome": "gvax_cd8_treg_log2_fc",
+      "outcome_label": "GVAX + Cy vs untreated",
+      "feature": "icaf_fraction_of_caf",
+      "feature_label": "iCAF fraction of CAFs",
+      "estimand": "marginal_spearman_weighted_assignments",
+      "q05": -0.15431584551219454,
+      "median": -0.04939431146984992,
+      "q95": 0.11302158151497284,
+      "fraction_positive": 0.29,
+      "fraction_negative": 0.71,
+      "sign_consistency": 0.71,
+      "direction": "negative"
+    },
+    {
+      "outcome": "nivo_cd8_treg_log2_fc",
+      "outcome_label": "Added nivolumab vs GVAX + Cy",
+      "feature": "cd8_treg_ratio",
+      "feature_label": "CD8/Treg balance",
+      "estimand": "marginal_spearman_weighted_assignments",
+      "q05": -0.5834518333843244,
+      "median": -0.34332379107095673,
+      "q95": -0.004134601677522504,
+      "fraction_positive": 0.05,
+      "fraction_negative": 0.95,
+      "sign_consistency": 0.95,
+      "direction": "negative"
+    },
+    {
+      "outcome": "nivo_cd8_treg_log2_fc",
+      "outcome_label": "Added nivolumab vs GVAX + Cy",
+      "feature": "progenitor_exhausted_fraction_of_cd8",
+      "feature_label": "Progenitor-exhausted CD8 fraction",
+      "estimand": "marginal_spearman_weighted_assignments",
+      "q05": -0.03610136776626346,
+      "median": 0.43085622892324493,
+      "q95": 0.6435484348482913,
+      "fraction_positive": 0.93,
+      "fraction_negative": 0.07,
+      "sign_consistency": 0.93,
+      "direction": "positive"
+    },
+    {
+      "outcome": "nivo_cd8_treg_log2_fc",
+      "outcome_label": "Added nivolumab vs GVAX + Cy",
+      "feature": "terminally_exhausted_fraction_of_cd8",
+      "feature_label": "Terminally exhausted CD8 fraction",
+      "estimand": "marginal_spearman_weighted_assignments",
+      "q05": -0.13221877130726095,
+      "median": 0.36965778050448067,
+      "q95": 0.6144860869106621,
+      "fraction_positive": 0.92,
+      "fraction_negative": 0.08,
+      "sign_consistency": 0.92,
+      "direction": "positive"
+    },
+    {
+      "outcome": "nivo_cd8_treg_log2_fc",
+      "outcome_label": "Added nivolumab vs GVAX + Cy",
+      "feature": "m1_m2_ratio",
+      "feature_label": "M1/M2 ratio",
+      "estimand": "marginal_spearman_weighted_assignments",
+      "q05": -0.3323280505258819,
+      "median": -0.18763906637127076,
+      "q95": 0.03418679656777146,
+      "fraction_positive": 0.11,
+      "fraction_negative": 0.89,
+      "sign_consistency": 0.89,
+      "direction": "negative"
+    },
+    {
+      "outcome": "nivo_cd8_treg_log2_fc",
+      "outcome_label": "Added nivolumab vs GVAX + Cy",
+      "feature": "mature_cdc_fraction",
+      "feature_label": "Mature cDC fraction",
+      "estimand": "marginal_spearman_weighted_assignments",
+      "q05": -0.2777826717313056,
+      "median": -0.11261590643977727,
+      "q95": 0.07260441370565494,
+      "fraction_positive": 0.14,
+      "fraction_negative": 0.86,
+      "sign_consistency": 0.86,
+      "direction": "negative"
+    },
+    {
+      "outcome": "nivo_cd8_treg_log2_fc",
+      "outcome_label": "Added nivolumab vs GVAX + Cy",
+      "feature": "collagen_volume_fraction",
+      "feature_label": "Collagen fraction",
+      "estimand": "marginal_spearman_weighted_assignments",
+      "q05": -0.18055555236689919,
+      "median": -0.04754465528292983,
+      "q95": 0.10769172776850593,
+      "fraction_positive": 0.32,
+      "fraction_negative": 0.68,
+      "sign_consistency": 0.68,
+      "direction": "negative"
+    },
+    {
+      "outcome": "nivo_cd8_treg_log2_fc",
+      "outcome_label": "Added nivolumab vs GVAX + Cy",
+      "feature": "icaf_fraction_of_caf",
+      "feature_label": "iCAF fraction of CAFs",
+      "estimand": "marginal_spearman_weighted_assignments",
+      "q05": -0.11615182144899126,
+      "median": 0.0018101446802156014,
+      "q95": 0.12410595941121962,
+      "fraction_positive": 0.51,
+      "fraction_negative": 0.49,
+      "sign_consistency": 0.51,
+      "direction": "positive"
+    }
+  ],
+  "adjusted_associations": [
+    {
+      "outcome": "gvax_cd8_treg_log2_fc",
+      "outcome_label": "GVAX + Cy vs untreated",
+      "feature": "cd8_treg_ratio",
+      "feature_label": "CD8/Treg balance",
+      "estimand": "multivariable_partial_rank_coefficient",
+      "q05": -0.5321526756956523,
+      "median": -0.2062062422277044,
+      "q95": 0.04068287783232323,
+      "fraction_positive": 0.07,
+      "fraction_negative": 0.93,
+      "sign_consistency": 0.93,
+      "direction": "negative"
+    },
+    {
+      "outcome": "gvax_cd8_treg_log2_fc",
+      "outcome_label": "GVAX + Cy vs untreated",
+      "feature": "progenitor_exhausted_fraction_of_cd8",
+      "feature_label": "Progenitor-exhausted CD8 fraction",
+      "estimand": "multivariable_partial_rank_coefficient",
+      "q05": 0.08034975892072438,
+      "median": 0.31460900474780656,
+      "q95": 0.5621917343723084,
+      "fraction_positive": 0.97,
+      "fraction_negative": 0.03,
+      "sign_consistency": 0.97,
+      "direction": "positive"
+    },
+    {
+      "outcome": "gvax_cd8_treg_log2_fc",
+      "outcome_label": "GVAX + Cy vs untreated",
+      "feature": "terminally_exhausted_fraction_of_cd8",
+      "feature_label": "Terminally exhausted CD8 fraction",
+      "estimand": "multivariable_partial_rank_coefficient",
+      "q05": -0.17368528711466863,
+      "median": 0.014658445819596565,
+      "q95": 0.19047785882379145,
+      "fraction_positive": 0.58,
+      "fraction_negative": 0.42,
+      "sign_consistency": 0.58,
+      "direction": "positive"
+    },
+    {
+      "outcome": "gvax_cd8_treg_log2_fc",
+      "outcome_label": "GVAX + Cy vs untreated",
+      "feature": "m1_m2_ratio",
+      "feature_label": "M1/M2 ratio",
+      "estimand": "multivariable_partial_rank_coefficient",
+      "q05": -0.1948885535517073,
+      "median": -0.0819382863507726,
+      "q95": 0.04569000649882866,
+      "fraction_positive": 0.16,
+      "fraction_negative": 0.84,
+      "sign_consistency": 0.84,
+      "direction": "negative"
+    },
+    {
+      "outcome": "gvax_cd8_treg_log2_fc",
+      "outcome_label": "GVAX + Cy vs untreated",
+      "feature": "mature_cdc_fraction",
+      "feature_label": "Mature cDC fraction",
+      "estimand": "multivariable_partial_rank_coefficient",
+      "q05": -0.08608066450097893,
+      "median": 0.057997867728999994,
+      "q95": 0.23789548413610986,
+      "fraction_positive": 0.77,
+      "fraction_negative": 0.23,
+      "sign_consistency": 0.77,
+      "direction": "positive"
+    },
+    {
+      "outcome": "gvax_cd8_treg_log2_fc",
+      "outcome_label": "GVAX + Cy vs untreated",
+      "feature": "collagen_volume_fraction",
+      "feature_label": "Collagen fraction",
+      "estimand": "multivariable_partial_rank_coefficient",
+      "q05": -0.07365106228433323,
+      "median": 0.04066285591922926,
+      "q95": 0.1498754409230081,
+      "fraction_positive": 0.69,
+      "fraction_negative": 0.31,
+      "sign_consistency": 0.69,
+      "direction": "positive"
+    },
+    {
+      "outcome": "gvax_cd8_treg_log2_fc",
+      "outcome_label": "GVAX + Cy vs untreated",
+      "feature": "icaf_fraction_of_caf",
+      "feature_label": "iCAF fraction of CAFs",
+      "estimand": "multivariable_partial_rank_coefficient",
+      "q05": -0.15974613475517344,
+      "median": -0.03953800732754663,
+      "q95": 0.04197546070865127,
+      "fraction_positive": 0.24,
+      "fraction_negative": 0.76,
+      "sign_consistency": 0.76,
+      "direction": "negative"
+    },
+    {
+      "outcome": "nivo_cd8_treg_log2_fc",
+      "outcome_label": "Added nivolumab vs GVAX + Cy",
+      "feature": "cd8_treg_ratio",
+      "feature_label": "CD8/Treg balance",
+      "estimand": "multivariable_partial_rank_coefficient",
+      "q05": -0.2968573038408838,
+      "median": -0.11335084038653684,
+      "q95": 0.09706951481308905,
+      "fraction_positive": 0.23,
+      "fraction_negative": 0.77,
+      "sign_consistency": 0.77,
+      "direction": "negative"
+    },
+    {
+      "outcome": "nivo_cd8_treg_log2_fc",
+      "outcome_label": "Added nivolumab vs GVAX + Cy",
+      "feature": "progenitor_exhausted_fraction_of_cd8",
+      "feature_label": "Progenitor-exhausted CD8 fraction",
+      "estimand": "multivariable_partial_rank_coefficient",
+      "q05": 0.07026275835407156,
+      "median": 0.3375231426603872,
+      "q95": 0.6401886419810737,
+      "fraction_positive": 0.98,
+      "fraction_negative": 0.02,
+      "sign_consistency": 0.98,
+      "direction": "positive"
+    },
+    {
+      "outcome": "nivo_cd8_treg_log2_fc",
+      "outcome_label": "Added nivolumab vs GVAX + Cy",
+      "feature": "terminally_exhausted_fraction_of_cd8",
+      "feature_label": "Terminally exhausted CD8 fraction",
+      "estimand": "multivariable_partial_rank_coefficient",
+      "q05": -0.3671646383564837,
+      "median": 0.08940504182202141,
+      "q95": 0.38601815822877433,
+      "fraction_positive": 0.63,
+      "fraction_negative": 0.37,
+      "sign_consistency": 0.63,
+      "direction": "positive"
+    },
+    {
+      "outcome": "nivo_cd8_treg_log2_fc",
+      "outcome_label": "Added nivolumab vs GVAX + Cy",
+      "feature": "m1_m2_ratio",
+      "feature_label": "M1/M2 ratio",
+      "estimand": "multivariable_partial_rank_coefficient",
+      "q05": -0.13468373868893335,
+      "median": -0.014732935148736527,
+      "q95": 0.10663644825309475,
+      "fraction_positive": 0.43,
+      "fraction_negative": 0.57,
+      "sign_consistency": 0.57,
+      "direction": "negative"
+    },
+    {
+      "outcome": "nivo_cd8_treg_log2_fc",
+      "outcome_label": "Added nivolumab vs GVAX + Cy",
+      "feature": "mature_cdc_fraction",
+      "feature_label": "Mature cDC fraction",
+      "estimand": "multivariable_partial_rank_coefficient",
+      "q05": -0.13081460994703215,
+      "median": 0.001282336419309835,
+      "q95": 0.15533706316230847,
+      "fraction_positive": 0.5,
+      "fraction_negative": 0.5,
+      "sign_consistency": 0.5,
+      "direction": "positive"
+    },
+    {
+      "outcome": "nivo_cd8_treg_log2_fc",
+      "outcome_label": "Added nivolumab vs GVAX + Cy",
+      "feature": "collagen_volume_fraction",
+      "feature_label": "Collagen fraction",
+      "estimand": "multivariable_partial_rank_coefficient",
+      "q05": -0.10799970686648772,
+      "median": 0.004899547955690182,
+      "q95": 0.13376051010092874,
+      "fraction_positive": 0.53,
+      "fraction_negative": 0.47,
+      "sign_consistency": 0.53,
+      "direction": "positive"
+    },
+    {
+      "outcome": "nivo_cd8_treg_log2_fc",
+      "outcome_label": "Added nivolumab vs GVAX + Cy",
+      "feature": "icaf_fraction_of_caf",
+      "feature_label": "iCAF fraction of CAFs",
+      "estimand": "multivariable_partial_rank_coefficient",
+      "q05": -0.10581981773441998,
+      "median": -0.001126706306226202,
+      "q95": 0.10672392666741051,
+      "fraction_positive": 0.5,
+      "fraction_negative": 0.5,
+      "sign_consistency": 0.5,
+      "direction": "positive"
+    }
+  ],
+  "nivolumab_thresholds": [
+    {
+      "threshold_percent": 10,
+      "q05_patient_fraction": 0.0,
+      "median_patient_fraction": 0.009135997033466209,
+      "q95_patient_fraction": 0.10878137429707858,
+      "populations_with_any_responder": 69,
+      "populations_with_at_least_five_responders": 37,
+      "maximum_responders_in_one_population": 67
+    },
+    {
+      "threshold_percent": 20,
+      "q05_patient_fraction": 0.0,
+      "median_patient_fraction": 0.0,
+      "q95_patient_fraction": 0.03106560559006211,
+      "populations_with_any_responder": 46,
+      "populations_with_at_least_five_responders": 12,
+      "maximum_responders_in_one_population": 26
+    }
+  ],
+  "limitations": [
+    "Associations are generated by the calibrated model and are not clinical biomarker validation.",
+    "Posterior populations share the same elicited patient-axis covariance construction.",
+    "Across-population sign stability, duplicate-removal sensitivity, and multivariable adjustment do not replace simulation under alternative covariance structures.",
+    "Both treated arms contributed calibration evidence."
+  ]
+}

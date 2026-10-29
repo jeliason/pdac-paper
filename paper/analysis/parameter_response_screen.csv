@@ -1,0 +1,439 @@
+outcome,outcome_label,parameter,elicited_axes,q05,median,q95,fraction_positive,fraction_negative,sign_consistency,direction
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_Treg_pro,,-0.07758688131918338,0.01986071096224861,0.10821879097777391,0.63,0.37,0.63,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_Treg_death,,-0.28836364649630236,-0.13945070819970695,-0.01923102725152037,0.02,0.98,0.98,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_Treg_pro_tumor,treg_apcaf_tolerance,0.001753750340861096,0.15134363105019644,0.28587602837551546,0.95,0.05,0.95,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,rho_Treg_max,treg_apcaf_tolerance,-0.041615583300878486,0.10132144629262226,0.2409923440259769,0.88,0.12,0.88,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,q_Treg_T_in,,-0.17586661885771318,-0.033787772694311796,0.08613795917080756,0.29,0.71,0.71,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_TGFb_Tsec,,-0.15629038791275865,-0.06250638312346879,0.059359399614646605,0.13,0.87,0.87,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_CCL2_sec,suppressive_myeloid,-0.15300450627937817,-0.03886884579326378,0.04447383694133793,0.2,0.8,0.8,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_MDSC_rec,suppressive_myeloid,-0.1270335121718366,-0.009563600848140591,0.11924741597168904,0.44,0.56,0.56,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_Mac_rec,suppressive_myeloid,-0.1059424576700912,-0.023409529571540775,0.09422622750588801,0.32,0.68,0.68,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_M2_pol,,-0.04766052581421372,0.061951063082885845,0.17435267879593724,0.78,0.22,0.78,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_M1_pol,,-0.09632512886080898,0.01310648121906964,0.11233600929180117,0.59,0.41,0.59,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_C_CD8_exh,exhaustion_checkpoint,-0.09138320634285418,0.005786289570108247,0.1491292880265404,0.56,0.44,0.56,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_stiff_CD8_exh,,-0.08789408002638105,-0.0003414772758980765,0.11874069397353187,0.5,0.5,0.5,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_C1_growth,growth_angiogenesis,-0.20268133769920618,-0.02280918048835972,0.16176295093486437,0.38,0.62,0.62,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,K_initial,,-0.11299295688935543,-0.010393364811954115,0.08859866948185438,0.42,0.58,0.58,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,initial_tumour_diameter,growth_angiogenesis,-0.12164267039295756,0.016802996227169402,0.18457271775880052,0.6,0.4,0.6,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,N_IL2_CD4,,-0.38737489444417866,-0.18853473231822648,-0.04554167570045043,0.02,0.98,0.98,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,N_IL2_CD8,,-0.11658053411494325,0.03503797027866597,0.20729756438140698,0.61,0.39,0.61,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,n_CD8_clones,antigenicity_priming,-0.3052184613043263,-0.18039199713158915,-0.025020937261609814,0.03,0.97,0.97,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,n_CD4_clones,antigenicity_priming,-0.43795939302399284,-0.250721478077617,-0.04247964299940248,0.03,0.97,0.97,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,phi_col_50_Kmax,,-0.1253341678617749,-0.022123414298240714,0.07081962832594084,0.33,0.67,0.67,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_col_myCAF_sec,mycaf_desmoplasia,-0.03229593483576536,0.07650998293560951,0.17374404884849662,0.86,0.14,0.86,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,f_col_basal,,-0.06521569767896604,0.01978127531401226,0.13418224768724965,0.62,0.38,0.62,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_PSC_to_myCAF,mycaf_desmoplasia,-0.06999761539202413,0.04139567764250735,0.1599655742300509,0.76,0.24,0.76,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_PSC_to_iCAF,icaf_chemokine_exclusion,-0.1344975126682464,-0.013954762551010892,0.086369163937972,0.34,0.66,0.66,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_PSC_to_apCAF,treg_apcaf_tolerance,-0.12427084440195107,-0.00176218131485173,0.12145193081633408,0.49,0.51,0.51,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,phi_col_ref,mycaf_desmoplasia,-0.13547700518713784,0.041903661848635566,0.1732421898214025,0.64,0.36,0.64,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,phi_col_max,,-0.11939627417735273,0.01380430729098165,0.11260079784764877,0.6,0.4,0.6,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,rho_collagen,,-0.13208658195779627,-0.039154117368693286,0.05398222966804108,0.29,0.71,0.71,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,d_pore_ref,,-0.08112107585466806,0.026490758819690825,0.15913396351187964,0.63,0.37,0.63,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,n_pore,,-0.12074787590130509,-0.005369739915102105,0.08761195845893384,0.47,0.53,0.53,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,d_crit_T,,-0.1345483548712259,-0.040686630666144696,0.04176835028919687,0.18,0.82,0.82,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,E_ref,mycaf_desmoplasia,-0.15436601760683188,0.012117743523652774,0.11469662604930835,0.57,0.43,0.57,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,n_stiff,,-0.13479557812613363,-0.013441637422780595,0.07599743588664785,0.4,0.6,0.6,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,E_50_Texh,,-0.1446091911611137,-0.011475015553209542,0.06900656580629268,0.4,0.6,0.6,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,n_Texh,,-0.08857817842469438,-0.01841281647874817,0.11570361743972239,0.41,0.59,0.59,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,E_50_fib,,-0.11539951314567767,-0.011537339599355243,0.07371420359972275,0.46,0.54,0.54,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,n_fib,,-0.058918230654596115,0.03559071178092063,0.1177462901588262,0.74,0.26,0.74,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_col_deg,,-0.08228558083084936,0.005857183996790635,0.1314482051135317,0.54,0.46,0.54,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_MMP_M2,,-0.08983696601123813,-0.0016034250256279417,0.10388017206314457,0.48,0.52,0.52,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,phi_cross_50,mycaf_desmoplasia,-0.13205623108745035,-0.03825980130064589,0.05355147920824898,0.26,0.74,0.74,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,K_stiff_niche,mycaf_desmoplasia,-0.036646606878214895,0.08336548813121152,0.22292016439559398,0.85,0.15,0.85,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_qpsc_death,,-0.13552668171970075,-0.009934598390459286,0.10159165046256872,0.41,0.59,0.59,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_iCAF_death,,-0.10248778611182568,-0.002510184632906985,0.08616475274584488,0.49,0.51,0.51,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_myCAF_death,,-0.12629059742221885,-0.042055415362790824,0.08919128469391548,0.32,0.68,0.68,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_apCAF_death,,-0.10157524577281489,-0.0024739335369592147,0.09630271619416828,0.49,0.51,0.51,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,R50_Treg,treg_apcaf_tolerance,-0.15329698423520094,-0.023569458400640127,0.06893305872909207,0.38,0.62,0.62,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_CAF_encounter,,-0.13488710502659243,-0.015429293312398796,0.07891335459787768,0.41,0.59,0.59,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_CAF_const,,-0.08931694989571769,0.015414286657412157,0.11378661008491966,0.59,0.41,0.59,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_vas_Csec,growth_angiogenesis,-0.1042554685974668,0.01100127960555184,0.14317074710247862,0.58,0.42,0.58,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_vas_deg,,-0.09940033931344608,-0.001669723193315752,0.09428387483234986,0.49,0.51,0.51,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,VEGF_50,growth_angiogenesis,-0.11204472037810284,0.003876201546529406,0.16255764741370057,0.53,0.47,0.53,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_CD8_pro,,-0.0593388963294184,0.05232015825644684,0.19391844919164836,0.76,0.24,0.76,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_CD8_death,,-0.078871577475202,0.07211810175868887,0.2304572305348075,0.78,0.22,0.78,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_TGFb_sec_myCAF,mycaf_desmoplasia,-0.05290003580137073,0.09318591810927387,0.22849173318125685,0.8,0.2,0.8,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,TGFb_baseline,mycaf_desmoplasia,-0.14246329160569246,0.03614010065170808,0.2088548770411736,0.61,0.39,0.61,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_CCL2_deg,,-0.05521441397548632,0.020896491755040214,0.15036423447884648,0.66,0.34,0.66,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_C1_death,,-0.14872089254719872,-0.028989136414087766,0.07426685875505046,0.3,0.7,0.7,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_Th_to_Treg,treg_apcaf_tolerance,-0.0952088089701693,0.028660960924857114,0.14318718021798774,0.68,0.32,0.68,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,Emax_ArgI_Treg,suppressive_myeloid,-0.15212286087816748,-0.07054201068914963,0.06667805108460255,0.15,0.85,0.85,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_MDSC_death,,-0.1487848045915565,-0.02941908402013644,0.0630510026343797,0.25,0.75,0.75,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,cDC1_recruit_target_T,antigenicity_priming,-0.29501492172090815,-0.1554097425998417,0.03541879740901797,0.09,0.91,0.91,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,cDC2_recruit_target_T,,-0.19270268348913971,-0.07870046599620714,0.030279367542530498,0.15,0.85,0.85,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,APC0_cDC1_LN,,-0.10497500328150981,-0.018198583038651565,0.07916819067793146,0.39,0.61,0.61,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,APC0_cDC2_LN,,-0.11544455136539608,-0.018559495238095396,0.07762281375662719,0.35,0.65,0.65,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_APC_mat_cDC1,antigenicity_priming,-0.2205656825337004,-0.09544026918373197,0.010439672730877241,0.08,0.92,0.92,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_APC_mat_cDC2,antigenicity_priming,-0.18096841354450763,-0.08486245060452047,0.02138689600628088,0.09,0.91,0.91,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,HMGB1_50,,-0.1203519017998262,-0.018331118385334695,0.08370666744684763,0.38,0.62,0.62,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,HMGB1_50_ID,,-0.12036490582690848,-0.031129272242247097,0.05118307541662149,0.26,0.74,0.74,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_reinvig,exhaustion_checkpoint,-0.06042925243296568,0.018201666118202058,0.1089059178549734,0.64,0.36,0.64,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,TGFb_50_APC,,-0.16521182735974208,-0.04387223992115802,0.07895211654953994,0.28,0.72,0.72,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_IL6_sec_iCAF,icaf_chemokine_exclusion,-0.07387320308961184,0.022366826335504852,0.13611491549851965,0.64,0.36,0.64,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_Mac_death,,-0.15845036825141193,-0.04110936463422951,0.06841950908730174,0.33,0.67,0.67,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,rho_Mac_max,,-0.16527838491549038,-0.028508250969544336,0.07471604903497686,0.36,0.64,0.64,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_Treg_act,,-0.0865009865483141,0.010040201804857984,0.12948058996440637,0.58,0.42,0.58,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,CCL2_50,,-0.08163530896339408,0.003503609155518129,0.11609080311027485,0.51,0.49,0.51,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,TGFb_50_Th2Treg,,-0.1156598006937957,-0.02004302935823443,0.07905968498491114,0.37,0.63,0.63,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,TGFb_50_M2pol,,-0.08975703348536848,0.031138489309901984,0.1294591470554032,0.68,0.32,0.68,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_APC_mig,,-0.183306683049823,-0.08001601295526244,0.016682222418943415,0.08,0.92,0.92,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,EC50_GMCSF,,-0.10026953252338121,8.584010921382397e-05,0.0897144952778122,0.5,0.5,0.5,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,r_PDL1_IFNg,exhaustion_checkpoint,-0.09925574477859042,-0.007870604156905901,0.11562209921423662,0.43,0.57,0.57,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_IFNg_deg,,-0.1150742044400571,-0.005241238259959396,0.10011812443398956,0.47,0.53,0.53,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_IFNg_response,effector_t_inflamed,-0.11546233768603868,-0.029127494586744677,0.10550493014551912,0.33,0.67,0.67,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_IL2_sec,,-0.09270324383755431,0.007273600845365938,0.09114164037245243,0.54,0.46,0.54,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_IL2_deg,,-0.08706433440966486,0.011748074168225028,0.13557463613943466,0.6,0.4,0.6,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,w_IL2_help,effector_t_inflamed,-0.13871927428755412,-0.038291047551457645,0.06763744350082106,0.31,0.69,0.69,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,kappa_IL2_Treg,treg_apcaf_tolerance,-0.0354027896522576,0.07186555019891178,0.19283768259812084,0.87,0.13,0.87,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,V_niche,,-0.06727130467533435,0.04015624084263057,0.19243484154280135,0.73,0.27,0.73,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_IL10_sec,suppressive_myeloid,-0.11182610573982171,-0.02342684659931097,0.07788944433182947,0.31,0.69,0.69,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_IL10_sec_Treg,treg_apcaf_tolerance,-0.15101710103529695,-0.023798430051654572,0.08122752820193216,0.36,0.64,0.64,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_IL10_sec_MDSC,suppressive_myeloid,-0.137772262487419,-0.04527380337049816,0.051909119734812145,0.24,0.76,0.76,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_IL10_deg,,-0.09884832313850349,0.01821858299329977,0.11121967285000454,0.67,0.33,0.67,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,IL10_50_M2,,-0.09594689291222071,-0.00030876128799688064,0.09563702997327578,0.5,0.5,0.5,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,IL10_50_APC,,-0.10541538062049723,0.012925848949544076,0.11528379505693608,0.68,0.32,0.68,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,IL10_50_Treg,,-0.09825878179605892,-0.01734047111964469,0.06625221329031303,0.4,0.6,0.6,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_CD4_pro,,-0.1735336967747376,-0.04570607835980542,0.08781390688639913,0.25,0.75,0.75,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_CD4_death,,-0.10086983890716393,0.005829820720309386,0.13516022839560382,0.57,0.43,0.57,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_M1_phago,,-0.10455233043373252,-0.005971377464372794,0.08580313676758566,0.42,0.58,0.58,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_myCAF_prolif,mycaf_desmoplasia,-0.053768164347389714,0.06198935884188282,0.18145195798546104,0.79,0.21,0.79,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_iCAF_prolif,icaf_chemokine_exclusion,-0.0663942298900429,0.02282142115552105,0.12097289837106226,0.65,0.35,0.65,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_apCAF_prolif,treg_apcaf_tolerance,-0.09882714851943006,0.00014660646450022298,0.08324139644060877,0.5,0.5,0.5,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_TGFb_Msec,suppressive_myeloid,-0.11987790506403453,-0.013160318155705801,0.06941062874185236,0.4,0.6,0.6,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_Treg_CD8_exh,treg_apcaf_tolerance,-0.0373110104206604,0.06793501613877015,0.16655109725343212,0.86,0.14,0.86,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,TGFb_50_Teff,,-0.13556354442542262,-0.022949742530191542,0.07250581804908644,0.33,0.67,0.67,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,K_M1_phago,,-0.11589147674418458,0.003540264488907722,0.07810359734645131,0.54,0.46,0.54,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_IL12_sec,antigenicity_priming,-0.18671515848375195,-0.0793167123424958,0.04260999952635618,0.19,0.81,0.81,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_IL12_Msec,effector_t_inflamed,-0.12631395168330461,-0.037719307940268454,0.10698923078693394,0.31,0.69,0.69,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_CXCL12_sec_iCAF,icaf_chemokine_exclusion,-0.10221107344816135,-0.02531316552009222,0.13093416238912256,0.34,0.66,0.66,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,CXCL12_50_Texcl,,-0.12380486453648788,-0.04809330671428913,0.045306143000932574,0.19,0.81,0.81,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_cell_clear,,-0.10746202445445953,-0.013216463139385766,0.09354098828563565,0.43,0.57,0.57,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,N_div_base,,-0.28595697434924766,-0.16682308353960656,-0.04374105090900995,0.01,0.99,0.99,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,N_div_costim,,-0.1827568979249274,-0.033897954388775825,0.10007637727771995,0.36,0.64,0.64,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_IL2_cons,,-0.026929639351298183,0.03639710416069355,0.14619028370928946,0.75,0.25,0.75,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,IL2_50,,-0.0705498328484477,0.009083451920109738,0.20945611057109137,0.58,0.42,0.58,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,Q_nCD8_thym,,-0.0993363106023361,-0.00334302238950543,0.09537445167878013,0.47,0.53,0.53,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_mAPC_death,,-0.10625409829730775,0.047844802976082235,0.15758683761243372,0.7,0.3,0.7,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_NO_sec,suppressive_myeloid,-0.12768878372646017,0.0022173883706889646,0.09363226812629104,0.51,0.49,0.51,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_ArgI_sec,suppressive_myeloid,-0.11454543429158538,0.014771279454617628,0.11714170866953398,0.56,0.44,0.56,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,ArgI_50_Teff,,-0.05394257915943586,0.04168331382112857,0.14093876057656732,0.77,0.23,0.77,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,NO_50_Teff,,-0.18242049554833856,-0.03858336061196034,0.05505106830205852,0.28,0.72,0.72,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,ArgI_50_Treg,,-0.08341128205945651,-0.0042697981745680085,0.1141592457578898,0.47,0.53,0.53,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_IFNg_Tsec,effector_t_inflamed,-0.11384825081327409,-0.031122717405571643,0.14954905949894415,0.37,0.63,0.63,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_vas_growth,growth_angiogenesis,-0.1395607696139212,-0.014357526601905389,0.13409964755581416,0.41,0.59,0.59,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_vas_decay,mycaf_desmoplasia;growth_angiogenesis,-0.058624548904730754,0.03449517680571622,0.16177486586027393,0.74,0.26,0.74,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,K_C2_recruit,,-0.08264311811913534,-0.0006162808940236282,0.10998213078322047,0.5,0.5,0.5,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_vas_Msec,,-0.1108262570810556,-0.018335257375307952,0.08563581026476064,0.41,0.59,0.59,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,IL12_50,,-0.09204919469961531,0.027499155927267753,0.11269598986308672,0.65,0.35,0.65,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,IL6_50_MDSC,,-0.0982863396908927,0.012027030879415352,0.11818208367531532,0.57,0.43,0.57,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,IL6_50_M2,,-0.14204397061885246,-0.026208189186583363,0.07863327141625889,0.28,0.72,0.72,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_vas_myCAF_sec,mycaf_desmoplasia;growth_angiogenesis,-0.10263222576795082,0.009366102199951817,0.14628264240972427,0.59,0.41,0.59,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_GVAX_clearance,,-0.17266215470207022,-0.06846165572998775,0.022846704836571214,0.11,0.89,0.89,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_GMCSF_prod,,-0.12025217027245257,-0.024243296000517906,0.054964945279684325,0.33,0.67,0.67,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_GMCSF_deg,,-0.12514086046360756,-0.022166860109747447,0.07755939058149937,0.35,0.65,0.65,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_APC_recruit_ID,,-0.12567071214809777,-0.02794225862563849,0.07574511060956916,0.27,0.73,0.73,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_APC_mature_ID,antigenicity_priming,-0.19893926046831578,-0.07321930778768937,0.04642412468697201,0.11,0.89,0.89,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,EC50_P1_mature,antigenicity_priming,-0.02155809532826119,0.10528301717683902,0.23596186483591097,0.89,0.11,0.89,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_APC_mig_ID_LN,antigenicity_priming,-0.17944952851563414,-0.07375246295727703,0.026531383230016647,0.07,0.93,0.93,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,K_APC_mig,,-0.09112097588205348,-0.005560644476812453,0.11994145296742913,0.47,0.53,0.53,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,y_Ag_per_cell,,-0.08520792824045649,0.019671245316896378,0.1425047266517596,0.64,0.36,0.64,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_P1_deg_ID,,-0.09040008749600428,0.008888515746808724,0.13257475888819573,0.59,0.41,0.59,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_GVAX_present,antigenicity_priming,-0.235189983563096,-0.11256115541108688,0.051490506791262367,0.09,0.91,0.91,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_Cy_clear,,-0.3373482894657003,-0.14561214774122386,0.0017444472417567473,0.07,0.93,0.93,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_Cy_Treg_deplete,,-0.12366168430924493,0.03467231364788821,0.1550202121856648,0.69,0.31,0.69,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,Cy_50_Treg,,-0.1392497527970153,-0.04692694112023416,0.06838320413293587,0.28,0.72,0.72,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_Cy_eff_decay,,-0.12876164202299212,-0.01692125044350896,0.07455534534219208,0.39,0.61,0.61,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,Emax_Cy_Treg,,-0.08440051792105786,0.04928411157801058,0.14684810763135991,0.77,0.23,0.77,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_T_activation_per_APC,,-0.26967869568883973,-0.13410591860559035,-0.0025568380589833114,0.05,0.95,0.95,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,f_epitope_spread,antigenicity_priming,-0.3084700074737065,-0.12520767056187243,0.1219946662777119,0.12,0.88,0.88,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,f_help_indep,antigenicity_priming,-0.1917355336510117,-0.08067045199765849,0.02773971990524105,0.11,0.89,0.89,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,Th_50_help,,-0.14393605103878623,-0.022183286872597872,0.08225999791620235,0.4,0.6,0.6,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,Th_50_div,,-0.12962354713705285,-0.03103282528549976,0.07898007698177328,0.3,0.7,0.7,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,v_T_search_volume,mycaf_desmoplasia,-0.1326454941104329,-0.001302153671628999,0.13606041098427116,0.5,0.5,0.5,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,p_T_kill_per_contact,effector_t_inflamed,-0.0800982306387353,0.010180702598887299,0.1112884084378121,0.55,0.45,0.55,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_CD8_basal_exh,exhaustion_checkpoint,-0.06865641672872265,0.0366637728347852,0.17080648767447507,0.72,0.28,0.72,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,K_C_exh,exhaustion_checkpoint,-0.17803805245188567,-0.034726137347434974,0.0719661582870943,0.3,0.7,0.7,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,q_nCD8_LN_in,,-0.1336132740330571,-0.022179525112653718,0.06937623572089151,0.33,0.67,0.67,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,q_nCD8_P_out,,-0.10184899471295668,0.003550823442711508,0.14175660194675885,0.55,0.45,0.55,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,q_CD8_P_in,,-0.14737283269115733,-0.04357052226907104,0.07079251534254272,0.26,0.74,0.74,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,q_Treg_P_in,,0.006683564521471723,0.12502939196041812,0.213862633849118,0.95,0.05,0.95,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_APC_recruit0,,-0.02866246627940424,0.055717723008153086,0.15718682578702925,0.85,0.15,0.85,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,CD28_CD8X_50,,-0.0736348415714528,0.02207814908096912,0.13306053820093725,0.65,0.35,0.65,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_APC_death,,-0.0694258101942498,0.06368905832252154,0.15409371813519787,0.73,0.27,0.73,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_nCD8_death,,-0.11984790996931166,-0.026836083529004948,0.0673913918388468,0.37,0.63,0.63,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_nTreg_death,,-0.08058560365161042,0.01364537491719424,0.10320635950059479,0.58,0.42,0.58,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_CD8_exh_death,,-0.07531877074279321,0.09007819048476622,0.19048607568700468,0.88,0.12,0.88,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_iCAF_to_myCAF,mycaf_desmoplasia,-0.07160044714783974,0.020958585145433466,0.12466351726986943,0.64,0.36,0.64,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_myCAF_to_iCAF,mycaf_desmoplasia;icaf_chemokine_exclusion,-0.1492459247471214,-0.050267799146223625,0.07416369375847319,0.2,0.8,0.8,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,IL6_50_iCAF,icaf_chemokine_exclusion,-0.1154805714474618,-0.004773715197195349,0.10811243285287171,0.46,0.54,0.54,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,f_IL6_iCAF,icaf_chemokine_exclusion,-0.09966816817820126,-0.031096784780184933,0.10384353833867718,0.35,0.65,0.65,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_apCAF_iTreg,treg_apcaf_tolerance,-0.12056520246603604,0.04954222790903127,0.18492037254080781,0.73,0.27,0.73,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_stroma_support,,-0.07074606430059788,0.02297667038735393,0.12533982251463233,0.63,0.37,0.63,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_stroma_myCAF,,-0.07797720709634928,0.014147988814322901,0.13732812736521227,0.64,0.36,0.64,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_stroma_iCAF,,-0.1292939535179767,-0.038737705521820945,0.075393577295478,0.23,0.77,0.77,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_stroma_apCAF,,-0.09230578109036637,-0.0042444058455400994,0.09867182795310485,0.48,0.52,0.52,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,f_stroma_max,mycaf_desmoplasia;icaf_chemokine_exclusion,-0.08544044510633585,0.05167879981941709,0.20165878997528994,0.8,0.2,0.8,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,f_apCAF_of_total,treg_apcaf_tolerance,-0.08734891012735961,0.04471067535551323,0.16740095981577072,0.76,0.24,0.76,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,f_iCAF_of_non_apCAF,mycaf_desmoplasia;icaf_chemokine_exclusion,-0.169573208690676,-0.03230821107048304,0.09939010703907436,0.33,0.67,0.67,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_CXCL12_sec_cancer,icaf_chemokine_exclusion,-0.11894604645729083,-0.003765866921834728,0.11059059517023871,0.48,0.52,0.52,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_Th_pro_tumor,effector_t_inflamed,-0.1457184281631435,-0.0191740111986343,0.12720176023305838,0.41,0.59,0.59,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,rho_Th_max,,-0.09395852219400601,0.002461634272074315,0.09971501502445218,0.52,0.48,0.52,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_CD8_T_pro,effector_t_inflamed,-0.3731061450050334,-0.19440123255045705,-0.029200909599096596,0.02,0.98,0.98,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,rho_CD8_max,,-0.09742486600060361,0.004947207758253082,0.0935912443187021,0.54,0.46,0.54,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_CD8_T_vac_pro,,0.020115052801011366,0.20427397272398293,0.4009592081074721,0.98,0.02,0.98,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_Th_seed,,-0.09178706186572443,0.06018401786261517,0.1555439491825608,0.72,0.28,0.72,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,rho_pex_max,,-0.07757135854454265,0.026347035770600234,0.12341502112290471,0.67,0.33,0.67,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_pex_diff,exhaustion_checkpoint,-0.11753564531616158,-0.014683271866574286,0.10918102266981128,0.39,0.61,0.61,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_pex_death,,-0.06763998051987803,0.03797648777073202,0.11055699502834539,0.69,0.31,0.69,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_pex_reflux,,-0.07400402428336576,0.03778541210134814,0.1322911170398625,0.68,0.32,0.68,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,rho_Thexh_max,,-0.11943306782590457,-0.0017110662134049662,0.10302887856739051,0.48,0.52,0.52,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_Th_reflux,,-0.09008694483494084,-0.011082678618587182,0.10193792208006096,0.46,0.54,0.54,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,f_nTreg,,-0.10279169650351341,-0.010918120576252974,0.12788689914299528,0.42,0.58,0.58,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,vol_qPSCcell,,-0.09885571825992118,0.0047275248961056605,0.08537242694779429,0.54,0.46,0.54,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,vol_iCAFcell,,-0.10838836029245005,0.011004011021275406,0.12662713272100545,0.58,0.42,0.58,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,vol_myCAFcell,,-0.09890955141857143,-0.002090096069070604,0.10852696575193671,0.48,0.52,0.52,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,vol_apCAFcell,,-0.10262362056197522,-0.014695550053260346,0.10210537593916175,0.4,0.6,0.6,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_CXCL12_deg,,-0.11033413974627639,-0.019340554149892476,0.06262668695593493,0.4,0.6,0.6,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_IL6_deg,,-0.08245244132730854,-0.010561143546967643,0.08503219409065917,0.4,0.6,0.6,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,d_crit_APC,,-0.039731240938130026,0.046787335394166796,0.11965964064099396,0.82,0.18,0.82,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_IL1_sec,icaf_chemokine_exclusion,-0.13480603654793769,-0.008444975926207467,0.09102484427989378,0.43,0.57,0.57,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_IL1_deg,,-0.09815436997419492,-0.008281555644357529,0.11660518249241826,0.47,0.53,0.53,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,IL1_50,,-0.161836378761978,-0.02705393093612519,0.07239484837235924,0.35,0.65,0.65,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,n_IL1,,-0.08490843230450072,0.016004678862108386,0.12258569457386682,0.62,0.38,0.62,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,TGFb_50_IL1R1,,-0.07937941811522678,0.029573027499849032,0.11948083009183592,0.67,0.33,0.67,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,Emax_IL1R1,,-0.1403713187673946,0.005531455909156321,0.08622711739303164,0.54,0.46,0.54,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,TGFb_50_CAF_act,,-0.1438906833476623,-0.028094920972663584,0.10014585188119458,0.37,0.63,0.63,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,TGFb_50_col_sec,,-0.10530961373853931,-0.008163954168837884,0.08830401016638872,0.45,0.55,0.55,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_cDC1_Ag_transfer,antigenicity_priming,-0.21383008121820862,-0.09412757438745617,0.032425775399495746,0.13,0.87,0.87,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,p1_50,antigenicity_priming,-0.018249391739143445,0.10888687296124112,0.23600346126414912,0.9,0.1,0.9,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,p1_II_50,antigenicity_priming,-0.01700481858797288,0.07115684190892482,0.16852778129786686,0.91,0.09,0.91,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,f_active_TGFb,mycaf_desmoplasia,-0.07983951291469178,0.08396000540844396,0.2621542712053197,0.78,0.22,0.78,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,Ve_T,mycaf_desmoplasia,-0.2308974870294348,-0.08680815676915145,0.06570879243671814,0.13,0.87,0.87,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_Th_basal_exh,exhaustion_checkpoint,-0.052526177558745474,0.049891436184188134,0.1574658465446329,0.78,0.22,0.78,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_TGFb_Th_exh,,-0.1141361143208348,-0.029691074585005833,0.0658540744891243,0.28,0.72,0.72,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,TGFb_50_Th_exh,,-0.04050540336544317,0.0503797002142148,0.12567355717354428,0.79,0.21,0.79,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,IFNg_50_ind,exhaustion_checkpoint,-0.10359457578671338,-0.01153608205280705,0.08544759326133716,0.42,0.58,0.58,negative
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,PD1_50,exhaustion_checkpoint,-0.06364695546910816,0.03132999948666711,0.12040384200764932,0.71,0.29,0.71,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,n_PD1,,-0.06532725811638941,0.034264071106066094,0.1675251068110126,0.67,0.33,0.67,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,k_P1_deg,,-0.10118312878671178,0.03713500129205613,0.14173669907547104,0.67,0.33,0.67,positive
+gvax_cd8_treg_log2_fc,GVAX + Cy vs untreated,APC_PDL1_base,exhaustion_checkpoint,-0.054702281743010235,0.02716448857407497,0.14185948765356493,0.69,0.31,0.69,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_Treg_pro,,-0.04997833136647842,0.035090697585771616,0.15004175689389856,0.71,0.29,0.71,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_Treg_death,,-0.09947591269435704,0.003147436519694069,0.10041218807878609,0.52,0.48,0.52,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_Treg_pro_tumor,treg_apcaf_tolerance,-0.10883570393869592,-0.020065712870647262,0.08522436618714058,0.37,0.63,0.63,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,rho_Treg_max,treg_apcaf_tolerance,-0.13487758548075018,0.011276759285249027,0.10808177372764131,0.59,0.41,0.59,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,q_Treg_T_in,,-0.08935225891075747,0.025278766052015938,0.14578031962487728,0.57,0.43,0.57,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_TGFb_Tsec,,-0.08849503164638109,0.005358614044710263,0.14361900189706614,0.54,0.46,0.54,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_CCL2_sec,suppressive_myeloid,-0.13778823696183928,-0.0023308139002162233,0.12308863690078811,0.49,0.51,0.51,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_MDSC_rec,suppressive_myeloid,-0.09740425866369203,0.0440403985286641,0.15779300065311405,0.69,0.31,0.69,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_Mac_rec,suppressive_myeloid,-0.06282024394051725,0.04395458142552301,0.16000671957637194,0.76,0.24,0.76,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_M2_pol,,-0.09402578357451294,0.012898976882507867,0.14152121826842365,0.56,0.44,0.56,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_M1_pol,,-0.1020838139890163,0.01830892778863928,0.11978072166037547,0.65,0.35,0.65,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_C_CD8_exh,exhaustion_checkpoint,-0.0838500000360758,0.04625724896462256,0.23395555586858033,0.7,0.3,0.7,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_stiff_CD8_exh,,-0.1072047334075947,0.01977060278500203,0.16429970945756733,0.63,0.37,0.63,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_C1_growth,growth_angiogenesis,-0.14334278573714831,0.004930796918431926,0.1765293365029844,0.54,0.46,0.54,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,K_initial,,-0.11564055292964379,0.0044003526272287105,0.1035517300264246,0.52,0.48,0.52,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,initial_tumour_diameter,growth_angiogenesis,-0.06980561232015728,0.057153666080143335,0.2608287182288959,0.76,0.24,0.76,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,N_IL2_CD4,,-0.15745967833088564,-0.03154000753802576,0.09147854905328401,0.29,0.71,0.71,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,N_IL2_CD8,,-0.31036630288194794,-0.15073985842855125,0.02321335351526537,0.11,0.89,0.89,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,n_CD8_clones,antigenicity_priming,-0.39214197631350134,-0.23089992660467412,0.03868755537513222,0.06,0.94,0.94,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,n_CD4_clones,antigenicity_priming,-0.3577933228961619,-0.20483847757188337,0.0168568902724346,0.07,0.93,0.93,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,phi_col_50_Kmax,,-0.11698052925632517,-0.008368505166417023,0.09339591266135305,0.45,0.55,0.55,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_col_myCAF_sec,mycaf_desmoplasia,-0.09805310516823536,0.015444918062006655,0.11298611142766538,0.6,0.4,0.6,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,f_col_basal,,-0.08830498003787207,0.00934459344096546,0.11376199869910163,0.62,0.38,0.62,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_PSC_to_myCAF,mycaf_desmoplasia,-0.08938017517159487,0.018932681747585334,0.11794315706318144,0.7,0.3,0.7,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_PSC_to_iCAF,icaf_chemokine_exclusion,-0.09876885089139162,0.009699522802829024,0.10990053785241637,0.62,0.38,0.62,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_PSC_to_apCAF,treg_apcaf_tolerance,-0.11112536888807932,-0.008100401524481762,0.12837330904306446,0.48,0.52,0.52,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,phi_col_ref,mycaf_desmoplasia,-0.08433135956940249,0.041559563884097775,0.16694845940920938,0.67,0.33,0.67,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,phi_col_max,,-0.07506218077546191,0.016013878376641186,0.14113656512568443,0.63,0.37,0.63,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,rho_collagen,,-0.11444429062813186,-0.010144979957084372,0.08866359514705424,0.45,0.55,0.55,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,d_pore_ref,,-0.09741677120484521,0.03960161500489687,0.171895879022333,0.7,0.3,0.7,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,n_pore,,-0.12079877252404018,-0.019114756026695406,0.09882035477727613,0.39,0.61,0.61,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,d_crit_T,,-0.14932726049898323,-0.02067881171715076,0.08585368586223674,0.35,0.65,0.65,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,E_ref,mycaf_desmoplasia,-0.09105364920441103,0.0141554692717288,0.12980395763388247,0.63,0.37,0.63,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,n_stiff,,-0.11141788077277325,-0.017853242685101592,0.12060859765645549,0.35,0.65,0.65,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,E_50_Texh,,-0.12171724144794997,-0.03552157357952794,0.07541289672627861,0.3,0.7,0.7,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,n_Texh,,-0.08233056214031405,0.011847019817599263,0.12205198381694003,0.61,0.39,0.61,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,E_50_fib,,-0.13236084942980428,-0.009163848140278581,0.08935763066762911,0.45,0.55,0.55,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,n_fib,,-0.11766431494926322,-0.00046772749488124875,0.12129337807777761,0.5,0.5,0.5,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_col_deg,,-0.12251629017044709,-0.007463289781429653,0.1252103203706548,0.46,0.54,0.54,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_MMP_M2,,-0.09503140859062374,0.017943934825231843,0.10518056538919585,0.61,0.39,0.61,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,phi_cross_50,mycaf_desmoplasia,-0.15421523592683833,-0.040532911416483214,0.0842214142729934,0.3,0.7,0.7,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,K_stiff_niche,mycaf_desmoplasia,-0.12034776549551753,0.008013575732209677,0.13969379768044946,0.54,0.46,0.54,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_qpsc_death,,-0.07653665753721801,0.01165177146741276,0.10073919043438478,0.62,0.38,0.62,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_iCAF_death,,-0.09827613391890244,-0.0003926972758895726,0.09463488219600356,0.5,0.5,0.5,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_myCAF_death,,-0.14795328116374,-0.008889075596545368,0.11538262354650532,0.45,0.55,0.55,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_apCAF_death,,-0.06449883300329075,0.04829318313773481,0.14954983815848832,0.83,0.17,0.83,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,R50_Treg,treg_apcaf_tolerance,-0.1077396374961556,-0.0037377176008878722,0.11577822457897764,0.48,0.52,0.52,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_CAF_encounter,,-0.11923973573287774,-0.012739037194307013,0.10365944026456647,0.43,0.57,0.57,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_CAF_const,,-0.10248410607971445,-0.002446523087729886,0.08565928619080357,0.47,0.53,0.53,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_vas_Csec,growth_angiogenesis,-0.08444759708697883,0.029894473133090703,0.1576702713106799,0.64,0.36,0.64,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_vas_deg,,-0.13119784241533045,-0.015572356953677171,0.08331976162034549,0.42,0.58,0.58,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,VEGF_50,growth_angiogenesis,-0.13314366353404844,-0.0012588603161661194,0.0933975541183929,0.5,0.5,0.5,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_CD8_pro,,-0.1946045325665359,-0.051143971538187546,0.0414394618632307,0.18,0.82,0.82,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_CD8_death,,-0.12449975581820552,-0.01453549971452687,0.096895830308598,0.41,0.59,0.59,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_TGFb_sec_myCAF,mycaf_desmoplasia,-0.11961787625440774,0.0011264842528923204,0.10205136432207182,0.51,0.49,0.51,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,TGFb_baseline,mycaf_desmoplasia,-0.13625621321274886,0.01305062855574594,0.12176717809627004,0.59,0.41,0.59,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_CCL2_deg,,-0.10251560791879492,0.013832721039406179,0.13213059512370737,0.61,0.39,0.61,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_C1_death,,-0.08244454163098389,0.024475319203569657,0.1358672997967148,0.59,0.41,0.59,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_Th_to_Treg,treg_apcaf_tolerance,-0.08701127780982444,0.018887202063162065,0.13369451685729625,0.58,0.42,0.58,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,Emax_ArgI_Treg,suppressive_myeloid,-0.11675744904347472,0.017208411173103275,0.1259959265374766,0.6,0.4,0.6,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_MDSC_death,,-0.102074126776488,0.00326048038762739,0.1302551684396663,0.51,0.49,0.51,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,cDC1_recruit_target_T,antigenicity_priming,-0.33204020846359805,-0.1629937740746409,0.05489310123213303,0.12,0.88,0.88,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,cDC2_recruit_target_T,,-0.06371493020873707,0.03571391630985053,0.15302983916889265,0.67,0.33,0.67,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,APC0_cDC1_LN,,-0.05610678958695678,0.025880631344633774,0.150325558906616,0.75,0.25,0.75,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,APC0_cDC2_LN,,-0.1276016019029898,-0.011623296212384863,0.08392609431150093,0.46,0.54,0.54,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_APC_mat_cDC1,antigenicity_priming,-0.274132882210274,-0.12978970973876525,0.01401414682687227,0.07,0.93,0.93,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_APC_mat_cDC2,antigenicity_priming,-0.12910039364223305,-0.04714418320489294,0.09405243991005645,0.3,0.7,0.7,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,HMGB1_50,,-0.13968098776633742,-0.010851672084790223,0.077446305998975,0.46,0.54,0.54,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,HMGB1_50_ID,,-0.09556613937105023,0.012391684729541635,0.11804169502770676,0.62,0.38,0.62,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_reinvig,exhaustion_checkpoint,-0.09230226682963942,0.07753544907012544,0.23913457300244917,0.79,0.21,0.79,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,TGFb_50_APC,,-0.11142782511094161,-0.03215413151786826,0.04549973343287745,0.29,0.71,0.71,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_IL6_sec_iCAF,icaf_chemokine_exclusion,-0.10574310924194738,0.022241422603206353,0.1273335158727151,0.71,0.29,0.71,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_Mac_death,,-0.12199558800510764,-0.015277490138106961,0.10654253252312264,0.36,0.64,0.64,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,rho_Mac_max,,-0.1329722320560433,0.008552778587470868,0.11138503185242524,0.6,0.4,0.6,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_Treg_act,,-0.08176826225792176,-0.0022291824660278115,0.104331913145392,0.46,0.54,0.54,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,CCL2_50,,-0.1562755338522649,-0.035397267489762456,0.07591366570179373,0.35,0.65,0.65,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,TGFb_50_Th2Treg,,-0.11033078758404168,0.005130747893232814,0.09091949107838411,0.52,0.48,0.52,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,TGFb_50_M2pol,,-0.10791543351868414,0.006051528530805246,0.1084208395974522,0.53,0.47,0.53,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_APC_mig,,-0.10310006307888885,0.0040254409971637204,0.1252693378696581,0.53,0.47,0.53,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,EC50_GMCSF,,-0.12355370972368736,-0.026195437888238658,0.06912553513400913,0.31,0.69,0.69,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,r_PDL1_IFNg,exhaustion_checkpoint,-0.1291366667354108,-0.0021074618611543294,0.12975304687198427,0.47,0.53,0.53,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_IFNg_deg,,-0.08289888254707845,0.001384183901391525,0.11964716659565972,0.5,0.5,0.5,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_IFNg_response,effector_t_inflamed,-0.10888533315748104,-0.02937962352252884,0.0980298895244675,0.36,0.64,0.64,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_IL2_sec,,-0.1647353658635715,-0.05633588520478623,0.0999844651134864,0.25,0.75,0.75,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_IL2_deg,,-0.12565234501598438,0.02388693726637385,0.1128326441920179,0.64,0.36,0.64,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,w_IL2_help,effector_t_inflamed,-0.13703435909008274,-0.029248125077727234,0.07918951202431579,0.27,0.73,0.73,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,kappa_IL2_Treg,treg_apcaf_tolerance,-0.11293505513860437,0.0151594644274353,0.1160675137762407,0.57,0.43,0.57,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,V_niche,,-0.06042094419286107,0.03364245836630632,0.13771276928352816,0.72,0.28,0.72,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_IL10_sec,suppressive_myeloid,-0.09606598767207465,-0.0024883719572414502,0.1098316138842003,0.47,0.53,0.53,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_IL10_sec_Treg,treg_apcaf_tolerance,-0.10814769367696066,-0.005832078779233831,0.11574563101631234,0.48,0.52,0.52,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_IL10_sec_MDSC,suppressive_myeloid,-0.053235556903507786,0.033944815288745364,0.1306467532802666,0.69,0.31,0.69,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_IL10_deg,,-0.12936685403366058,-0.015882735524571395,0.0958243443782159,0.44,0.56,0.56,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,IL10_50_M2,,-0.10886890307419554,-0.001249982413344907,0.1212647624895322,0.49,0.51,0.51,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,IL10_50_APC,,-0.08809124891030728,0.03834227476974392,0.1123291521138812,0.64,0.36,0.64,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,IL10_50_Treg,,-0.11714475184094003,0.016270082327349188,0.11807157954193079,0.63,0.37,0.63,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_CD4_pro,,-0.08904065961353383,0.005578304534193342,0.10776311330810145,0.55,0.45,0.55,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_CD4_death,,-0.10934062311423863,-0.005475661067920748,0.09343388220644513,0.48,0.52,0.52,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_M1_phago,,-0.1306126345728419,-0.03461722484554079,0.07408671898710849,0.38,0.62,0.62,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_myCAF_prolif,mycaf_desmoplasia,-0.12933889028010925,0.003481323031586562,0.09412794301235101,0.53,0.47,0.53,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_iCAF_prolif,icaf_chemokine_exclusion,-0.06169160101511206,0.022656768220733328,0.11766825533134992,0.73,0.27,0.73,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_apCAF_prolif,treg_apcaf_tolerance,-0.10243665225353207,0.005322833335754219,0.10404579612004843,0.55,0.45,0.55,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_TGFb_Msec,suppressive_myeloid,-0.09822730116820588,0.007052582773358814,0.12034226572364186,0.54,0.46,0.54,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_Treg_CD8_exh,treg_apcaf_tolerance,-0.11161524146305865,0.03330802590165896,0.16569838023967404,0.63,0.37,0.63,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,TGFb_50_Teff,,-0.11200603597206944,-0.026386842639098507,0.09109044804874974,0.39,0.61,0.61,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,K_M1_phago,,-0.12045475528961633,-0.006834646989852276,0.09359259586895137,0.46,0.54,0.54,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_IL12_sec,antigenicity_priming,-0.22293016351644554,-0.0957853989135246,0.05805821352318557,0.11,0.89,0.89,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_IL12_Msec,effector_t_inflamed,-0.11294744852099099,-0.0007258204679364521,0.104172670969995,0.49,0.51,0.51,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_CXCL12_sec_iCAF,icaf_chemokine_exclusion,-0.08571081751002878,0.004798931751915927,0.10424989565896607,0.53,0.47,0.53,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,CXCL12_50_Texcl,,-0.12913874569625863,-0.02015003066823242,0.0681588629045851,0.34,0.66,0.66,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_cell_clear,,-0.12487017711121524,-0.0008958405742041176,0.09912141415987012,0.48,0.52,0.52,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,N_div_base,,-0.2632049730970405,-0.1253415408569257,0.08858674595886087,0.16,0.84,0.84,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,N_div_costim,,-0.21039574049547827,-0.06454822221855397,0.06352914052229985,0.29,0.71,0.71,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_IL2_cons,,-0.10904286020261951,0.011755846384465096,0.12388248573091848,0.6,0.4,0.6,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,IL2_50,,-0.1236976344960272,-0.01757504021944787,0.13328020085024875,0.43,0.57,0.57,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,Q_nCD8_thym,,-0.09049212329991317,0.00860922800316365,0.11806532809525662,0.56,0.44,0.56,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_mAPC_death,,-0.11530345759603608,0.011597243659792728,0.12979101288166664,0.57,0.43,0.57,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_NO_sec,suppressive_myeloid,-0.09897205071034093,0.015925505296064263,0.14286455991929967,0.58,0.42,0.58,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_ArgI_sec,suppressive_myeloid,-0.08055459341105181,0.02591362544489692,0.11022798599622882,0.62,0.38,0.62,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,ArgI_50_Teff,,-0.0836224064231073,0.008505105991855872,0.11255391299959276,0.57,0.43,0.57,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,NO_50_Teff,,-0.11833390966030688,0.008806672482527683,0.10045080018355036,0.57,0.43,0.57,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,ArgI_50_Treg,,-0.08136779464526017,0.021787488314604524,0.1346561190576886,0.64,0.36,0.64,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_IFNg_Tsec,effector_t_inflamed,-0.10424819744581072,-0.0020842466653333037,0.0935613184803367,0.49,0.51,0.51,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_vas_growth,growth_angiogenesis,-0.08767512335372113,0.037076573839637084,0.17073622775434394,0.65,0.35,0.65,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_vas_decay,mycaf_desmoplasia;growth_angiogenesis,-0.15995629441103215,0.008994246441838766,0.10434674732598552,0.55,0.45,0.55,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,K_C2_recruit,,-0.07716453459086621,0.02549801613417525,0.13562603600422277,0.69,0.31,0.69,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_vas_Msec,,-0.11732563476166319,-0.008626489601787666,0.06854596741638526,0.4,0.6,0.6,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,IL12_50,,-0.10903331039748845,-0.008875572724372817,0.12884951486644106,0.44,0.56,0.56,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,IL6_50_MDSC,,-0.07299373562243364,0.022243461826009916,0.13050805050989062,0.63,0.37,0.63,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,IL6_50_M2,,-0.10097560746340929,-0.006139703252325339,0.07626911913649777,0.44,0.56,0.56,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_vas_myCAF_sec,mycaf_desmoplasia;growth_angiogenesis,-0.09114190565386204,0.010417812491753723,0.11463913845014934,0.53,0.47,0.53,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_GVAX_clearance,,-0.08639073854402071,0.005550331139303849,0.12574712569815696,0.52,0.48,0.52,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_GMCSF_prod,,-0.10024118699111038,0.005771633598616364,0.10264293116183765,0.56,0.44,0.56,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_GMCSF_deg,,-0.10359447138243018,-0.011594433214148738,0.11561973278879409,0.44,0.56,0.56,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_APC_recruit_ID,,-0.12988205571938335,0.005721163060808247,0.07094001646927617,0.52,0.48,0.52,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_APC_mature_ID,antigenicity_priming,-0.19180079016128618,-0.06627495063776662,0.0689383682588088,0.18,0.82,0.82,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,EC50_P1_mature,antigenicity_priming,-0.014569754591386241,0.09990434202342383,0.2615462120299516,0.89,0.11,0.89,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_APC_mig_ID_LN,antigenicity_priming,-0.14074787886027312,-0.051502666387482604,0.061672984699694205,0.24,0.76,0.76,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,K_APC_mig,,-0.11599492473430517,-0.007690971327235388,0.0797365575191161,0.47,0.53,0.53,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,y_Ag_per_cell,,-0.12030288220300399,-0.01204670976764439,0.09076401784397262,0.42,0.58,0.58,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_P1_deg_ID,,-0.11321046923102769,0.004608744410822601,0.10741787302454742,0.52,0.48,0.52,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_GVAX_present,antigenicity_priming,-0.2680707806861847,-0.11885072850022246,0.04765107110279152,0.12,0.88,0.88,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_Cy_clear,,-0.13547564441108387,-0.024795305736749478,0.09489111272727417,0.33,0.67,0.67,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_Cy_Treg_deplete,,-0.12621871257864478,-0.013356626291273948,0.07223407055610945,0.36,0.64,0.64,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,Cy_50_Treg,,-0.09125755413111149,0.007758234172644551,0.13615028234052942,0.57,0.43,0.57,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_Cy_eff_decay,,-0.14859055315978292,-0.020372288679835704,0.08071566254289161,0.43,0.57,0.57,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,Emax_Cy_Treg,,-0.08827718908646096,0.01915845617124511,0.11248204697097047,0.57,0.43,0.57,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_T_activation_per_APC,,-0.14842976145420816,-0.029312581942183266,0.09495199376845358,0.35,0.65,0.65,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,f_epitope_spread,antigenicity_priming,-0.34526362603542415,-0.20151351713364535,-0.009301585730046098,0.05,0.95,0.95,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,f_help_indep,antigenicity_priming,-0.13616036687428942,-0.039803660137567864,0.09546563219407554,0.31,0.69,0.69,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,Th_50_help,,-0.08602098523904435,0.003313953338074531,0.0920448938993658,0.53,0.47,0.53,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,Th_50_div,,-0.14910046400708804,0.004088822278379857,0.08916042428337324,0.55,0.45,0.55,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,v_T_search_volume,mycaf_desmoplasia,-0.09834984282608825,0.021828281827812608,0.1476179434125425,0.65,0.35,0.65,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,p_T_kill_per_contact,effector_t_inflamed,-0.14586277593804567,-0.030982085850019853,0.09923703559267678,0.37,0.63,0.63,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_CD8_basal_exh,exhaustion_checkpoint,-0.2585314700728014,-0.02939850179337157,0.15708233856384926,0.42,0.58,0.58,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,K_C_exh,exhaustion_checkpoint,-0.14503120106802558,0.004469149633762375,0.1777463460925551,0.51,0.49,0.51,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,q_nCD8_LN_in,,-0.17808596923642586,-0.04905959415816015,0.05882446829106395,0.21,0.79,0.79,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,q_nCD8_P_out,,-0.1733767194642631,-0.08031276465160259,0.055427402521171044,0.16,0.84,0.84,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,q_CD8_P_in,,-0.10867975189390379,0.027612672710979193,0.13505444761029523,0.68,0.32,0.68,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,q_Treg_P_in,,-0.08161590267210952,0.027591857051770093,0.15290300974600185,0.66,0.34,0.66,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_APC_recruit0,,-0.062404540228647054,0.03694687765110298,0.13969293668635224,0.72,0.28,0.72,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,CD28_CD8X_50,,-0.10602596029565112,0.01137741922342679,0.1200397679708728,0.58,0.42,0.58,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_APC_death,,-0.0675849840213593,0.019773255614050224,0.11538590135137258,0.71,0.29,0.71,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_nCD8_death,,-0.11328409908490109,-0.01625052890252792,0.1003834681951614,0.37,0.63,0.63,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_nTreg_death,,-0.11529797610015395,-0.008059523402344618,0.10183440875931563,0.46,0.54,0.54,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_CD8_exh_death,,-0.10742328412414694,0.002297149765723384,0.11762221431385159,0.52,0.48,0.52,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_iCAF_to_myCAF,mycaf_desmoplasia,-0.10882546261987236,-0.0027137637861881477,0.13847782705075357,0.48,0.52,0.52,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_myCAF_to_iCAF,mycaf_desmoplasia;icaf_chemokine_exclusion,-0.1252661749655557,0.002729466443027038,0.07811743669355566,0.52,0.48,0.52,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,IL6_50_iCAF,icaf_chemokine_exclusion,-0.07495476151453014,0.008425934284889473,0.10217407479271383,0.57,0.43,0.57,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,f_IL6_iCAF,icaf_chemokine_exclusion,-0.12367142317167958,-0.023183034936996794,0.08373627446747711,0.37,0.63,0.63,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_apCAF_iTreg,treg_apcaf_tolerance,-0.10577393614683113,0.0030366619510329277,0.12978324228449445,0.52,0.48,0.52,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_stroma_support,,-0.07761290747715238,0.015109128541615915,0.10672021727217748,0.58,0.42,0.58,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_stroma_myCAF,,-0.12838881133064042,-0.026430247572086923,0.07805448913411725,0.34,0.66,0.66,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_stroma_iCAF,,-0.14257499810105162,-0.03872955832190993,0.06906478869384854,0.26,0.74,0.74,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_stroma_apCAF,,-0.11898767451276063,0.0034197124336573007,0.11348104394063371,0.54,0.46,0.54,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,f_stroma_max,mycaf_desmoplasia;icaf_chemokine_exclusion,-0.13659204616605514,-0.006132683540586105,0.12023748505448885,0.46,0.54,0.54,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,f_apCAF_of_total,treg_apcaf_tolerance,-0.1100448766941686,0.005753170800313217,0.09415154033947884,0.55,0.45,0.55,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,f_iCAF_of_non_apCAF,mycaf_desmoplasia;icaf_chemokine_exclusion,-0.08883803745324304,-0.0034423177007199073,0.10262945573702921,0.46,0.54,0.54,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_CXCL12_sec_cancer,icaf_chemokine_exclusion,-0.08221005889062688,-0.0065535631312002764,0.11032049085775443,0.45,0.55,0.55,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_Th_pro_tumor,effector_t_inflamed,-0.13157130754195653,-0.004981374641197718,0.11283621269063693,0.46,0.54,0.54,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,rho_Th_max,,-0.10304977054144993,-0.026149213247835753,0.059787931812808275,0.3,0.7,0.7,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_CD8_T_pro,effector_t_inflamed,-0.27588811057793533,-0.09404655267119921,0.056679030934568775,0.18,0.82,0.82,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,rho_CD8_max,,-0.07258936782072331,0.035901166725398975,0.1726621057817195,0.74,0.26,0.74,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_CD8_T_vac_pro,,-0.11266919877242805,0.013818442777886561,0.1332105876534869,0.54,0.46,0.54,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_Th_seed,,-0.07970510391350419,0.010538281209139681,0.1257525123750892,0.58,0.42,0.58,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,rho_pex_max,,-0.08650458330695357,0.008039258607277581,0.11290718037629256,0.58,0.42,0.58,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_pex_diff,exhaustion_checkpoint,-0.23476672194590173,-0.043138297858294455,0.1244153045836496,0.34,0.66,0.66,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_pex_death,,-0.10404014784109308,-0.0015048147529935663,0.10757044582216538,0.5,0.5,0.5,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_pex_reflux,,-0.12017952281387229,0.011658781050477292,0.1211662017121828,0.57,0.43,0.57,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,rho_Thexh_max,,-0.03482392388718513,0.04416006305881913,0.14046001957766652,0.77,0.23,0.77,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_Th_reflux,,-0.08299971069966998,0.0014851767178780647,0.12086542738797308,0.52,0.48,0.52,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,f_nTreg,,-0.07105869454275639,0.02068202676002888,0.14090011766418248,0.64,0.36,0.64,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,vol_qPSCcell,,-0.10495701931011636,-0.014617075712417535,0.08332577531479823,0.44,0.56,0.56,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,vol_iCAFcell,,-0.08854504720300145,0.001800666708249079,0.14212291730791624,0.52,0.48,0.52,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,vol_myCAFcell,,-0.09259305845879862,-0.006334494561279237,0.12278338646196736,0.45,0.55,0.55,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,vol_apCAFcell,,-0.0886574166417764,-0.00988518677102907,0.0925569298388237,0.42,0.58,0.58,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_CXCL12_deg,,-0.11969514514460355,-0.04131239381385994,0.04723107684277892,0.27,0.73,0.73,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_IL6_deg,,-0.10081670800929289,0.004201158573368266,0.11414845303788763,0.53,0.47,0.53,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,d_crit_APC,,-0.1176452366373023,-0.014941655343579326,0.1009310032277994,0.45,0.55,0.55,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_IL1_sec,icaf_chemokine_exclusion,-0.09641798208595052,0.008465455847163378,0.09045358352245965,0.52,0.48,0.52,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_IL1_deg,,-0.07649485922193631,0.010542803468920363,0.11570389522559177,0.61,0.39,0.61,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,IL1_50,,-0.1403602682738426,-0.01685730259964919,0.09318560051174946,0.38,0.62,0.62,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,n_IL1,,-0.13267680332174792,-0.0074251128402107,0.16452956041567673,0.46,0.54,0.54,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,TGFb_50_IL1R1,,-0.12312769983066585,0.003948419991126075,0.08652605752336104,0.56,0.44,0.56,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,Emax_IL1R1,,-0.14616413993718505,-0.011783271080073373,0.09913245659837532,0.42,0.58,0.58,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,TGFb_50_CAF_act,,-0.10603562327940314,-0.01652095933011527,0.0787233444353231,0.43,0.57,0.57,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,TGFb_50_col_sec,,-0.1129251042482567,-0.01751916280305761,0.08112617099119841,0.39,0.61,0.61,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_cDC1_Ag_transfer,antigenicity_priming,-0.21746948544781405,-0.09496365990962216,0.05010590221381914,0.14,0.86,0.86,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,p1_50,antigenicity_priming,0.004087297101380324,0.11673447606255744,0.25183576161457244,0.95,0.05,0.95,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,p1_II_50,antigenicity_priming,-0.08555369799632603,0.09630237760474093,0.2355487631175816,0.83,0.17,0.83,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,f_active_TGFb,mycaf_desmoplasia,-0.11599418616627546,0.025832379207977964,0.1358659547570319,0.62,0.38,0.62,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,Ve_T,mycaf_desmoplasia,-0.11556182748706426,-0.010654340079862362,0.11195499073686815,0.47,0.53,0.53,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_Th_basal_exh,exhaustion_checkpoint,-0.21228479725425212,-0.0011680353658742701,0.15380505477598844,0.49,0.51,0.51,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_TGFb_Th_exh,,-0.10856001658396025,0.010553599297233165,0.12687629063616443,0.54,0.46,0.54,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,TGFb_50_Th_exh,,-0.06975137637063976,0.011361756286721592,0.1396514166622607,0.55,0.45,0.55,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,IFNg_50_ind,exhaustion_checkpoint,-0.10326724642685223,0.01618463415523906,0.15716321500805716,0.58,0.42,0.58,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,PD1_50,exhaustion_checkpoint,-0.13840860033344818,0.07426570540698255,0.34527918233983457,0.7,0.3,0.7,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,n_PD1,,-0.11942966050692053,-0.01741981431540101,0.09474879432608789,0.37,0.63,0.63,negative
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,k_P1_deg,,-0.11162925429035717,0.00608096436230934,0.11849350569922308,0.55,0.45,0.55,positive
+nivo_cd8_treg_log2_fc,Added nivolumab vs GVAX + Cy,APC_PDL1_base,exhaustion_checkpoint,-0.19788252725376154,-0.022224905496007953,0.181900607397319,0.44,0.56,0.56,negative

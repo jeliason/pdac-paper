@@ -1,0 +1,9 @@
+axis,axis_label,estimand,q05,median,q95,fraction_positive,fraction_negative,sign_consistency,direction
+mycaf_desmoplasia,myCAF desmoplasia,mean standardized score: high minus lower remodeling,-0.29502765109329476,0.10451711438989211,0.42150252279749745,0.78,0.22,0.78,positive
+icaf_chemokine_exclusion,iCAF chemokine exclusion,mean standardized score: high minus lower remodeling,-0.1968877702352911,0.046113309096661524,0.3041445313293118,0.64,0.36,0.64,positive
+suppressive_myeloid,Suppressive myeloid,mean standardized score: high minus lower remodeling,-0.20811985670768537,-0.022065287573277546,0.28931996760739237,0.46,0.54,0.54,negative
+treg_apcaf_tolerance,Treg/apCAF tolerance,mean standardized score: high minus lower remodeling,-0.232451476175718,0.07320115016728437,0.2767386200647188,0.62,0.38,0.62,positive
+effector_t_inflamed,Effector-T inflamed,mean standardized score: high minus lower remodeling,-0.47221633564140847,-0.2202100610741929,0.08308477013002119,0.1,0.9,0.9,negative
+growth_angiogenesis,Growth/angiogenesis,mean standardized score: high minus lower remodeling,-0.33719295960417167,0.012825607973538832,0.28355842028258005,0.53,0.47,0.53,positive
+antigenicity_priming,Antigenicity/priming,mean standardized score: high minus lower remodeling,-0.8215376208899182,-0.5479699981983824,-0.24612947985570258,0.0,1.0,1.0,negative
+exhaustion_checkpoint,Exhaustion/checkpoint,mean standardized score: high minus lower remodeling,-0.26626609515573485,0.005812301670474741,0.33183805152512097,0.52,0.48,0.52,positive

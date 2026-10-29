@@ -1,0 +1,3 @@
+threshold_percent,q05_patient_fraction,median_patient_fraction,q95_patient_fraction,populations_with_any_responder,populations_with_at_least_five_responders,maximum_responders_in_one_population
+10,0.0,0.009135997033466209,0.10878137429707858,69,37,67
+20,0.0,0.0,0.03106560559006211,46,12,26
