@@ -20,6 +20,7 @@
 % the newly added biomarker Results subsection and figure blue for review.
 \DeclareRobustCommand{\revision}[1]{#1}
 \DeclareRobustCommand{\newrevision}[1]{\textcolor{blue}{#1}}
+\DeclareRobustCommand{\sessionrevision}[1]{\textcolor{red}{#1}}
 \usepackage{caption}
 \captionsetup[table]{skip=8pt}
 \usepackage{placeins}
@@ -34,34 +35,40 @@
   citecolor=PaperLinkBlue,
   urlcolor=PaperLinkBlue
 ]{hyperref}
-\pdfstringdefDisableCommands{\def\revision#1{#1}\def\newrevision#1{#1}}
+\pdfstringdefDisableCommands{\def\revision#1{#1}\def\newrevision#1{#1}\def\sessionrevision#1{#1}}
 \input{generated/results_macros.tex}
 
-\title{A calibrated virtual population model of pancreatic cancer
+\title{A calibrated virtual population \sessionrevision{quantitative systems pharmacology} model of pancreatic cancer
 heterogeneity and neoadjuvant immunotherapy response}
 % Author order follows reports_and_slides/pdac_virtual_population/notes_from_sasha.md, slide 28.
 % TODO: Confirm affiliations for Christenson, Downing, Jaffee, and Deshpande
 % with the co-authors before submission; do not infer current affiliations.
 \author{\parbox{0.95\textwidth}{\centering
-\revision{Joel Eliason\textsuperscript{1}, Chase Christenson, Samantha Downing,\\
-Elizabeth M. Jaffee, Atul Deshpande, and Aleksander Popel\textsuperscript{1}\\[4pt]
+\revision{Joel Eliason\textsuperscript{1}, Chase Christenson\sessionrevision{\textsuperscript{2}}, Samantha Downing\sessionrevision{\textsuperscript{1}},\\
+\sessionrevision{Eric S. Christenson\textsuperscript{2},}\\
+Elizabeth M. Jaffee\sessionrevision{\textsuperscript{2,3,4}}, Atul Deshpande\sessionrevision{\textsuperscript{2,3,4}}, and Aleksander Popel\textsuperscript{1}\sessionrevision{\textsuperscript{,2}}\\[4pt]
 \small \textsuperscript{1}Department of Biomedical Engineering, Johns Hopkins University,\\
-Baltimore, Maryland, USA}}}
+Baltimore, Maryland, USA\\
+\sessionrevision{\textsuperscript{2}Department of Oncology, Sidney Kimmel Comprehensive Cancer Center,\\
+The Johns Hopkins University School of Medicine, Baltimore, Maryland, USA\\
+\textsuperscript{3}Convergence Institute, Johns Hopkins University, Baltimore, Maryland, USA\\
+\textsuperscript{4}Bloomberg-Kimmel Immunotherapy Institute for Cancer Immunotherapy,\\
+Johns Hopkins University School of Medicine, Baltimore, Maryland, USA}}}}
 \date{}
 
 \hypersetup{
-  pdftitle={A calibrated virtual population model of pancreatic cancer
+  pdftitle={A calibrated virtual population quantitative systems pharmacology model of pancreatic cancer
     heterogeneity and neoadjuvant immunotherapy response},
-  pdfauthor={Joel Eliason, Chase Christenson, Samantha Downing, Elizabeth M. Jaffee, Atul Deshpande, and Aleksander Popel}
+  pdfauthor={Joel Eliason, Chase Christenson, Samantha Downing, Eric S. Christenson, Elizabeth M. Jaffee, Atul Deshpande, and Aleksander Popel}
 }
 
 \begin{document}
 
 \maketitle
 
-\noindent\revision{Correspondence: Aleksander Popel. Email: \href{mailto:apopel@jhu.edu}{\textcolor{blue}{apopel@jhu.edu}}.}
+\noindent\revision{Correspondence: \sessionrevision{Joel Eliason, PhD. Email: \href{mailto:joel.eliason119@gmail.com}{joel.eliason119@gmail.com}}.}
 
-\noindent\revision{[Author review: affiliations for C.C., S.D., E.M.J., and A.D.,
+\noindent\revision{[Author review: affiliations for C.C., S.D., \sessionrevision{E.S.C.,} E.M.J., and A.D.,
 and any additional affiliation for A.S.P., remain to be confirmed.]}
 
 \begin{abstract}
@@ -101,7 +108,7 @@ suppression.
 
 The stromal and immune systems that shape this variation are themselves
 heterogeneous. Pancreatic tumors contain inflammatory, myofibroblastic, and
-antigen-presenting cancer-associated fibroblast states whose phenotypes and
+antigen-presenting cancer-associated fibroblast \sessionrevision{(CAF)} states whose phenotypes and
 functions depend on competing cytokine signals
 \citep{ohlund2017fibroblasts,elyada2019apcaf,biffi2019caf}. Fibroblast-derived
 matrix and chemokine programs can restrict immune access, while collagen
@@ -160,21 +167,22 @@ distributions, their joint behavior, and early tissue remodeling.
 The present model builds on a cumulative QSP lineage. The systemic model of \citet{wang2022macrophages} linked tumor
 growth, antigen presentation, T-cell dynamics, macrophage polarization,
 checkpoint binding, and antibody pharmacokinetics in triple-negative
-breast cancer. The spatial HCC model of
+breast cancer. The spatial \sessionrevision{hepatocellular carcinoma (HCC)} model of
 \citet{zhang2024spatial} connected nivolumab/cabozantinib simulations with
 clinical spatial multi-omics measurements. The subsequent work of
-\citet{zhang2026hcc} added fibroblast mechanisms and spatial calibration to
+\citet{zhang2026hcc} added fibroblast \sessionrevision{and extracellular matrix} mechanisms and spatial calibration to
 investigate stromal regulation of immunotherapy response. These studies
-provide a mechanistic foundation, but they do not by themselves represent the
-PDAC-specific stromal states, dendritic-cell specialization, local exhaustion
-niches, or neoadjuvant GVAX protocol needed here.
+provide the mechanistic foundation for integrating PDAC-specific stromal
+states, dendritic-cell specialization, local exhaustion niches, and the
+neoadjuvant GVAX protocol in a single framework.
 
 In this study, we extended the inherited framework to represent
 PDAC-specific stromal, immune, and vaccine mechanisms and assembled a
 source-backed dataset spanning untreated disease, progression, and neoadjuvant
 GVAX with low-dose cyclophosphamide, with or without nivolumab. Targeted
 mechanistic experiments informed parameter distributions before the clinical
-data calibrated population characteristics. We evaluated fit to the retained
+data calibrated population characteristics. \sessionrevision{We describe this calibration using
+prior and posterior probability distributions for population parameters.} We evaluated fit to the retained
 measurements, parameter learning, paired treatment responses, and transfer of
 predicted immune-cell distributions and associations to an independent cohort.
 
@@ -201,7 +209,7 @@ iCAF, myCAF, and apCAF states and links these phenotypes to soluble \revision{cy
 (such as IL-6 and CXCL12), collagen accumulation, tissue mechanics, immune
 exclusion, and local \revision{tumor-}carrying capacity. The previous aggregate
 antigen-presenting-cell module is expanded
-into cDC1 and cDC2 lineages with distinct recruitment, maturation, migration,
+into \sessionrevision{conventional dendritic cell (cDC) lineages} cDC1 and cDC2 with distinct recruitment, maturation, migration,
 and antigen-presentation routes. T-cell dynamics distinguish functional,
 progenitor-exhausted, and terminally exhausted CD8 states and include local
 cytokine niches, stromal entry barriers, regulatory T-cell homeostasis, and
@@ -274,7 +282,9 @@ contributed \BaselineStatistics{} statistics from \BaselineCohorts{} cohorts. Un
 \ProgressionStatistics{} tumor-growth statistics. The neoadjuvant evidence comprised
 \GvaxStatistics{} statistics from the GVAX arm and \CombinationStatistics{} from the GVAX plus nivolumab arm of the same randomized
 platform study. Baseline calibration therefore draws on multiple studies,
-whereas treatment calibration is concentrated in one small trial.
+whereas treatment calibration is concentrated in one small trial. Together,
+these sources define calibration targets across untreated disease, progression,
+and treatment-induced immune remodeling.
 
 The dataset spans immune and stromal composition, collagen, soluble mediators,
 circulating CD8 abundance, and tumor growth. Fractions were the most common
@@ -491,8 +501,8 @@ cancer-associated fibroblast.}
 \end{figure}
 \FloatBarrier
 
-\subsection{Paired virtual-patient simulations reveal heterogeneous
-immunotherapy responses}
+\subsection{Paired virtual-patient simulations reveal heterogeneous \sessionrevision{responses to
+GVAX, low-dose cyclophosphamide, and nivolumab}}
 
 Treatment effects were evaluated using the pharmacodynamic and
 mechanistic endpoints in Table~\ref{tab:biological-endpoints}.
@@ -729,7 +739,7 @@ CD163-positive densities for 486 quality-controlled APACT tumors. Digitization
 of Figure~6a recovered \ExternalDigitizedPairs{} pairs for an approximate
 publication-level assessment (Figure~\ref{fig:external-sivakumar}). CD163 was
 compared with modeled M2-like macrophages and, as a sensitivity mapping, total
-TAM density.
+\sessionrevision{tumor-associated macrophage (TAM)} density.
 
 The external CD8 mean was consistent with the calibrated population, but its
 distributional shape was only partly reproduced. The digitized mean was
@@ -883,7 +893,7 @@ assumption, making alternative covariance structures a priority for testing
 predicted response heterogeneity.
 
 Calibration also cannot recover spatial organization or mechanisms absent from
-the ODE system. Emulator and classifier performance was checked on held-out QSP
+the \sessionrevision{ordinary differential equation (ODE)} system. Emulator and classifier performance was checked on held-out QSP
 simulations, omitted-coordinate uncertainty was propagated, and treatment
 projections were recomputed with the full model. Full-QSP screening verified
 diagnosis eligibility and integration success. Approximately
@@ -1555,7 +1565,8 @@ artifacts used for every reported posterior result.
 \section*{\revision{Acknowledgments}}
 
 \revision{This work was supported by the Lustgarten Foundation and in part by
-National Institutes of Health grant R21CA299548.}
+National Institutes of Health grant R21CA299548.} \sessionrevision{The authors thank Nathaniel
+Wolff for his constructive comments.}
 
 \revision{[Author review: confirm the funding attribution, grant recipients,
 and any additional support.]}
@@ -1566,7 +1577,7 @@ and any additional support.]}
 the manuscript. A.S.P. designed the research and wrote the manuscript.}
 
 \revision{[Author review: confirm these roles and add the individual
-contributions of C.C., S.D., E.M.J., and A.D. Confirm manuscript review and
+contributions of C.C., S.D., \sessionrevision{E.S.C.,} E.M.J., and A.D. Confirm manuscript review and
 approval by all authors before submission.]}
 
 \section*{\revision{Competing interests}}
@@ -1578,6 +1589,11 @@ current disclosure before submission.]}
 modeling, consults for Johnson \& Johnson/Innovative Medicine, and is a founder
 of and holds equity in OptaNova Pharma and Terebra Therapeutics, outside the
 work described here.}
+
+\sessionrevision{E.S.C. receives consulting fees from Boston Scientific, Parabilis,
+Roche, and Tatum Biosciences; travel support from NextCure; and has research
+collaborations with Affirmed GMBH, Parabilis, Haystack, Incyte, NextCure, Pfizer,
+and Regeneron.}
 
 \revision{E.M.J. reports grants from Lustgarten, Genentech, BMS, NeoTx, and Break
 Through Cancer. E.M.J. also reports other support from Abmeta and Adventris
