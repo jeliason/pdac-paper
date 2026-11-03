@@ -207,7 +207,9 @@ in the pancreatic tumor microenvironment.
 The new stromal layer distinguishes quiescent pancreatic stellate cells from
 iCAF, myCAF, and apCAF states and links these phenotypes to soluble \revision{cytokine} mediators
 (such as IL-6 and CXCL12), collagen accumulation, tissue mechanics, immune
-exclusion, and local \revision{tumor-}carrying capacity. The previous aggregate
+exclusion, and local \revision{tumor-}carrying capacity. \sessionrevision{Collagen
+represents the modeled extracellular matrix component; the model does not
+resolve the full molecular composition of the matrix.} The previous aggregate
 antigen-presenting-cell module is expanded
 into \sessionrevision{conventional dendritic cell (cDC) lineages} cDC1 and cDC2 with distinct recruitment, maturation, migration,
 and antigen-presentation routes. T-cell dynamics distinguish functional,
@@ -224,7 +226,10 @@ Four scenarios were simulated. Baseline represents diagnosed PDAC, and clinical
 progression follows untreated tumor growth. Both neoadjuvant arms include low-dose
 cyclophosphamide on day 6 and GVAX on day 7. The combination arm adds nivolumab
 on day 6. Tumor immune composition is evaluated at surgical resection on day 21
-(Table~\ref{tab:scenario-summary}). \revision{Cyclophosphamide is represented by acute
+(Table~\ref{tab:scenario-summary}). \sessionrevision{The untreated progression
+scenario was followed through day 90 to characterize tumor growth. Its day-21
+state also served as the untreated comparator for the treatment arms, which were
+evaluated at resection on day 21.} \revision{Cyclophosphamide is represented by acute
 Treg depletion and delayed suppression of Treg renewal (Methods,
 Eq.~\eqref{eq:main-cyclophosphamide-summary}).} A virtual patient's biological parameter
 vector is held fixed across scenarios. \revision{Consequently, the scenarios
@@ -276,7 +281,7 @@ signaling network.}}
 
 The whole-model dataset contains \CalibrationTargets{} targets contributing
 \CalibrationStatistics{} statistics from \CalibrationCohorts{} cohorts in
-\CalibrationStudies{} source studies (Figure~\ref{fig:evidence-corpus}). Evidence was
+\CalibrationStudies{} source studies (Figure~\ref{fig:evidence-corpus}). \sessionrevision{Supplementary Table S1 lists the contributing cohort and source for each statistic.} Evidence was
 most extensive for the untreated tumor microenvironment. \BaselineTargets{} baseline targets
 contributed \BaselineStatistics{} statistics from \BaselineCohorts{} cohorts. Untreated clinical progression added
 \ProgressionStatistics{} tumor-growth statistics. The neoadjuvant evidence comprised
@@ -363,8 +368,10 @@ dashed line marks the nominal 90\% level. Cy, cyclophosphamide.}
 increasing inferred patient variation}
 
 Calibration was joint rather than module-by-module. All \CalibrationStatistics{}
-clinical statistics entered one likelihood, and all \VariedParameters{} varying
-parameters were propagated together through the mechanistic model. Data-informed
+clinical statistics entered one likelihood. \sessionrevision{For each virtual
+patient, values for all \VariedParameters{} varying parameters were used together
+to simulate the model and calculate the quantities compared with those
+statistics.} Data-informed
 updates were represented by the \RetainedCenterDirections{} retained center and
 \RetainedWidthDirections{} retained width sensitivity directions. Consequently,
 each update is conditional on the other mechanisms and the complete dataset.
@@ -439,7 +446,7 @@ and (B) between-patient log widths, ranked within each panel by the absolute
 posterior mean shift plus nonnegative variance contraction. Coordinates are
 centered and scaled by their marginal prior standard deviations. Points and
 bars show posterior medians and 90\% intervals. The gray band is the marginal
-prior 90\% interval and the vertical line is the prior mean. Selection is for
+prior 90\% interval and the \sessionrevision{dashed} vertical line is the prior mean. Selection is for
 display rather than an inferential threshold. All \EstimatedParameters{} estimated parameters are
 reported in Supplementary Table~S3.}
 \label{fig:parameter-learning}
@@ -504,6 +511,9 @@ cancer-associated fibroblast.}
 \subsection{Paired virtual-patient simulations reveal heterogeneous \sessionrevision{responses to
 GVAX, low-dose cyclophosphamide, and nivolumab}}
 
+\sessionrevision{The modeled regimens comprised GVAX plus low-dose
+cyclophosphamide, with or without nivolumab, and were assessed at resection on
+day 21.}
 Treatment effects were evaluated using the pharmacodynamic and
 mechanistic endpoints in Table~\ref{tab:biological-endpoints}.
 \revision{Because both treated arms contributed calibration data, the paired
@@ -602,8 +612,9 @@ progression was predominantly within $\pm20\%$ (Figure~\ref{fig:treatment-respon
 immune composition toward higher CD8 representation, with little additional
 change after adding nivolumab at day 21.} (A--C) Patient 10th
 percentile, median, and 90th percentile for tumor CD8, Treg, and exhausted-CD8
-fractions in each arm. \revision{All three fractions use total nucleated tumor
-cells as the denominator.} Points and bars show posterior medians and 90\%
+fractions in each arm. \sessionrevision{All three fractions use the modeled total
+number of cells in the tumor tissue as the denominator, approximating the
+measured total of nucleated cells.} Points and bars show posterior medians and 90\%
 intervals. (D) Posterior-mean fractions of patients whose CD8/Treg ratio
 decreased by more than 20\%, remained within $\pm20\%$, or increased by more than
 20\% from diagnosis to day 21.}
@@ -981,7 +992,8 @@ loss, and provide distinct sources of collagen, TGF-$\beta$, vascular support,
 IL-6, CXCL12, and antigen-dependent helper-to-Treg conversion. All four cell
 balances and the associated source terms are given in Supplementary Methods.
 
-Collagen contributes explicitly to tumor volume, is produced by myCAFs, and is
+\sessionrevision{The modeled extracellular matrix is represented by collagen
+produced by myCAFs.} Collagen contributes explicitly to tumor volume and is
 lost through constitutive and M2-dependent turnover. Its volume fraction
 $\phi_L$ determines pore size and stiffness:
 
@@ -1153,7 +1165,8 @@ contributing \CalibrationStatistics{} statistics from \CalibrationCohorts{}
 cohorts in \CalibrationStudies{} studies. These comprise
 \BaselineStatistics{} baseline, \ProgressionStatistics{} untreated-progression,
 \GvaxStatistics{} GVAX, and \CombinationStatistics{} GVAX plus nivolumab
-statistics.
+statistics. \sessionrevision{Supplementary Table S1 accounts for the contributing
+cohorts and source studies at the level of individual statistics.}
 
 Each target includes an observation function that converts the simulated state
 into the quantity reported by its source. For virtual patient $n$ in scenario
@@ -1418,6 +1431,11 @@ f_R=\frac{N_R}{N_{\mathrm{nuc}}},\qquad
 f_{8,\mathrm{exh}}=\frac{N_{8,p}+N_{8,x}}{N_{\mathrm{nuc}}}.
 \label{eq:primary-immune-endpoints}
 \end{equation}
+
+\sessionrevision{The modeled denominator includes cancer, immune, and stromal
+cells in the tumor compartment. It approximates the measured total of nucleated
+cells in the sampled tumor region, but does not include every cell population
+present in tissue, such as B cells.}
 
 The headline integrative pharmacodynamic endpoint is the effector-regulatory
 balance $B=N_8/N_R=f_8/f_R$. For virtual patient $i$, the two primary paired

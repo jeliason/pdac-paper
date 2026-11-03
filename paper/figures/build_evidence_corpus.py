@@ -526,6 +526,9 @@ def _load_source_metadata():
     return metadata
 
 
+CALIBRATION_SOURCE_CITATIONS = {'10.1007/s12029-016-9876-7': 'calibrationahn2016', '10.1016/j.ccell.2021.07.007': 'calibrationfreedpastor2021', '10.1016/j.ccell.2022.10.001': 'li2022multiomic', '10.1016/j.sopen.2026.01.002': 'calibrationbengtsson2026', '10.1038/s41598-017-04771-w': 'calibrationxu2017', '10.1038/s41598-017-08479-9': 'calibrationshen2017', '10.1158/1078-0432.ccr-20-2298': 'calibrationogawa2021', '10.1158/1078-0432.ccr-22-1125': 'calibrationdiascosta2022', '10.1158/2159-8290.cd-20-0841': 'calibrationliudahl2021', '10.1158/2326-6066.cir-22-0121': 'calibrationpearce2023', '10.1186/s12885-015-1820-x': 'calibrationdelitto2015', '10.1186/s12967-017-1227-3': 'calibrationghassemzadeh2017', '10.1245/s10434-016-5634-0': 'calibrationsierzega2016', '10.1371/journal.pone.0096565': 'calibrationshibuya2014', '10.3389/fonc.2022.860767': 'calibrationgolesworthy2022', '10.3390/cancers14051216': 'plesca2022dendritic', '10.7717/peerj.11905': 'calibrationjansen2021'}
+
+
 def _render_supplement_table(cohorts, targets) -> str:
     scenario_labels = {
         "baseline_no_treatment": "B",
@@ -569,7 +572,7 @@ def _render_supplement_table(cohorts, targets) -> str:
                         _statistic_label(statistic),
                         _format_value(statistic.value),
                         UNIT_LABELS[target.units],
-                        f'{_tex(source["author"])} ({source["year"]})',
+                        r"\citet{" + CALIBRATION_SOURCE_CITATIONS[source["doi"].lower()] + "}",
                     ]
                 )
                 + r" \\"

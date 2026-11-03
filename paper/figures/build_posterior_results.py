@@ -830,7 +830,7 @@ def figure_parameter_learning(rows, output: Path):
         highs = np.asarray([row[high_key] for row in selected])
         errors = np.vstack((medians - lows, highs - medians))
         ax.axvspan(-1.645, 1.645, color="#EFF1F3", zorder=0)
-        ax.axvline(0.0, color=GRAY, linewidth=0.9, zorder=1)
+        ax.axvline(0.0, color="#333333", linewidth=1.2, linestyle="--", zorder=2)
         ax.errorbar(
             medians,
             y,
