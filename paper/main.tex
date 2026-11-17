@@ -287,9 +287,9 @@ Published evidence also differed in how population variation was reported.
 \QuantileStatisticRows{} of the \CalibrationStatistics{} calibration rows were quantiles. The remainder comprised
 means, standard errors, standard deviations, and interquartile ranges. Each row
 was matched to the same statistic computed from the corresponding virtual
-cohort, and all rows from a cohort were resampled jointly. Executable observable
-definitions mapped model states to the reported denominator, units, scenario,
-and time point. Because the dataset is sparse relative to the
+cohort, and all rows from a cohort were resampled jointly. \chaserevision{Model-observable
+mappings matched simulated quantities to the reported denominators, units,
+scenarios, and time points.} Because the dataset is sparse relative to the
 \VariedParameters{} varied parameters and uneven across scenarios and
 processes, source-backed parameter and population priors are integral to the
 analysis.
@@ -312,7 +312,7 @@ baseline immune and stromal phenotypes.}
 
 Posterior predictive assessment reproduced the statistic type, cohort size,
 transformation, and within-cohort dependence used for each calibration target.
-Across \PosteriorPopulationDraws{} posterior population draws sampled evenly
+Across \PosteriorPopulationDraws{} \chaserevision{posterior draws} sampled evenly
 from the \PosteriorEnsembles{} independent sampler runs,
 \PpcOverallCovered{} of
 \PpcOverallTotal{} \chaserevision{statistics used for calibration} (\PpcOverallPercent\%) fell within their 90\%
@@ -351,8 +351,10 @@ statistics. Data-informed
 updates were represented by the \RetainedCenterDirections{} retained center and
 \RetainedWidthDirections{} retained width sensitivity directions. Consequently,
 each update is conditional on the other mechanisms and the complete dataset.
-The posterior spans population centers and between-patient widths, propagating
-uncertainty across populations and heterogeneity within them.
+\chaserevision{Each posterior draw specifies population parameters that define
+a distribution of virtual patients. Variation among patients within that
+population represents heterogeneity, while differences across posterior draws
+represent uncertainty about the population.}
 
 The whole-model evidence did not move all parameters uniformly away from their
 literature-informed priors (Figure~\ref{fig:parameter-learning}). Of the
@@ -396,7 +398,7 @@ ratios $\omega_j/\omega_{0j}$ was \WidthFactorMedian, and the central 90\% of th
 parameter-specific ratios ranged from \WidthFactorQFive{} to
 \WidthFactorQNinetyFive. Thus inferred
 within-population heterogeneity generally increased. Separately, the posterior
-variance of the fitted log-width coordinate across posterior population draws
+variance of the fitted log-width coordinate across \chaserevision{posterior draws}
 contracted relative to its prior variance by a median of
 \MedianWidthVarianceContraction, or \MedianWidthVarianceContractionPercent\%.
 This variance measures uncertainty about the width, not the width itself:
@@ -475,8 +477,8 @@ myeloid, and stromal features are evaluated at the untreated diagnosis baseline
 (day 0). Diameter growth is calculated over the subsequent untreated trajectory
 through day 90. Each row is a patient-level quantile within a posterior
 population. Points show the posterior median of that population quantile, and
-horizontal bars show its 90\% posterior interval across population draws.
-Patients are summarized within each population draw and are not pooled across
+horizontal bars show its 90\% posterior interval across \chaserevision{posterior draws}.
+Patients are summarized within each \chaserevision{posterior population} and are not pooled across
 posterior populations. cDC, conventional dendritic cell; CAF,
 cancer-associated fibroblast.}
 \label{fig:baseline-heterogeneity}
@@ -628,13 +630,13 @@ GVAX plus cyclophosphamide immune remodeling}
 We next asked whether diagnosis-time tumor phenotypes distinguished
 virtual patients with greater or lesser paired immune remodeling. Associations
 were calculated separately within each posterior population so that patient
-assignments from distinct population states were not treated as independent
+assignments from distinct \chaserevision{posterior populations} were not treated as independent
 observations.
 The clearest correlate of the GVAX plus low-dose cyclophosphamide contrast was
 the baseline progenitor-exhausted fraction of CD8 cells. Its median
 within-population Spearman correlation with $\Delta_G$ was
-\BaselineResponsePexGvaxRho{} (90\% posterior interval across population
-states, \BaselineResponsePexGvaxRhoLower--\BaselineResponsePexGvaxRhoUpper),
+\BaselineResponsePexGvaxRho{} (90\% posterior interval across \chaserevision{posterior
+draws}, \BaselineResponsePexGvaxRhoLower--\BaselineResponsePexGvaxRhoUpper),
 and the association was positive in all \BaselineResponsePosteriorPopulations{}
 posterior populations. Larger $\Delta_G$ also occurred in patients with lower
 baseline CD8/Treg balance ($\rho=\BaselineResponseCDEightTregGvaxRho$,
@@ -872,27 +874,20 @@ and expose cohort- or assay-specific disagreement. Joint measurements within
 patients provide the most direct path to learning covariance across immune and
 stromal states.
 
-Most calibration measurements are aggregate, cross-sectional
-summaries drawn from different studies, with differences in assay denominators,
-tissue regions, preservation, and phenotyping. Such data cannot identify a
-\VariedParameters-dimensional patient covariance matrix, so the between-patient
-correlation structure was fixed using elicited biological axes.
-Treatment-response fractions remain conditional on that structure and the
-population-width priors. Threshold and sample-size analyses do not vary this
-assumption, making alternative covariance structures a priority for testing
-predicted response heterogeneity.
-
-Calibration also cannot recover spatial organization or mechanisms absent from
-the ordinary differential equation (ODE) system. Emulator and classifier performance was checked on held-out QSP
-simulations, omitted-coordinate uncertainty was propagated, and treatment
-projections were recomputed with the full model. Full-QSP screening verified
-diagnosis eligibility and integration success. Approximately
-\ExactDiagnosisWindowRejectionPercent\% of sampled rows
-fell outside the admissible diagnosis window and
-\ExactIntegrationFailurePercent\% encountered integration failure.
-The treatment summaries describe common-complete patients with admissible
-diagnosis trajectories. Sensitivity to failure and weighting processes would
-further test the paired contrasts.
+\chaserevision{The main limitations arise from the available measurements and
+the model's representation of patient variation. Calibration relied largely on
+aggregate, cross-sectional summaries from studies with different assay
+denominators, tissue regions, preservation methods, and phenotyping. These data
+cannot identify the full between-patient covariance structure, which was fixed
+using elicited biological axes. Changing the CD8/Treg classification cutoff and
+the number of simulated patients tested sensitivity to reporting choices and
+Monte Carlo sampling. We did not test alternative patient correlation
+structures or population-width priors. The ODE model does not resolve
+tissue-scale spatial organization, and treatment summaries include only patients
+with admissible diagnosis trajectories and successful simulations in all three
+arms. Joint patient-level measurements, alternative covariance structures, and
+sensitivity analyses of eligibility weighting and simulation failures would
+strengthen the interpretation of predicted heterogeneity.}
 
 Public evidence made each target, transformation, and model mapping auditable.
 Adding multivariate patient-level data would strengthen estimation of cross-cell
@@ -980,7 +975,7 @@ $\phi_L$ determines pore size and stiffness:
 d_{\mathrm{pore}}=d_{\mathrm{ref}}
  \left(\frac{\phi_{\mathrm{ref}}}{\phi_L+10^{-6}}\right)^{1/2},
 \qquad
-E=E_{\mathrm{ref}}
+\chaserevision{\mathcal{E}}=E_{\mathrm{ref}}
  \left(\frac{\phi_L}{\phi_{\mathrm{ref}}}\right)^{n_E}.
 \label{eq:main-ecm-relationships}
 \end{equation}
@@ -1251,8 +1246,8 @@ from disconnected groups were assigned zero correlation. One vaccine-dependent
 CD8 proliferation parameter had no direct quantitative target. Rather than
 assigning it an independent prior, it was modeled as a noisy fraction of the
 constitutive tumor-CD8 proliferation rate. Sampler choices, diagnostics,
-quantile interpolation, correlation thresholding, and artifact-freshness
-checks are reported in Supplementary Methods.
+quantile interpolation, correlation thresholding, and \chaserevision{checks that
+analysis outputs match the current inputs} are reported in Supplementary Methods.
 
 \subsection{Stage 2: whole-model virtual-population calibration}
 \label{sec:vpop-calibration}
@@ -1374,7 +1369,7 @@ coordinates before calculating these summaries. Components outside the
 retained subspaces were sampled from their conditional distribution under the
 same linearized approximation used in the reduced likelihood.
 
-The summaries used \PosteriorPopulationDraws{} posterior states sampled evenly
+The summaries used \PosteriorPopulationDraws{} \chaserevision{posterior draws} sampled evenly
 across the \PosteriorEnsembles{} independent runs so that no run dominated the
 result. The initial tumor-diameter distribution was fixed during calibration
 and was therefore excluded from the learning analysis. To select a legible set
@@ -1439,11 +1434,11 @@ a ratio fold change above 1.20 is classified as favorable, a fold change from
 repeat this categorization with 10\% and 50\% practical-change thresholds as
 sensitivity analyses (Supplementary Table~S7).
 
-For each posterior population draw, contrasts are computed within virtual
+For each \chaserevision{posterior draw}, contrasts are computed within virtual
 patient before calculating the population median, interval, and fractions in
 the three descriptive response categories. Those draw-level summaries are then
-aggregated across the posterior. Virtual patients from different population
-draws are not pooled and treated as independent observations. Day-21
+aggregated across the posterior. Virtual patients from different \chaserevision{posterior
+populations} are not pooled and treated as independent observations. Day-21
 tumor-volume change is retained as a mechanistic projection, not a primary
 response, because the neoadjuvant dataset contains immune measurements at
 resection but no treated tumor-burden target and the interval is short relative
@@ -1451,7 +1446,7 @@ to durable tumor control.
 
 To avoid relying on the calibration emulators for the reported treatment
 comparisons, we reran the selected virtual patients with the full QSP ODE
-model. We selected \PosteriorDrawsPerEnsemble{} posterior states from each of
+model. We selected \PosteriorDrawsPerEnsemble{} \chaserevision{posterior draws} from each of
 the \PosteriorEnsembles{} independent sampler runs, yielding
 \ExactPosteriorPopulations{} posterior populations. Within each population,
 \ExactPatientsPerPopulation{} virtual patients were sampled in proportion to
@@ -1465,7 +1460,10 @@ admissibility rules. The same reconstructed patient parameter vector was
 simulated under $U$, $G$, and $N$, and paired contrasts were retained only when
 all three full-QSP trajectories
 completed successfully and passed the model's diagnosis-time admissibility
-rules. Computational and provenance details are given in Supplementary
+rules. \chaserevision{Full-QSP screening found that approximately
+\ExactDiagnosisWindowRejectionPercent\% of sampled rows fell outside the
+admissible diagnosis window and \ExactIntegrationFailurePercent\% encountered
+integration failure.} Computational and provenance details are given in Supplementary
 Methods.
 
 \paragraph{Exploratory baseline-response associations.}
@@ -1485,8 +1483,8 @@ multivariable standardized rank regression containing all seven phenotypes.
 Associations with the paired changes in CD8, Treg, and exhausted-CD8 fractions
 were examined to determine which component produced a CD8/Treg association.
 Virtual-patient rows were analyzed within posterior population, preserving the
-hierarchy between patient heterogeneity and uncertainty across population
-states.
+hierarchy between patient heterogeneity and uncertainty across \chaserevision{posterior
+draws}.
 
 \subsection{Independent publication-level assessment}
 \label{sec:external-assessment-methods}
@@ -1500,9 +1498,9 @@ every plotted point exactly, all derived statistics are reported as
 approximate. The resulting pairs support a publication-level assessment
 of immune-cell distributions and their cross-patient association.
 
-Using \PosteriorPopulationDraws{} posterior states, with equal numbers selected
+Using \PosteriorPopulationDraws{} \chaserevision{posterior draws}, with equal numbers selected
 from each of the \PosteriorEnsembles{} independent sampler runs, we generated a
-fresh diagnosed virtual cohort of size \ExternalDigitizedPairs{} for each state
+fresh diagnosed virtual cohort of size \ExternalDigitizedPairs{} for each \chaserevision{draw}
 using eligibility-proportional sampling. Model CD8
 density was compared directly with the CD8-positive density. The primary
 macrophage mapping reconstructed M2 density from total TAM density $N_M$ and
@@ -1518,7 +1516,7 @@ also compared CD163 with total TAM as a sensitivity mapping. Assessment
 statistics included the CD8 mean, standard deviation, and median, the CD163
 first quartile, median, and third quartile, and the Pearson correlation of paired
 log$_{10}$ densities. Posterior predictive intervals summarize these
-statistics across posterior population draws and fresh finite cohorts.
+statistics across \chaserevision{posterior draws} and fresh finite cohorts.
 
 \subsection{Use of artificial intelligence}
 
@@ -1541,7 +1539,7 @@ transformations, model mappings, and review annotations---are available in the
 directory of the \texttt{pdac-paper} repository}. The complete evidence,
 submodel-prior, and posterior-learning inventories are reproduced in
 Supplementary Tables S1--S3. Generated posterior summaries, full-QSP treatment
-numerical records, the full-QSP simulation campaign manifest, and the
+numerical records, the \chaserevision{record of full-QSP simulation inputs and settings}, and the
 external-assessment statistics are distributed with the versioned manuscript
 source.
 
@@ -1549,15 +1547,15 @@ source.
 
 The PDAC QSP model and simulation code are available in
 \href{https://github.com/popellab/qspio-pdac}{\texttt{qspio-pdac}}. The
-calibration dataset, prior construction, simulation staging and reduction,
+calibration dataset, prior construction, \chaserevision{simulation preparation and output processing},
 manuscript sources, and figure and table generation code are available in
 \href{https://github.com/jeliason/pdac-paper}{\texttt{pdac-paper}}. The
 submodel-fitting software is available in
 \href{https://github.com/popellab/qsp-submodel}{\texttt{qsp-submodel}}, and the
 Bayes-VPop inference software is maintained in \texttt{bayes-vpop}, with
 methods-paper analyses in \texttt{bayes-vpop-paper}. The generated analysis
-record stores the source revisions and cryptographic hashes of the frozen
-artifacts used for every reported posterior result.
+record stores the source revisions and \chaserevision{file checksums identifying
+the exact analysis inputs} used for every reported posterior result.
 
 \section*{Acknowledgments}
 

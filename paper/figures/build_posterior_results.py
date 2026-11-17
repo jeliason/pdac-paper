@@ -40,6 +40,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from scripts.check_posterior_status import require_ready  # noqa: E402
+from paper.figures.parameter_notation import tex_equation_symbol  # noqa: E402
 
 
 PAPER = ROOT / "paper"
@@ -391,24 +392,27 @@ def signed(value: float) -> str:
 def write_learning_table(rows, path: Path):
     ordered = sorted(rows, key=lambda row: row["parameter"].lower())
     lines = [
-        r"\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{0.20\linewidth}rrrrrr@{}}",
-        r"\caption{Complete prior-to-posterior population-parameter learning inventory. Center shifts and 90\% intervals are in marginal prior standard-deviation units on the modeled log or logit coordinate. Variance contraction is $1-\operatorname{Var}_{\mathrm{post}}/\operatorname{Var}_{\mathrm{prior}}$; negative values indicate expansion. Width factors are posterior-to-prior ratios of the between-patient standard deviation $\omega_j$. The asserted initial tumor diameter is not estimated and is omitted.}",
+        r"\begingroup",
+        r"\footnotesize",
+        r"\setlength{\tabcolsep}{3pt}",
+        r"\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.105\linewidth}rrrrrr@{}}",
+        r"\caption{Complete prior-to-posterior population-parameter learning inventory. Center shifts and 90\% intervals are in marginal prior standard-deviation units on the modeled log or logit coordinate. Variance contraction is $1-\operatorname{Var}_{\mathrm{post}}/\operatorname{Var}_{\mathrm{prior}}$; negative values indicate expansion. Width factors are posterior-to-prior ratios of the between-patient standard deviation $\omega_j$. The asserted initial tumor diameter is not estimated and is omitted. \chaserevision{Equation symbols link parameter identifiers to the displayed equations, with subtype indices expanded. A dash indicates that no separate symbol is assigned in those equations.}}",
         r"\label{tab:posterior-parameter-learning}\\",
         r"\toprule",
-        r"\# & Parameter & \multicolumn{3}{c}{Population center} & \multicolumn{3}{c}{Between-patient width} \\",
-        r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}",
-        r"& & Shift & 90\% interval & Var. contr. & Factor & 90\% interval & Var. contr. \\",
+        r"\# & Parameter & \chaserevision{Equation symbol} & \multicolumn{3}{c}{Population center} & \multicolumn{3}{c}{Between-patient width} \\",
+        r"\cmidrule(lr){4-6}\cmidrule(lr){7-9}",
+        r"& & & Shift & 90\% interval & Var. contr. & Factor & 90\% interval & Var. contr. \\",
         r"\midrule",
         r"\endfirsthead",
-        r"\multicolumn{8}{l}{\tablename\ \thetable{} (continued)}\\",
+        r"\multicolumn{9}{l}{\tablename\ \thetable{} (continued)}\\",
         r"\toprule",
-        r"\# & Parameter & \multicolumn{3}{c}{Population center} & \multicolumn{3}{c}{Between-patient width} \\",
-        r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}",
-        r"& & Shift & 90\% interval & Var. contr. & Factor & 90\% interval & Var. contr. \\",
+        r"\# & Parameter & \chaserevision{Equation symbol} & \multicolumn{3}{c}{Population center} & \multicolumn{3}{c}{Between-patient width} \\",
+        r"\cmidrule(lr){4-6}\cmidrule(lr){7-9}",
+        r"& & & Shift & 90\% interval & Var. contr. & Factor & 90\% interval & Var. contr. \\",
         r"\midrule",
         r"\endhead",
         r"\midrule",
-        r"\multicolumn{8}{r}{Continued on next page}\\",
+        r"\multicolumn{9}{r}{Continued on next page}\\",
         r"\endfoot",
         r"\bottomrule",
         r"\endlastfoot",
@@ -416,6 +420,7 @@ def write_learning_table(rows, path: Path):
     for number, row in enumerate(ordered, 1):
         lines.append(
             f"{number} & {tex_parameter(row['parameter'])} & "
+            f"{tex_equation_symbol(row['parameter'])} & "
             f"{signed(row['center_shift'])} & "
             f"{signed(row['center_q05'])}--{signed(row['center_q95'])} & "
             f"{signed(row['center_contraction'])} & "
@@ -424,6 +429,7 @@ def write_learning_table(rows, path: Path):
             f"{signed(row['width_contraction'])} \\\\"
         )
     lines.append(r"\end{longtable}")
+    lines.append(r"\endgroup")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n")
 

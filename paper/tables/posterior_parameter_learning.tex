@@ -1,240 +1,244 @@
-\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{0.20\linewidth}rrrrrr@{}}
-\caption{Complete prior-to-posterior population-parameter learning inventory. Center shifts and 90\% intervals are in marginal prior standard-deviation units on the modeled log or logit coordinate. Variance contraction is $1-\operatorname{Var}_{\mathrm{post}}/\operatorname{Var}_{\mathrm{prior}}$; negative values indicate expansion. Width factors are posterior-to-prior ratios of the between-patient standard deviation $\omega_j$. The asserted initial tumor diameter is not estimated and is omitted.}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.105\linewidth}rrrrrr@{}}
+\caption{Complete prior-to-posterior population-parameter learning inventory. Center shifts and 90\% intervals are in marginal prior standard-deviation units on the modeled log or logit coordinate. Variance contraction is $1-\operatorname{Var}_{\mathrm{post}}/\operatorname{Var}_{\mathrm{prior}}$; negative values indicate expansion. Width factors are posterior-to-prior ratios of the between-patient standard deviation $\omega_j$. The asserted initial tumor diameter is not estimated and is omitted. \chaserevision{Equation symbols link parameter identifiers to the displayed equations, with subtype indices expanded. A dash indicates that no separate symbol is assigned in those equations.}}
 \label{tab:posterior-parameter-learning}\\
 \toprule
-\# & Parameter & \multicolumn{3}{c}{Population center} & \multicolumn{3}{c}{Between-patient width} \\
-\cmidrule(lr){3-5}\cmidrule(lr){6-8}
-& & Shift & 90\% interval & Var. contr. & Factor & 90\% interval & Var. contr. \\
+\# & Parameter & \chaserevision{Equation symbol} & \multicolumn{3}{c}{Population center} & \multicolumn{3}{c}{Between-patient width} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+& & & Shift & 90\% interval & Var. contr. & Factor & 90\% interval & Var. contr. \\
 \midrule
 \endfirsthead
-\multicolumn{8}{l}{\tablename\ \thetable{} (continued)}\\
+\multicolumn{9}{l}{\tablename\ \thetable{} (continued)}\\
 \toprule
-\# & Parameter & \multicolumn{3}{c}{Population center} & \multicolumn{3}{c}{Between-patient width} \\
-\cmidrule(lr){3-5}\cmidrule(lr){6-8}
-& & Shift & 90\% interval & Var. contr. & Factor & 90\% interval & Var. contr. \\
+\# & Parameter & \chaserevision{Equation symbol} & \multicolumn{3}{c}{Population center} & \multicolumn{3}{c}{Between-patient width} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+& & & Shift & 90\% interval & Var. contr. & Factor & 90\% interval & Var. contr. \\
 \midrule
 \endhead
 \midrule
-\multicolumn{8}{r}{Continued on next page}\\
+\multicolumn{9}{r}{Continued on next page}\\
 \endfoot
 \bottomrule
 \endlastfoot
-1 & \texttt{APC0\_\allowbreak{}cDC1\_\allowbreak{}LN} & +0.11 & -1.41--+1.61 & +0.01 & 1.42 & 0.91--2.25 & +0.48 \\
-2 & \texttt{APC0\_\allowbreak{}cDC2\_\allowbreak{}LN} & +0.27 & -1.22--+1.73 & -0.04 & 1.40 & 0.72--2.12 & +0.36 \\
-3 & \texttt{APC\_\allowbreak{}PDL1\_\allowbreak{}base} & -0.03 & -1.69--+1.81 & +0.05 & 1.36 & 0.85--2.28 & +0.47 \\
-4 & \texttt{ArgI\_\allowbreak{}50\_\allowbreak{}Teff} & -0.12 & -1.62--+1.30 & +0.15 & 1.40 & 0.84--2.33 & +0.41 \\
-5 & \texttt{ArgI\_\allowbreak{}50\_\allowbreak{}Treg} & -0.08 & -1.47--+1.63 & +0.05 & 1.38 & 0.87--2.27 & +0.44 \\
-6 & \texttt{CCL2\_\allowbreak{}50} & +0.03 & -1.28--+1.49 & +0.34 & 1.33 & 0.86--2.28 & +0.55 \\
-7 & \texttt{CD28\_\allowbreak{}CD8X\_\allowbreak{}50} & -0.01 & -1.59--+1.73 & +0.05 & 1.38 & 0.80--2.53 & +0.41 \\
-8 & \texttt{cDC1\_\allowbreak{}recruit\_\allowbreak{}target\_\allowbreak{}T} & +1.27 & +0.16--+2.39 & +0.55 & 1.14 & 0.69--1.98 & +0.35 \\
-9 & \texttt{cDC2\_\allowbreak{}recruit\_\allowbreak{}target\_\allowbreak{}T} & -1.19 & -2.23---0.38 & +0.61 & 1.56 & 1.00--2.72 & +0.45 \\
-10 & \texttt{CXCL12\_\allowbreak{}50\_\allowbreak{}Texcl} & +0.46 & -0.93--+1.87 & +0.14 & 1.39 & 0.89--2.14 & +0.54 \\
-11 & \texttt{Cy\_\allowbreak{}50\_\allowbreak{}Treg} & +0.02 & -1.68--+1.87 & -0.27 & 1.43 & 0.85--2.11 & +0.51 \\
-12 & \texttt{d\_\allowbreak{}crit\_\allowbreak{}APC} & -0.62 & -2.01--+0.91 & +0.27 & 1.43 & 0.91--2.24 & +0.52 \\
-13 & \texttt{d\_\allowbreak{}crit\_\allowbreak{}T} & +0.41 & -1.28--+1.79 & +0.17 & 1.31 & 0.83--2.24 & +0.40 \\
-14 & \texttt{d\_\allowbreak{}pore\_\allowbreak{}ref} & +0.55 & -0.79--+1.77 & +0.29 & 1.29 & 0.78--2.19 & +0.47 \\
-15 & \texttt{E\_\allowbreak{}50\_\allowbreak{}fib} & +0.03 & -1.32--+1.72 & +0.10 & 1.37 & 0.77--2.33 & +0.44 \\
-16 & \texttt{E\_\allowbreak{}50\_\allowbreak{}Texh} & -0.21 & -1.53--+1.40 & +0.10 & 1.43 & 0.90--2.32 & +0.49 \\
-17 & \texttt{E\_\allowbreak{}ref} & +0.26 & -1.13--+1.43 & +0.32 & 1.35 & 0.87--2.23 & +0.56 \\
-18 & \texttt{EC50\_\allowbreak{}GMCSF} & -0.06 & -1.84--+1.41 & +0.06 & 1.39 & 0.86--2.33 & +0.45 \\
-19 & \texttt{EC50\_\allowbreak{}P1\_\allowbreak{}mature} & -0.10 & -1.88--+1.08 & +0.11 & 1.40 & 0.87--2.37 & +0.40 \\
-20 & \texttt{Emax\_\allowbreak{}ArgI\_\allowbreak{}Treg} & +0.21 & -1.30--+1.84 & -0.00 & 1.36 & 0.83--2.25 & +0.48 \\
-21 & \texttt{Emax\_\allowbreak{}Cy\_\allowbreak{}Treg} & -0.11 & -1.33--+1.39 & +0.07 & 1.42 & 0.82--2.32 & +0.43 \\
-22 & \texttt{Emax\_\allowbreak{}IL1R1} & +0.12 & -1.48--+1.70 & +0.05 & 1.37 & 0.81--2.16 & +0.53 \\
-23 & \texttt{f\_\allowbreak{}active\_\allowbreak{}TGFb} & -0.34 & -1.91--+1.26 & +0.15 & 1.39 & 0.87--2.14 & +0.52 \\
-24 & \texttt{f\_\allowbreak{}apCAF\_\allowbreak{}of\_\allowbreak{}total} & +0.22 & -1.43--+1.84 & -0.17 & 1.30 & 0.75--2.22 & +0.30 \\
-25 & \texttt{f\_\allowbreak{}col\_\allowbreak{}basal} & +0.34 & -1.41--+1.54 & +0.18 & 1.37 & 0.73--2.12 & +0.49 \\
-26 & \texttt{f\_\allowbreak{}epitope\_\allowbreak{}spread} & -0.05 & -1.63--+1.62 & +0.14 & 1.27 & 0.75--1.96 & +0.50 \\
-27 & \texttt{f\_\allowbreak{}help\_\allowbreak{}indep} & +0.02 & -1.63--+1.49 & +0.05 & 1.31 & 0.82--2.26 & +0.49 \\
-28 & \texttt{f\_\allowbreak{}iCAF\_\allowbreak{}of\_\allowbreak{}non\_\allowbreak{}apCAF} & +0.19 & -0.76--+1.30 & +0.54 & 1.38 & 0.84--2.17 & +0.41 \\
-29 & \texttt{f\_\allowbreak{}IL6\_\allowbreak{}iCAF} & -0.07 & -1.45--+1.48 & +0.13 & 1.37 & 0.80--2.23 & +0.43 \\
-30 & \texttt{f\_\allowbreak{}nTreg} & -0.09 & -1.92--+1.53 & -0.23 & 1.41 & 0.90--2.52 & +0.45 \\
-31 & \texttt{f\_\allowbreak{}stroma\_\allowbreak{}max} & -0.26 & -1.16--+0.54 & +0.69 & 1.32 & 0.79--2.32 & +0.42 \\
-32 & \texttt{HMGB1\_\allowbreak{}50} & -0.32 & -2.58--+1.31 & -0.21 & 1.41 & 0.76--2.16 & +0.42 \\
-33 & \texttt{HMGB1\_\allowbreak{}50\_\allowbreak{}ID} & +0.27 & -1.24--+1.70 & +0.08 & 1.46 & 0.84--2.39 & +0.44 \\
-34 & \texttt{IFNg\_\allowbreak{}50\_\allowbreak{}ind} & -0.48 & -2.11--+1.40 & -0.14 & 1.44 & 0.92--2.38 & +0.47 \\
-35 & \texttt{IL10\_\allowbreak{}50\_\allowbreak{}APC} & -0.11 & -1.78--+1.14 & +0.09 & 1.41 & 0.77--2.01 & +0.41 \\
-36 & \texttt{IL10\_\allowbreak{}50\_\allowbreak{}M2} & +0.02 & -1.64--+1.78 & -0.05 & 1.27 & 0.76--2.25 & +0.38 \\
-37 & \texttt{IL10\_\allowbreak{}50\_\allowbreak{}Treg} & +0.17 & -1.17--+1.69 & +0.14 & 1.40 & 0.85--2.35 & +0.43 \\
-38 & \texttt{IL12\_\allowbreak{}50} & +0.37 & -0.78--+1.48 & +0.39 & 1.37 & 0.89--2.19 & +0.57 \\
-39 & \texttt{IL1\_\allowbreak{}50} & -0.19 & -1.75--+1.37 & +0.04 & 1.30 & 0.84--2.33 & +0.39 \\
-40 & \texttt{IL2\_\allowbreak{}50} & -0.14 & -1.87--+1.63 & -0.05 & 1.44 & 0.83--2.59 & +0.27 \\
-41 & \texttt{IL6\_\allowbreak{}50\_\allowbreak{}iCAF} & -0.39 & -2.00--+1.03 & +0.17 & 1.40 & 0.86--2.34 & +0.38 \\
-42 & \texttt{IL6\_\allowbreak{}50\_\allowbreak{}M2} & -0.54 & -2.46--+0.83 & -0.07 & 1.38 & 0.88--2.33 & +0.52 \\
-43 & \texttt{IL6\_\allowbreak{}50\_\allowbreak{}MDSC} & -0.64 & -2.32--+1.12 & -0.04 & 1.37 & 0.96--2.14 & +0.61 \\
-44 & \texttt{k\_\allowbreak{}APC\_\allowbreak{}death} & +0.27 & -1.41--+1.98 & -0.21 & 1.39 & 0.89--2.52 & +0.43 \\
-45 & \texttt{k\_\allowbreak{}APC\_\allowbreak{}mat\_\allowbreak{}cDC1} & -0.11 & -1.62--+1.28 & +0.15 & 1.39 & 0.89--2.27 & +0.49 \\
-46 & \texttt{k\_\allowbreak{}APC\_\allowbreak{}mat\_\allowbreak{}cDC2} & +0.33 & -1.13--+1.83 & +0.20 & 1.26 & 0.76--2.23 & +0.42 \\
-47 & \texttt{k\_\allowbreak{}APC\_\allowbreak{}mature\_\allowbreak{}ID} & +0.28 & -1.08--+1.68 & +0.22 & 1.35 & 0.79--2.15 & +0.46 \\
-48 & \texttt{k\_\allowbreak{}APC\_\allowbreak{}mig} & +0.60 & -0.79--+2.18 & +0.15 & 1.46 & 0.83--2.38 & +0.38 \\
-49 & \texttt{K\_\allowbreak{}APC\_\allowbreak{}mig} & -0.21 & -1.70--+1.49 & +0.12 & 1.33 & 0.83--2.45 & +0.37 \\
-50 & \texttt{k\_\allowbreak{}APC\_\allowbreak{}mig\_\allowbreak{}ID\_\allowbreak{}LN} & +0.18 & -1.50--+1.64 & +0.11 & 1.35 & 0.77--2.34 & +0.34 \\
-51 & \texttt{k\_\allowbreak{}APC\_\allowbreak{}recruit0} & +0.11 & -1.84--+1.91 & -0.15 & 1.43 & 0.81--2.32 & +0.45 \\
-52 & \texttt{k\_\allowbreak{}APC\_\allowbreak{}recruit\_\allowbreak{}ID} & -0.44 & -2.07--+0.95 & +0.06 & 1.39 & 0.80--2.49 & +0.36 \\
-53 & \texttt{k\_\allowbreak{}apCAF\_\allowbreak{}death} & +0.06 & -1.36--+1.53 & +0.16 & 1.49 & 0.92--2.46 & +0.52 \\
-54 & \texttt{k\_\allowbreak{}apCAF\_\allowbreak{}iTreg} & -0.21 & -1.71--+1.67 & -0.02 & 1.37 & 0.84--2.43 & +0.32 \\
-55 & \texttt{k\_\allowbreak{}apCAF\_\allowbreak{}prolif} & -0.27 & -1.87--+1.12 & +0.07 & 1.53 & 0.85--2.33 & +0.37 \\
-56 & \texttt{k\_\allowbreak{}ArgI\_\allowbreak{}sec} & +0.21 & -1.22--+1.54 & +0.03 & 1.46 & 0.82--2.21 & +0.48 \\
-57 & \texttt{k\_\allowbreak{}C1\_\allowbreak{}death} & -0.42 & -2.06--+0.96 & +0.23 & 1.28 & 0.74--2.03 & +0.42 \\
-58 & \texttt{k\_\allowbreak{}C1\_\allowbreak{}growth} & +1.50 & +0.22--+2.60 & +0.46 & 1.01 & 0.62--1.77 & +0.52 \\
-59 & \texttt{K\_\allowbreak{}C2\_\allowbreak{}recruit} & -0.50 & -1.91--+1.06 & +0.10 & 1.33 & 0.87--2.47 & +0.41 \\
-60 & \texttt{k\_\allowbreak{}C\_\allowbreak{}CD8\_\allowbreak{}exh} & -0.09 & -1.55--+1.56 & +0.01 & 1.47 & 0.85--2.18 & +0.49 \\
-61 & \texttt{K\_\allowbreak{}C\_\allowbreak{}exh} & +0.38 & -1.20--+1.71 & +0.11 & 1.46 & 0.85--2.23 & +0.51 \\
-62 & \texttt{k\_\allowbreak{}CAF\_\allowbreak{}const} & +0.21 & -1.42--+1.75 & -0.02 & 1.32 & 0.76--2.40 & +0.43 \\
-63 & \texttt{k\_\allowbreak{}CAF\_\allowbreak{}encounter} & -0.26 & -1.96--+1.09 & +0.08 & 1.37 & 0.88--2.57 & +0.38 \\
-64 & \texttt{k\_\allowbreak{}CCL2\_\allowbreak{}deg} & +0.52 & -0.59--+1.84 & +0.33 & 1.47 & 0.80--2.28 & +0.42 \\
-65 & \texttt{k\_\allowbreak{}CCL2\_\allowbreak{}sec} & -0.21 & -1.40--+1.20 & +0.37 & 1.41 & 0.75--2.24 & +0.29 \\
-66 & \texttt{k\_\allowbreak{}CD4\_\allowbreak{}death} & -0.23 & -1.86--+1.13 & +0.07 & 1.33 & 0.74--1.87 & +0.60 \\
-67 & \texttt{k\_\allowbreak{}CD4\_\allowbreak{}pro} & -0.57 & -1.98--+0.95 & +0.27 & 1.37 & 0.76--2.78 & +0.23 \\
-68 & \texttt{k\_\allowbreak{}CD8\_\allowbreak{}basal\_\allowbreak{}exh} & -0.27 & -1.56--+1.02 & +0.22 & 1.55 & 0.87--2.65 & +0.39 \\
-69 & \texttt{k\_\allowbreak{}CD8\_\allowbreak{}death} & -0.18 & -1.66--+1.61 & +0.21 & 1.25 & 0.73--1.92 & +0.47 \\
-70 & \texttt{k\_\allowbreak{}CD8\_\allowbreak{}exh\_\allowbreak{}death} & -1.87 & -2.66---0.96 & +0.72 & 1.39 & 0.89--2.15 & +0.51 \\
-71 & \texttt{k\_\allowbreak{}CD8\_\allowbreak{}pro} & +0.09 & -1.60--+1.82 & -0.08 & 1.39 & 0.90--1.97 & +0.60 \\
-72 & \texttt{k\_\allowbreak{}CD8\_\allowbreak{}T\_\allowbreak{}pro} & -1.05 & -2.12--+0.08 & +0.48 & 1.14 & 0.80--2.08 & +0.55 \\
-73 & \texttt{k\_\allowbreak{}CD8\_\allowbreak{}T\_\allowbreak{}vac\_\allowbreak{}pro} & -0.68 & -2.18--+0.55 & +0.30 & 1.47 & 0.92--2.53 & +0.55 \\
-74 & \texttt{k\_\allowbreak{}cDC1\_\allowbreak{}Ag\_\allowbreak{}transfer} & +0.30 & -1.30--+1.78 & +0.02 & 1.50 & 0.85--2.46 & +0.34 \\
-75 & \texttt{k\_\allowbreak{}cell\_\allowbreak{}clear} & -1.02 & -1.84---0.25 & +0.79 & 1.37 & 0.80--2.37 & +0.39 \\
-76 & \texttt{k\_\allowbreak{}col\_\allowbreak{}deg} & +0.52 & -1.08--+1.82 & +0.20 & 1.33 & 0.86--2.24 & +0.46 \\
-77 & \texttt{k\_\allowbreak{}col\_\allowbreak{}myCAF\_\allowbreak{}sec} & -0.39 & -1.58--+0.72 & +0.42 & 1.23 & 0.79--2.13 & +0.40 \\
-78 & \texttt{k\_\allowbreak{}CXCL12\_\allowbreak{}deg} & -0.22 & -1.84--+1.41 & +0.07 & 1.30 & 0.84--2.12 & +0.53 \\
-79 & \texttt{k\_\allowbreak{}CXCL12\_\allowbreak{}sec\_\allowbreak{}cancer} & -0.38 & -2.01--+1.23 & -0.06 & 1.33 & 0.84--2.32 & +0.52 \\
-80 & \texttt{k\_\allowbreak{}CXCL12\_\allowbreak{}sec\_\allowbreak{}iCAF} & -0.13 & -1.55--+1.43 & +0.12 & 1.31 & 0.86--2.34 & +0.36 \\
-81 & \texttt{k\_\allowbreak{}Cy\_\allowbreak{}clear} & -0.02 & -1.62--+1.74 & -0.09 & 1.42 & 0.82--2.20 & +0.42 \\
-82 & \texttt{k\_\allowbreak{}Cy\_\allowbreak{}eff\_\allowbreak{}decay} & +0.18 & -1.44--+1.71 & +0.06 & 1.39 & 0.88--2.44 & +0.43 \\
-83 & \texttt{k\_\allowbreak{}Cy\_\allowbreak{}Treg\_\allowbreak{}deplete} & -0.16 & -1.69--+1.22 & +0.24 & 1.38 & 0.88--2.34 & +0.42 \\
-84 & \texttt{k\_\allowbreak{}GMCSF\_\allowbreak{}deg} & -0.04 & -1.68--+1.73 & -0.18 & 1.39 & 0.86--2.45 & +0.41 \\
-85 & \texttt{k\_\allowbreak{}GMCSF\_\allowbreak{}prod} & -0.25 & -1.75--+1.22 & +0.16 & 1.49 & 0.81--2.45 & +0.44 \\
-86 & \texttt{k\_\allowbreak{}GVAX\_\allowbreak{}clearance} & +0.04 & -1.29--+1.75 & +0.01 & 1.37 & 0.86--2.24 & +0.47 \\
-87 & \texttt{k\_\allowbreak{}GVAX\_\allowbreak{}present} & +0.27 & -1.20--+1.62 & +0.18 & 1.48 & 0.87--2.15 & +0.44 \\
-88 & \texttt{k\_\allowbreak{}iCAF\_\allowbreak{}death} & +0.08 & -1.31--+1.52 & -0.00 & 1.28 & 0.84--2.26 & +0.49 \\
-89 & \texttt{k\_\allowbreak{}iCAF\_\allowbreak{}prolif} & +0.12 & -1.40--+1.93 & -0.04 & 1.34 & 0.91--2.18 & +0.57 \\
-90 & \texttt{k\_\allowbreak{}iCAF\_\allowbreak{}to\_\allowbreak{}myCAF} & -0.24 & -2.18--+1.64 & -0.17 & 1.38 & 0.81--2.35 & +0.49 \\
-91 & \texttt{k\_\allowbreak{}IFNg\_\allowbreak{}deg} & +0.35 & -1.05--+2.06 & +0.01 & 1.43 & 0.85--2.27 & +0.37 \\
-92 & \texttt{k\_\allowbreak{}IFNg\_\allowbreak{}response} & -0.95 & -2.45--+0.43 & +0.28 & 1.46 & 0.81--2.42 & +0.40 \\
-93 & \texttt{k\_\allowbreak{}IFNg\_\allowbreak{}Tsec} & -0.23 & -1.81--+1.51 & +0.04 & 1.47 & 0.87--2.46 & +0.46 \\
-94 & \texttt{k\_\allowbreak{}IL10\_\allowbreak{}deg} & +0.35 & -0.97--+1.79 & +0.11 & 1.41 & 0.93--2.24 & +0.58 \\
-95 & \texttt{k\_\allowbreak{}IL10\_\allowbreak{}sec} & -0.18 & -1.62--+1.68 & +0.09 & 1.30 & 0.87--2.34 & +0.47 \\
-96 & \texttt{k\_\allowbreak{}IL10\_\allowbreak{}sec\_\allowbreak{}MDSC} & -0.04 & -1.52--+2.02 & -0.09 & 1.46 & 0.92--2.22 & +0.56 \\
-97 & \texttt{k\_\allowbreak{}IL10\_\allowbreak{}sec\_\allowbreak{}Treg} & -0.27 & -1.52--+1.37 & +0.11 & 1.32 & 0.86--2.33 & +0.50 \\
-98 & \texttt{k\_\allowbreak{}IL12\_\allowbreak{}Msec} & -0.45 & -1.71--+0.84 & +0.36 & 1.40 & 0.75--2.13 & +0.42 \\
-99 & \texttt{k\_\allowbreak{}IL12\_\allowbreak{}sec} & -0.11 & -1.44--+1.21 & +0.21 & 1.36 & 0.80--2.06 & +0.51 \\
-100 & \texttt{k\_\allowbreak{}IL1\_\allowbreak{}deg} & +0.11 & -1.22--+1.57 & +0.28 & 1.42 & 0.92--2.26 & +0.49 \\
-101 & \texttt{k\_\allowbreak{}IL1\_\allowbreak{}sec} & +0.21 & -1.14--+1.43 & +0.27 & 1.44 & 0.91--2.37 & +0.56 \\
-102 & \texttt{k\_\allowbreak{}IL2\_\allowbreak{}cons} & +0.03 & -1.74--+1.69 & -0.17 & 1.49 & 0.96--2.44 & +0.51 \\
-103 & \texttt{k\_\allowbreak{}IL2\_\allowbreak{}deg} & +0.05 & -1.76--+1.88 & -0.31 & 1.39 & 0.91--2.41 & +0.49 \\
-104 & \texttt{k\_\allowbreak{}IL2\_\allowbreak{}sec} & +0.01 & -1.54--+1.59 & +0.03 & 1.32 & 0.82--2.18 & +0.42 \\
-105 & \texttt{k\_\allowbreak{}IL6\_\allowbreak{}deg} & +0.67 & -0.82--+2.06 & +0.23 & 1.38 & 0.80--2.04 & +0.46 \\
-106 & \texttt{k\_\allowbreak{}IL6\_\allowbreak{}sec\_\allowbreak{}iCAF} & -1.01 & -2.20--+0.19 & +0.42 & 1.26 & 0.82--1.94 & +0.59 \\
-107 & \texttt{K\_\allowbreak{}initial} & +0.18 & -1.34--+1.77 & +0.13 & 1.43 & 0.74--2.19 & +0.39 \\
-108 & \texttt{k\_\allowbreak{}M1\_\allowbreak{}phago} & -0.07 & -1.90--+1.72 & -0.20 & 1.48 & 0.88--2.54 & +0.43 \\
-109 & \texttt{K\_\allowbreak{}M1\_\allowbreak{}phago} & +0.19 & -1.35--+1.67 & +0.15 & 1.39 & 0.87--2.45 & +0.43 \\
-110 & \texttt{k\_\allowbreak{}M1\_\allowbreak{}pol} & -0.61 & -1.69--+0.50 & +0.59 & 1.84 & 1.09--2.93 & +0.47 \\
-111 & \texttt{k\_\allowbreak{}M2\_\allowbreak{}pol} & +0.50 & -1.03--+1.62 & +0.15 & 1.95 & 1.25--3.00 & +0.62 \\
-112 & \texttt{k\_\allowbreak{}Mac\_\allowbreak{}death} & -0.39 & -1.78--+0.87 & +0.25 & 1.49 & 0.86--2.56 & +0.35 \\
-113 & \texttt{k\_\allowbreak{}Mac\_\allowbreak{}rec} & -0.84 & -2.38--+0.50 & +0.21 & 2.45 & 1.77--3.36 & +0.72 \\
-114 & \texttt{k\_\allowbreak{}mAPC\_\allowbreak{}death} & -0.50 & -2.01--+0.99 & +0.10 & 1.32 & 0.68--2.35 & +0.37 \\
-115 & \texttt{k\_\allowbreak{}MDSC\_\allowbreak{}death} & -0.57 & -2.32--+0.88 & +0.01 & 1.34 & 0.77--2.09 & +0.49 \\
-116 & \texttt{k\_\allowbreak{}MDSC\_\allowbreak{}rec} & +0.76 & -0.64--+2.19 & +0.05 & 1.44 & 0.96--2.70 & +0.35 \\
-117 & \texttt{k\_\allowbreak{}MMP\_\allowbreak{}M2} & -0.25 & -1.74--+1.33 & +0.14 & 1.40 & 0.73--2.25 & +0.36 \\
-118 & \texttt{k\_\allowbreak{}myCAF\_\allowbreak{}death} & +0.05 & -1.32--+1.77 & -0.04 & 1.36 & 0.87--2.29 & +0.45 \\
-119 & \texttt{k\_\allowbreak{}myCAF\_\allowbreak{}prolif} & -0.12 & -1.64--+1.45 & +0.05 & 1.33 & 0.76--2.03 & +0.50 \\
-120 & \texttt{k\_\allowbreak{}myCAF\_\allowbreak{}to\_\allowbreak{}iCAF} & -0.21 & -1.80--+1.08 & +0.09 & 1.29 & 0.81--2.50 & +0.35 \\
-121 & \texttt{k\_\allowbreak{}nCD8\_\allowbreak{}death} & +0.69 & -0.54--+2.00 & +0.34 & 1.42 & 0.99--2.35 & +0.62 \\
-122 & \texttt{k\_\allowbreak{}NO\_\allowbreak{}sec} & +0.03 & -1.48--+1.95 & -0.03 & 1.36 & 0.86--2.19 & +0.52 \\
-123 & \texttt{k\_\allowbreak{}nTreg\_\allowbreak{}death} & +0.50 & -0.89--+1.96 & +0.24 & 1.35 & 0.87--2.41 & +0.35 \\
-124 & \texttt{k\_\allowbreak{}P1\_\allowbreak{}deg} & -0.09 & -1.68--+1.82 & -0.18 & 1.42 & 0.82--2.23 & +0.43 \\
-125 & \texttt{k\_\allowbreak{}P1\_\allowbreak{}deg\_\allowbreak{}ID} & -0.06 & -1.59--+1.43 & +0.03 & 1.38 & 0.86--2.51 & +0.29 \\
-126 & \texttt{k\_\allowbreak{}pex\_\allowbreak{}death} & +0.27 & -1.68--+2.17 & -0.33 & 1.40 & 0.85--2.11 & +0.53 \\
-127 & \texttt{k\_\allowbreak{}pex\_\allowbreak{}diff} & +2.00 & +0.79--+3.50 & +0.21 & 1.68 & 1.01--2.61 & +0.50 \\
-128 & \texttt{k\_\allowbreak{}pex\_\allowbreak{}reflux} & -0.23 & -2.03--+1.44 & -0.12 & 1.41 & 0.81--2.30 & +0.36 \\
-129 & \texttt{k\_\allowbreak{}PSC\_\allowbreak{}to\_\allowbreak{}apCAF} & -0.18 & -1.81--+1.51 & -0.00 & 1.27 & 0.84--2.22 & +0.50 \\
-130 & \texttt{k\_\allowbreak{}PSC\_\allowbreak{}to\_\allowbreak{}iCAF} & -0.19 & -1.80--+1.48 & -0.00 & 1.38 & 0.84--1.99 & +0.60 \\
-131 & \texttt{k\_\allowbreak{}PSC\_\allowbreak{}to\_\allowbreak{}myCAF} & -0.14 & -2.08--+1.41 & -0.06 & 1.38 & 0.84--2.26 & +0.44 \\
-132 & \texttt{k\_\allowbreak{}qpsc\_\allowbreak{}death} & -0.01 & -1.94--+1.61 & -0.15 & 1.37 & 0.92--2.35 & +0.38 \\
-133 & \texttt{k\_\allowbreak{}reinvig} & +0.26 & -1.29--+2.08 & -0.17 & 1.47 & 0.96--2.44 & +0.49 \\
-134 & \texttt{k\_\allowbreak{}stiff\_\allowbreak{}CD8\_\allowbreak{}exh} & -0.02 & -1.53--+1.63 & +0.04 & 1.51 & 0.83--2.51 & +0.46 \\
-135 & \texttt{K\_\allowbreak{}stiff\_\allowbreak{}niche} & +0.10 & -1.79--+1.73 & -0.14 & 1.39 & 0.83--2.13 & +0.54 \\
-136 & \texttt{k\_\allowbreak{}stroma\_\allowbreak{}apCAF} & +0.08 & -1.21--+1.65 & +0.09 & 1.45 & 0.91--2.45 & +0.39 \\
-137 & \texttt{k\_\allowbreak{}stroma\_\allowbreak{}iCAF} & -0.21 & -1.69--+1.25 & +0.05 & 1.40 & 0.89--2.41 & +0.45 \\
-138 & \texttt{k\_\allowbreak{}stroma\_\allowbreak{}myCAF} & +0.01 & -1.35--+1.42 & +0.18 & 1.43 & 0.91--2.29 & +0.55 \\
-139 & \texttt{k\_\allowbreak{}stroma\_\allowbreak{}support} & -0.25 & -1.60--+1.00 & +0.26 & 1.29 & 0.80--2.09 & +0.43 \\
-140 & \texttt{k\_\allowbreak{}T\_\allowbreak{}activation\_\allowbreak{}per\_\allowbreak{}APC} & +0.82 & -0.73--+2.50 & +0.18 & 1.45 & 0.85--2.57 & +0.35 \\
-141 & \texttt{k\_\allowbreak{}TGFb\_\allowbreak{}Msec} & -0.01 & -1.41--+1.60 & +0.17 & 1.48 & 0.79--2.20 & +0.38 \\
-142 & \texttt{k\_\allowbreak{}TGFb\_\allowbreak{}sec\_\allowbreak{}myCAF} & -0.42 & -1.69--+0.85 & +0.42 & 1.37 & 0.84--2.29 & +0.40 \\
-143 & \texttt{k\_\allowbreak{}TGFb\_\allowbreak{}Th\_\allowbreak{}exh} & -0.51 & -2.17--+1.07 & +0.06 & 1.41 & 0.86--2.28 & +0.50 \\
-144 & \texttt{k\_\allowbreak{}TGFb\_\allowbreak{}Tsec} & +0.00 & -1.46--+1.52 & +0.07 & 1.38 & 0.91--2.21 & +0.44 \\
-145 & \texttt{k\_\allowbreak{}Th\_\allowbreak{}basal\_\allowbreak{}exh} & -0.17 & -1.86--+1.11 & +0.09 & 1.40 & 0.81--2.16 & +0.42 \\
-146 & \texttt{k\_\allowbreak{}Th\_\allowbreak{}pro\_\allowbreak{}tumor} & +0.79 & -0.72--+2.62 & +0.06 & 1.44 & 0.88--2.35 & +0.44 \\
-147 & \texttt{k\_\allowbreak{}Th\_\allowbreak{}reflux} & -0.05 & -1.66--+1.35 & +0.22 & 1.39 & 0.79--2.30 & +0.36 \\
-148 & \texttt{k\_\allowbreak{}Th\_\allowbreak{}seed} & +0.36 & -0.92--+1.91 & +0.22 & 1.40 & 0.83--2.23 & +0.53 \\
-149 & \texttt{k\_\allowbreak{}Th\_\allowbreak{}to\_\allowbreak{}Treg} & +0.00 & -1.12--+1.01 & +0.55 & 1.27 & 0.81--1.90 & +0.62 \\
-150 & \texttt{k\_\allowbreak{}Treg\_\allowbreak{}act} & -0.14 & -1.74--+1.32 & +0.15 & 1.41 & 0.81--2.59 & +0.36 \\
-151 & \texttt{k\_\allowbreak{}Treg\_\allowbreak{}CD8\_\allowbreak{}exh} & -0.69 & -2.18--+0.96 & +0.14 & 1.46 & 0.86--2.33 & +0.50 \\
-152 & \texttt{k\_\allowbreak{}Treg\_\allowbreak{}death} & +0.19 & -1.49--+1.89 & +0.01 & 1.20 & 0.69--1.81 & +0.53 \\
-153 & \texttt{k\_\allowbreak{}Treg\_\allowbreak{}pro} & +0.05 & -1.39--+1.72 & -0.01 & 1.30 & 0.79--2.43 & +0.44 \\
-154 & \texttt{k\_\allowbreak{}Treg\_\allowbreak{}pro\_\allowbreak{}tumor} & -0.81 & -1.96--+0.36 & +0.36 & 1.14 & 0.71--2.03 & +0.44 \\
-155 & \texttt{k\_\allowbreak{}vas\_\allowbreak{}Csec} & +0.37 & -1.11--+2.12 & +0.04 & 1.36 & 0.77--2.41 & +0.41 \\
-156 & \texttt{k\_\allowbreak{}vas\_\allowbreak{}decay} & -0.13 & -1.50--+1.12 & +0.17 & 1.34 & 0.76--2.23 & +0.43 \\
-157 & \texttt{k\_\allowbreak{}vas\_\allowbreak{}deg} & +0.17 & -0.95--+1.29 & +0.47 & 1.53 & 1.03--2.49 & +0.55 \\
-158 & \texttt{k\_\allowbreak{}vas\_\allowbreak{}growth} & +0.07 & -1.23--+1.51 & +0.24 & 1.31 & 0.81--2.27 & +0.43 \\
-159 & \texttt{k\_\allowbreak{}vas\_\allowbreak{}Msec} & -1.02 & -2.69--+0.62 & -0.24 & 1.29 & 0.81--2.72 & +0.28 \\
-160 & \texttt{k\_\allowbreak{}vas\_\allowbreak{}myCAF\_\allowbreak{}sec} & -0.36 & -2.04--+1.25 & -0.10 & 1.45 & 0.80--2.22 & +0.41 \\
-161 & \texttt{kappa\_\allowbreak{}IL2\_\allowbreak{}Treg} & -0.01 & -1.35--+1.75 & -0.11 & 1.40 & 0.81--2.23 & +0.43 \\
-162 & \texttt{n\_\allowbreak{}CD4\_\allowbreak{}clones} & +0.38 & -0.92--+1.76 & +0.25 & 1.41 & 0.81--2.18 & +0.45 \\
-163 & \texttt{n\_\allowbreak{}CD8\_\allowbreak{}clones} & +0.06 & -1.26--+1.57 & +0.24 & 1.38 & 0.85--2.33 & +0.46 \\
-164 & \texttt{N\_\allowbreak{}div\_\allowbreak{}base} & +0.78 & -0.57--+2.32 & +0.18 & 1.40 & 0.84--2.20 & +0.53 \\
-165 & \texttt{N\_\allowbreak{}div\_\allowbreak{}costim} & +0.79 & -0.49--+2.32 & +0.14 & 1.24 & 0.90--1.92 & +0.65 \\
-166 & \texttt{n\_\allowbreak{}fib} & +0.08 & -1.54--+1.98 & -0.00 & 1.36 & 0.74--2.20 & +0.47 \\
-167 & \texttt{n\_\allowbreak{}IL1} & +0.26 & -1.41--+2.01 & -0.23 & 1.36 & 0.76--2.22 & +0.30 \\
-168 & \texttt{N\_\allowbreak{}IL2\_\allowbreak{}CD4} & -1.98 & -3.08---0.97 & +0.58 & 1.26 & 0.80--1.91 & +0.62 \\
-169 & \texttt{N\_\allowbreak{}IL2\_\allowbreak{}CD8} & +0.52 & -0.94--+2.01 & +0.14 & 1.01 & 0.65--1.47 & +0.63 \\
-170 & \texttt{n\_\allowbreak{}PD1} & -0.01 & -1.59--+1.60 & +0.04 & 1.33 & 0.81--2.12 & +0.47 \\
-171 & \texttt{n\_\allowbreak{}pore} & -0.09 & -1.79--+1.27 & +0.06 & 1.43 & 0.94--2.41 & +0.55 \\
-172 & \texttt{n\_\allowbreak{}stiff} & +0.37 & -1.47--+1.91 & +0.02 & 1.40 & 0.80--2.22 & +0.43 \\
-173 & \texttt{n\_\allowbreak{}Texh} & +0.31 & -1.24--+2.09 & -0.03 & 1.41 & 0.78--2.57 & +0.32 \\
-174 & \texttt{NO\_\allowbreak{}50\_\allowbreak{}Teff} & -0.06 & -1.56--+1.52 & +0.06 & 1.35 & 0.78--2.33 & +0.33 \\
-175 & \texttt{p1\_\allowbreak{}50} & -0.54 & -2.13--+1.04 & -0.06 & 1.24 & 0.79--2.19 & +0.42 \\
-176 & \texttt{p1\_\allowbreak{}II\_\allowbreak{}50} & +0.21 & -1.16--+1.80 & +0.11 & 1.29 & 0.86--2.29 & +0.44 \\
-177 & \texttt{p\_\allowbreak{}T\_\allowbreak{}kill\_\allowbreak{}per\_\allowbreak{}contact} & +0.09 & -1.49--+2.00 & -0.13 & 1.28 & 0.78--2.12 & +0.49 \\
-178 & \texttt{PD1\_\allowbreak{}50} & -0.18 & -1.64--+1.42 & -0.13 & 1.46 & 0.88--2.23 & +0.47 \\
-179 & \texttt{phi\_\allowbreak{}col\_\allowbreak{}50\_\allowbreak{}Kmax} & -0.04 & -1.71--+1.37 & +0.06 & 1.32 & 0.80--2.56 & +0.38 \\
-180 & \texttt{phi\_\allowbreak{}col\_\allowbreak{}max} & -0.77 & -2.26--+0.91 & -0.02 & 1.29 & 0.84--2.16 & +0.45 \\
-181 & \texttt{phi\_\allowbreak{}col\_\allowbreak{}ref} & +0.48 & -1.08--+1.85 & +0.18 & 1.28 & 0.73--2.04 & +0.49 \\
-182 & \texttt{phi\_\allowbreak{}cross\_\allowbreak{}50} & +0.20 & -1.22--+1.54 & +0.23 & 1.31 & 0.80--2.19 & +0.42 \\
-183 & \texttt{q\_\allowbreak{}CD8\_\allowbreak{}P\_\allowbreak{}in} & -0.20 & -1.69--+1.42 & -0.10 & 1.37 & 0.91--2.03 & +0.62 \\
-184 & \texttt{q\_\allowbreak{}nCD8\_\allowbreak{}LN\_\allowbreak{}in} & +1.33 & -0.18--+2.78 & +0.04 & 1.42 & 0.91--2.26 & +0.51 \\
-185 & \texttt{q\_\allowbreak{}nCD8\_\allowbreak{}P\_\allowbreak{}out} & -1.14 & -2.30--+0.16 & +0.43 & 1.85 & 1.09--2.74 & +0.61 \\
-186 & \texttt{Q\_\allowbreak{}nCD8\_\allowbreak{}thym} & -0.02 & -1.95--+1.59 & -0.06 & 1.32 & 0.74--2.11 & +0.46 \\
-187 & \texttt{q\_\allowbreak{}Treg\_\allowbreak{}P\_\allowbreak{}in} & +0.05 & -1.44--+1.55 & +0.18 & 1.48 & 0.87--2.28 & +0.50 \\
-188 & \texttt{q\_\allowbreak{}Treg\_\allowbreak{}T\_\allowbreak{}in} & -0.05 & -1.76--+1.52 & -0.17 & 1.39 & 0.87--2.30 & +0.51 \\
-189 & \texttt{R50\_\allowbreak{}Treg} & -0.10 & -1.47--+1.51 & +0.11 & 1.35 & 0.74--2.27 & +0.38 \\
-190 & \texttt{r\_\allowbreak{}PDL1\_\allowbreak{}IFNg} & -0.01 & -1.59--+1.58 & +0.02 & 1.37 & 0.86--2.34 & +0.45 \\
-191 & \texttt{rho\_\allowbreak{}CD8\_\allowbreak{}max} & +0.94 & -0.51--+2.43 & +0.14 & 1.40 & 0.83--2.49 & +0.36 \\
-192 & \texttt{rho\_\allowbreak{}collagen} & -0.68 & -2.12--+0.60 & +0.09 & 1.39 & 0.76--2.38 & +0.37 \\
-193 & \texttt{rho\_\allowbreak{}Mac\_\allowbreak{}max} & -0.28 & -1.12--+0.52 & +0.71 & 1.43 & 0.67--2.28 & +0.31 \\
-194 & \texttt{rho\_\allowbreak{}pex\_\allowbreak{}max} & -2.90 & -3.86---1.42 & +0.36 & 1.44 & 0.85--2.29 & +0.39 \\
-195 & \texttt{rho\_\allowbreak{}Th\_\allowbreak{}max} & -0.13 & -1.73--+1.44 & +0.05 & 1.35 & 0.80--2.15 & +0.45 \\
-196 & \texttt{rho\_\allowbreak{}Thexh\_\allowbreak{}max} & -0.21 & -1.91--+1.60 & -0.17 & 1.35 & 0.82--2.35 & +0.42 \\
-197 & \texttt{rho\_\allowbreak{}Treg\_\allowbreak{}max} & -1.16 & -2.22---0.28 & +0.60 & 1.34 & 0.91--1.88 & +0.64 \\
-198 & \texttt{TGFb\_\allowbreak{}50\_\allowbreak{}APC} & +0.16 & -1.24--+1.62 & +0.25 & 1.38 & 0.88--2.22 & +0.53 \\
-199 & \texttt{TGFb\_\allowbreak{}50\_\allowbreak{}CAF\_\allowbreak{}act} & -0.06 & -1.61--+1.54 & +0.02 & 1.37 & 0.78--2.27 & +0.36 \\
-200 & \texttt{TGFb\_\allowbreak{}50\_\allowbreak{}col\_\allowbreak{}sec} & +0.06 & -1.28--+1.58 & +0.20 & 1.37 & 0.84--2.50 & +0.40 \\
-201 & \texttt{TGFb\_\allowbreak{}50\_\allowbreak{}IL1R1} & -0.35 & -2.23--+1.43 & -0.01 & 1.34 & 0.84--2.20 & +0.37 \\
-202 & \texttt{TGFb\_\allowbreak{}50\_\allowbreak{}M2pol} & +0.02 & -1.28--+1.29 & +0.06 & 1.37 & 0.80--2.47 & +0.26 \\
-203 & \texttt{TGFb\_\allowbreak{}50\_\allowbreak{}Teff} & -0.01 & -1.58--+1.40 & +0.10 & 1.34 & 0.87--2.45 & +0.39 \\
-204 & \texttt{TGFb\_\allowbreak{}50\_\allowbreak{}Th2Treg} & +0.04 & -1.64--+1.86 & -0.21 & 1.39 & 0.91--2.29 & +0.51 \\
-205 & \texttt{TGFb\_\allowbreak{}50\_\allowbreak{}Th\_\allowbreak{}exh} & -0.05 & -1.49--+1.39 & +0.08 & 1.34 & 0.89--2.64 & +0.43 \\
-206 & \texttt{TGFb\_\allowbreak{}baseline} & -0.15 & -1.75--+1.30 & +0.08 & 1.37 & 0.87--2.19 & +0.56 \\
-207 & \texttt{Th\_\allowbreak{}50\_\allowbreak{}div} & -0.29 & -1.87--+1.40 & +0.08 & 1.36 & 0.90--2.21 & +0.56 \\
-208 & \texttt{Th\_\allowbreak{}50\_\allowbreak{}help} & +0.33 & -1.54--+1.88 & -0.03 & 1.33 & 0.84--2.36 & +0.43 \\
-209 & \texttt{V\_\allowbreak{}niche} & +0.21 & -1.32--+1.79 & +0.08 & 1.37 & 0.96--2.04 & +0.62 \\
-210 & \texttt{v\_\allowbreak{}T\_\allowbreak{}search\_\allowbreak{}volume} & -0.28 & -2.15--+1.42 & -0.22 & 1.33 & 0.91--2.23 & +0.54 \\
-211 & \texttt{Ve\_\allowbreak{}T} & -1.69 & -2.78---0.68 & +0.60 & 1.12 & 0.87--1.55 & +0.83 \\
-212 & \texttt{VEGF\_\allowbreak{}50} & +0.18 & -1.74--+1.77 & -0.12 & 1.30 & 0.78--2.36 & +0.31 \\
-213 & \texttt{vol\_\allowbreak{}apCAFcell} & +0.04 & -1.54--+1.77 & -0.20 & 1.34 & 0.84--2.43 & +0.36 \\
-214 & \texttt{vol\_\allowbreak{}iCAFcell} & +0.07 & -1.59--+1.53 & +0.02 & 1.50 & 0.81--2.39 & +0.43 \\
-215 & \texttt{vol\_\allowbreak{}myCAFcell} & +0.66 & -1.07--+2.21 & -0.06 & 1.32 & 0.89--2.19 & +0.55 \\
-216 & \texttt{vol\_\allowbreak{}qPSCcell} & +0.06 & -1.51--+1.63 & -0.08 & 1.43 & 0.83--2.37 & +0.37 \\
-217 & \texttt{w\_\allowbreak{}IL2\_\allowbreak{}help} & +0.13 & -1.57--+1.62 & +0.07 & 1.41 & 0.88--2.31 & +0.54 \\
-218 & \texttt{y\_\allowbreak{}Ag\_\allowbreak{}per\_\allowbreak{}cell} & +0.06 & -1.45--+1.80 & +0.02 & 1.44 & 0.90--2.26 & +0.58 \\
+1 & \texttt{APC0\_\allowbreak{}cDC1\_\allowbreak{}LN} & \chaserevision{\(\bar d_{1,LN}\)} & +0.11 & -1.41--+1.61 & +0.01 & 1.42 & 0.91--2.25 & +0.48 \\
+2 & \texttt{APC0\_\allowbreak{}cDC2\_\allowbreak{}LN} & \chaserevision{\(\bar d_{2,LN}\)} & +0.27 & -1.22--+1.73 & -0.04 & 1.40 & 0.72--2.12 & +0.36 \\
+3 & \texttt{APC\_\allowbreak{}PDL1\_\allowbreak{}base} & \chaserevision{\(N_{1,APC}^{0}\)} & -0.03 & -1.69--+1.81 & +0.05 & 1.36 & 0.85--2.28 & +0.47 \\
+4 & \texttt{ArgI\_\allowbreak{}50\_\allowbreak{}Teff} & \chaserevision{\(K_{\mathrm{Arg},8}\)} & -0.12 & -1.62--+1.30 & +0.15 & 1.40 & 0.84--2.33 & +0.41 \\
+5 & \texttt{ArgI\_\allowbreak{}50\_\allowbreak{}Treg} & \chaserevision{\(K_{\mathrm{Arg},R}\)} & -0.08 & -1.47--+1.63 & +0.05 & 1.38 & 0.87--2.27 & +0.44 \\
+6 & \texttt{CCL2\_\allowbreak{}50} & \chaserevision{\(K_Q\)} & +0.03 & -1.28--+1.49 & +0.34 & 1.33 & 0.86--2.28 & +0.55 \\
+7 & \texttt{CD28\_\allowbreak{}CD8X\_\allowbreak{}50} & \chaserevision{--} & -0.01 & -1.59--+1.73 & +0.05 & 1.38 & 0.80--2.53 & +0.41 \\
+8 & \texttt{cDC1\_\allowbreak{}recruit\_\allowbreak{}target\_\allowbreak{}T} & \chaserevision{\(\bar d_{1,T}\)} & +1.27 & +0.16--+2.39 & +0.55 & 1.14 & 0.69--1.98 & +0.35 \\
+9 & \texttt{cDC2\_\allowbreak{}recruit\_\allowbreak{}target\_\allowbreak{}T} & \chaserevision{\(\bar d_{2,T}\)} & -1.19 & -2.23---0.38 & +0.61 & 1.56 & 1.00--2.72 & +0.45 \\
+10 & \texttt{CXCL12\_\allowbreak{}50\_\allowbreak{}Texcl} & \chaserevision{\(K_{S,T}\)} & +0.46 & -0.93--+1.87 & +0.14 & 1.39 & 0.89--2.14 & +0.54 \\
+11 & \texttt{Cy\_\allowbreak{}50\_\allowbreak{}Treg} & \chaserevision{\(K_Y\)} & +0.02 & -1.68--+1.87 & -0.27 & 1.43 & 0.85--2.11 & +0.51 \\
+12 & \texttt{d\_\allowbreak{}crit\_\allowbreak{}APC} & \chaserevision{\(d_{APC}\)} & -0.62 & -2.01--+0.91 & +0.27 & 1.43 & 0.91--2.24 & +0.52 \\
+13 & \texttt{d\_\allowbreak{}crit\_\allowbreak{}T} & \chaserevision{\(d_T\)} & +0.41 & -1.28--+1.79 & +0.17 & 1.31 & 0.83--2.24 & +0.40 \\
+14 & \texttt{d\_\allowbreak{}pore\_\allowbreak{}ref} & \chaserevision{\(d_{\mathrm{ref}}\)} & +0.55 & -0.79--+1.77 & +0.29 & 1.29 & 0.78--2.19 & +0.47 \\
+15 & \texttt{E\_\allowbreak{}50\_\allowbreak{}fib} & \chaserevision{\(E_{50,F}\)} & +0.03 & -1.32--+1.72 & +0.10 & 1.37 & 0.77--2.33 & +0.44 \\
+16 & \texttt{E\_\allowbreak{}50\_\allowbreak{}Texh} & \chaserevision{\(E_{50,T}\)} & -0.21 & -1.53--+1.40 & +0.10 & 1.43 & 0.90--2.32 & +0.49 \\
+17 & \texttt{E\_\allowbreak{}ref} & \chaserevision{\(E_{\mathrm{ref}}\)} & +0.26 & -1.13--+1.43 & +0.32 & 1.35 & 0.87--2.23 & +0.56 \\
+18 & \texttt{EC50\_\allowbreak{}GMCSF} & \chaserevision{\(K_U\)} & -0.06 & -1.84--+1.41 & +0.06 & 1.39 & 0.86--2.33 & +0.45 \\
+19 & \texttt{EC50\_\allowbreak{}P1\_\allowbreak{}mature} & \chaserevision{\(K_G\)} & -0.10 & -1.88--+1.08 & +0.11 & 1.40 & 0.87--2.37 & +0.40 \\
+20 & \texttt{Emax\_\allowbreak{}ArgI\_\allowbreak{}Treg} & \chaserevision{\(E_{\mathrm{Arg}}\)} & +0.21 & -1.30--+1.84 & -0.00 & 1.36 & 0.83--2.25 & +0.48 \\
+21 & \texttt{Emax\_\allowbreak{}Cy\_\allowbreak{}Treg} & \chaserevision{\(E_{\max,Y}\)} & -0.11 & -1.33--+1.39 & +0.07 & 1.42 & 0.82--2.32 & +0.43 \\
+22 & \texttt{Emax\_\allowbreak{}IL1R1} & \chaserevision{\(E_{1R}\)} & +0.12 & -1.48--+1.70 & +0.05 & 1.37 & 0.81--2.16 & +0.53 \\
+23 & \texttt{f\_\allowbreak{}active\_\allowbreak{}TGFb} & \chaserevision{\(f_{T,\mathrm{act}}\)} & -0.34 & -1.91--+1.26 & +0.15 & 1.39 & 0.87--2.14 & +0.52 \\
+24 & \texttt{f\_\allowbreak{}apCAF\_\allowbreak{}of\_\allowbreak{}total} & \chaserevision{\(f_A\)} & +0.22 & -1.43--+1.84 & -0.17 & 1.30 & 0.75--2.22 & +0.30 \\
+25 & \texttt{f\_\allowbreak{}col\_\allowbreak{}basal} & \chaserevision{\(f_{L,0}\)} & +0.34 & -1.41--+1.54 & +0.18 & 1.37 & 0.73--2.12 & +0.49 \\
+26 & \texttt{f\_\allowbreak{}epitope\_\allowbreak{}spread} & \chaserevision{\(f_{\mathrm{spread}}\)} & -0.05 & -1.63--+1.62 & +0.14 & 1.27 & 0.75--1.96 & +0.50 \\
+27 & \texttt{f\_\allowbreak{}help\_\allowbreak{}indep} & \chaserevision{\(f_{\mathrm{ind}}\)} & +0.02 & -1.63--+1.49 & +0.05 & 1.31 & 0.82--2.26 & +0.49 \\
+28 & \texttt{f\_\allowbreak{}iCAF\_\allowbreak{}of\_\allowbreak{}non\_\allowbreak{}apCAF} & \chaserevision{\(f_I\)} & +0.19 & -0.76--+1.30 & +0.54 & 1.38 & 0.84--2.17 & +0.41 \\
+29 & \texttt{f\_\allowbreak{}IL6\_\allowbreak{}iCAF} & \chaserevision{\(f_{6,I}\)} & -0.07 & -1.45--+1.48 & +0.13 & 1.37 & 0.80--2.23 & +0.43 \\
+30 & \texttt{f\_\allowbreak{}nTreg} & \chaserevision{\(f_{nTreg}\)} & -0.09 & -1.92--+1.53 & -0.23 & 1.41 & 0.90--2.52 & +0.45 \\
+31 & \texttt{f\_\allowbreak{}stroma\_\allowbreak{}max} & \chaserevision{\(f_{F,\max}\)} & -0.26 & -1.16--+0.54 & +0.69 & 1.32 & 0.79--2.32 & +0.42 \\
+32 & \texttt{HMGB1\_\allowbreak{}50} & \chaserevision{\(K_D\)} & -0.32 & -2.58--+1.31 & -0.21 & 1.41 & 0.76--2.16 & +0.42 \\
+33 & \texttt{HMGB1\_\allowbreak{}50\_\allowbreak{}ID} & \chaserevision{\(K_D^G\)} & +0.27 & -1.24--+1.70 & +0.08 & 1.46 & 0.84--2.39 & +0.44 \\
+34 & \texttt{IFNg\_\allowbreak{}50\_\allowbreak{}ind} & \chaserevision{\(K_{\gamma}\)} & -0.48 & -2.11--+1.40 & -0.14 & 1.44 & 0.92--2.38 & +0.47 \\
+35 & \texttt{IL10\_\allowbreak{}50\_\allowbreak{}APC} & \chaserevision{\(K_{10}^{DC}\)} & -0.11 & -1.78--+1.14 & +0.09 & 1.41 & 0.77--2.01 & +0.41 \\
+36 & \texttt{IL10\_\allowbreak{}50\_\allowbreak{}M2} & \chaserevision{\(K_{10,M2}\)} & +0.02 & -1.64--+1.78 & -0.05 & 1.27 & 0.76--2.25 & +0.38 \\
+37 & \texttt{IL10\_\allowbreak{}50\_\allowbreak{}Treg} & \chaserevision{\(K_{10,R}\)} & +0.17 & -1.17--+1.69 & +0.14 & 1.40 & 0.85--2.35 & +0.43 \\
+38 & \texttt{IL12\_\allowbreak{}50} & \chaserevision{\(K_{12}\)} & +0.37 & -0.78--+1.48 & +0.39 & 1.37 & 0.89--2.19 & +0.57 \\
+39 & \texttt{IL1\_\allowbreak{}50} & \chaserevision{\(K_1\)} & -0.19 & -1.75--+1.37 & +0.04 & 1.30 & 0.84--2.33 & +0.39 \\
+40 & \texttt{IL2\_\allowbreak{}50} & \chaserevision{\(K_{I2}\)} & -0.14 & -1.87--+1.63 & -0.05 & 1.44 & 0.83--2.59 & +0.27 \\
+41 & \texttt{IL6\_\allowbreak{}50\_\allowbreak{}iCAF} & \chaserevision{\(K_{6,I}\)} & -0.39 & -2.00--+1.03 & +0.17 & 1.40 & 0.86--2.34 & +0.38 \\
+42 & \texttt{IL6\_\allowbreak{}50\_\allowbreak{}M2} & \chaserevision{\(K_{6,M2}\)} & -0.54 & -2.46--+0.83 & -0.07 & 1.38 & 0.88--2.33 & +0.52 \\
+43 & \texttt{IL6\_\allowbreak{}50\_\allowbreak{}MDSC} & \chaserevision{\(K_{6,MDSC}\)} & -0.64 & -2.32--+1.12 & -0.04 & 1.37 & 0.96--2.14 & +0.61 \\
+44 & \texttt{k\_\allowbreak{}APC\_\allowbreak{}death} & \chaserevision{\(k_D\)} & +0.27 & -1.41--+1.98 & -0.21 & 1.39 & 0.89--2.52 & +0.43 \\
+45 & \texttt{k\_\allowbreak{}APC\_\allowbreak{}mat\_\allowbreak{}cDC1} & \chaserevision{\(k_{\mathrm{mat},1}\)} & -0.11 & -1.62--+1.28 & +0.15 & 1.39 & 0.89--2.27 & +0.49 \\
+46 & \texttt{k\_\allowbreak{}APC\_\allowbreak{}mat\_\allowbreak{}cDC2} & \chaserevision{\(k_{\mathrm{mat},2}\)} & +0.33 & -1.13--+1.83 & +0.20 & 1.26 & 0.76--2.23 & +0.42 \\
+47 & \texttt{k\_\allowbreak{}APC\_\allowbreak{}mature\_\allowbreak{}ID} & \chaserevision{\(k_{G,\mathrm{mat}}\)} & +0.28 & -1.08--+1.68 & +0.22 & 1.35 & 0.79--2.15 & +0.46 \\
+48 & \texttt{k\_\allowbreak{}APC\_\allowbreak{}mig} & \chaserevision{\(k_{\mathrm{mig}}\)} & +0.60 & -0.79--+2.18 & +0.15 & 1.46 & 0.83--2.38 & +0.38 \\
+49 & \texttt{K\_\allowbreak{}APC\_\allowbreak{}mig} & \chaserevision{\(K_{G,\mathrm{mig}}\)} & -0.21 & -1.70--+1.49 & +0.12 & 1.33 & 0.83--2.45 & +0.37 \\
+50 & \texttt{k\_\allowbreak{}APC\_\allowbreak{}mig\_\allowbreak{}ID\_\allowbreak{}LN} & \chaserevision{\(k_{G,\mathrm{mig}}\)} & +0.18 & -1.50--+1.64 & +0.11 & 1.35 & 0.77--2.34 & +0.34 \\
+51 & \texttt{k\_\allowbreak{}APC\_\allowbreak{}recruit0} & \chaserevision{\(k_{G,0}\)} & +0.11 & -1.84--+1.91 & -0.15 & 1.43 & 0.81--2.32 & +0.45 \\
+52 & \texttt{k\_\allowbreak{}APC\_\allowbreak{}recruit\_\allowbreak{}ID} & \chaserevision{\(k_{G,U}\)} & -0.44 & -2.07--+0.95 & +0.06 & 1.39 & 0.80--2.49 & +0.36 \\
+53 & \texttt{k\_\allowbreak{}apCAF\_\allowbreak{}death} & \chaserevision{\(k_{d,A}\)} & +0.06 & -1.36--+1.53 & +0.16 & 1.49 & 0.92--2.46 & +0.52 \\
+54 & \texttt{k\_\allowbreak{}apCAF\_\allowbreak{}iTreg} & \chaserevision{\(k_{A,Treg}\)} & -0.21 & -1.71--+1.67 & -0.02 & 1.37 & 0.84--2.43 & +0.32 \\
+55 & \texttt{k\_\allowbreak{}apCAF\_\allowbreak{}prolif} & \chaserevision{\(k_{\mathrm{pro},A}\)} & -0.27 & -1.87--+1.12 & +0.07 & 1.53 & 0.85--2.33 & +0.37 \\
+56 & \texttt{k\_\allowbreak{}ArgI\_\allowbreak{}sec} & \chaserevision{\(k_A\)} & +0.21 & -1.22--+1.54 & +0.03 & 1.46 & 0.82--2.21 & +0.48 \\
+57 & \texttt{k\_\allowbreak{}C1\_\allowbreak{}death} & \chaserevision{\(k_{C,d}\)} & -0.42 & -2.06--+0.96 & +0.23 & 1.28 & 0.74--2.03 & +0.42 \\
+58 & \texttt{k\_\allowbreak{}C1\_\allowbreak{}growth} & \chaserevision{--} & +1.50 & +0.22--+2.60 & +0.46 & 1.01 & 0.62--1.77 & +0.52 \\
+59 & \texttt{K\_\allowbreak{}C2\_\allowbreak{}recruit} & \chaserevision{\(K_{C,\mathrm{clr}}\)}\newline \chaserevision{\(K_{C2}\)}\newline \chaserevision{\(K_{C,\mathrm{rec}}\)} & -0.50 & -1.91--+1.06 & +0.10 & 1.33 & 0.87--2.47 & +0.41 \\
+60 & \texttt{k\_\allowbreak{}C\_\allowbreak{}CD8\_\allowbreak{}exh} & \chaserevision{\(k_{C,8}\)} & -0.09 & -1.55--+1.56 & +0.01 & 1.47 & 0.85--2.18 & +0.49 \\
+61 & \texttt{K\_\allowbreak{}C\_\allowbreak{}exh} & \chaserevision{\(K_{C,\mathrm{exh}}\)} & +0.38 & -1.20--+1.71 & +0.11 & 1.46 & 0.85--2.23 & +0.51 \\
+62 & \texttt{k\_\allowbreak{}CAF\_\allowbreak{}const} & \chaserevision{\(\rho_{Q,0}\)} & +0.21 & -1.42--+1.75 & -0.02 & 1.32 & 0.76--2.40 & +0.43 \\
+63 & \texttt{k\_\allowbreak{}CAF\_\allowbreak{}encounter} & \chaserevision{\(k_{\mathrm{enc}}\)} & -0.26 & -1.96--+1.09 & +0.08 & 1.37 & 0.88--2.57 & +0.38 \\
+64 & \texttt{k\_\allowbreak{}CCL2\_\allowbreak{}deg} & \chaserevision{\(k_{Q,d}\)} & +0.52 & -0.59--+1.84 & +0.33 & 1.47 & 0.80--2.28 & +0.42 \\
+65 & \texttt{k\_\allowbreak{}CCL2\_\allowbreak{}sec} & \chaserevision{\(k_{Q,C}\)} & -0.21 & -1.40--+1.20 & +0.37 & 1.41 & 0.75--2.24 & +0.29 \\
+66 & \texttt{k\_\allowbreak{}CD4\_\allowbreak{}death} & \chaserevision{\(k_{4,d}\)} & -0.23 & -1.86--+1.13 & +0.07 & 1.33 & 0.74--1.87 & +0.60 \\
+67 & \texttt{k\_\allowbreak{}CD4\_\allowbreak{}pro} & \chaserevision{\(k_{4,\mathrm{pro}}\)} & -0.57 & -1.98--+0.95 & +0.27 & 1.37 & 0.76--2.78 & +0.23 \\
+68 & \texttt{k\_\allowbreak{}CD8\_\allowbreak{}basal\_\allowbreak{}exh} & \chaserevision{\(k_{8,\mathrm{Ag}}\)} & -0.27 & -1.56--+1.02 & +0.22 & 1.55 & 0.87--2.65 & +0.39 \\
+69 & \texttt{k\_\allowbreak{}CD8\_\allowbreak{}death} & \chaserevision{\(k_{8,d}\)} & -0.18 & -1.66--+1.61 & +0.21 & 1.25 & 0.73--1.92 & +0.47 \\
+70 & \texttt{k\_\allowbreak{}CD8\_\allowbreak{}exh\_\allowbreak{}death} & \chaserevision{\(k_{X,d}\)} & -1.87 & -2.66---0.96 & +0.72 & 1.39 & 0.89--2.15 & +0.51 \\
+71 & \texttt{k\_\allowbreak{}CD8\_\allowbreak{}pro} & \chaserevision{\(k_{8,\mathrm{pro}}\)} & +0.09 & -1.60--+1.82 & -0.08 & 1.39 & 0.90--1.97 & +0.60 \\
+72 & \texttt{k\_\allowbreak{}CD8\_\allowbreak{}T\_\allowbreak{}pro} & \chaserevision{\(k_{8,T}\)} & -1.05 & -2.12--+0.08 & +0.48 & 1.14 & 0.80--2.08 & +0.55 \\
+73 & \texttt{k\_\allowbreak{}CD8\_\allowbreak{}T\_\allowbreak{}vac\_\allowbreak{}pro} & \chaserevision{\(k_{8,T}^{G}\)} & -0.68 & -2.18--+0.55 & +0.30 & 1.47 & 0.92--2.53 & +0.55 \\
+74 & \texttt{k\_\allowbreak{}cDC1\_\allowbreak{}Ag\_\allowbreak{}transfer} & \chaserevision{\(k_{G,1\leftarrow2}\)} & +0.30 & -1.30--+1.78 & +0.02 & 1.50 & 0.85--2.46 & +0.34 \\
+75 & \texttt{k\_\allowbreak{}cell\_\allowbreak{}clear} & \chaserevision{\(k_{\mathrm{clr}}\)}\newline \chaserevision{\(k_{\mathrm{clear}}\)} & -1.02 & -1.84---0.25 & +0.79 & 1.37 & 0.80--2.37 & +0.39 \\
+76 & \texttt{k\_\allowbreak{}col\_\allowbreak{}deg} & \chaserevision{\(k_{L,0}\)} & +0.52 & -1.08--+1.82 & +0.20 & 1.33 & 0.86--2.24 & +0.46 \\
+77 & \texttt{k\_\allowbreak{}col\_\allowbreak{}myCAF\_\allowbreak{}sec} & \chaserevision{\(k_{L,M}\)} & -0.39 & -1.58--+0.72 & +0.42 & 1.23 & 0.79--2.13 & +0.40 \\
+78 & \texttt{k\_\allowbreak{}CXCL12\_\allowbreak{}deg} & \chaserevision{\(k_{d,S}\)} & -0.22 & -1.84--+1.41 & +0.07 & 1.30 & 0.84--2.12 & +0.53 \\
+79 & \texttt{k\_\allowbreak{}CXCL12\_\allowbreak{}sec\_\allowbreak{}cancer} & \chaserevision{\(k_{S,C}\)} & -0.38 & -2.01--+1.23 & -0.06 & 1.33 & 0.84--2.32 & +0.52 \\
+80 & \texttt{k\_\allowbreak{}CXCL12\_\allowbreak{}sec\_\allowbreak{}iCAF} & \chaserevision{\(k_{S,I}\)} & -0.13 & -1.55--+1.43 & +0.12 & 1.31 & 0.86--2.34 & +0.36 \\
+81 & \texttt{k\_\allowbreak{}Cy\_\allowbreak{}clear} & \chaserevision{\(k_{Y,\mathrm{cl}}\)} & -0.02 & -1.62--+1.74 & -0.09 & 1.42 & 0.82--2.20 & +0.42 \\
+82 & \texttt{k\_\allowbreak{}Cy\_\allowbreak{}eff\_\allowbreak{}decay} & \chaserevision{\(k_{Y,E}\)} & +0.18 & -1.44--+1.71 & +0.06 & 1.39 & 0.88--2.44 & +0.43 \\
+83 & \texttt{k\_\allowbreak{}Cy\_\allowbreak{}Treg\_\allowbreak{}deplete} & \chaserevision{\(k_{Y,R}\)} & -0.16 & -1.69--+1.22 & +0.24 & 1.38 & 0.88--2.34 & +0.42 \\
+84 & \texttt{k\_\allowbreak{}GMCSF\_\allowbreak{}deg} & \chaserevision{\(k_{U,d}\)} & -0.04 & -1.68--+1.73 & -0.18 & 1.39 & 0.86--2.45 & +0.41 \\
+85 & \texttt{k\_\allowbreak{}GMCSF\_\allowbreak{}prod} & \chaserevision{\(k_{U,G}\)} & -0.25 & -1.75--+1.22 & +0.16 & 1.49 & 0.81--2.45 & +0.44 \\
+86 & \texttt{k\_\allowbreak{}GVAX\_\allowbreak{}clearance} & \chaserevision{\(k_{G,d}\)} & +0.04 & -1.29--+1.75 & +0.01 & 1.37 & 0.86--2.24 & +0.47 \\
+87 & \texttt{k\_\allowbreak{}GVAX\_\allowbreak{}present} & \chaserevision{\(k_{G,\mathrm{pres}}\)} & +0.27 & -1.20--+1.62 & +0.18 & 1.48 & 0.87--2.15 & +0.44 \\
+88 & \texttt{k\_\allowbreak{}iCAF\_\allowbreak{}death} & \chaserevision{\(k_{d,I}\)} & +0.08 & -1.31--+1.52 & -0.00 & 1.28 & 0.84--2.26 & +0.49 \\
+89 & \texttt{k\_\allowbreak{}iCAF\_\allowbreak{}prolif} & \chaserevision{\(k_{\mathrm{pro},I}\)} & +0.12 & -1.40--+1.93 & -0.04 & 1.34 & 0.91--2.18 & +0.57 \\
+90 & \texttt{k\_\allowbreak{}iCAF\_\allowbreak{}to\_\allowbreak{}myCAF} & \chaserevision{\(k_{IM}\)} & -0.24 & -2.18--+1.64 & -0.17 & 1.38 & 0.81--2.35 & +0.49 \\
+91 & \texttt{k\_\allowbreak{}IFNg\_\allowbreak{}deg} & \chaserevision{\(k_{\gamma,d}\)} & +0.35 & -1.05--+2.06 & +0.01 & 1.43 & 0.85--2.27 & +0.37 \\
+92 & \texttt{k\_\allowbreak{}IFNg\_\allowbreak{}response} & \chaserevision{\(k_{\gamma}\)} & -0.95 & -2.45--+0.43 & +0.28 & 1.46 & 0.81--2.42 & +0.40 \\
+93 & \texttt{k\_\allowbreak{}IFNg\_\allowbreak{}Tsec} & \chaserevision{\(k_{\gamma,8}\)}\newline \chaserevision{\(k_{\gamma,4}\)} & -0.23 & -1.81--+1.51 & +0.04 & 1.47 & 0.87--2.46 & +0.46 \\
+94 & \texttt{k\_\allowbreak{}IL10\_\allowbreak{}deg} & \chaserevision{\(k_{10,d}\)} & +0.35 & -0.97--+1.79 & +0.11 & 1.41 & 0.93--2.24 & +0.58 \\
+95 & \texttt{k\_\allowbreak{}IL10\_\allowbreak{}sec} & \chaserevision{\(k_{10,M}\)} & -0.18 & -1.62--+1.68 & +0.09 & 1.30 & 0.87--2.34 & +0.47 \\
+96 & \texttt{k\_\allowbreak{}IL10\_\allowbreak{}sec\_\allowbreak{}MDSC} & \chaserevision{\(k_{10,B}\)} & -0.04 & -1.52--+2.02 & -0.09 & 1.46 & 0.92--2.22 & +0.56 \\
+97 & \texttt{k\_\allowbreak{}IL10\_\allowbreak{}sec\_\allowbreak{}Treg} & \chaserevision{\(k_{10,R}\)} & -0.27 & -1.52--+1.37 & +0.11 & 1.32 & 0.86--2.33 & +0.50 \\
+98 & \texttt{k\_\allowbreak{}IL12\_\allowbreak{}Msec} & \chaserevision{\(k_{12,M}\)} & -0.45 & -1.71--+0.84 & +0.36 & 1.40 & 0.75--2.13 & +0.42 \\
+99 & \texttt{k\_\allowbreak{}IL12\_\allowbreak{}sec} & \chaserevision{\(k_{12,D}\)} & -0.11 & -1.44--+1.21 & +0.21 & 1.36 & 0.80--2.06 & +0.51 \\
+100 & \texttt{k\_\allowbreak{}IL1\_\allowbreak{}deg} & \chaserevision{\(k_{d,1}\)} & +0.11 & -1.22--+1.57 & +0.28 & 1.42 & 0.92--2.26 & +0.49 \\
+101 & \texttt{k\_\allowbreak{}IL1\_\allowbreak{}sec} & \chaserevision{\(k_{1,C}\)} & +0.21 & -1.14--+1.43 & +0.27 & 1.44 & 0.91--2.37 & +0.56 \\
+102 & \texttt{k\_\allowbreak{}IL2\_\allowbreak{}cons} & \chaserevision{\(k_{2,\mathrm{cons}}\)} & +0.03 & -1.74--+1.69 & -0.17 & 1.49 & 0.96--2.44 & +0.51 \\
+103 & \texttt{k\_\allowbreak{}IL2\_\allowbreak{}deg} & \chaserevision{\(k_{2,\mathrm{deg}}\)} & +0.05 & -1.76--+1.88 & -0.31 & 1.39 & 0.91--2.41 & +0.49 \\
+104 & \texttt{k\_\allowbreak{}IL2\_\allowbreak{}sec} & \chaserevision{\(k_{2,\mathrm{sec}}\)} & +0.01 & -1.54--+1.59 & +0.03 & 1.32 & 0.82--2.18 & +0.42 \\
+105 & \texttt{k\_\allowbreak{}IL6\_\allowbreak{}deg} & \chaserevision{\(k_{d,6}\)} & +0.67 & -0.82--+2.06 & +0.23 & 1.38 & 0.80--2.04 & +0.46 \\
+106 & \texttt{k\_\allowbreak{}IL6\_\allowbreak{}sec\_\allowbreak{}iCAF} & \chaserevision{\(k_{6,I}\)} & -1.01 & -2.20--+0.19 & +0.42 & 1.26 & 0.82--1.94 & +0.59 \\
+107 & \texttt{K\_\allowbreak{}initial} & \chaserevision{--} & +0.18 & -1.34--+1.77 & +0.13 & 1.43 & 0.74--2.19 & +0.39 \\
+108 & \texttt{k\_\allowbreak{}M1\_\allowbreak{}phago} & \chaserevision{\(k_{M1,\mathrm{ph}}\)} & -0.07 & -1.90--+1.72 & -0.20 & 1.48 & 0.88--2.54 & +0.43 \\
+109 & \texttt{K\_\allowbreak{}M1\_\allowbreak{}phago} & \chaserevision{\(K_{M1}\)} & +0.19 & -1.35--+1.67 & +0.15 & 1.39 & 0.87--2.45 & +0.43 \\
+110 & \texttt{k\_\allowbreak{}M1\_\allowbreak{}pol} & \chaserevision{\(k_{M1,\mathrm{pol}}\)} & -0.61 & -1.69--+0.50 & +0.59 & 1.84 & 1.09--2.93 & +0.47 \\
+111 & \texttt{k\_\allowbreak{}M2\_\allowbreak{}pol} & \chaserevision{\(k_{M2,\mathrm{pol}}\)} & +0.50 & -1.03--+1.62 & +0.15 & 1.95 & 1.25--3.00 & +0.62 \\
+112 & \texttt{k\_\allowbreak{}Mac\_\allowbreak{}death} & \chaserevision{\(k_{M,d}\)} & -0.39 & -1.78--+0.87 & +0.25 & 1.49 & 0.86--2.56 & +0.35 \\
+113 & \texttt{k\_\allowbreak{}Mac\_\allowbreak{}rec} & \chaserevision{\(k_{M,\mathrm{in}}\)} & -0.84 & -2.38--+0.50 & +0.21 & 2.45 & 1.77--3.36 & +0.72 \\
+114 & \texttt{k\_\allowbreak{}mAPC\_\allowbreak{}death} & \chaserevision{\(k_{D^*}\)} & -0.50 & -2.01--+0.99 & +0.10 & 1.32 & 0.68--2.35 & +0.37 \\
+115 & \texttt{k\_\allowbreak{}MDSC\_\allowbreak{}death} & \chaserevision{\(k_{B,d}\)} & -0.57 & -2.32--+0.88 & +0.01 & 1.34 & 0.77--2.09 & +0.49 \\
+116 & \texttt{k\_\allowbreak{}MDSC\_\allowbreak{}rec} & \chaserevision{\(k_{B,\mathrm{in}}\)} & +0.76 & -0.64--+2.19 & +0.05 & 1.44 & 0.96--2.70 & +0.35 \\
+117 & \texttt{k\_\allowbreak{}MMP\_\allowbreak{}M2} & \chaserevision{\(k_{L,M2}\)} & -0.25 & -1.74--+1.33 & +0.14 & 1.40 & 0.73--2.25 & +0.36 \\
+118 & \texttt{k\_\allowbreak{}myCAF\_\allowbreak{}death} & \chaserevision{\(k_{d,M}\)} & +0.05 & -1.32--+1.77 & -0.04 & 1.36 & 0.87--2.29 & +0.45 \\
+119 & \texttt{k\_\allowbreak{}myCAF\_\allowbreak{}prolif} & \chaserevision{\(k_{\mathrm{pro},M}\)} & -0.12 & -1.64--+1.45 & +0.05 & 1.33 & 0.76--2.03 & +0.50 \\
+120 & \texttt{k\_\allowbreak{}myCAF\_\allowbreak{}to\_\allowbreak{}iCAF} & \chaserevision{\(k_{MI}\)} & -0.21 & -1.80--+1.08 & +0.09 & 1.29 & 0.81--2.50 & +0.35 \\
+121 & \texttt{k\_\allowbreak{}nCD8\_\allowbreak{}death} & \chaserevision{--} & +0.69 & -0.54--+2.00 & +0.34 & 1.42 & 0.99--2.35 & +0.62 \\
+122 & \texttt{k\_\allowbreak{}NO\_\allowbreak{}sec} & \chaserevision{\(k_{N,B}\)} & +0.03 & -1.48--+1.95 & -0.03 & 1.36 & 0.86--2.19 & +0.52 \\
+123 & \texttt{k\_\allowbreak{}nTreg\_\allowbreak{}death} & \chaserevision{--} & +0.50 & -0.89--+1.96 & +0.24 & 1.35 & 0.87--2.41 & +0.35 \\
+124 & \texttt{k\_\allowbreak{}P1\_\allowbreak{}deg} & \chaserevision{\(k_{P,d}\)} & -0.09 & -1.68--+1.82 & -0.18 & 1.42 & 0.82--2.23 & +0.43 \\
+125 & \texttt{k\_\allowbreak{}P1\_\allowbreak{}deg\_\allowbreak{}ID} & \chaserevision{\(k_{P,G}\)} & -0.06 & -1.59--+1.43 & +0.03 & 1.38 & 0.86--2.51 & +0.29 \\
+126 & \texttt{k\_\allowbreak{}pex\_\allowbreak{}death} & \chaserevision{\(k_{P,d}\)} & +0.27 & -1.68--+2.17 & -0.33 & 1.40 & 0.85--2.11 & +0.53 \\
+127 & \texttt{k\_\allowbreak{}pex\_\allowbreak{}diff} & \chaserevision{\(k_{P,X}\)} & +2.00 & +0.79--+3.50 & +0.21 & 1.68 & 1.01--2.61 & +0.50 \\
+128 & \texttt{k\_\allowbreak{}pex\_\allowbreak{}reflux} & \chaserevision{\(k_{P,E}\)} & -0.23 & -2.03--+1.44 & -0.12 & 1.41 & 0.81--2.30 & +0.36 \\
+129 & \texttt{k\_\allowbreak{}PSC\_\allowbreak{}to\_\allowbreak{}apCAF} & \chaserevision{\(k_{QA}\)} & -0.18 & -1.81--+1.51 & -0.00 & 1.27 & 0.84--2.22 & +0.50 \\
+130 & \texttt{k\_\allowbreak{}PSC\_\allowbreak{}to\_\allowbreak{}iCAF} & \chaserevision{\(k_{QI}\)} & -0.19 & -1.80--+1.48 & -0.00 & 1.38 & 0.84--1.99 & +0.60 \\
+131 & \texttt{k\_\allowbreak{}PSC\_\allowbreak{}to\_\allowbreak{}myCAF} & \chaserevision{\(k_{QM}\)} & -0.14 & -2.08--+1.41 & -0.06 & 1.38 & 0.84--2.26 & +0.44 \\
+132 & \texttt{k\_\allowbreak{}qpsc\_\allowbreak{}death} & \chaserevision{\(k_{d,Q}\)} & -0.01 & -1.94--+1.61 & -0.15 & 1.37 & 0.92--2.35 & +0.38 \\
+133 & \texttt{k\_\allowbreak{}reinvig} & \chaserevision{\(k_{\mathrm{reinv}}\)} & +0.26 & -1.29--+2.08 & -0.17 & 1.47 & 0.96--2.44 & +0.49 \\
+134 & \texttt{k\_\allowbreak{}stiff\_\allowbreak{}CD8\_\allowbreak{}exh} & \chaserevision{\(k_{S,8}\)} & -0.02 & -1.53--+1.63 & +0.04 & 1.51 & 0.83--2.51 & +0.46 \\
+135 & \texttt{K\_\allowbreak{}stiff\_\allowbreak{}niche} & \chaserevision{\(K_{E,F}\)} & +0.10 & -1.79--+1.73 & -0.14 & 1.39 & 0.83--2.13 & +0.54 \\
+136 & \texttt{k\_\allowbreak{}stroma\_\allowbreak{}apCAF} & \chaserevision{\(w_A\)} & +0.08 & -1.21--+1.65 & +0.09 & 1.45 & 0.91--2.45 & +0.39 \\
+137 & \texttt{k\_\allowbreak{}stroma\_\allowbreak{}iCAF} & \chaserevision{\(w_I\)} & -0.21 & -1.69--+1.25 & +0.05 & 1.40 & 0.89--2.41 & +0.45 \\
+138 & \texttt{k\_\allowbreak{}stroma\_\allowbreak{}myCAF} & \chaserevision{\(w_M\)} & +0.01 & -1.35--+1.42 & +0.18 & 1.43 & 0.91--2.29 & +0.55 \\
+139 & \texttt{k\_\allowbreak{}stroma\_\allowbreak{}support} & \chaserevision{\(k_S\)} & -0.25 & -1.60--+1.00 & +0.26 & 1.29 & 0.80--2.09 & +0.43 \\
+140 & \texttt{k\_\allowbreak{}T\_\allowbreak{}activation\_\allowbreak{}per\_\allowbreak{}APC} & \chaserevision{\(k_{T,D}\)} & +0.82 & -0.73--+2.50 & +0.18 & 1.45 & 0.85--2.57 & +0.35 \\
+141 & \texttt{k\_\allowbreak{}TGFb\_\allowbreak{}Msec} & \chaserevision{\(k_{T,M2}\)} & -0.01 & -1.41--+1.60 & +0.17 & 1.48 & 0.79--2.20 & +0.38 \\
+142 & \texttt{k\_\allowbreak{}TGFb\_\allowbreak{}sec\_\allowbreak{}myCAF} & \chaserevision{\(k_{T,F}\)} & -0.42 & -1.69--+0.85 & +0.42 & 1.37 & 0.84--2.29 & +0.40 \\
+143 & \texttt{k\_\allowbreak{}TGFb\_\allowbreak{}Th\_\allowbreak{}exh} & \chaserevision{\(k_{T,4}\)} & -0.51 & -2.17--+1.07 & +0.06 & 1.41 & 0.86--2.28 & +0.50 \\
+144 & \texttt{k\_\allowbreak{}TGFb\_\allowbreak{}Tsec} & \chaserevision{\(k_{T,R}\)} & +0.00 & -1.46--+1.52 & +0.07 & 1.38 & 0.91--2.21 & +0.44 \\
+145 & \texttt{k\_\allowbreak{}Th\_\allowbreak{}basal\_\allowbreak{}exh} & \chaserevision{\(k_{4,\mathrm{Ag}}\)} & -0.17 & -1.86--+1.11 & +0.09 & 1.40 & 0.81--2.16 & +0.42 \\
+146 & \texttt{k\_\allowbreak{}Th\_\allowbreak{}pro\_\allowbreak{}tumor} & \chaserevision{\(k_{4,T}\)} & +0.79 & -0.72--+2.62 & +0.06 & 1.44 & 0.88--2.35 & +0.44 \\
+147 & \texttt{k\_\allowbreak{}Th\_\allowbreak{}reflux} & \chaserevision{\(k_{Z,H}\)} & -0.05 & -1.66--+1.35 & +0.22 & 1.39 & 0.79--2.30 & +0.36 \\
+148 & \texttt{k\_\allowbreak{}Th\_\allowbreak{}seed} & \chaserevision{\(k_{H,\mathrm{seed}}\)} & +0.36 & -0.92--+1.91 & +0.22 & 1.40 & 0.83--2.23 & +0.53 \\
+149 & \texttt{k\_\allowbreak{}Th\_\allowbreak{}to\_\allowbreak{}Treg} & \chaserevision{\(k_{Th,Treg}\)} & +0.00 & -1.12--+1.01 & +0.55 & 1.27 & 0.81--1.90 & +0.62 \\
+150 & \texttt{k\_\allowbreak{}Treg\_\allowbreak{}act} & \chaserevision{\(k_{Treg}\)} & -0.14 & -1.74--+1.32 & +0.15 & 1.41 & 0.81--2.59 & +0.36 \\
+151 & \texttt{k\_\allowbreak{}Treg\_\allowbreak{}CD8\_\allowbreak{}exh} & \chaserevision{\(k_{R,8}\)} & -0.69 & -2.18--+0.96 & +0.14 & 1.46 & 0.86--2.33 & +0.50 \\
+152 & \texttt{k\_\allowbreak{}Treg\_\allowbreak{}death} & \chaserevision{\(k_{R,d}\)} & +0.19 & -1.49--+1.89 & +0.01 & 1.20 & 0.69--1.81 & +0.53 \\
+153 & \texttt{k\_\allowbreak{}Treg\_\allowbreak{}pro} & \chaserevision{--} & +0.05 & -1.39--+1.72 & -0.01 & 1.30 & 0.79--2.43 & +0.44 \\
+154 & \texttt{k\_\allowbreak{}Treg\_\allowbreak{}pro\_\allowbreak{}tumor} & \chaserevision{\(k_{R,T}\)} & -0.81 & -1.96--+0.36 & +0.36 & 1.14 & 0.71--2.03 & +0.44 \\
+155 & \texttt{k\_\allowbreak{}vas\_\allowbreak{}Csec} & \chaserevision{--} & +0.37 & -1.11--+2.12 & +0.04 & 1.36 & 0.77--2.41 & +0.41 \\
+156 & \texttt{k\_\allowbreak{}vas\_\allowbreak{}decay} & \chaserevision{--} & -0.13 & -1.50--+1.12 & +0.17 & 1.34 & 0.76--2.23 & +0.43 \\
+157 & \texttt{k\_\allowbreak{}vas\_\allowbreak{}deg} & \chaserevision{--} & +0.17 & -0.95--+1.29 & +0.47 & 1.53 & 1.03--2.49 & +0.55 \\
+158 & \texttt{k\_\allowbreak{}vas\_\allowbreak{}growth} & \chaserevision{--} & +0.07 & -1.23--+1.51 & +0.24 & 1.31 & 0.81--2.27 & +0.43 \\
+159 & \texttt{k\_\allowbreak{}vas\_\allowbreak{}Msec} & \chaserevision{\(k_{\mathrm{vas},M2}\)} & -1.02 & -2.69--+0.62 & -0.24 & 1.29 & 0.81--2.72 & +0.28 \\
+160 & \texttt{k\_\allowbreak{}vas\_\allowbreak{}myCAF\_\allowbreak{}sec} & \chaserevision{\(k_{\mathrm{vas},F}\)} & -0.36 & -2.04--+1.25 & -0.10 & 1.45 & 0.80--2.22 & +0.41 \\
+161 & \texttt{kappa\_\allowbreak{}IL2\_\allowbreak{}Treg} & \chaserevision{\(\kappa_{2,R}\)} & -0.01 & -1.35--+1.75 & -0.11 & 1.40 & 0.81--2.23 & +0.43 \\
+162 & \texttt{n\_\allowbreak{}CD4\_\allowbreak{}clones} & \chaserevision{\(n_4\)} & +0.38 & -0.92--+1.76 & +0.25 & 1.41 & 0.81--2.18 & +0.45 \\
+163 & \texttt{n\_\allowbreak{}CD8\_\allowbreak{}clones} & \chaserevision{\(n_8\)} & +0.06 & -1.26--+1.57 & +0.24 & 1.38 & 0.85--2.33 & +0.46 \\
+164 & \texttt{N\_\allowbreak{}div\_\allowbreak{}base} & \chaserevision{\(N_{\mathrm{base}}\)} & +0.78 & -0.57--+2.32 & +0.18 & 1.40 & 0.84--2.20 & +0.53 \\
+165 & \texttt{N\_\allowbreak{}div\_\allowbreak{}costim} & \chaserevision{\(N_{\mathrm{costim}}\)} & +0.79 & -0.49--+2.32 & +0.14 & 1.24 & 0.90--1.92 & +0.65 \\
+166 & \texttt{n\_\allowbreak{}fib} & \chaserevision{\(n_{E,F}\)} & +0.08 & -1.54--+1.98 & -0.00 & 1.36 & 0.74--2.20 & +0.47 \\
+167 & \texttt{n\_\allowbreak{}IL1} & \chaserevision{\(n_1\)} & +0.26 & -1.41--+2.01 & -0.23 & 1.36 & 0.76--2.22 & +0.30 \\
+168 & \texttt{N\_\allowbreak{}IL2\_\allowbreak{}CD4} & \chaserevision{\(N_{IL2,4}\)} & -1.98 & -3.08---0.97 & +0.58 & 1.26 & 0.80--1.91 & +0.62 \\
+169 & \texttt{N\_\allowbreak{}IL2\_\allowbreak{}CD8} & \chaserevision{\(N_{IL2,8}\)} & +0.52 & -0.94--+2.01 & +0.14 & 1.01 & 0.65--1.47 & +0.63 \\
+170 & \texttt{n\_\allowbreak{}PD1} & \chaserevision{--} & -0.01 & -1.59--+1.60 & +0.04 & 1.33 & 0.81--2.12 & +0.47 \\
+171 & \texttt{n\_\allowbreak{}pore} & \chaserevision{\(n_{\mathrm{pore}}\)} & -0.09 & -1.79--+1.27 & +0.06 & 1.43 & 0.94--2.41 & +0.55 \\
+172 & \texttt{n\_\allowbreak{}stiff} & \chaserevision{\(n_E\)} & +0.37 & -1.47--+1.91 & +0.02 & 1.40 & 0.80--2.22 & +0.43 \\
+173 & \texttt{n\_\allowbreak{}Texh} & \chaserevision{\(n_{E,T}\)} & +0.31 & -1.24--+2.09 & -0.03 & 1.41 & 0.78--2.57 & +0.32 \\
+174 & \texttt{NO\_\allowbreak{}50\_\allowbreak{}Teff} & \chaserevision{\(K_{NO}\)} & -0.06 & -1.56--+1.52 & +0.06 & 1.35 & 0.78--2.33 & +0.33 \\
+175 & \texttt{p1\_\allowbreak{}50} & \chaserevision{--} & -0.54 & -2.13--+1.04 & -0.06 & 1.24 & 0.79--2.19 & +0.42 \\
+176 & \texttt{p1\_\allowbreak{}II\_\allowbreak{}50} & \chaserevision{\(K_{P_1}^{II}\)} & +0.21 & -1.16--+1.80 & +0.11 & 1.29 & 0.86--2.29 & +0.44 \\
+177 & \texttt{p\_\allowbreak{}T\_\allowbreak{}kill\_\allowbreak{}per\_\allowbreak{}contact} & \chaserevision{\(p_{\mathrm{kill}}\)} & +0.09 & -1.49--+2.00 & -0.13 & 1.28 & 0.78--2.12 & +0.49 \\
+178 & \texttt{PD1\_\allowbreak{}50} & \chaserevision{--} & -0.18 & -1.64--+1.42 & -0.13 & 1.46 & 0.88--2.23 & +0.47 \\
+179 & \texttt{phi\_\allowbreak{}col\_\allowbreak{}50\_\allowbreak{}Kmax} & \chaserevision{\(\phi_{L,50}^{C}\)} & -0.04 & -1.71--+1.37 & +0.06 & 1.32 & 0.80--2.56 & +0.38 \\
+180 & \texttt{phi\_\allowbreak{}col\_\allowbreak{}max} & \chaserevision{\(\phi_{L,\max}\)} & -0.77 & -2.26--+0.91 & -0.02 & 1.29 & 0.84--2.16 & +0.45 \\
+181 & \texttt{phi\_\allowbreak{}col\_\allowbreak{}ref} & \chaserevision{\(\phi_{\mathrm{ref}}\)} & +0.48 & -1.08--+1.85 & +0.18 & 1.28 & 0.73--2.04 & +0.49 \\
+182 & \texttt{phi\_\allowbreak{}cross\_\allowbreak{}50} & \chaserevision{\(\phi_{\mathrm{cross},50}\)} & +0.20 & -1.22--+1.54 & +0.23 & 1.31 & 0.80--2.19 & +0.42 \\
+183 & \texttt{q\_\allowbreak{}CD8\_\allowbreak{}P\_\allowbreak{}in} & \chaserevision{--} & -0.20 & -1.69--+1.42 & -0.10 & 1.37 & 0.91--2.03 & +0.62 \\
+184 & \texttt{q\_\allowbreak{}nCD8\_\allowbreak{}LN\_\allowbreak{}in} & \chaserevision{--} & +1.33 & -0.18--+2.78 & +0.04 & 1.42 & 0.91--2.26 & +0.51 \\
+185 & \texttt{q\_\allowbreak{}nCD8\_\allowbreak{}P\_\allowbreak{}out} & \chaserevision{--} & -1.14 & -2.30--+0.16 & +0.43 & 1.85 & 1.09--2.74 & +0.61 \\
+186 & \texttt{Q\_\allowbreak{}nCD8\_\allowbreak{}thym} & \chaserevision{--} & -0.02 & -1.95--+1.59 & -0.06 & 1.32 & 0.74--2.11 & +0.46 \\
+187 & \texttt{q\_\allowbreak{}Treg\_\allowbreak{}P\_\allowbreak{}in} & \chaserevision{--} & +0.05 & -1.44--+1.55 & +0.18 & 1.48 & 0.87--2.28 & +0.50 \\
+188 & \texttt{q\_\allowbreak{}Treg\_\allowbreak{}T\_\allowbreak{}in} & \chaserevision{\(q_{4,T}\)}\newline \chaserevision{\(q_{R,T}\)} & -0.05 & -1.76--+1.52 & -0.17 & 1.39 & 0.87--2.30 & +0.51 \\
+189 & \texttt{R50\_\allowbreak{}Treg} & \chaserevision{\(K_{R,8}\)} & -0.10 & -1.47--+1.51 & +0.11 & 1.35 & 0.74--2.27 & +0.38 \\
+190 & \texttt{r\_\allowbreak{}PDL1\_\allowbreak{}IFNg} & \chaserevision{\(r_{\gamma}\)} & -0.01 & -1.59--+1.58 & +0.02 & 1.37 & 0.86--2.34 & +0.45 \\
+191 & \texttt{rho\_\allowbreak{}CD8\_\allowbreak{}max} & \chaserevision{\(\rho_{8,50}\)} & +0.94 & -0.51--+2.43 & +0.14 & 1.40 & 0.83--2.49 & +0.36 \\
+192 & \texttt{rho\_\allowbreak{}collagen} & \chaserevision{\(\rho_L\)} & -0.68 & -2.12--+0.60 & +0.09 & 1.39 & 0.76--2.38 & +0.37 \\
+193 & \texttt{rho\_\allowbreak{}Mac\_\allowbreak{}max} & \chaserevision{\(\rho_{M,\max}\)} & -0.28 & -1.12--+0.52 & +0.71 & 1.43 & 0.67--2.28 & +0.31 \\
+194 & \texttt{rho\_\allowbreak{}pex\_\allowbreak{}max} & \chaserevision{\(\rho_{P,\max}\)} & -2.90 & -3.86---1.42 & +0.36 & 1.44 & 0.85--2.29 & +0.39 \\
+195 & \texttt{rho\_\allowbreak{}Th\_\allowbreak{}max} & \chaserevision{\(\rho_{4,50}\)} & -0.13 & -1.73--+1.44 & +0.05 & 1.35 & 0.80--2.15 & +0.45 \\
+196 & \texttt{rho\_\allowbreak{}Thexh\_\allowbreak{}max} & \chaserevision{\(\rho_{Z,\max}\)} & -0.21 & -1.91--+1.60 & -0.17 & 1.35 & 0.82--2.35 & +0.42 \\
+197 & \texttt{rho\_\allowbreak{}Treg\_\allowbreak{}max} & \chaserevision{\(\rho_{R,50}\)} & -1.16 & -2.22---0.28 & +0.60 & 1.34 & 0.91--1.88 & +0.64 \\
+198 & \texttt{TGFb\_\allowbreak{}50\_\allowbreak{}APC} & \chaserevision{\(K_T^{DC}\)} & +0.16 & -1.24--+1.62 & +0.25 & 1.38 & 0.88--2.22 & +0.53 \\
+199 & \texttt{TGFb\_\allowbreak{}50\_\allowbreak{}CAF\_\allowbreak{}act} & \chaserevision{\(K_{T,\mathrm{CAF}}\)} & -0.06 & -1.61--+1.54 & +0.02 & 1.37 & 0.78--2.27 & +0.36 \\
+200 & \texttt{TGFb\_\allowbreak{}50\_\allowbreak{}col\_\allowbreak{}sec} & \chaserevision{\(K_{T,L}\)} & +0.06 & -1.28--+1.58 & +0.20 & 1.37 & 0.84--2.50 & +0.40 \\
+201 & \texttt{TGFb\_\allowbreak{}50\_\allowbreak{}IL1R1} & \chaserevision{\(K_{T,1R}\)} & -0.35 & -2.23--+1.43 & -0.01 & 1.34 & 0.84--2.20 & +0.37 \\
+202 & \texttt{TGFb\_\allowbreak{}50\_\allowbreak{}M2pol} & \chaserevision{\(K_{T,M2}\)} & +0.02 & -1.28--+1.29 & +0.06 & 1.37 & 0.80--2.47 & +0.26 \\
+203 & \texttt{TGFb\_\allowbreak{}50\_\allowbreak{}Teff} & \chaserevision{\(K_{T,8}\)} & -0.01 & -1.58--+1.40 & +0.10 & 1.34 & 0.87--2.45 & +0.39 \\
+204 & \texttt{TGFb\_\allowbreak{}50\_\allowbreak{}Th2Treg} & \chaserevision{--} & +0.04 & -1.64--+1.86 & -0.21 & 1.39 & 0.91--2.29 & +0.51 \\
+205 & \texttt{TGFb\_\allowbreak{}50\_\allowbreak{}Th\_\allowbreak{}exh} & \chaserevision{\(K_{T,4}\)} & -0.05 & -1.49--+1.39 & +0.08 & 1.34 & 0.89--2.64 & +0.43 \\
+206 & \texttt{TGFb\_\allowbreak{}baseline} & \chaserevision{\(T_0\)} & -0.15 & -1.75--+1.30 & +0.08 & 1.37 & 0.87--2.19 & +0.56 \\
+207 & \texttt{Th\_\allowbreak{}50\_\allowbreak{}div} & \chaserevision{\(K_{Th,\mathrm{div}}\)} & -0.29 & -1.87--+1.40 & +0.08 & 1.36 & 0.90--2.21 & +0.56 \\
+208 & \texttt{Th\_\allowbreak{}50\_\allowbreak{}help} & \chaserevision{\(K_{Th,\mathrm{help}}\)} & +0.33 & -1.54--+1.88 & -0.03 & 1.33 & 0.84--2.36 & +0.43 \\
+209 & \texttt{V\_\allowbreak{}niche} & \chaserevision{\(V_2\)} & +0.21 & -1.32--+1.79 & +0.08 & 1.37 & 0.96--2.04 & +0.62 \\
+210 & \texttt{v\_\allowbreak{}T\_\allowbreak{}search\_\allowbreak{}volume} & \chaserevision{\(v_{\mathrm{search}}\)} & -0.28 & -2.15--+1.42 & -0.22 & 1.33 & 0.91--2.23 & +0.54 \\
+211 & \texttt{Ve\_\allowbreak{}T} & \chaserevision{\(f_{\mathrm{cell}}\)} & -1.69 & -2.78---0.68 & +0.60 & 1.12 & 0.87--1.55 & +0.83 \\
+212 & \texttt{VEGF\_\allowbreak{}50} & \chaserevision{--} & +0.18 & -1.74--+1.77 & -0.12 & 1.30 & 0.78--2.36 & +0.31 \\
+213 & \texttt{vol\_\allowbreak{}apCAFcell} & \chaserevision{\(v_A\)} & +0.04 & -1.54--+1.77 & -0.20 & 1.34 & 0.84--2.43 & +0.36 \\
+214 & \texttt{vol\_\allowbreak{}iCAFcell} & \chaserevision{\(v_I\)} & +0.07 & -1.59--+1.53 & +0.02 & 1.50 & 0.81--2.39 & +0.43 \\
+215 & \texttt{vol\_\allowbreak{}myCAFcell} & \chaserevision{\(v_{M,F}\)} & +0.66 & -1.07--+2.21 & -0.06 & 1.32 & 0.89--2.19 & +0.55 \\
+216 & \texttt{vol\_\allowbreak{}qPSCcell} & \chaserevision{\(v_Q\)} & +0.06 & -1.51--+1.63 & -0.08 & 1.43 & 0.83--2.37 & +0.37 \\
+217 & \texttt{w\_\allowbreak{}IL2\_\allowbreak{}help} & \chaserevision{\(w_{2,4}\)} & +0.13 & -1.57--+1.62 & +0.07 & 1.41 & 0.88--2.31 & +0.54 \\
+218 & \texttt{y\_\allowbreak{}Ag\_\allowbreak{}per\_\allowbreak{}cell} & \chaserevision{\(p_{1,C}\)}\newline \chaserevision{\(y_G\)} & +0.06 & -1.45--+1.80 & +0.02 & 1.44 & 0.90--2.26 & +0.58 \\
 \end{longtable}
+\endgroup

@@ -91,6 +91,10 @@ Supporting summaries and checks: Tables~\ref{tab:whole-model-corpus}--\ref{tab:e
 
 \label{sec:methods}
 
+\chaserevision{Tables~\ref{tab:submodel-prior-inventory} and
+\ref{tab:posterior-parameter-learning} list equation symbols alongside model
+parameter identifiers to connect the equations to their numerical summaries.}
+
 \subsection{Cumulative QSP framework and PDAC scope}
 \label{sec:model-lineage}
 
@@ -215,7 +219,7 @@ s_A &= f_A,
 s_M &= (1-f_A)(1-f_I),
 &s_A+s_I+s_M &= 1,
 \label{eq:caf-capacity-shares}\\
-K_F &= f_{F,\max}C+K_{E,F}H_{E,F},
+K_F &= f_{F,\max}C+K_{E,F}\chaserevision{H_{\mathrm{stiff},F}},
 \label{eq:caf-total-capacity}\\
 J_{\mathrm{pro},X}
 &= k_{\mathrm{pro},X}X
@@ -224,7 +228,7 @@ J_{\mathrm{pro},X}
 \label{eq:caf-proliferation}
 \end{align}
 
-where $H_{E,F}$ is the stiffness-dependent fibroblast-maintenance signal defined
+where $\chaserevision{H_{\mathrm{stiff},F}}$ is the stiffness-dependent fibroblast-maintenance signal defined
 in Eq.~\eqref{eq:ecm-stiffness-gates}, and $\varepsilon_c$ is the one-cell
 regularizer used in the implementation. The stiffness term permits activated
 CAFs to persist in a fibrotic niche even when the cancer-cell contribution to
@@ -238,7 +242,7 @@ G_C=\frac{K_{C,\mathrm{clr}}}{C^2+K_{C,\mathrm{clr}}}.
 \end{equation}
 
 For qPSCs the corresponding flux is $k_{\mathrm{clr}}QG_C$. For each activated
-phenotype it is $k_{\mathrm{clr}}XG_C(1-H_{E,F})$, allowing a stiff matrix to
+phenotype it is $k_{\mathrm{clr}}XG_C(1-\chaserevision{H_{\mathrm{stiff},F}})$, allowing a stiff matrix to
 oppose clearance. Including constitutive death, the four state balances are
 
 \begin{align}
@@ -249,16 +253,16 @@ oppose clearance. Including constitutive death, the four state balances are
 \frac{\mathrm{d}I}{\mathrm{d}t}
  &=J_{Q\rightarrow I}+J_{M\rightarrow I}-J_{I\rightarrow M}
    +J_{\mathrm{pro},I}
-   -k_{\mathrm{clr}}IG_C(1-H_{E,F})-k_{d,I}I,
+   -k_{\mathrm{clr}}IG_C(1-\chaserevision{H_{\mathrm{stiff},F}})-k_{d,I}I,
 \label{eq:icaf-balance}\\
 \frac{\mathrm{d}M}{\mathrm{d}t}
  &=J_{Q\rightarrow M}+J_{I\rightarrow M}-J_{M\rightarrow I}
    +J_{\mathrm{pro},M}
-   -k_{\mathrm{clr}}MG_C(1-H_{E,F})-k_{d,M}M,
+   -k_{\mathrm{clr}}MG_C(1-\chaserevision{H_{\mathrm{stiff},F}})-k_{d,M}M,
 \label{eq:mycaf-balance}\\
 \frac{\mathrm{d}A}{\mathrm{d}t}
  &=J_{Q\rightarrow A}+J_{\mathrm{pro},A}
-   -k_{\mathrm{clr}}AG_C(1-H_{E,F})-k_{d,A}A.
+   -k_{\mathrm{clr}}AG_C(1-\chaserevision{H_{\mathrm{stiff},F}})-k_{d,A}A.
 \label{eq:apcaf-balance}
 \end{align}
 
@@ -269,22 +273,22 @@ oppose clearance. Including constitutive death, the four state balances are
 collagen rather than resolving its full molecular composition.} Let $L$ denote
 tumor collagen mass and $\rho_L$ its material density. The tumor
 volume is the sum of a minimum volume, cellular volumes corrected by the tumor
-cellular-volume fraction $V_e$, and collagen volume:
+cellular-volume fraction $\chaserevision{f_{\mathrm{cell}}}$, and collagen volume:
 
 \begin{align}
 V_{\mathrm{cell}}
- &= (C_x+C)v_C+(E_x+E_p+T_{h,x}+T_{\mathrm{tot}})v_T
+ &= (C_x+C)v_C+(\chaserevision{X}+\chaserevision{P}+\chaserevision{Z}+T_{\mathrm{tot}})v_T
     +N_Mv_M+Qv_Q+Iv_I+Mv_{M,F}+Av_A,
 \label{eq:tumor-cell-volume}\\
-V_T &= V_{T,\min}+\frac{V_{\mathrm{cell}}}{V_e}+\frac{L}{\rho_L},
+V_T &= V_{T,\min}+\frac{V_{\mathrm{cell}}}{\chaserevision{f_{\mathrm{cell}}}}+\frac{L}{\rho_L},
 \label{eq:tumor-volume}\\
 \phi_L &=
-\frac{L/\rho_L}{L/\rho_L+V_{T,\min}+V_{\mathrm{cell}}/V_e}.
+\frac{L/\rho_L}{L/\rho_L+V_{T,\min}+V_{\mathrm{cell}}/\chaserevision{f_{\mathrm{cell}}}}.
 \label{eq:collagen-volume-fraction}
 \end{align}
 
-Here $C_x$ denotes nonviable cancer cells; $E_x$ and $E_p$ are terminally and
-progenitor-exhausted CD8 T cells; $T_{h,x}$ is exhausted helper T cells;
+Here $C_x$ denotes nonviable cancer cells. $\chaserevision{X}$ and $\chaserevision{P}$ are terminally and
+progenitor-exhausted CD8 T cells; $\chaserevision{Z}$ is exhausted helper T cells;
 $T_{\mathrm{tot}}$ is the remaining tumor T-cell count; and $N_M$ is the total
 macrophage count. Collagen does not multiply the cellular term by an additional
 packing factor; this avoids a circular dependence between $V_T$ and $\phi_L$.
@@ -332,20 +336,20 @@ H_{\mathrm{pore},T}
 H_{\mathrm{pore},APC}
  &=\frac{1}{1+(d_{\mathrm{pore}}/d_{APC})^{n_{\mathrm{pore}}}},
 \label{eq:ecm-pore-gates}\\
-E &=E_{\mathrm{ref}}
+\chaserevision{\mathcal{E}} &=E_{\mathrm{ref}}
  \left(\frac{\phi_L}{\phi_{\mathrm{ref}}}\right)^{n_E},
 \label{eq:ecm-stiffness}\\
-H_{E,T}
- &=\frac{E^{n_{E,T}}}{E_{50,T}^{n_{E,T}}+E^{n_{E,T}}},
+\chaserevision{H_{\mathrm{stiff},8}}
+ &=\frac{\chaserevision{\mathcal{E}}^{n_{E,T}}}{E_{50,T}^{n_{E,T}}+\chaserevision{\mathcal{E}}^{n_{E,T}}},
 &
-H_{E,F}
- &=\frac{E^{n_{E,F}}}{E_{50,F}^{n_{E,F}}+E^{n_{E,F}}}.
+\chaserevision{H_{\mathrm{stiff},F}}
+ &=\frac{\chaserevision{\mathcal{E}}^{n_{E,F}}}{E_{50,F}^{n_{E,F}}+\chaserevision{\mathcal{E}}^{n_{E,F}}}.
 \label{eq:ecm-stiffness-gates}
 \end{align}
 
 The pore gates represent physical exclusion of T cells and antigen-presenting
-cells \citep{wolf2013migration}; $H_{E,T}$ supplies the matrix-driven CD8
-exhaustion signal, whereas $H_{E,F}$ sustains the CAF niche
+cells \citep{wolf2013migration}; $\chaserevision{H_{\mathrm{stiff},8}}$ supplies the matrix-driven CD8
+exhaustion signal, whereas $\chaserevision{H_{\mathrm{stiff},F}}$ sustains the CAF niche
 \citep{kuczek2019collagen,calvo2013mechanotransduction}.
 
 The inherited tumor-growth model uses a dynamic cancer-cell carrying capacity.
@@ -422,7 +426,7 @@ source fluxes to the inherited TGF-$\beta$ and angiogenic-factor balances:
 \begin{equation}
 J_{T,+}^{M}=f_{T,\mathrm{act}}k_{T,F}M,
 \qquad
-J_{\mathrm{vas},+}^{M}=k_{\mathrm{vas},M}M.
+J_{\mathrm{vas},+}^{M}=\chaserevision{k_{\mathrm{vas},F}}M.
 \label{eq:mycaf-secreted-factors}
 \end{equation}
 
@@ -435,7 +439,7 @@ H_{P,A} &= \frac{P_1}{P_1+K_{P,A}},
 \label{eq:apcaf-antigen-gate}\\
 J_{Th\rightarrow Treg}
 &= k_{Th,Treg}N_{Th}H_{T,Th\rightarrow Treg}
-   \bigl(1+E_{\mathrm{Arg}}H_{\mathrm{Arg}}\bigr)
+   \bigl(1+E_{\mathrm{Arg}}\chaserevision{H_{\mathrm{Arg},R}}\bigr)
  +k_{A,Treg}N_{Th}\frac{A}{F+\varepsilon_c}H_{P,A}.
 \label{eq:apcaf-treg-conversion}
 \end{align}
@@ -885,30 +889,30 @@ The myeloid layer retains the macrophage and myeloid-derived suppressor cell
 (MDSC) populations of the antecedent model \citep{wang2022macrophages}, but
 revises their recruitment, polarization, mediator production, and stromal
 coupling for PDAC. Let $B$, $M_1$, and $M_2$ denote tumor MDSCs, M1-like
-macrophages, and M2-like macrophages, respectively; $Q$ denotes the tumor CCL2
+macrophages, and M2-like macrophages, respectively; $\chaserevision{L_{\mathrm{CCL2}}}$ denotes the tumor CCL2
 concentration. Viable cancer cells are the modeled CCL2 source, consistent with
 CCL2-dependent monocytic MDSC accumulation in PDAC
 \citep{huang2007ccl2,gu2021ccl2}:
 
 \begin{align}
-\frac{\mathrm{d}(V_TQ)}{\mathrm{d}t}
- &=k_{Q,C}C-k_{Q,d}V_TQ,
+\frac{\mathrm{d}(V_T\chaserevision{L_{\mathrm{CCL2}}})}{\mathrm{d}t}
+ &=k_{Q,C}C-k_{Q,d}V_T\chaserevision{L_{\mathrm{CCL2}}},
 \label{eq:ccl2-balance}\\
-H_Q&=\frac{Q}{Q+K_Q},
+H_Q&=\frac{\chaserevision{L_{\mathrm{CCL2}}}}{\chaserevision{L_{\mathrm{CCL2}}}+K_Q},
 \qquad
 G_C=\frac{K_{C2}}{C^2+K_{C2}}.
 \label{eq:ccl2-and-clearance-gates}
 \end{align}
 
 MDSCs enter through CCL2-dependent, IL-6-amplified, vascularly accessible
-tumor regions. The IL-6 gate $H_{6,B}$ is defined by
+tumor regions. The IL-6 gate $\chaserevision{H_{6,MDSC}}$ is defined by
 Eq.~\eqref{eq:il6-myeloid-gates}; its unit-amplitude additive form permits at
 most a twofold recruitment increase, consistent with the association between
 IL-6 and MDSC expansion in PDAC \citep{sharma2021il6}. Thus,
 
 \begin{align}
 J_{B,\mathrm{in}}
- &=k_{B,\mathrm{in}}V_TH_Q(1+H_{6,B})H_{\mathrm{vas}},
+ &=k_{B,\mathrm{in}}V_TH_Q(1+\chaserevision{H_{6,MDSC}})H_{\mathrm{vas}},
 \label{eq:mdsc-recruitment}\\
 \frac{\mathrm{d}B}{\mathrm{d}t}
  &=J_{B,\mathrm{in}}-\left(k_{B,d}+k_{\mathrm{clear}}G_C\right)B.
@@ -989,7 +993,7 @@ TGF-$\beta$ and VEGF source fluxes,
 \begin{equation}
 J_{T,+}^{M2}=f_{T,\mathrm{act}}k_{T,M2}M_2,
 \qquad
-J_{\mathrm{vas},+}^{M2}=k_{\mathrm{vas},M}M_2.
+J_{\mathrm{vas},+}^{M2}=\chaserevision{k_{\mathrm{vas},M2}}M_2.
 \label{eq:m2-tgfb-vegf-sources}
 \end{equation}
 
@@ -1375,11 +1379,11 @@ pharmacodynamic memory of the dose:
 
 Thus $E_Y$ accumulates only while parent drug is present and subsequently
 decays with first-order rate $k_{Y,E}$. The model separates two consequences of
-this exposure. First, parent drug acutely depletes tumor Tregs. If $R_T$ is the
+this exposure. First, parent drug acutely depletes tumor Tregs. If $\chaserevision{R}$ is the
 tumor Treg count, the depletion flux is
 
 \begin{equation}
-J_{R,-}^{Y}=k_{Y,R}R_TH_Y.
+J_{R,-}^{Y}=k_{Y,R}\chaserevision{R}H_Y.
 \label{eq:cy-acute-treg-depletion}
 \end{equation}
 
@@ -1415,7 +1419,7 @@ inherited Treg trafficking, differentiation, clearance, and death terms, the
 complete cyclophosphamide-modified tumor-Treg balance is
 
 \begin{equation}
-\frac{\mathrm{d}R_T}{\mathrm{d}t}
+\frac{\mathrm{d}\chaserevision{R}}{\mathrm{d}t}
 =\mathcal{F}_{R}^{\mathrm{other}}+J_{R,+}^{Y}-J_{R,-}^{Y}.
 \label{eq:cy-treg-balance}
 \end{equation}
@@ -1496,7 +1500,7 @@ The \CalibrationTargets{} targets comprise \FractionTargets{} fractions,
 three ratios, and one signed tumor-growth rate.
 
 
-\subsubsection{Executable observable definitions}
+\subsubsection{\chaserevision{Mapping model states to measured quantities}}
 
 Let $\boldsymbol{y}^{(a)}(t;\boldsymbol{\theta}_n)$ denote the simulated state
 of virtual patient $n$ under scenario $a$. Target $q$ defines a deterministic
@@ -1610,8 +1614,8 @@ Parameterization from Literature Evidence) \citep{eliason2026maple}. Its
 model-aware, LLM-assisted workflow supported literature search, paper
 assessment, and structured extraction into machine-readable submodel-target
 records. Extracted values were linked to source locations or text excerpts and
-were subjected to automated schema, unit, provenance, and executable-code
-checks. \revision{Investigators} then reviewed the source fidelity, mechanistic mapping,
+were subjected to \chaserevision{automated checks of record structure, units,
+source information, and calculation code}. \revision{Investigators} then reviewed the source fidelity, mechanistic mapping,
 assumptions, and uncertainty model. MAPLE was used to construct and validate
 the evidence records; Bayesian parameter inference and posterior aggregation
 were performed subsequently with \texttt{qsp-submodel}
@@ -1624,7 +1628,7 @@ define \SubmodelObservationTerms{} observation terms and directly constrain
 families are constrained by partial pooling. Each machine-readable target
 records the experimental context, source location and extracted values,
 derived-unit conversions, modeling assumptions, study limitations, parameters
-to be estimated, a typed forward model, and executable code for reconstructing
+to be estimated, \chaserevision{a mathematical model relating parameters to observations}, and executable code for reconstructing
 the observation and its uncertainty. The forward models range from direct
 algebraic inversions and dose-response relationships to accumulation models and
 small ODE systems. Excluded and retired targets are retained separately so that
@@ -2096,7 +2100,7 @@ four runs in total.
 Because the manuscript reports biological outputs rather than individual
 reduced parameter coordinates, we separately evaluated the 10th, 50th, and
 90th patient percentiles of eight baseline and seven treatment outputs using
-the calibration emulators and \OutputDiagnosticDrawsPerEnsemble{} time-ordered posterior populations per independent run. Across these output
+the calibration emulators and \OutputDiagnosticDrawsPerEnsemble{} time-ordered \chaserevision{posterior draws} per independent run. Across these output
 summaries, the maximum rank $\widehat R$ was \OutputMaxRhat, the maximum mean
 range was \OutputMaxMeanRangeSD{} posterior standard deviations, the maximum
 mean Monte Carlo standard error was \OutputMaxMeanMcseSD{} posterior standard
@@ -2119,12 +2123,12 @@ results.
 
 Treatment results were generated with the full QSP ordinary differential
 equations, not with the neural-network emulators used inside the
-population likelihood. We selected 25 retained posterior states from each of
+population likelihood. We selected 25 retained \chaserevision{posterior draws} from each of
 the \PosteriorEnsembles{} independent sampler runs, for
 \ExactPosteriorPopulations{} posterior
 populations in total. Omitted center and
 width coordinates were reconstructed under the same conditional linear model
-used for posterior summaries. For posterior population $p$, the reconstructed
+used for posterior summaries. For \chaserevision{posterior draw} $p$, the reconstructed
 center and widths transformed one fixed set of 2,000 correlated residual
 vectors into candidate patients. Candidate $n$ was assigned selection weight
 $p_{\chi}(D=1\mid\boldsymbol\eta_n)$, and \ExactPatientsPerPopulation{} patients were drawn by systematic
@@ -2153,7 +2157,7 @@ patient contributed to a paired contrast only if the simulator returned a
 successful status and finite endpoints in all three arms. Summaries were first
 calculated within each posterior population and then aggregated across the
 \ExactPosteriorPopulations{}
-posterior states; no patient rows were pooled across posterior states. We
+\chaserevision{posterior draws. No patient rows were pooled across posterior populations.} We
 compared the resulting 125-, 250-, and
 \ExactPatientsPerPopulation-patient estimates before retaining the
 \ExactPatientsPerPopulation-patient analysis. Of the
@@ -2226,7 +2230,7 @@ biological parameters, we reconstructed full population centers and widths
 before calculating the learning summaries below.}
 
 The posterior archives retain the 20 center and 12 log-width coordinates in
-the sensitivity bases. For each reported posterior state, omitted coordinates
+the sensitivity bases. For each reported \chaserevision{posterior draw}, omitted coordinates
 were sampled and conditioned on the observed summary vector under the same
 linear approximation used to propagate omitted-direction uncertainty in the
 likelihood. Let $\boldsymbol B_\mu$ and $\boldsymbol B_\omega$ denote the two
@@ -2264,9 +2268,9 @@ F_{\omega j}=\frac{\omega_j}{\omega_{0j}}
 \label{eq:supp-width-factor}
 \end{equation}
 
-The analysis used 25 deterministically spaced retained states from each of the
+The analysis used 25 deterministically spaced \chaserevision{posterior draws} from each of the
 four independent sampler runs and one reproducibly seeded omitted-coordinate
-reconstruction per state. The main-text figure selects the ten center and ten width
+reconstruction per \chaserevision{draw}. The main-text figure selects the ten center and ten width
 coordinates with the largest
 $|\operatorname{E}_{\mathrm{post}}d|+\max(C,0)$ only to keep the display
 legible. Supplementary Table~\ref{tab:posterior-parameter-learning} reports all
@@ -2280,7 +2284,7 @@ neither its center nor width was fitted.
 \includegraphics[width=0.99\linewidth]{figures/evidence_corpus.pdf}
 \caption{\chaserevision{Composition of the whole-model calibration dataset. (A) Statistic rows
 by scenario. Targets by (B) quantity and (C) assay. (D) Reported summary types.
-Counts come from the validated fitting-campaign loader. Cy, cyclophosphamide;
+Counts summarize the calibration dataset. Cy, cyclophosphamide;
 mIHC, multiplex immunohistochemistry; IQR, interquartile range; SD, standard
 deviation; SE, standard error.}}
 \label{fig:evidence-corpus}
@@ -2368,7 +2372,7 @@ transformations, model mappings, and review annotations---are available in the
 directory of the \texttt{pdac-paper} repository}. The complete evidence,
 submodel-prior, and posterior-learning inventories are reproduced here as
 Supplementary Tables S1--S3. Generated posterior summaries, full-QSP treatment
-numerical records, the full-QSP simulation campaign manifest, and the
+numerical records, the \chaserevision{record of full-QSP simulation inputs and settings}, and the
 external-assessment statistics are distributed with the versioned manuscript
 source.
 
@@ -2376,15 +2380,15 @@ source.
 
 The PDAC QSP model and simulation code are available in
 \href{https://github.com/popellab/qspio-pdac}{\texttt{qspio-pdac}}. The
-calibration \revision{dataset}, prior construction, simulation staging and reduction,
+calibration \revision{dataset}, prior construction, \chaserevision{simulation preparation and output processing},
 manuscript sources, and figure and table generation code are available in
 \href{https://github.com/jeliason/pdac-paper}{\texttt{pdac-paper}}. The
 submodel-fitting software is available in
 \href{https://github.com/popellab/qsp-submodel}{\texttt{qsp-submodel}}, and the
 Bayes-VPop inference software is maintained in \texttt{bayes-vpop}, with
 methods-paper analyses in \texttt{bayes-vpop-paper}. The generated analysis
-record stores the source revisions and cryptographic hashes of the frozen
-artifacts used for every reported posterior result.
+record stores the source revisions and \chaserevision{file checksums identifying
+the exact analysis inputs} used for every reported posterior result.
 
 \bibliographystyle{plainnat}
 \begingroup
