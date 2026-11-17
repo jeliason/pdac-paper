@@ -1,110 +1,111 @@
 \definecolor{FigInk}{HTML}{36454F}
-\definecolor{TumorBorder}{HTML}{667E8C}
-\definecolor{TumorFill}{HTML}{E8EEF1}
-\definecolor{StromaBorder}{HTML}{71805A}
-\definecolor{StromaFill}{HTML}{ECEFDF}
-\definecolor{ImmuneBorder}{HTML}{9B793F}
-\definecolor{ImmuneFill}{HTML}{F3E9D3}
-\definecolor{MyeloidBorder}{HTML}{7A6878}
-\definecolor{MyeloidFill}{HTML}{EDE7EC}
-\definecolor{TreatmentBorder}{HTML}{9E5547}
-\definecolor{TreatmentFill}{HTML}{F1E2DE}
-\definecolor{NeutralBorder}{HTML}{6F7471}
-\definecolor{NeutralFill}{HTML}{F1EFE9}
-\definecolor{TreatmentArrow}{HTML}{B44732}
+\definecolor{NeutralBorder}{HTML}{C9D7E5}
+% Panel A distinguishes inherited mechanisms from PDAC additions/extensions.
+\definecolor{InheritedInk}{HTML}{263238}
+\definecolor{InheritedFill}{HTML}{FFFFFF}
+\definecolor{PDACBlue}{HTML}{2166C1}
 
 \begin{tikzpicture}[
-  font=\sffamily\scriptsize,
+  font=\rmfamily\scriptsize,
   text=FigInk,
   >={Latex[length=2mm]},
   module/.style={draw=FigInk, rounded corners=2pt, minimum height=1.55cm,
     align=center, inner sep=5pt, line width=0.65pt},
-  core/.style={module, draw=TumorBorder, fill=TumorFill, text width=3.25cm},
-  stroma/.style={module, draw=StromaBorder, fill=StromaFill, text width=3.25cm},
-  immune/.style={module, draw=ImmuneBorder, fill=ImmuneFill, text width=3.25cm},
-  myeloid/.style={module, draw=MyeloidBorder, fill=MyeloidFill, text width=3.25cm},
-  treatment/.style={module, draw=TreatmentBorder, fill=TreatmentFill,
+  inherited/.style={draw=InheritedInk, fill=InheritedFill, text=InheritedInk},
+  pdac/.style={draw=PDACBlue, fill=PDACBlue!3, text=PDACBlue},
+  core/.style={module, inherited, text width=3.25cm},
+  stroma/.style={module, pdac, text width=3.25cm},
+  immune/.style={module, inherited, text width=3.25cm},
+  myeloid/.style={module, inherited, text width=3.25cm},
+  treatment/.style={module, inherited,
     text width=2.45cm, minimum height=1.18cm},
-  flowbox/.style={module, draw=NeutralBorder, fill=NeutralFill,
+  workflowbox/.style={module, draw=PDACBlue!70, fill=PDACBlue!4,
+    text=InheritedInk},
+  flowbox/.style={workflowbox,
     text width=2.25cm, minimum height=1.55cm, inner sep=4pt},
-  priorbox/.style={module, draw=StromaBorder, fill=StromaFill,
+  priorbox/.style={workflowbox,
     text width=2.35cm, minimum height=1.55cm, inner sep=4pt},
-  fitbox/.style={module, draw=TumorBorder, fill=TumorFill,
+  fitbox/.style={workflowbox,
     text width=2.25cm, minimum height=1.55cm, inner sep=4pt},
   arrow/.style={-{Latex[length=2mm]}, line width=0.55pt, draw=FigInk},
   biarrow/.style={{Latex[length=2mm]}-{Latex[length=2mm]}, line width=0.55pt,
-    draw=FigInk},
+    draw=InheritedInk},
   edgelabel/.style={fill=white, inner sep=1.3pt, rounded corners=1pt,
     align=center},
   treatmentarrow/.style={-{Latex[length=2mm]}, line width=0.6pt,
-    draw=TreatmentArrow, preaction={draw=white, line width=2.2pt, -}}
+    draw=PDACBlue, preaction={draw=white, line width=2.2pt, -}}
 ]
 
 % Panel A: mechanistic organization.
-\node[anchor=west, font=\sffamily\bfseries\small] at (-7.9,5.55) {(A) Mechanistic PDAC model};
+\node[anchor=west, font=\rmfamily\bfseries\small] at (-7.9,5.85) {(A) PDAC extensions to the inherited QSP framework};
+% Give the panel title room above the highest diagram node.
+\begin{scope}[yshift=-6mm]
+\node[anchor=west, align=left, font=\rmfamily\scriptsize] at (-7.9,4.65)
+  {\textcolor{InheritedInk}{Inherited mechanisms}\\[3pt]
+   \textcolor{PDACBlue}{PDAC additions or extensions}};
 
 \node[core] (tumor) at (0,2.10) {\textbf{PDAC tumor}\\[1.5pt]
   \begin{tabular}{@{}l@{}}
-  \textbullet\ growth and capacity\\
-  \textbullet\ vasculature\\
-  \textbullet\ cell death\\
-  \textbullet\ antigen release
+  \textnormal{-}\ growth and capacity\\
+  \textnormal{-}\ vasculature\\
+  \textnormal{-}\ cell death\\
+  \textcolor{PDACBlue}{\textnormal{-}\ antigen release}
   \end{tabular}};
 \node[stroma] (caf) at (-5.75,2.10) {\textbf{Stroma and ECM}\\[1.5pt]
   \begin{tabular}{@{}l@{}}
-  \textbullet\ qPSC and CAF states\\
-  \textbullet\ collagen mechanics\\
-  \textbullet\ immune exclusion
+  \textnormal{-}\ qPSC and CAF states\\
+  \textnormal{-}\ collagen mechanics\\
+  \textnormal{-}\ immune exclusion
   \end{tabular}};
-\node[immune] (dc) at (0,4.70) {\textbf{cDC1 and cDC2}\\[1.5pt]
+\node[immune, pdac] (dc) at (0,4.70) {\textbf{cDC1 and cDC2}\\[1.5pt]
   \begin{tabular}{@{}l@{}}
-  \textbullet\ recruitment\\
-  \textbullet\ maturation\\
-  \textbullet\ migration\\
-  \textbullet\ antigen presentation
+  \textnormal{-}\ recruitment\\
+  \textnormal{-}\ maturation\\
+  \textnormal{-}\ migration\\
+  \textnormal{-}\ antigen presentation
   \end{tabular}};
 \node[immune] (tcell) at (5.75,2.10) {\textbf{T-cell states}\\[1.5pt]
   \begin{tabular}{@{}l@{}}
-  \textbullet\ CD8, CD4, and Treg\\
-  \textbullet\ priming and trafficking\\
-  \textbullet\ niches and killing\\
-  \textbullet\ exhaustion
+  \textnormal{-}\ CD8, CD4, and Treg\\
+  \textnormal{-}\ priming and trafficking\\
+  \textnormal{-}\ tumor-cell killing\\
+  \textcolor{PDACBlue}{\textnormal{-}\ niches and exhaustion}
   \end{tabular}};
 \node[myeloid, text width=3.45cm] (myeloid) at (0,-0.70) {\textbf{Myeloid regulation}\\[1.5pt]
   \begin{tabular}{@{}l@{}}
-  \textbullet\ M1, M2, and MDSC\\
-  \textbullet\ cytokine regulation\\
-  \textbullet\ phagocytosis\\
-  \textbullet\ suppression/checkpoints
+  \textnormal{-}\ M1, M2, and MDSC\\
+  \textcolor{PDACBlue}{\textnormal{-}\ stromal coupling}\\
+  \textnormal{-}\ phagocytosis\\
+  \textnormal{-}\ suppression/checkpoints
   \end{tabular}};
 
 % Draw the interaction lines first. Their opaque labels are added after the
 % treatment arrows so red routes always pass underneath the label text.
-\draw[biarrow] (caf.east) -- (tumor.west);
-\draw[arrow] (tumor.north) -- (dc.south);
-\draw[arrow] (dc.east) to[bend left=12] (tcell.north);
+\draw[biarrow, draw=PDACBlue] (caf.east) -- (tumor.west);
+\draw[arrow, draw=PDACBlue] (tumor.north) -- (dc.south);
+\draw[arrow, draw=PDACBlue] (dc.east) to[bend left=12] (tcell.north);
 \draw[biarrow] (tumor.east) -- (tcell.west);
 \draw[biarrow] (tumor.south) -- (myeloid.north);
-\draw[arrow] (caf.north east) to[bend left=10] (dc.west);
-\draw[arrow] (caf.south east) to[bend right=9] (myeloid.west);
-\draw[arrow] (myeloid.east) to[bend right=9] (tcell.south west);
+\draw[arrow, draw=PDACBlue] (caf.north east) to[bend left=10] (dc.west);
+\draw[arrow, draw=PDACBlue] (caf.south east) to[bend right=9] (myeloid.west);
+\draw[arrow, draw=InheritedInk] (myeloid.east) to[bend right=9] (tcell.south west);
 
-\node[treatment, text width=2.75cm] (gvax) at (-4.90,-2.45)
+\node[treatment, pdac, text width=2.75cm] (gvax) at (-4.90,-2.45)
   {\textbf{GVAX}\\[1.5pt]
   \begin{tabular}{@{}l@{}}
-  \textbullet\ injection-site depot\\
-  \textbullet\ antigen handoff\\
-  \textbullet\ T-cell priming
+  \textnormal{-}\ injection-site depot\\
+  \textnormal{-}\ antigen handoff\\
+  \textnormal{-}\ T-cell priming
   \end{tabular}};
-\node[treatment, text width=2.85cm] (cy) at (3.20,-2.45) {\textbf{Cyclophosphamide}\\[1.5pt]
+\node[treatment, pdac, text width=2.85cm] (cy) at (3.20,-3.10) {\textbf{Cyclophosphamide}\\[1.5pt]
   \begin{tabular}{@{}l@{}}
-  \textbullet\ acute Treg loss\\
-  \textbullet\ durable suppression
+  \textnormal{-}\ acute Treg loss\\
+  \textnormal{-}\ durable suppression
   \end{tabular}};
-\node[treatment] (nivo) at (6.30,-2.45) {\textbf{Nivolumab}\\[1.5pt]
+\node[treatment] (nivo) at (6.30,-3.10) {\textbf{Nivolumab}\\[1.5pt]
   \begin{tabular}{@{}l@{}}
-  \textbullet\ PD-1 blockade\\
-  \textbullet\ reinvigoration
+  \textnormal{-}\ PD-1 blockade\\
+  \textnormal{-}\ reinvigoration
   \end{tabular}};
 \coordinate (dc-gvax) at ($(dc.south west)!0.28!(dc.north west)$);
 \coordinate (tcell-cy) at ($(tcell.south west)!0.34!(tcell.south east)$);
@@ -113,17 +114,17 @@
   (gvax.north east) -- (-3.15,-1.55) -- (-3.15,4.25) -- (dc-gvax);
 \draw[treatmentarrow, rounded corners=4pt]
   (cy.north) -- (3.20,-1.55) -- (tcell-cy);
-\draw[treatmentarrow] (nivo.north) -- (tcell-nivo);
+\draw[treatmentarrow, draw=InheritedInk] (nivo.north) -- (tcell-nivo);
 
 % Foreground interaction labels mask every underlying line, including the red
 % treatment routes where those paths cross.
 \path (caf.east) -- node[edgelabel, above, pos=0.50]
   {matrix and\\mediators} (tumor.west);
-\path (tumor.north) -- node[edgelabel, right] {antigen and danger} (dc.south);
+\path (tumor.north) -- node[edgelabel, right, xshift=4mm] {antigen and danger} (dc.south);
 \path (dc.east) to[bend left=12]
   node[edgelabel, above] {priming and costimulation} (tcell.north);
 \path (tumor.east) -- node[edgelabel, above] {access and\\killing} (tcell.west);
-\path (tumor.south) -- node[edgelabel, right]
+\path (tumor.south) -- node[edgelabel, right, xshift=4mm]
   {cytokines and\\phagocytosis} (myeloid.north);
 \path (caf.north east) to[bend left=10]
   node[edgelabel, above, sloped, pos=0.55] {stromal regulation} (dc.west);
@@ -132,54 +133,56 @@
 \path (myeloid.east) to[bend right=9]
   node[edgelabel, below, sloped] {suppression} (tcell.south west);
 
+% Keep the workflow panel clear of the lowered treatment blocks.
+\begin{scope}[yshift=-8mm]
 \draw[NeutralBorder!45, line width=0.45pt] (-8.0,-3.35) -- (8.0,-3.35);
 
 % Panel B: evidence-to-population workflow.
-\node[anchor=west, font=\sffamily\bfseries\small] at (-8.0,-3.85) {(B) Evidence-to-population workflow};
+\node[anchor=west, font=\rmfamily\bfseries\small] at (-8.0,-3.85) {(B) Evidence-to-population workflow};
 
 \node[priorbox, text width=2.75cm] (submodel) at (-6.65,-5.25)
   {\textbf{Submodel evidence}\\[1.5pt]
   \begin{tabular}{@{}l@{}}
-  \textbullet\ \SubmodelEvidenceTargets{} targets\\
-  \textbullet\ \SubmodelPriorMarginals{} prior marginals
+  \textnormal{-}\ \SubmodelEvidenceTargets{} targets\\
+  \textnormal{-}\ \SubmodelPriorMarginals{} prior marginals
   \end{tabular}};
 \node[flowbox, text width=2.55cm] (clinical) at (-6.65,-7.25)
   {\textbf{Clinical PDAC evidence}\\[1.5pt]
   \begin{tabular}{@{}l@{}}
-  \textbullet\ \CalibrationStudies{} studies\\
-  \textbullet\ \CalibrationCohorts{} cohorts\\
-  \textbullet\ \CalibrationTargets{} targets\\
-  \textbullet\ \CalibrationStatistics{} statistics
+  \textnormal{-}\ \CalibrationStudies{} studies\\
+  \textnormal{-}\ \CalibrationCohorts{} cohorts\\
+  \textnormal{-}\ \CalibrationTargets{} targets\\
+  \textnormal{-}\ \CalibrationStatistics{} statistics
   \end{tabular}};
 \node[priorbox, text width=2.75cm] (prior) at (-2.95,-6.25)
   {\textbf{Population prior}\\[1.5pt]
   \begin{tabular}{@{}l@{}}
-  \textbullet\ \VariedParameters{} parameters\\
-  \textbullet\ center correlation\\
-  \textbullet\ patient widths\\
-  \textbullet\ latent axes
+  \textnormal{-}\ \VariedParameters{} parameters\\
+  \textnormal{-}\ center correlation\\
+  \textnormal{-}\ patient widths\\
+  \textnormal{-}\ latent axes
   \end{tabular}};
 \node[flowbox, text width=2.4cm] (scenarios) at (0.35,-6.25)
   {\textbf{QSP scenarios}\\[1.5pt]
   \begin{tabular}{@{}l@{}}
-  \textbullet\ baseline\\
-  \textbullet\ progression\\
-  \textbullet\ GVAX\\
-  \textbullet\ GVAX +\\
-  \phantom{\textbullet\ }nivolumab
+  \textnormal{-}\ baseline\\
+  \textnormal{-}\ progression\\
+  \textnormal{-}\ GVAX\\
+  \textnormal{-}\ GVAX +\\
+  \phantom{\textnormal{-}\ }nivolumab
   \end{tabular}};
 \node[fitbox, text width=2.55cm] (fit) at (3.45,-6.25)
   {\textbf{Bayes-VPop calibration}\\[1.5pt]
   \begin{tabular}{@{}l@{}}
-  \textbullet\ emulators\\
-  \textbullet\ reduced space
+  \textnormal{-}\ emulators\\
+  \textnormal{-}\ reduced space
   \end{tabular}};
 \node[fitbox, text width=2.55cm] (posterior) at (6.55,-6.25)
   {\textbf{Posterior analysis}\\[1.5pt]
   \begin{tabular}{@{}l@{}}
-  \textbullet\ virtual patients\\
-  \textbullet\ predictive checks\\
-  \textbullet\ paired treatments
+  \textnormal{-}\ virtual patients\\
+  \textnormal{-}\ predictive checks\\
+  \textnormal{-}\ paired treatments
   \end{tabular}};
 
 \draw[arrow] (submodel.east) -- (prior.north west);
@@ -190,4 +193,6 @@
 \draw[arrow, dashed] (clinical.south east) to[bend right=18]
   node[below, sloped] {calibration summaries} (fit.south west);
 
+\end{scope}
+\end{scope}
 \end{tikzpicture}

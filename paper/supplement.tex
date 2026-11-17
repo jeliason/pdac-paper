@@ -16,6 +16,9 @@
 \usepackage{longtable}
 \usepackage{graphicx}
 \usepackage{xcolor}
+% Revisions made while addressing Chase's comments are blue.
+\definecolor{ChaseRevisionBlue}{HTML}{2166C1}
+\DeclareRobustCommand{\chaserevision}[1]{\textcolor{ChaseRevisionBlue}{#1}}
 % Earlier session revisions are shown as ordinary manuscript text.
 \DeclareRobustCommand{\revision}[1]{#1}
 \usepackage{caption}
@@ -35,7 +38,7 @@
 
 \hypersetup{
   pdftitle={Supplementary Information: A calibrated virtual population model
-    of pancreatic cancer heterogeneity and neoadjuvant immunotherapy response},
+    of pancreatic cancer heterogeneity and neoadjuvant immune remodeling},
   pdfauthor={Joel Eliason, Chase Christenson, Samantha Downing, Elizabeth M. Jaffee, Atul Deshpande, and Aleksander Popel}
 }
 
@@ -52,7 +55,7 @@
 {\LARGE\bfseries Supplementary Information\par}
 \vspace{6pt}
 {\large A calibrated virtual population model of pancreatic cancer
-heterogeneity and neoadjuvant immunotherapy response\par}
+heterogeneity and neoadjuvant \chaserevision{immune remodeling}\par}
 \vspace{8pt}
 % Affiliations pending confirmation as in the main manuscript.
 {\normalsize\revision{Joel Eliason\textsuperscript{1}, Chase Christenson, Samantha Downing,\\
@@ -124,6 +127,31 @@ represent antigen processing and immune-cell synapses but do not encode
 tissue-scale spatial organization. The assembled PDAC implementation contains
 \ModelSpecies{} dynamic species and \ModelReactions{} reactions across
 \ModelCompartments{} physiological and mechanistic compartments.
+\chaserevision{Figure~\ref{fig:detailed-model-schematic} shows the complete
+compartmental interaction map and treatment routes.}
+
+\FloatBarrier
+% Moved from main Figure 2 while addressing Chase's comments.
+% Generated from qspio-pdac/core/visualization/qsp_schematic.d2 with the
+% repository's custom ELK renderer.
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.99\linewidth]{figures/qsp_schematic.pdf}
+\caption{\chaserevision{Detailed compartmental interaction map of the cumulative PDAC QSP
+model. The schematic resolves the intradermal GVAX injection site, primary
+draining lymph nodes (dLNs), blood, and primary tumor. Rectangles denote cell
+populations, cellular states, or administered agents, whereas circles denote
+soluble mediators or aggregate capacities. Blue solid arrows denote production,
+differentiation, migration, or transport. Red tee-ended links denote inhibition,
+teal dashed links denote modulation or gating, and purple bidirectional links
+denote reversible phenotypic transitions. Pharmacokinetic detail is omitted for
+clarity. The diagram emphasizes the PDAC-relevant cellular and
+signaling network.}}
+\label{fig:detailed-model-schematic}
+\end{figure}
+\end{landscape}
+\FloatBarrier
 
 \subsection{Pancreatic stellate-cell and CAF subtype dynamics}
 \label{sec:caf-dynamics}
@@ -2244,6 +2272,20 @@ $|\operatorname{E}_{\mathrm{post}}d|+\max(C,0)$ only to keep the display
 legible. Supplementary Table~\ref{tab:posterior-parameter-learning} reports all
 \EstimatedParameters{} estimated parameters; asserted initial tumor diameter is omitted because
 neither its center nor width was fitted.
+
+\clearpage
+% Moved from the main text while addressing Chase's comments.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.99\linewidth]{figures/evidence_corpus.pdf}
+\caption{\chaserevision{Composition of the whole-model calibration dataset. (A) Statistic rows
+by scenario. Targets by (B) quantity and (C) assay. (D) Reported summary types.
+Counts come from the validated fitting-campaign loader. Cy, cyclophosphamide;
+mIHC, multiplex immunohistochemistry; IQR, interquartile range; SD, standard
+deviation; SE, standard error.}}
+\label{fig:evidence-corpus}
+\end{figure}
+\FloatBarrier
 
 \clearpage
 \begin{landscape}

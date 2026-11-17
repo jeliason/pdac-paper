@@ -37,11 +37,11 @@ analysis records before compiling in isolated build directories, so it does not
 race an IDE's background LaTeX process. `make check-paper-sync` is a non-writing
 CI check that fails when the committed macro file differs from those records.
 
-Figures 3--6 and 9 are generated from the canonical evidence corpus or released
-posterior chains. Figure 7 is generated from the reduced exact QSP simulations.
-Figure 8 and Supplementary Figure S1 rerun a versioned representative subset
+Figures 2--4 and 7 and Supplementary Figure S3 are generated from the canonical
+evidence corpus or released posterior chains. Figure 5 is generated from the reduced exact QSP simulations.
+Figure 6 and Supplementary Figure S2 rerun a versioned representative subset
 with the full QSP simulator; the latter adds a versioned cyclophosphamide-only
-counterfactual. Figure 1 is source-controlled TikZ, and Figure 2 is rebuilt from
+counterfactual. Figure 1 is source-controlled TikZ, and Supplementary Figure S1 is rebuilt from
 the D2 model schematic in `qspio-pdac`; these two describe structure rather than
 fit results.
 

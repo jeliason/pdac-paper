@@ -325,6 +325,12 @@ def make_macros(model_root: Path) -> str:
             for suffix, q in (("Lower", "posterior_q05"), ("", "posterior_median"), ("Upper", "posterior_q95")):
                 add(f"{prefix}{title}Percent{suffix}", categories[label][q], "pct1")
     endpoints = exact["endpoint_patient_quantiles"]
+    for arm_name, arm in (("Untreated", "untreated"), ("Gvax", "gvax"), ("Nivo", "nivo")):
+        add(
+            f"TreatmentTumorVolume{arm_name}Median",
+            endpoints["tumor_volume_ml"][arm]["median"]["posterior_median"],
+            ".1f",
+        )
     for prefix, endpoint in (("CDEight", "cd8_fraction"), ("Treg", "treg_fraction"), ("ExhaustedCDEight", "exhausted_cd8_fraction")):
         for arm_name, arm in (("Untreated", "untreated"), ("Gvax", "gvax"), ("Nivo", "nivo")):
             add(f"Treatment{prefix}{arm_name}MedianPercent", endpoints[endpoint][arm]["median"]["posterior_median"], "pct3" if prefix == "ExhaustedCDEight" else "pct2")
