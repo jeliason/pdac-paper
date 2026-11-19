@@ -30,7 +30,7 @@ LIVE_TARGETS := $(shell find $(addprefix corpus/,$(LIVE_ARMS)) -name '*.yaml' 2>
 
 .PHONY: help check-model-root check-priors-sync check-posterior-ready \
         paper-evidence paper-results paper-exact-treatment paper-baseline-response \
-        paper-biomarker-trajectories paper-model-schematic \
+        paper-biomarker-trajectories paper-baseline-mechanism paper-model-schematic \
         paper-macros check-paper-sync paper-pdfs paper-reproduce \
         exact-treatment-pool \
         refresh-observables check-observables-sync check-cpp-sync \
@@ -98,6 +98,11 @@ paper-biomarker-trajectories: check-model-root check-posterior-ready
 	$(PY) paper/figures/longitudinal_biomarker/build_main_figure.py
 	$(PY) paper/figures/longitudinal_biomarker/build_cy_sensitivity.py
 
+paper-baseline-mechanism: check-model-root check-posterior-ready
+	$(PY) paper/analysis/baseline_pex_mechanism.py
+	$(PY) paper/analysis/run_pex_counterfactuals.py --n 60 --workers 4
+	$(PY) paper/analysis/summarize_pex_counterfactuals.py
+
 paper-model-schematic: check-model-root
 	$(MAKE) -C $(MODEL_ROOT) schematic
 	cp $(MODEL_ROOT)/figures/qsp_schematic.pdf paper/figures/qsp_schematic.pdf
@@ -111,9 +116,9 @@ check-paper-sync: check-model-root check-posterior-ready
 paper-pdfs: paper-macros
 	mkdir -p paper/build/main paper/build/supplement
 	cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error \
-		-jobname=paper_main -outdir=build/main main.tex
-	cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error \
 		-jobname=paper_supplement -outdir=build/supplement supplement.tex
+	cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error \
+		-jobname=paper_main -outdir=build/main main.tex
 	cp paper/build/main/paper_main.pdf paper/main.pdf
 	cp paper/build/supplement/paper_supplement.pdf paper/supplement.pdf
 
@@ -126,6 +131,7 @@ paper-reproduce: check-model-root check-posterior-ready
 	$(MAKE) paper-exact-treatment
 	$(MAKE) paper-baseline-response
 	$(MAKE) paper-biomarker-trajectories
+	$(MAKE) paper-baseline-mechanism
 	$(MAKE) paper-pdfs
 
 exact-treatment-pool: check-posterior-ready

@@ -30,9 +30,14 @@ Run `make paper-baseline-response` to regenerate the posterior-wide baseline
 association record. Run `make paper-biomarker-trajectories` to select and rerun
 the representative longitudinal subset, evaluate the versioned
 cyclophosphamide-only counterfactual, and regenerate main Figure 6,
-Supplementary Figure S2, and their machine-readable numerical record. The
-complete `make paper-reproduce` target runs both steps before generating LaTeX
-macros.
+Supplementary Figure S2, and their machine-readable numerical record.
+After those trajectories are available, `make paper-baseline-mechanism`
+regenerates the baseline-abundance diagnostics and the paired post-diagnosis
+density-scale perturbations, including Supplementary Figures S4 and S5.
+The perturbations reuse the same 60 patients and preserve their diagnosis
+states. Matching completed runs under `tmp/pex_counterfactuals/` are reused.
+The complete `make paper-reproduce` target runs these steps before generating
+LaTeX macros.
 
 Posterior-dependent regeneration is fail-closed through
 [`posterior_status.json`](posterior_status.json). The corrected posterior is

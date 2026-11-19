@@ -2222,6 +2222,54 @@ counterfactual and was not calibrated to a clinical cohort.}}
 \end{figure}
 \FloatBarrier
 
+\subsubsection{\chaserevision{Baseline abundance and post-diagnosis mechanism checks}}
+
+\chaserevision{We examined whether baseline progenitor-exhausted CD8 fraction
+marked differences in baseline CD8 abundance. In each posterior population,
+we ranked that fraction and $\Delta_G$, regressed both ranks on an intercept
+and ranked baseline total CD8 fraction, and correlated the residuals. A second
+model added ranked baseline Treg fraction. We summarized the partial rank
+correlations across posterior draws and repeated the analysis after removing
+repeated patient parameter vectors within each population. We also compared
+baseline progenitor-exhausted fraction with the log$_2$ ratio and the absolute
+difference of day-21 CD8 fractions under GVAX plus cyclophosphamide versus
+untreated progression (Figure~\ref{fig:baseline-pex-diagnostics}).}
+
+\chaserevision{In the existing \TrajectoryDisplayPatients-patient trajectory
+subset, we calculated absolute functional, progenitor-exhausted, and terminally
+exhausted CD8 counts, the available progenitor-niche fraction in
+Eq.~\eqref{eq:tpex-niche}, and the local CD8 renewal gate in
+Eq.~\eqref{eq:cd8-local-homeostasis}. For the counterfactual simulations, each
+patient was evolved to diagnosis once with their original parameters. Every
+subsequent branch began from that same complete state. We changed one density
+parameter at a time and applied the change in all three arms: untreated
+progression, cyclophosphamide alone, and GVAX plus cyclophosphamide. The local
+CD8 renewal scale $\rho_{8,50}$ was halved or doubled.}
+
+\chaserevision{To vary the progenitor niche without making its initial inflow
+gate negative, we halved or doubled unused niche space rather than the total
+density scale. With baseline progenitor count $P$, tumor volume $V_T$, and
+original density $\rho_{P,\max}$, unused space is
+$h=\rho_{P,\max}V_T+\varepsilon_c-P$. For factor $a\in\{1/2,2\}$, the
+perturbed density was
+$\rho'_{P,\max}=(P+ah-\varepsilon_c)/V_T$.
+The four perturbations and original setting were each simulated in all three
+arms through day~\TrajectoryEndpointDay. We verified identical diagnosis-state
+species values across branches and nonnegative progenitor-niche gates at all
+recorded times.}
+
+\chaserevision{For each patient and setting, we calculated the paired log$_2$
+CD8/Treg contrast and absolute CD8-count difference between GVAX plus
+cyclophosphamide and untreated progression. The intervention effect was the
+perturbed contrast minus the same patient's original contrast. We reported
+medians and central 80\% patient ranges, separately from uncertainty across
+posterior populations. The original branches reproduced the saved cell-count
+endpoints to numerical precision. We also verified that the interventions
+changed the intended controls. Halving or doubling unused progenitor space
+changed the median initial inflow gate to approximately 0.52 or 1.85 times its
+original value, respectively. Figure~\ref{fig:pex-counterfactuals} shows
+the paired intervention effects.}
+
 \subsection{Posterior reconstruction and parameter-learning summaries}
 \label{sec:posterior-learning-methods}
 
@@ -2290,6 +2338,64 @@ deviation; SE, standard error.}}
 \label{fig:evidence-corpus}
 \end{figure}
 \FloatBarrier
+
+\clearpage
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.87\linewidth]{analysis/baseline_pex_mechanism_diagnostics.png}
+\caption{\chaserevision{Baseline abundance and the scale of immune remodeling.
+(A) Association of diagnosis-time progenitor-exhausted CD8 fraction with
+$\Delta_G$ before and after adjustment for baseline CD8 and Treg fractions.
+Points and bars show the median and central 90\% range of within-population
+rank correlations across \BaselineResponsePosteriorPopulations{} posterior
+populations. Adjusted estimates are partial rank correlations.
+(B) Association of the same baseline phenotype with relative and absolute
+changes in CD8 fraction under GVAX plus cyclophosphamide versus untreated
+progression.}}
+\label{fig:baseline-pex-diagnostics}
+\end{figure}
+\end{landscape}
+\FloatBarrier
+
+\clearpage
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.87\linewidth]{analysis/pex_counterfactual_diagnostics.png}
+\caption{\chaserevision{Post-diagnosis perturbations in
+\TrajectoryDisplayPatients{} patients from one representative population.
+Starting species values are fixed while the CD8 renewal density scale or
+unused progenitor-niche space is halved or doubled.
+(A) Perturbed minus original log$_2$ CD8/Treg contrast.
+(B) Corresponding change in the absolute CD8-count increment.
+Both compare GVAX plus cyclophosphamide with untreated progression.
+Points and bars show medians and central 80\% patient ranges.}}
+\label{fig:pex-counterfactuals}
+\end{figure}
+\end{landscape}
+\FloatBarrier
+
+\clearpage
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.87\linewidth]{figures/baseline_response_associations.png}
+\caption{\chaserevision{Baseline immune and stromal phenotypes associated
+with paired day-21 CD8/Treg remodeling. (A) GVAX plus cyclophosphamide versus
+untreated progression. (B) Added nivolumab versus GVAX plus cyclophosphamide.
+Points and bars show the median and central 90\% range of within-population
+Spearman correlations across \BaselineResponsePosteriorPopulations{} posterior
+populations. Positive values indicate a larger paired log$_2$ CD8/Treg contrast
+at higher baseline values of the indicated phenotype. These are unadjusted
+associations. Supplementary Figure~\ref{fig:baseline-pex-diagnostics} examines
+the contribution of baseline CD8 abundance to the progenitor-exhausted
+fraction association.}}
+\label{fig:baseline-phenotype-associations}
+\end{figure}
+\end{landscape}
+\FloatBarrier
+
 
 \clearpage
 \begin{landscape}

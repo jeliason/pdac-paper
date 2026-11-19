@@ -21,6 +21,7 @@
 \definecolor{ChaseRevisionBlue}{HTML}{2166C1}
 \DeclareRobustCommand{\chaserevision}[1]{\textcolor{ChaseRevisionBlue}{#1}}
 \DeclareRobustCommand{\chasedeletion}[1]{\textcolor{ChaseRevisionBlue}{\sout{#1}}}
+\usepackage{xr}
 \usepackage{caption}
 \captionsetup[table]{skip=8pt}
 \usepackage{placeins}
@@ -35,6 +36,8 @@
   citecolor=PaperLinkBlue,
   urlcolor=PaperLinkBlue
 ]{hyperref}
+% Import supplementary numbering without importing its bibliography entries.
+\externaldocument[supp-][nocite]{build/supplement/paper_supplement}[supplement.pdf]
 \input{generated/results_macros.tex}
 
 \title{A calibrated virtual population quantitative systems pharmacology model of pancreatic cancer
@@ -220,7 +223,7 @@ stromal states shape immune access and function, while dendritic-cell priming,
 T-cell killing, and macrophage phagocytosis alter tumor burden and antigen
 availability. The compartment-resolved interaction map shows these couplings
 and treatment routes
-(\chaserevision{Supplementary Figure~S1}).
+(\chaserevision{Supplementary Figure~\ref{supp-fig:detailed-model-schematic}}).
 
 Four scenarios were simulated. Baseline represents diagnosed PDAC, and clinical
 progression follows untreated tumor growth. Both neoadjuvant arms include low-dose
@@ -249,7 +252,7 @@ and soluble-mediator regulation. Treatment modules enter through the GVAX
 injection site, cyclophosphamide-dependent Treg perturbation, and nivolumab
 checkpoint blockade. \chaserevision{Dark charcoal denotes inherited mechanisms. Blue
 highlights modules added or extended for this PDAC application. The complete
-interaction map is provided in Supplementary Figure~S1.} (B) Source-backed submodel evidence defines parameter
+interaction map is provided in Supplementary Figure~\ref{supp-fig:detailed-model-schematic}.} (B) Source-backed submodel evidence defines parameter
 priors, while clinical PDAC cohorts define whole-model observables. These inputs
 are combined in a correlated \VariedParameters-parameter population prior, evaluated under
 \CalibrationScenarios{} scenarios, and calibrated with Bayes-VPop. Posterior virtual patients
@@ -262,7 +265,7 @@ are then simulated in paired treatment scenarios.}
 
 The whole-model dataset contains \CalibrationTargets{} targets contributing
 \CalibrationStatistics{} statistics from \CalibrationCohorts{} cohorts in
-\CalibrationStudies{} source studies (\chaserevision{Supplementary Figure~S3}). Supplementary Table S1 lists the contributing cohort and source for each statistic. Evidence was
+\CalibrationStudies{} source studies (\chaserevision{Supplementary Figure~\ref{supp-fig:evidence-corpus}}). Supplementary Table~\ref{supp-tab:full-evidence} lists the contributing cohort and source for each statistic. Evidence was
 most extensive for the untreated tumor microenvironment. \BaselineTargets{} baseline targets
 contributed \BaselineStatistics{} statistics from \BaselineCohorts{} cohorts. Untreated clinical progression added
 \ProgressionStatistics{} tumor-growth statistics. The neoadjuvant evidence comprised
@@ -294,7 +297,7 @@ scenarios, and time points.} Because the dataset is sparse relative to the
 processes, source-backed parameter and population priors are integral to the
 analysis.
 
-A row-level listing is provided in Supplementary Table~S1. The complete
+A row-level listing is provided in Supplementary Table~\ref{supp-tab:full-evidence}. The complete
 source-annotated published-evidence dataset underlying these summaries can be
 viewed in the
 \href{https://github.com/jeliason/pdac-paper/tree/main/corpus}{\texttt{pdac-paper}
@@ -413,7 +416,7 @@ exhaustion, and vaccine-dependent CD8 proliferation also showed prominent
 width increases. The aggregate result is that the clinical dataset primarily
 required broader coordinated patient heterogeneity while preserving many
 literature-supported population centers. A complete inventory is provided in
-Supplementary Table~S3.
+Supplementary Table~\ref{supp-tab:posterior-parameter-learning}.
 
 \begin{figure}[htbp]
 \centering
@@ -426,7 +429,7 @@ centered and scaled by their marginal prior standard deviations. Points and
 bars show posterior medians and 90\% intervals. The gray band is the marginal
 prior 90\% interval and the dashed vertical line is the prior mean. Selection is for
 display rather than an inferential threshold. All \EstimatedParameters{} estimated parameters are
-reported in Supplementary Table~S3.}
+reported in Supplementary Table~\ref{supp-tab:posterior-parameter-learning}.}
 \label{fig:parameter-learning}
 \end{figure}
 \FloatBarrier
@@ -538,7 +541,7 @@ Baseline-response associations & Within-population rank associations between
 diagnosis-time immune--stromal phenotypes and paired CD8/Treg remodeling;
 multivariable and response-component sensitivity analyses & Day-0 phenotypes
 versus $\Delta_G$ and $\Delta_N$ at day 21 \\
-Tumor burden & \chaserevision{Day-21 tumor volume, reported in Supplementary Table~S8}
+Tumor burden & \chaserevision{Day-21 tumor volume, reported in Supplementary Table~\ref{supp-tab:exact-treatment-summary}}
 & \chaserevision{$U$, $G$, and $N$, day 21} \\
 \bottomrule
 \end{tabular}
@@ -574,8 +577,8 @@ was \NivoContrastMedian{} log$_2$ units (90\% posterior interval,
 corresponding 90\% intervals allowed tails of up to
 \NivoUnfavorablePercentUpper\% unfavorable and \NivoFavorablePercentUpper\%
 favorable. Estimates were stable across nested samples of 125, 250, and 500
-patients per population (Supplementary Table~S9). Threshold sensitivity is
-reported in Supplementary Table~S7.
+patients per population (Supplementary Table~\ref{supp-tab:exact-treatment-convergence}). Threshold sensitivity is
+reported in Supplementary Table~\ref{supp-tab:response-threshold-sensitivity}.
 
 Relative to each patient's diagnosis state, both treated arms shifted most
 patients into the greater-than-20\% increase category, whereas untreated
@@ -613,8 +616,8 @@ Exhausted-CD8 fractions were \TreatmentExhaustedCDEightUntreatedMedianPercent\%,
 volume at day 21 were \TreatmentTumorVolumeUntreatedMedian{}~mL untreated,
 \TreatmentTumorVolumeGvaxMedian{}~mL with GVAX plus cyclophosphamide, and
 \TreatmentTumorVolumeNivoMedian{}~mL with nivolumab added
-(90\% posterior intervals in Supplementary Table~S8).} The complete
-endpoint inventory is provided in Supplementary Table~S8. The full-QSP treatment
+(90\% posterior intervals in Supplementary Table~\ref{supp-tab:exact-treatment-summary}).} The complete
+endpoint inventory is provided in Supplementary Table~\ref{supp-tab:exact-treatment-summary}. The full-QSP treatment
 analysis comprised \ExactSampledRows{} virtual-patient assignments:
 \ExactPatientsPerPopulation{} patients sampled from each of
 \ExactPosteriorPopulations{} posterior populations. Full-QSP screening yielded
@@ -624,14 +627,16 @@ finite outputs in all three treatment arms. The median complete count was
 \ExactCompleteMinimumPerPopulation--\ExactCompleteMaximumPerPopulation). Detailed
 exclusion counts are reported in Supplementary Methods.
 
-\subsection{Baseline progenitor-exhausted CD8 state is associated with greater
-GVAX plus cyclophosphamide immune remodeling}
+\subsection{\chaserevision{Baseline CD8 abundance is associated with the scale
+of immune remodeling}}
 
 We next asked whether diagnosis-time tumor phenotypes distinguished
 virtual patients with greater or lesser paired immune remodeling. Associations
 were calculated separately within each posterior population so that patient
 assignments from distinct \chaserevision{posterior populations} were not treated as independent
 observations.
+\chaserevision{The seven baseline phenotype associations are shown together in
+Supplementary Figure~\ref{supp-fig:baseline-phenotype-associations}.}
 The clearest correlate of the GVAX plus low-dose cyclophosphamide contrast was
 the baseline progenitor-exhausted fraction of CD8 cells. Its median
 within-population Spearman correlation with $\Delta_G$ was
@@ -652,8 +657,8 @@ inconsistent associations. Together, the stable associations define a baseline
 immune phenotype with lower effector--regulatory balance and greater enrichment
 of exhausted CD8 states.
 
-These baseline features describe correlated immune states rather than
-independent mechanisms. In a joint rank model containing all
+\chaserevision{These baseline features describe correlated immune states.}
+In a joint rank model containing all
 \BaselineResponseCandidateFeatures{} phenotypes,
 the progenitor-exhausted fraction retained the most stable association with
 $\Delta_G$: the median standardized coefficient was
@@ -662,17 +667,27 @@ $\Delta_G$: the median standardized coefficient was
 and was positive in \BaselineResponsePexAdjustedGvaxPositivePercent\% of
 posterior populations. The intervals for the adjusted
 terminal-exhaustion, M1/M2, cDC, collagen, and iCAF coefficients included zero.
-Because the endpoint measures composition, this analysis does not determine
-effector function or tumor control.
+
+\chaserevision{That model included baseline CD8/Treg balance but did not adjust
+directly for total baseline CD8 abundance. Higher progenitor-exhausted fractions
+marked lower baseline CD8 fractions. The association with CD8/Treg fold change
+weakened after accounting for baseline CD8 fraction, with similar results when
+baseline Treg fraction was also included. Higher progenitor-exhausted fractions
+were associated with larger CD8 fold changes but smaller absolute differences
+in CD8 fraction between GVAX plus cyclophosphamide and untreated progression
+(Supplementary Figure~\ref{supp-fig:baseline-pex-diagnostics}). Baseline progenitor-exhausted CD8 fraction therefore
+primarily marked differences in baseline CD8 abundance rather than an
+independently established mechanism of greater relative remodeling.}
+
 Component-wise analysis showed that baseline progenitor exhaustion was
-associated with the change in total CD8 fraction under GVAX plus low-dose
+associated with the \chaserevision{fold change} in total CD8 fraction under GVAX plus low-dose
 cyclophosphamide ($\rho=\BaselineResponsePexGvaxCDEightRho$) and
-even more strongly with the change in exhausted-CD8 fraction
+even more strongly with the \chaserevision{fold change} in exhausted-CD8 fraction
 ($\rho=\BaselineResponsePexGvaxExhaustedCDEightRho$),
 whereas no tested baseline phenotype consistently predicted the Treg-fraction
-change. The baseline progenitor-exhausted state therefore identifies a
-CD8-centered remodeling pattern that expands both total and exhausted CD8
-compartments.
+change. \chaserevision{The relative change in CD8/Treg balance was therefore
+primarily CD8-centered and included changes in both total and exhausted CD8
+fractions.}
 
 The longitudinal form of this association was illustrated in
 \TrajectoryDisplayPatients{}
@@ -685,7 +700,16 @@ groups showed an initial increase after cyclophosphamide on day
 \TrajectoryCyclophosphamideDay, followed by progressive separation after GVAX
 on day \TrajectoryGvaxDay. A matched cyclophosphamide-only counterfactual separated
 the early Treg-directed cyclophosphamide effect from the later CD8-centered
-increment after adding GVAX (\chaserevision{Supplementary Figure~S2}).
+increment after adding GVAX (\chaserevision{Supplementary Figure~\ref{supp-fig:cy-only-biomarker-sensitivity}}).
+
+\chaserevision{In the same representative population, paired post-diagnosis
+perturbations preserved each patient's starting cell counts while changing
+local CD8 renewal saturation or unused progenitor-niche space. Changing renewal
+saturation shifted absolute CD8 increments while leaving the median CD8/Treg
+fold change nearly unchanged. Halving or doubling unused progenitor-niche
+space had little effect on the median fold change (Supplementary Figure~\ref{supp-fig:pex-counterfactuals}).
+These results distinguish absolute cell accumulation from proportional immune
+remodeling.}
 
 \begin{figure}[htbp]
 \centering
@@ -719,9 +743,8 @@ greater-than-\BaselineResponseNivoThresholdPercent\% incremental
 increase in CD8/Treg balance was \BaselineResponseNivoTwentyMedianPercent\%,
 and the 90\% posterior interval extended only to
 \BaselineResponseNivoTwentyUpperPercent\%, providing no clear separation into a nivolumab-responsive
-subgroup. Across both treatment contrasts, baseline progenitor-exhausted
-abundance emerged as the most consistent marker of variation in short-term
-immune remodeling.
+subgroup. \chaserevision{Baseline progenitor-exhausted fraction served as a
+marker of variation in short-term relative immune remodeling.}
 
 \subsection{An independent cohort reveals macrophage and cross-cell covariance mismatches}
 
@@ -843,6 +866,12 @@ deviation, while a relatively small group was materially updated. In contrast,
 the clinical dataset supported a broad increase in between-patient widths. The
 inference thus adds heterogeneity to the literature-derived baseline while
 distinguishing population-mean uncertainty from variation among patients.
+
+\chaserevision{A high progenitor-exhausted CD8 fraction mainly marked tumors
+with fewer CD8 cells at baseline. These tumors showed larger proportional gains
+but smaller absolute increases in CD8 fraction. Accounting for baseline CD8
+abundance weakened the association with fold change, supporting its
+interpretation as a marker of starting immune composition.}
 
 GVAX plus low-dose cyclophosphamide increased CD8/Treg
 balance primarily through greater CD8 abundance while leaving the
@@ -1139,7 +1168,7 @@ contributing \CalibrationStatistics{} statistics from \CalibrationCohorts{}
 cohorts in \CalibrationStudies{} studies. These comprise
 \BaselineStatistics{} baseline, \ProgressionStatistics{} untreated-progression,
 \GvaxStatistics{} GVAX, and \CombinationStatistics{} GVAX plus nivolumab
-statistics. Supplementary Table S1 accounts for the contributing
+statistics. Supplementary Table~\ref{supp-tab:full-evidence} accounts for the contributing
 cohorts and source studies at the level of individual statistics.
 
 Each target includes an observation function that converts the simulated state
@@ -1168,7 +1197,7 @@ reported from the same cohort were resampled together so that they were
 compared using the same virtual-patient sample. Two documented patient-sharing
 blocks likewise preserved known overlap between cohorts. Complete observation
 functions, comparison rules, and the row-level dataset are provided in
-Supplementary Methods and Supplementary Table~S1.
+Supplementary Methods and Supplementary Table~\ref{supp-tab:full-evidence}.
 
 \subsection{Stage 1: targeted-evidence parameter inference}
 \label{sec:submodel-priors}
@@ -1241,7 +1270,7 @@ nonparametric shape.
 For parameters estimated jointly, dependence between their posterior
 uncertainties was retained using a rank-based Gaussian copula. After weak
 correlations were removed, \SubmodelCopulaParameters{} parameters formed
-\SubmodelCopulaBlocks{} dependence blocks (Supplementary Table~S2). Parameters
+\SubmodelCopulaBlocks{} dependence blocks (Supplementary Table~\ref{supp-tab:submodel-prior-inventory}). Parameters
 from disconnected groups were assigned zero correlation. One vaccine-dependent
 CD8 proliferation parameter had no direct quantitative target. Rather than
 assigning it an independent prior, it was modeled as a noisy fraction of the
@@ -1377,7 +1406,7 @@ of coordinates for the main-text figure without manual curation, center and
 width coordinates were ranked separately by
 $|\operatorname{E}_{\mathrm{post}}d|+\max(C,0)$. This ranking affected display
 only. The complete, unthresholded inventory is reported in Supplementary
-Table~S3.
+Table~\ref{supp-tab:posterior-parameter-learning}.
 
 \subsection{Biological endpoints and paired treatment contrasts}
 \label{sec:biological-endpoints}
@@ -1432,7 +1461,7 @@ paired effects remain continuous primary outcomes. For descriptive summaries,
 a ratio fold change above 1.20 is classified as favorable, a fold change from
 0.80 through 1.20 as neutral, and a fold change below 0.80 as unfavorable. We
 repeat this categorization with 10\% and 50\% practical-change thresholds as
-sensitivity analyses (Supplementary Table~S7).
+sensitivity analyses (Supplementary Table~\ref{supp-tab:response-threshold-sensitivity}).
 
 For each \chaserevision{posterior draw}, contrasts are computed within virtual
 patient before calculating the population median, interval, and fractions in
@@ -1486,6 +1515,16 @@ Virtual-patient rows were analyzed within posterior population, preserving the
 hierarchy between patient heterogeneity and uncertainty across \chaserevision{posterior
 draws}.
 
+\chaserevision{To examine the role of baseline abundance, we calculated partial
+rank correlations between baseline progenitor-exhausted CD8 fraction and
+$\Delta_G$, controlling for baseline total CD8 fraction alone or together with
+baseline Treg fraction. We compared CD8 fold changes with absolute differences
+in CD8 fraction between treated and untreated simulations. These checks used
+all posterior populations. Absolute cell counts, niche occupancy, and
+post-diagnosis perturbations were examined in the existing representative
+\TrajectoryDisplayPatients-patient trajectory subset, as detailed in
+Supplementary Methods.}
+
 \subsection{Independent publication-level assessment}
 \label{sec:external-assessment-methods}
 
@@ -1538,7 +1577,7 @@ transformations, model mappings, and review annotations---are available in the
 \href{https://github.com/jeliason/pdac-paper/tree/main/corpus}{\texttt{corpus/}
 directory of the \texttt{pdac-paper} repository}. The complete evidence,
 submodel-prior, and posterior-learning inventories are reproduced in
-Supplementary Tables S1--S3. Generated posterior summaries, full-QSP treatment
+Supplementary Tables~\ref{supp-tab:full-evidence}--\ref{supp-tab:posterior-parameter-learning}. Generated posterior summaries, full-QSP treatment
 numerical records, the \chaserevision{record of full-QSP simulation inputs and settings}, and the
 external-assessment statistics are distributed with the versioned manuscript
 source.

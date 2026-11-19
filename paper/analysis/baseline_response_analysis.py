@@ -308,54 +308,35 @@ def build_nivolumab_threshold_table(frame: pd.DataFrame) -> pd.DataFrame:
 
 def plot_associations(associations: pd.DataFrame, path: Path) -> None:
     features = list(FEATURES)
-    outcomes = list(PRIMARY_OUTCOMES)
-    estimands = (
-        "marginal_spearman_weighted_assignments",
-        "multivariable_partial_rank_coefficient",
-    )
-    titles = ("Marginal within-population Spearman correlation", "Adjusted rank coefficient")
-    fig, axes = plt.subplots(1, 2, figsize=(10.4, 4.8), constrained_layout=True)
-    cmap = plt.get_cmap("RdBu_r")
-    for ax, estimand, title in zip(axes, estimands, titles):
-        subset = associations.loc[associations.estimand == estimand]
-        median = np.empty((len(features), len(outcomes)))
-        consistency = np.empty_like(median)
-        for row, feature in enumerate(features):
-            for column, outcome in enumerate(outcomes):
-                match = subset.loc[
-                    (subset.feature == feature) & (subset.outcome == outcome)
-                ].iloc[0]
-                median[row, column] = match["median"]
-                consistency[row, column] = match["sign_consistency"]
-        image = ax.imshow(median, cmap=cmap, vmin=-0.7, vmax=0.7, aspect="auto")
-        for row in range(len(features)):
-            for column in range(len(outcomes)):
-                color = "white" if abs(median[row, column]) >= 0.38 else "#263449"
-                ax.text(
-                    column,
-                    row,
-                    f"{median[row, column]:+.2f}\n{100 * consistency[row, column]:.0f}%",
-                    ha="center",
-                    va="center",
-                    fontsize=8,
-                    color=color,
-                )
-        ax.set_xticks(range(len(outcomes)), ["GVAX + Cy", "+ nivolumab"])
-        ax.set_yticks(range(len(features)), [FEATURES[feature] for feature in features])
-        ax.set_title(title, loc="left", fontsize=11, fontweight="bold")
-        ax.tick_params(length=0)
-        for spine in ax.spines.values():
-            spine.set_visible(False)
-    colorbar = fig.colorbar(image, ax=axes, shrink=0.82, pad=0.02)
-    colorbar.set_label("Association with larger CD8/Treg response")
-    fig.suptitle(
-        "Baseline phenotypes associated with paired immune remodeling",
-        fontsize=15,
-        fontweight="bold",
-    )
+    plt.rcParams.update({"font.family": "DejaVu Serif", "font.size": 11})
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 5.2),
+                             sharey=True, constrained_layout=True)
+    positions = np.arange(len(features))
+    for index, (ax, (outcome, label)) in enumerate(zip(axes, PRIMARY_OUTCOMES.items())):
+        subset = associations.loc[
+            (associations.outcome == outcome)
+            & (associations.estimand == "marginal_spearman_weighted_assignments")
+        ].set_index("feature").loc[features]
+        middle = subset["median"].to_numpy()
+        lower = subset["q05"].to_numpy()
+        upper = subset["q95"].to_numpy()
+        ax.errorbar(middle, positions,
+                    xerr=np.vstack((middle - lower, upper - middle)),
+                    fmt="o", color="#2166C1", capsize=3, markersize=5)
+        ax.axvline(0, color="#777777", linewidth=0.8, linestyle="--")
+        ax.set_xlim(-0.75, 0.75)
+        ax.set_xticks([-0.5, 0, 0.5])
+        ax.set_xlabel("Within-population Spearman correlation")
+        ax.set_title(f"{chr(65 + index)}  {label}", loc="left", fontsize=12)
+        ax.set_yticks(positions, [FEATURES[feature] for feature in features])
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+    axes[0].invert_yaxis()
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=220)
-    fig.savefig(path.with_suffix(".svg"))
+    svg_path = path.with_suffix(".svg")
+    fig.savefig(svg_path)
+    svg_path.write_text("\n".join(line.rstrip() for line in svg_path.read_text().splitlines()) + "\n")
     plt.close(fig)
 
 

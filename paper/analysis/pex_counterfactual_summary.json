@@ -1,0 +1,324 @@
+{
+  "population_id": 60,
+  "n_patients": 60,
+  "scope": "existing representative population; patient quantiles are not posterior uncertainty intervals",
+  "provenance": {
+    "run_sha256": "ec483ff29477987e767de27abc9745469d08e7be5fb680562c25308b7e4fdf78",
+    "endpoints_sha256": "302ed4f922f27948b9df27ec83afb9fbd0569af9944c20b6f40c4f1ddf4d43ef",
+    "analysis_script_sha256": "f595ff1f3c662a38f565a1b928b8522bf9e40848510d93a440c87f5761782cbf",
+    "selection_sha256": "a2b27e65f3d8fe39599d57b96c7dce173b461c9dfdab21f18810b859a619c1f9"
+  },
+  "baseline_species_match": true,
+  "minimum_pex_available": 0.0004280491555976,
+  "original_run_reproduction": {
+    "n_endpoint_checks": 540,
+    "maximum_relative_error": 2.197582598182329e-16
+  },
+  "cases": [
+    {
+      "case": "original",
+      "label": "Original",
+      "n_patients": 60,
+      "spearman_baseline_pex_vs_gvax_balance": 0.6209502639622118,
+      "gvax_balance_log2": {
+        "q10": 0.2701003255734939,
+        "median": 1.0302347882248857,
+        "q90": 2.8773953215961225
+      },
+      "gvax_balance_interaction_log2": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "gvax_balance_interaction_percent": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "cy_only_balance_interaction_log2": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "gvax_increment_balance_interaction_log2": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "gvax_total_cd8_difference": {
+        "q10": 4172103.082922932,
+        "median": 83782679.29063243,
+        "q90": 1283331706.6829197
+      },
+      "gvax_total_cd8_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "gvax_functional_cd8_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "initial_pex_gate_ratio": {
+        "q10": 1.0,
+        "median": 1.0,
+        "q90": 1.0
+      },
+      "initial_renewal_gate_ratio": {
+        "q10": 1.0,
+        "median": 1.0,
+        "q90": 1.0
+      },
+      "rho_pex_max_ratio": {
+        "q10": 1.0,
+        "median": 1.0,
+        "q90": 1.0
+      }
+    },
+    {
+      "case": "renewal_scale_half",
+      "label": "CD8 renewal scale \u00d7 0.5",
+      "n_patients": 60,
+      "spearman_baseline_pex_vs_gvax_balance": 0.6095026396221175,
+      "gvax_balance_log2": {
+        "q10": 0.2196127278258938,
+        "median": 1.0301131112200526,
+        "q90": 2.8792779845556677
+      },
+      "gvax_balance_interaction_log2": {
+        "q10": -0.06890996680940376,
+        "median": -0.013423323199740711,
+        "q90": 0.01955505040149812
+      },
+      "gvax_balance_interaction_percent": {
+        "q10": -4.6636333670392,
+        "median": -0.9261048146408213,
+        "q90": 1.3646870833204507
+      },
+      "cy_only_balance_interaction_log2": {
+        "q10": -2.7208650539044252e-05,
+        "median": 1.5645871115355092e-07,
+        "q90": 0.0001287283455232547
+      },
+      "gvax_increment_balance_interaction_log2": {
+        "q10": -0.06891835570786027,
+        "median": -0.013438131296649058,
+        "q90": 0.019494272056895825
+      },
+      "gvax_total_cd8_difference": {
+        "q10": 4169207.3873112374,
+        "median": 64108948.64653523,
+        "q90": 1257908193.272333
+      },
+      "gvax_total_cd8_difference_interaction": {
+        "q10": -109776172.1435546,
+        "median": -9293511.902718969,
+        "q90": -46897.860985281535
+      },
+      "gvax_functional_cd8_difference_interaction": {
+        "q10": -109776727.12162149,
+        "median": -9290160.753938742,
+        "q90": -43320.90331195657
+      },
+      "initial_pex_gate_ratio": {
+        "q10": 1.0,
+        "median": 1.0,
+        "q90": 1.0
+      },
+      "initial_renewal_gate_ratio": {
+        "q10": 0.6160670249971716,
+        "median": 0.8163073738069294,
+        "q90": 0.9985107312198503
+      },
+      "rho_pex_max_ratio": {
+        "q10": 1.0,
+        "median": 1.0,
+        "q90": 1.0
+      }
+    },
+    {
+      "case": "renewal_scale_double",
+      "label": "CD8 renewal scale \u00d7 2",
+      "n_patients": 60,
+      "spearman_baseline_pex_vs_gvax_balance": 0.6293414837454849,
+      "gvax_balance_log2": {
+        "q10": 0.310091603850891,
+        "median": 1.0482602215612595,
+        "q90": 2.8759854269192813
+      },
+      "gvax_balance_interaction_log2": {
+        "q10": -0.006369263754581032,
+        "median": 0.011617059889123427,
+        "q90": 0.08350666343366385
+      },
+      "gvax_balance_interaction_percent": {
+        "q10": -0.4404707245317262,
+        "median": 0.8085123620445223,
+        "q90": 5.959059461116761
+      },
+      "cy_only_balance_interaction_log2": {
+        "q10": -8.872969275981606e-05,
+        "median": -6.034683429495535e-07,
+        "q90": 4.1054411829249966e-05
+      },
+      "gvax_increment_balance_interaction_log2": {
+        "q10": -0.005901576477173924,
+        "median": 0.011589225390062685,
+        "q90": 0.083519079250422
+      },
+      "gvax_total_cd8_difference": {
+        "q10": 4173562.9641568167,
+        "median": 101498683.57258697,
+        "q90": 1327352006.4195526
+      },
+      "gvax_total_cd8_difference_interaction": {
+        "q10": 24055.196788614972,
+        "median": 10258102.04938095,
+        "q90": 153804286.800328
+      },
+      "gvax_functional_cd8_difference_interaction": {
+        "q10": 22235.302004636178,
+        "median": 10254981.644220889,
+        "q90": 153804795.87998772
+      },
+      "initial_pex_gate_ratio": {
+        "q10": 1.0,
+        "median": 1.0,
+        "q90": 1.0
+      },
+      "initial_renewal_gate_ratio": {
+        "q10": 1.0007463187111632,
+        "median": 1.132635037641604,
+        "q90": 1.452678366782814
+      },
+      "rho_pex_max_ratio": {
+        "q10": 1.0,
+        "median": 1.0,
+        "q90": 1.0
+      }
+    },
+    {
+      "case": "pex_headroom_half",
+      "label": "Unused progenitor niche \u00d7 0.5",
+      "n_patients": 60,
+      "spearman_baseline_pex_vs_gvax_balance": 0.6151708808002224,
+      "gvax_balance_log2": {
+        "q10": 0.270098789720335,
+        "median": 1.027827654332118,
+        "q90": 2.8852059304144824
+      },
+      "gvax_balance_interaction_log2": {
+        "q10": -0.02199684882841497,
+        "median": -1.4035572460366352e-05,
+        "q90": 0.005832009497206173
+      },
+      "gvax_balance_interaction_percent": {
+        "q10": -1.5131393442339869,
+        "median": -0.0009728670137709727,
+        "q90": 0.40507003967429805
+      },
+      "cy_only_balance_interaction_log2": {
+        "q10": -1.122423481362267e-05,
+        "median": -2.0921443707327958e-07,
+        "q90": 7.7424263776299e-06
+      },
+      "gvax_increment_balance_interaction_log2": {
+        "q10": -0.021988893709123315,
+        "median": -1.4419521343622677e-05,
+        "q90": 0.005835962017294608
+      },
+      "gvax_total_cd8_difference": {
+        "q10": 4280301.600613558,
+        "median": 83907744.58730513,
+        "q90": 1283327667.8072176
+      },
+      "gvax_total_cd8_difference_interaction": {
+        "q10": -4243.903249311446,
+        "median": 4725.024146722397,
+        "q90": 587235.365252632
+      },
+      "gvax_functional_cd8_difference_interaction": {
+        "q10": -4002.585907018184,
+        "median": 8717.964143267687,
+        "q90": 708680.1676855508
+      },
+      "initial_pex_gate_ratio": {
+        "q10": 0.501545804381915,
+        "median": 0.5213018775023122,
+        "q90": 0.8986604912978557
+      },
+      "initial_renewal_gate_ratio": {
+        "q10": 1.0,
+        "median": 1.0,
+        "q90": 1.0
+      },
+      "rho_pex_max_ratio": {
+        "q10": 0.5563984660265471,
+        "median": 0.9591428962098737,
+        "q90": 0.9969179185220168
+      }
+    },
+    {
+      "case": "pex_headroom_double",
+      "label": "Unused progenitor niche \u00d7 2",
+      "n_patients": 60,
+      "spearman_baseline_pex_vs_gvax_balance": 0.6200055570991942,
+      "gvax_balance_log2": {
+        "q10": 0.2701039834334751,
+        "median": 1.0318759206369275,
+        "q90": 2.8729391723949473
+      },
+      "gvax_balance_interaction_log2": {
+        "q10": -0.004493240685794908,
+        "median": 2.2173513669510037e-05,
+        "q90": 0.020682312179978558
+      },
+      "gvax_balance_interaction_percent": {
+        "q10": -0.31096258344874395,
+        "median": 0.0015369629395300954,
+        "q90": 1.4439138840173404
+      },
+      "cy_only_balance_interaction_log2": {
+        "q10": -3.0962888465161513e-06,
+        "median": 2.793470960452127e-07,
+        "q90": 8.093551686499949e-06
+      },
+      "gvax_increment_balance_interaction_log2": {
+        "q10": -0.004497480931749465,
+        "median": 1.5827853890482135e-05,
+        "q90": 0.020676043629251906
+      },
+      "gvax_total_cd8_difference": {
+        "q10": 4102137.9172672397,
+        "median": 83537316.21518086,
+        "q90": 1283332681.2402515
+      },
+      "gvax_total_cd8_difference_interaction": {
+        "q10": -839348.0139348871,
+        "median": -7617.908068180084,
+        "q90": 5680.347063601018
+      },
+      "gvax_functional_cd8_difference_interaction": {
+        "q10": -1361981.443235451,
+        "median": -10009.565315555781,
+        "q90": 4655.455651181936
+      },
+      "initial_pex_gate_ratio": {
+        "q10": 1.0597854625597407,
+        "median": 1.8489550597825124,
+        "q90": 1.9877472133492922
+      },
+      "initial_renewal_gate_ratio": {
+        "q10": 1.0,
+        "median": 1.0,
+        "q90": 1.0
+      },
+      "rho_pex_max_ratio": {
+        "q10": 1.0061641629559663,
+        "median": 1.0817142075802528,
+        "q90": 1.887203067946906
+      }
+    }
+  ]
+}
