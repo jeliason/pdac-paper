@@ -211,9 +211,8 @@ in the pancreatic tumor microenvironment.
 The new stromal layer distinguishes quiescent pancreatic stellate cells from
 iCAF, myCAF, and apCAF states and links these phenotypes to soluble cytokine mediators
 (such as IL-6 and CXCL12), collagen accumulation, tissue mechanics, immune
-exclusion, and local tumor-carrying capacity. Collagen
-represents the modeled extracellular matrix component; the model does not
-resolve the full molecular composition of the matrix. The previous aggregate
+exclusion, and local tumor-carrying capacity. \chaserevision{Collagen
+represents the extracellular matrix in the model.} The previous aggregate
 antigen-presenting-cell module is expanded
 into conventional dendritic cell (cDC) lineages cDC1 and cDC2 with distinct recruitment, maturation, migration,
 and antigen-presentation routes. T-cell dynamics distinguish functional,
@@ -288,17 +287,20 @@ Their denominators, units, sampling regions, and definitions were harmonized to
 model observables.
 
 Published evidence also differed in how population variation was reported.
-\QuantileStatisticRows{} of the \CalibrationStatistics{} calibration rows were quantiles. The remainder comprised
-means, standard errors, standard deviations, and interquartile ranges. Each row
-was matched to the same statistic computed from the corresponding virtual
-cohort, and all rows from a cohort were resampled jointly. \chaserevision{Model-observable
-mappings matched simulated quantities to the reported denominators, units,
-scenarios, and time points.} Because the dataset is sparse relative to the
+\chaserevision{Of the \CalibrationStatistics{} reported statistics used for calibration, \QuantileStatisticRows{} were quantiles.} The remainder comprised
+means, standard errors, standard deviations, and interquartile ranges.
+\chaserevision{For each reported summary, we calculated the same statistic in
+the virtual cohort using the study's units, denominator, treatment, and sampling
+time. For example, a reported median was compared with a simulated median.
+When several summaries came from one cohort, each resampling step selected
+one shared sample of virtual patients and recalculated all summaries from that
+sample. This preserved the relationships among measurements from the same
+patients.} Because the dataset is sparse relative to the
 \VariedParameters{} varied parameters and uneven across scenarios and
 processes, source-backed parameter and population priors are integral to the
 analysis.
 
-A row-level listing is provided in \chaserevision{Supplementary Table~\ref{supp-tab:full-evidence}}. The complete
+\chaserevision{Supplementary Table~\ref{supp-tab:full-evidence} lists each reported statistic and its source cohort.} The complete
 source-annotated published-evidence dataset underlying these summaries can be
 viewed in the
 \href{https://github.com/jeliason/pdac-paper/tree/main/corpus}{\texttt{pdac-paper}
@@ -315,10 +317,14 @@ baseline immune and stromal phenotypes.}
 
 \subsubsection*{\chaserevision{Fit to calibration data}}
 
-Posterior predictive assessment reproduced the statistic type, cohort size,
-transformation, and within-cohort dependence used for each calibration target.
+\chaserevision{We initially evaluated the calibrated model against the same data used to
+fit it. We generated virtual cohorts matching each study's sample size and
+calculated the same reported
+summary statistics. Summaries from one cohort
+used the same virtual patients, and published and simulated values underwent
+the same transformations before comparison.}
 Across \PosteriorPopulationDraws{} \chaserevision{posterior draws} sampled evenly
-from the \PosteriorEnsembles{} independent sampler runs,
+from the \chaserevision{\PosteriorEnsembles{} independent runs of the Bayesian fitting procedure},
 \PpcOverallCovered{} of
 \PpcOverallTotal{} \chaserevision{statistics used for calibration} (\PpcOverallPercent\%) fell within their 90\%
 posterior predictive intervals (Figure~\ref{fig:posterior-predictive-check}).
@@ -327,11 +333,6 @@ both untreated-progression statistics, all \PpcGvaxTotal{} GVAX statistics, and
 \PpcCombinationCovered{} of \PpcCombinationTotal{} GVAX plus nivolumab
 statistics. All \PpcMisses{} misses were in the heterogeneous multi-study
 baseline dataset.
-
-\chaserevision{These measurements were used for calibration. Their coverage assesses
-fit to those data and does not establish predictive accuracy in unseen trials.}
-Observations occupied both tails of their predictive
-distributions across readouts.
 
 \begin{figure}[htbp]
 \centering
@@ -349,19 +350,17 @@ dashed line marks the nominal 90\% level. Cy, cyclophosphamide.}
 \subsubsection*{\chaserevision{Changes in population parameters}}
 
 Calibration was joint rather than module-by-module. All \CalibrationStatistics{}
-clinical statistics entered one likelihood. For each virtual
-patient, values for all \VariedParameters{} varying parameters were used together
-to simulate the model and calculate the quantities compared with those
-statistics. Data-informed
-updates were represented by the \RetainedCenterDirections{} retained center and
-\RetainedWidthDirections{} retained width sensitivity directions. Consequently,
-each update is conditional on the other mechanisms and the complete dataset.
+clinical statistics entered one likelihood. \chaserevision{We simulated each
+virtual patient using all \VariedParameters{} varying parameters together,
+then calculated cohort summary statistics for comparison with the clinical
+data.} \chaserevision{Calibration adjusted both typical parameter values and
+the extent of variation among virtual patients.}
 \chaserevision{Each posterior draw specifies population parameters that define
 a distribution of virtual patients. Variation among patients within that
 population represents heterogeneity, while differences across posterior draws
 represent uncertainty about the population.}
 
-The whole-model evidence did not move all parameters uniformly away from their
+The \chaserevision{clinical calibration data} did not move all parameters uniformly away from their
 literature-informed priors (Figure~\ref{fig:parameter-learning}). Of the
 \EstimatedParameters{} estimated population centers, \CenterShiftLargeCount{}
 shifted by at least one marginal prior standard deviation,
@@ -736,14 +735,13 @@ while Treg counts remained nearly unchanged
 cyclophosphamide, stratified by baseline progenitor-exhausted CD8 fraction.
 Thin curves show paired log$_2$ CD8/Treg changes relative to untreated
 progression for individual virtual patients from one representative posterior
-population; bold curves show group medians. The upper and lower baseline
+\chaserevision{population. Bold curves show group medians.} The upper and lower baseline
 thirds are displayed ($n=\TrajectoryDisplayPatientsPerThird$ each), with the
 middle third omitted for clarity. Cyclophosphamide was administered on day
 \TrajectoryCyclophosphamideDay{} and GVAX on day \TrajectoryGvaxDay. The trajectories
-illustrate the temporal form of the association; posterior-wide inference is
-based on the separate within-population analyses across all
-\BaselineResponsePosteriorPopulations{} posterior
-populations.}
+\chaserevision{show how the association develops over time. We assessed its
+consistency using separate within-population analyses across all
+\BaselineResponsePosteriorPopulations{} posterior populations.}}
 \label{fig:baseline-biomarker-trajectories}
 \end{figure}
 \FloatBarrier
@@ -820,7 +818,7 @@ measurements and assay-aligned model observables.
 densities from Figure~6a. (B) A representative posterior-predictive cohort of
 the same size. Modeled M2 density is reconstructed from total TAM and M1/M2.
 (C) Observed summaries (black diamonds) and 90\% posterior-predictive intervals
-(blue); orange intervals map observed CD163 to total modeled TAM. The
+\chaserevision{(blue). Orange intervals map observed CD163 to total modeled TAM.} The
 \ExternalDigitizedPairs{} digitized pairs yield approximate summaries. Scatter
 axes show the central 99\% of pooled values.}
 \label{fig:external-sivakumar}
@@ -876,8 +874,9 @@ between-patient widths, carrying population uncertainty into treatment
 projections.
 
 The \CalibrationStatistics{} population statistics cannot identify arbitrary
-changes in \VariedParameters{} biological parameters, particularly when many
-rows are correlated summaries from the same cohorts. Submodel evidence and
+changes in \VariedParameters{} biological parameters, particularly when
+\chaserevision{several statistics summarize measurements from the same cohorts
+and are therefore correlated.} Submodel evidence and
 biological role assignments constrain weakly identified parameters. Most center
 coordinates moved less than half a prior standard
 deviation, while a relatively small group was materially updated. In contrast,
@@ -1214,7 +1213,7 @@ quantiles, and log for strictly positive measures of spread. Statistics
 reported from the same cohort were resampled together so that they were
 compared using the same virtual-patient sample. Two documented patient-sharing
 blocks likewise preserved known overlap between cohorts. Complete observation
-functions, comparison rules, and the row-level dataset are provided in
+functions, comparison rules, and \chaserevision{the full set of reported statistics} are provided in
 Supplementary Methods and \chaserevision{Supplementary Table~\ref{supp-tab:full-evidence}}.
 
 \subsection{Stage 1: targeted-evidence parameter inference}
@@ -1375,7 +1374,7 @@ used a distinct random seed and contained \FitWalkersPerEnsemble{} interacting
 walkers, with 4,000 warm-up iterations and \FitDrawsPerWalker{} retained
 iterations per walker. Each run started from its corresponding preliminary run's
 final saved walker positions with fresh random seeds and a new warm-up. All
-retained iterations were saved; mean acceptance was
+retained iterations \chaserevision{were saved. Mean acceptance was}
 \FitMeanAcceptance. Convergence was assessed across the independent runs for
 both fitted coordinates and emulator-derived biological summaries. The latter agreed across runs,
 with a maximum rank $\widehat R$ of \OutputMaxRhat{} and minimum pairwise
@@ -1494,7 +1493,7 @@ to durable tumor control.
 To avoid relying on the calibration emulators for the reported treatment
 comparisons, we reran the selected virtual patients with the full QSP ODE
 model. We selected \PosteriorDrawsPerEnsemble{} \chaserevision{posterior draws} from each of
-the \PosteriorEnsembles{} independent sampler runs, yielding
+the \chaserevision{\PosteriorEnsembles{} independent runs of the Bayesian fitting procedure}, yielding
 \ExactPosteriorPopulations{} posterior populations. Within each population,
 \ExactPatientsPerPopulation{} virtual patients were sampled in proportion to
 their predicted diagnosis eligibility. This patient count improved precision
@@ -1562,7 +1561,7 @@ approximate. The resulting pairs support a publication-level assessment
 of immune-cell distributions and their cross-patient association.
 
 Using \PosteriorPopulationDraws{} \chaserevision{posterior draws}, with equal numbers selected
-from each of the \PosteriorEnsembles{} independent sampler runs, we generated a
+from each of the \chaserevision{\PosteriorEnsembles{} independent runs of the Bayesian fitting procedure}, we generated a
 fresh diagnosed virtual cohort of size \ExternalDigitizedPairs{} for each \chaserevision{draw}
 using eligibility-proportional sampling. Model CD8
 density was compared directly with the CD8-positive density. The primary

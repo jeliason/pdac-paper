@@ -185,8 +185,8 @@
   \textnormal{-}\ paired treatments
   \end{tabular}};
 
-\draw[arrow] (submodel.east) -- (prior.north west);
-\draw[arrow] (clinical.east) -- (prior.south west);
+\draw[arrow] (submodel.east) -- (prior.west);
+\draw[arrow] (clinical.east) -- (prior.west);
 \draw[arrow] (prior.east) -- (scenarios.west);
 \draw[arrow] (scenarios.east) -- (fit.west);
 \draw[arrow] (fit.east) -- (posterior.west);
