@@ -30,8 +30,8 @@ LIVE_TARGETS := $(shell find $(addprefix corpus/,$(LIVE_ARMS)) -name '*.yaml' 2>
 
 .PHONY: help check-model-root check-priors-sync check-posterior-ready \
         paper-evidence paper-results paper-exact-treatment paper-baseline-response \
-        paper-biomarker-trajectories paper-baseline-mechanism paper-model-schematic \
-        paper-macros check-paper-sync paper-pdfs paper-reproduce \
+        paper-biomarker-trajectories paper-baseline-mechanism paper-gvax-proliferation paper-nivolumab-diagnostics paper-antigen-gate-compensation paper-exhaustion-turnover paper-model-schematic \
+        paper-macros check-paper-sync paper-pdfs paper-chase-responses paper-reproduce \
         exact-treatment-pool \
         refresh-observables check-observables-sync check-cpp-sync \
         test test-fast test-slow
@@ -47,9 +47,11 @@ help:
 	@echo "  make paper-exact-treatment    -- analyze reduced exact paired treatment runs"
 	@echo "  make paper-baseline-response  -- analyze baseline correlates of treatment remodeling"
 	@echo "  make paper-biomarker-trajectories -- rerun and plot longitudinal biomarker subset"
+	@echo "  make paper-gvax-proliferation -- test vaccine-specific tumor CD8 proliferation"
 	@echo "  make paper-macros             -- validate records and emit LaTeX result macros"
 	@echo "  make check-paper-sync         -- fail if the committed result macros are stale"
 	@echo "  make paper-pdfs               -- refresh macros and compile main + supplement"
+	@echo "  make paper-chase-responses    -- compile point-by-point Chase response draft"
 	@echo "  make paper-reproduce          -- fit artifacts -> all figures/numbers/PDFs"
 	@echo "  make exact-treatment-pool     -- emit deduplicated posterior patients for exact QSP runs"
 	@echo "  make refresh-observables      -- re-emit $(OBSERVABLES) from the SBML"
@@ -103,6 +105,18 @@ paper-baseline-mechanism: check-model-root check-posterior-ready
 	$(PY) paper/analysis/run_pex_counterfactuals.py --n 60 --workers 4
 	$(PY) paper/analysis/summarize_pex_counterfactuals.py
 
+paper-gvax-proliferation: check-model-root check-posterior-ready
+	$(PY) paper/analysis/gvax_proliferation_sensitivity.py --n 60 --workers 4
+
+paper-nivolumab-diagnostics: check-model-root check-posterior-ready
+	$(PY) paper/analysis/nivolumab_exhaustion_diagnostics.py --workers 4
+
+paper-antigen-gate-compensation: check-model-root check-posterior-ready
+	$(PY) paper/analysis/antigen_gate_compensation.py --n 60 --workers 4
+
+paper-exhaustion-turnover: check-model-root check-posterior-ready
+	$(PY) paper/analysis/exhaustion_turnover_diagnostics.py --n 60 --workers 4
+
 paper-model-schematic: check-model-root
 	$(MAKE) -C $(MODEL_ROOT) schematic
 	cp $(MODEL_ROOT)/figures/qsp_schematic.pdf paper/figures/qsp_schematic.pdf
@@ -122,6 +136,12 @@ paper-pdfs: paper-macros
 	cp paper/build/main/paper_main.pdf paper/main.pdf
 	cp paper/build/supplement/paper_supplement.pdf paper/supplement.pdf
 
+paper-chase-responses: paper-pdfs
+	mkdir -p paper/build/chase_responses
+	cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error \
+		-jobname=paper_chase_responses -outdir=build/chase_responses chase_responses.tex
+	cp paper/build/chase_responses/paper_chase_responses.pdf paper/chase_responses.pdf
+
 # Deliberately sequential: each record is regenerated before the macro layer
 # validates fit tags and hashes, and the PDFs are compiled only after that.
 paper-reproduce: check-model-root check-posterior-ready
@@ -132,6 +152,7 @@ paper-reproduce: check-model-root check-posterior-ready
 	$(MAKE) paper-baseline-response
 	$(MAKE) paper-biomarker-trajectories
 	$(MAKE) paper-baseline-mechanism
+	$(MAKE) paper-gvax-proliferation
 	$(MAKE) paper-pdfs
 
 exact-treatment-pool: check-posterior-ready

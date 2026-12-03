@@ -39,6 +39,16 @@ states. Matching completed runs under `tmp/pex_counterfactuals/` are reused.
 The complete `make paper-reproduce` target runs these steps before generating
 LaTeX macros.
 
+The exploratory `make paper-gvax-proliferation` target halves and doubles
+vaccine-specific tumor CD8 proliferation in the same frozen 60 patients,
+comparing GVAX plus Cy with Cy alone from identical diagnosis states.
+It writes the script's numerical summaries, validation record, review, and
+figure under `paper/analysis/gvax_proliferation_*` (review:
+`GVAX_PROLIFERATION_REVIEW.md`). Matching raw runs are cached under
+`tmp/gvax_proliferation_sensitivity/`. Results and Supplementary Figure S7
+report this experiment. The complete `paper-reproduce` target runs it before
+generating and validating the manuscript macros.
+
 Posterior-dependent regeneration is fail-closed through
 [`posterior_status.json`](posterior_status.json). The corrected posterior is
 currently released for inference, and the complete release and regeneration
@@ -63,3 +73,44 @@ The Bayes-VPop methods paper is separate. Its synthetic benchmarks, likelihood
 comparisons, and general computational validation are intentionally not part of
 this manuscript; only the PDAC application design and diagnostics are reported
 here.
+
+The exploratory `make paper-nivolumab-diagnostics` target audits the exhausted-CD8
+readout across posterior populations and reruns the frozen subset to examine
+PD-1 occupancy and exhaustion-pathway fluxes. Its exact-day21 scenario differs
+from the released nivolumab scenario only in the stop time (21 versus 30 days).
+The tracked source-audit record distinguishes all-cell PD-1+ density from
+PD-1+EOMES- proportions among CD8 in the trial. Results and figures are written
+under `paper/analysis/nivolumab_*`; the review is
+`paper/analysis/NIVOLUMAB_EXHAUSTION_REVIEW.md`. Raw trajectories are cached in
+`tmp/nivolumab_exhaustion/`. These diagnostics are not yet included in the paper.
+
+`make paper-antigen-gate-compensation` tests the direct `(1-H_PD1)` coupling
+in the chronic-antigen exhaustion route. It builds an isolated runner using
+the local simulator's compiler/link configuration and existing dependency
+libraries, with the tracked `paper/analysis/cpp/antigen_gate_reference.h` hook.
+The production model checkout is read only. For each frozen patient, the
+original GVAX gate trajectory is replayed in both arms from the same diagnosis
+state. Rebuilt-original and GVAX self-replay controls accompany the intervention.
+Scripts, endpoint summaries, numerical-control records, and a review figure
+are under `paper/analysis/antigen_gate_compensation*`; raw outputs and the
+isolated executable remain under `tmp/`. These exploratory results are not
+included in the manuscript or the complete paper reproduction target.
+
+`make paper-exhaustion-turnover` examines progenitor and terminal exhaustion
+turnover in the same frozen 60 patients. It halves/doubles reinvigoration,
+terminal death, and progenitor-to-terminal differentiation after diagnosis,
+applying each changed rate to both arms. It also calculates exact survival
+of the terminal cohort present on day 6 and theoretical bounds for fixed
+nonnegative marker weights on the three CD8 states across all posterior
+populations. The mapping bounds are not a PD-1/EOMES observation model or a
+clinical fit test. Outputs are under `paper/analysis/exhaustion_*`, including
+`EXHAUSTION_TURNOVER_REVIEW.md`; raw trajectories are cached in
+`tmp/exhaustion_turnover/`. This exploratory target is not yet part of the paper.
+
+The point-by-point working response to all 19 Chase comments is
+[`chase_responses.tex`](chase_responses.tex). Build it with
+`make paper-chase-responses`, which first builds the manuscript/supplement so
+its external section, figure, and table references resolve automatically.
+The rendered review copy is `paper/chase_responses.pdf`. Each item preserves
+the original comment, gives a response and manuscript/analysis location, and
+explicitly identifies pending work. Update this document as comments close.

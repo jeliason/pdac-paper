@@ -1,0 +1,664 @@
+{
+  "scope": "fixed-state diagnostic in one representative posterior population; 80% patient ranges are not posterior uncertainty",
+  "n_patients": 60,
+  "n_successful_branches": 360,
+  "patient_indices": [
+    29323,
+    29416,
+    29102,
+    29430,
+    29235,
+    29201,
+    29313,
+    29364,
+    29132,
+    29267,
+    29285,
+    29292,
+    29471,
+    29291,
+    29390,
+    29299,
+    29248,
+    29163,
+    29319,
+    29337,
+    29165,
+    29282,
+    29046,
+    29027,
+    29288,
+    29015,
+    29044,
+    29242,
+    29174,
+    29392,
+    29023,
+    29072,
+    29116,
+    29014,
+    29227,
+    29492,
+    29493,
+    29384,
+    29231,
+    29289,
+    29191,
+    29474,
+    29296,
+    29272,
+    29467,
+    29115,
+    29293,
+    29411,
+    29419,
+    29458,
+    29244,
+    29093,
+    29181,
+    29161,
+    29118,
+    29356,
+    29336,
+    29033,
+    29497,
+    29071
+  ],
+  "validation": {
+    "identical_initial_species": true,
+    "maximum_numerical_control_relative_error": 2.787072850107819e-05
+  },
+  "cases": {
+    "pinned": {
+      "functional_cd8_nivo_log2": {
+        "q10": -0.000395555758081792,
+        "median": 0.0017847792838875613,
+        "q90": 0.11973232670776558
+      },
+      "functional_cd8_nivo_difference": {
+        "q10": -172415.4747636139,
+        "median": 69989.06431005357,
+        "q90": 1232741.4755410815
+      },
+      "progenitor_cd8_nivo_log2": {
+        "q10": -0.14108037638823198,
+        "median": -0.013173680921529428,
+        "q90": -0.0025982543880839963
+      },
+      "progenitor_cd8_nivo_difference": {
+        "q10": -69376.90357189081,
+        "median": -7455.763495388557,
+        "q90": -1000.1372509320526
+      },
+      "terminal_cd8_nivo_log2": {
+        "q10": -0.1740367612925142,
+        "median": -0.015020654296806359,
+        "q90": -0.002044117012470354
+      },
+      "terminal_cd8_nivo_difference": {
+        "q10": -377706.143084304,
+        "median": -41975.019906275906,
+        "q90": -6167.396556252285
+      },
+      "total_cd8_nivo_log2": {
+        "q10": -0.00043179312583830595,
+        "median": 0.000974603831514223,
+        "q90": 0.04849976079095368
+      },
+      "total_cd8_nivo_difference": {
+        "q10": -186487.18261765235,
+        "median": 44724.350804397254,
+        "q90": 761036.0353048787
+      },
+      "treg_nivo_log2": {
+        "q10": -2.3027800398408808e-05,
+        "median": 7.077497728101334e-06,
+        "q90": 0.00018048508673884953
+      },
+      "treg_nivo_difference": {
+        "q10": -421.7586015200242,
+        "median": 55.27042386448011,
+        "q90": 8882.382515060159
+      },
+      "cd8_fraction_nivo_log2": {
+        "q10": 5.4313821480662174e-05,
+        "median": 0.0019629823357962205,
+        "q90": 0.04827717132823758
+      },
+      "cd8_fraction_nivo_difference": {
+        "q10": 5.105477143355075e-06,
+        "median": 7.423275503839306e-05,
+        "q90": 0.00041409416321087634
+      },
+      "cd8_treg_nivo_log2": {
+        "q10": -0.0004542359323246584,
+        "median": 0.000956779405392474,
+        "q90": 0.04850134125369869
+      },
+      "cd8_treg_nivo_difference": {
+        "q10": -0.008185614780410154,
+        "median": 0.005066114848101766,
+        "q90": 0.08507960342069243
+      },
+      "combined_exhausted_nivo_log2": {
+        "q10": -0.1614699973853043,
+        "median": -0.013999365099544542,
+        "q90": -0.002076346234386761
+      },
+      "combined_exhausted_nivo_difference": {
+        "q10": -456066.8256761845,
+        "median": -48812.71136976406,
+        "q90": -8214.84947961089
+      },
+      "exhausted_fraction_nivo_log2": {
+        "q10": -0.16153059047446605,
+        "median": -0.013486147821035993,
+        "q90": -0.0018302031190068292
+      },
+      "exhausted_fraction_nivo_difference": {
+        "q10": -0.00020770577658526162,
+        "median": -1.2462355147323798e-05,
+        "q90": -1.3852735010563874e-06
+      },
+      "functional_cd8_nivo_log2_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "functional_cd8_nivo_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "progenitor_cd8_nivo_log2_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "progenitor_cd8_nivo_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "terminal_cd8_nivo_log2_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "terminal_cd8_nivo_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "total_cd8_nivo_log2_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "total_cd8_nivo_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "treg_nivo_log2_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "treg_nivo_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "cd8_fraction_nivo_log2_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "cd8_fraction_nivo_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "cd8_treg_nivo_log2_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "cd8_treg_nivo_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "combined_exhausted_nivo_log2_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "combined_exhausted_nivo_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "exhausted_fraction_nivo_log2_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "exhausted_fraction_nivo_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      }
+    },
+    "rebuilt_original": {
+      "functional_cd8_nivo_log2": {
+        "q10": -0.000395555758081792,
+        "median": 0.0017847792838875613,
+        "q90": 0.11973232670776558
+      },
+      "functional_cd8_nivo_difference": {
+        "q10": -172415.4747636139,
+        "median": 69989.06431005357,
+        "q90": 1232741.4755410815
+      },
+      "progenitor_cd8_nivo_log2": {
+        "q10": -0.14108037638823198,
+        "median": -0.013173680921529428,
+        "q90": -0.0025982543880839963
+      },
+      "progenitor_cd8_nivo_difference": {
+        "q10": -69376.90357189081,
+        "median": -7455.763495388557,
+        "q90": -1000.1372509320526
+      },
+      "terminal_cd8_nivo_log2": {
+        "q10": -0.1740367612925142,
+        "median": -0.015020654296806359,
+        "q90": -0.002044117012470354
+      },
+      "terminal_cd8_nivo_difference": {
+        "q10": -377706.143084304,
+        "median": -41975.019906275906,
+        "q90": -6167.396556252285
+      },
+      "total_cd8_nivo_log2": {
+        "q10": -0.00043179312583830595,
+        "median": 0.000974603831514223,
+        "q90": 0.04849976079095368
+      },
+      "total_cd8_nivo_difference": {
+        "q10": -186487.18261765235,
+        "median": 44724.350804397254,
+        "q90": 761036.0353048787
+      },
+      "treg_nivo_log2": {
+        "q10": -2.3027800398408808e-05,
+        "median": 7.077497728101334e-06,
+        "q90": 0.00018048508673884953
+      },
+      "treg_nivo_difference": {
+        "q10": -421.7586015200242,
+        "median": 55.27042386448011,
+        "q90": 8882.382515060159
+      },
+      "cd8_fraction_nivo_log2": {
+        "q10": 5.4313821480662174e-05,
+        "median": 0.0019629823357962205,
+        "q90": 0.04827717132823758
+      },
+      "cd8_fraction_nivo_difference": {
+        "q10": 5.105477143355075e-06,
+        "median": 7.423275503839306e-05,
+        "q90": 0.00041409416321087634
+      },
+      "cd8_treg_nivo_log2": {
+        "q10": -0.0004542359323246584,
+        "median": 0.000956779405392474,
+        "q90": 0.04850134125369869
+      },
+      "cd8_treg_nivo_difference": {
+        "q10": -0.008185614780410154,
+        "median": 0.005066114848101766,
+        "q90": 0.08507960342069243
+      },
+      "combined_exhausted_nivo_log2": {
+        "q10": -0.1614699973853043,
+        "median": -0.013999365099544542,
+        "q90": -0.002076346234386761
+      },
+      "combined_exhausted_nivo_difference": {
+        "q10": -456066.8256761845,
+        "median": -48812.71136976406,
+        "q90": -8214.84947961089
+      },
+      "exhausted_fraction_nivo_log2": {
+        "q10": -0.16153059047446605,
+        "median": -0.013486147821035993,
+        "q90": -0.0018302031190068292
+      },
+      "exhausted_fraction_nivo_difference": {
+        "q10": -0.00020770577658526162,
+        "median": -1.2462355147323798e-05,
+        "q90": -1.3852735010563874e-06
+      },
+      "functional_cd8_nivo_log2_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "functional_cd8_nivo_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "progenitor_cd8_nivo_log2_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "progenitor_cd8_nivo_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "terminal_cd8_nivo_log2_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "terminal_cd8_nivo_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "total_cd8_nivo_log2_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "total_cd8_nivo_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "treg_nivo_log2_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "treg_nivo_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "cd8_fraction_nivo_log2_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "cd8_fraction_nivo_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "cd8_treg_nivo_log2_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "cd8_treg_nivo_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "combined_exhausted_nivo_log2_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "combined_exhausted_nivo_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "exhausted_fraction_nivo_log2_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "exhausted_fraction_nivo_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      }
+    },
+    "reference_gate": {
+      "functional_cd8_nivo_log2": {
+        "q10": -0.0003943416127733253,
+        "median": 0.0018213935812157634,
+        "q90": 0.1360295441323394
+      },
+      "functional_cd8_nivo_difference": {
+        "q10": -171221.10072420235,
+        "median": 76943.98930227823,
+        "q90": 1362679.3047921543
+      },
+      "progenitor_cd8_nivo_log2": {
+        "q10": -0.14766935830804526,
+        "median": -0.013959038841392461,
+        "q90": -0.0026609047539504836
+      },
+      "progenitor_cd8_nivo_difference": {
+        "q10": -80363.80837987085,
+        "median": -7851.123553363024,
+        "q90": -1035.1660417335193
+      },
+      "terminal_cd8_nivo_log2": {
+        "q10": -0.17969295688787237,
+        "median": -0.015451167097909613,
+        "q90": -0.0022453732934536387
+      },
+      "terminal_cd8_nivo_difference": {
+        "q10": -391672.3913343977,
+        "median": -44301.17558324174,
+        "q90": -6805.124508918399
+      },
+      "total_cd8_nivo_log2": {
+        "q10": -0.00043157026575003633,
+        "median": 0.0010311684938337654,
+        "q90": 0.05032743802747496
+      },
+      "total_cd8_nivo_difference": {
+        "q10": -186120.7997250437,
+        "median": 45783.745894831314,
+        "q90": 812834.9173429534
+      },
+      "treg_nivo_log2": {
+        "q10": -2.3553894487521897e-05,
+        "median": 7.789653644440568e-06,
+        "q90": 0.00018031775866705245
+      },
+      "treg_nivo_difference": {
+        "q10": -571.3802228730171,
+        "median": 62.75419543776661,
+        "q90": 8794.30465423167
+      },
+      "cd8_fraction_nivo_log2": {
+        "q10": 5.403779560246082e-05,
+        "median": 0.001988971140502126,
+        "q90": 0.05009493679421743
+      },
+      "cd8_fraction_nivo_difference": {
+        "q10": 5.156973265569437e-06,
+        "median": 7.632141279498945e-05,
+        "q90": 0.0004755261486661333
+      },
+      "cd8_treg_nivo_log2": {
+        "q10": -0.0004513598059491368,
+        "median": 0.0010134199464198982,
+        "q90": 0.05032802947689809
+      },
+      "cd8_treg_nivo_difference": {
+        "q10": -0.009606497570676354,
+        "median": 0.005928994850902425,
+        "q90": 0.09057846936860499
+      },
+      "combined_exhausted_nivo_log2": {
+        "q10": -0.16696633472317488,
+        "median": -0.014408418637762212,
+        "q90": -0.002276594073720755
+      },
+      "combined_exhausted_nivo_difference": {
+        "q10": -471895.9802819151,
+        "median": -52487.82165477332,
+        "q90": -8471.638511245668
+      },
+      "exhausted_fraction_nivo_log2": {
+        "q10": -0.16702909100914842,
+        "median": -0.014453405888303038,
+        "q90": -0.0020054197792912145
+      },
+      "exhausted_fraction_nivo_difference": {
+        "q10": -0.00022943587124136616,
+        "median": -1.2932222809562742e-05,
+        "q90": -1.6238744838163167e-06
+      },
+      "functional_cd8_nivo_log2_interaction": {
+        "q10": 1.6617194158354748e-07,
+        "median": 3.3998935456698095e-05,
+        "q90": 0.011753385460874522
+      },
+      "functional_cd8_nivo_difference_interaction": {
+        "q10": 53.071423692721915,
+        "median": 4720.279705226421,
+        "q90": 65011.225435498374
+      },
+      "progenitor_cd8_nivo_log2_interaction": {
+        "q10": -0.008980649205916031,
+        "median": -0.0005791295673512752,
+        "q90": -6.494167930948736e-05
+      },
+      "progenitor_cd8_nivo_difference_interaction": {
+        "q10": -4479.68138483974,
+        "median": -441.25598229357274,
+        "q90": -37.487351679499255
+      },
+      "terminal_cd8_nivo_log2_interaction": {
+        "q10": -0.01011337325853177,
+        "median": -0.0004716687573340429,
+        "q90": -9.419962934023751e-05
+      },
+      "terminal_cd8_nivo_difference_interaction": {
+        "q10": -26299.036732887686,
+        "median": -1818.7212418885902,
+        "q90": -207.70896652159277
+      },
+      "total_cd8_nivo_log2_interaction": {
+        "q10": -7.418643082142903e-07,
+        "median": 1.9976525757962286e-05,
+        "q90": 0.004311527000760641
+      },
+      "total_cd8_nivo_difference_interaction": {
+        "q10": -707.9400651931762,
+        "median": 1751.3069295616006,
+        "q90": 30068.01229213626
+      },
+      "treg_nivo_log2_interaction": {
+        "q10": -1.5456580979771461e-06,
+        "median": -5.048276922053837e-09,
+        "q90": 1.1700037338590112e-06
+      },
+      "treg_nivo_difference_interaction": {
+        "q10": -65.67028173580766,
+        "median": -0.027069127187132835,
+        "q90": 22.398522164672613
+      },
+      "cd8_fraction_nivo_log2_interaction": {
+        "q10": -3.109591075523585e-07,
+        "median": 1.753991200490032e-05,
+        "q90": 0.004272548370449292
+      },
+      "cd8_fraction_nivo_difference_interaction": {
+        "q10": -1.1894674327161958e-07,
+        "median": 5.010788073096101e-07,
+        "q90": 1.2047899490745486e-05
+      },
+      "cd8_treg_nivo_log2_interaction": {
+        "q10": -2.075147146335246e-07,
+        "median": 1.800681621325466e-05,
+        "q90": 0.004312000596694678
+      },
+      "cd8_treg_nivo_difference_interaction": {
+        "q10": -1.7246514500079965e-06,
+        "median": 0.00019114643591622293,
+        "q90": 0.002994650998222349
+      },
+      "combined_exhausted_nivo_log2_interaction": {
+        "q10": -0.00921097859401604,
+        "median": -0.00048747608637398363,
+        "q90": -9.724563570186738e-05
+      },
+      "combined_exhausted_nivo_difference_interaction": {
+        "q10": -30085.545008013047,
+        "median": -2198.434756142553,
+        "q90": -227.55561537453903
+      },
+      "exhausted_fraction_nivo_log2_interaction": {
+        "q10": -0.00925002130157656,
+        "median": -0.0004877400967639588,
+        "q90": -9.774822905825148e-05
+      },
+      "exhausted_fraction_nivo_difference_interaction": {
+        "q10": -1.077948661159561e-05,
+        "median": -5.486900838303117e-07,
+        "q90": -7.526098836166135e-08
+      }
+    }
+  },
+  "manifest": {
+    "script_sha256": "104e6614d52e16f5594feb04a432562bb2dcfe86adfb8ca735bb738a0aec4e7e",
+    "shared_runner_sha256": "ee08ad87d8717c097abe83bc3d2e35661c330d864037aac9dd3d5bee74f3421c",
+    "selection_sha256": "a2b27e65f3d8fe39599d57b96c7dce173b461c9dfdab21f18810b859a619c1f9",
+    "theta_sha256": "ddb12302caa5047749640d524c92bd846390bd0fd0fcaf582ce846f7df7af289",
+    "original_binary_sha256": "dabae846f58842cff0fb26bcf1a2403585aafce88b75692f0e2afd5bfc22b2f9",
+    "diagnostic_build": {
+      "inputs": {
+        "/Users/joeleliason/Projects/pdac-paper/paper/analysis/build_antigen_gate_runner.py": "434ddaf1a569c4161c29056b081b03e3336ddfef359cacda971f5082fd0cb76d",
+        "/Users/joeleliason/Projects/pdac-paper/paper/analysis/cpp/antigen_gate_reference.h": "6749319ce73c241a2df0c589e0d689568f9145f26efcada39af72cbf5bb600e2",
+        "/Users/joeleliason/Projects/qspio-pdac/cpp/sim/build/CMakeFiles/qsp_sim.dir/flags.make": "dd9616ae4bda9037571b74da5f8f26eb6ab63d063876a446e8833eb6df3d7c12",
+        "/Users/joeleliason/Projects/qspio-pdac/cpp/sim/build/CMakeFiles/qsp_sim.dir/link.txt": "5bafcb07dcfa3a6f8829bb10f4b3e4b5ae79ad2008e38401e69ccdad13b0b4bc",
+        "/Users/joeleliason/Projects/qspio-pdac/cpp/sim/set_healthy_populations.cpp": "77943e18abeaec266626245c7feb4f5cae35924caac0ec39ebb3c641b69fd265",
+        "/Users/joeleliason/Projects/qspio-pdac/cpp/sim/evolve_to_diagnosis.cpp": "4dfdf53b5adefaebb3ca3c076243731b59499a8da5063ba48b75f3f5ac1b3485",
+        "/Users/joeleliason/Projects/qspio-pdac/cpp/qsp/ode/QSPParam.cpp": "cb59af4887a6f77ce331861e73af2d896c4450b859eefa733e4e182bec45d144",
+        "/Users/joeleliason/Projects/qsp-codegen/cpp/src/qsp_sim_main.cpp": "c091f9804573e5d192dcb02ae2b417159e140609c736afc9f93aa79805d392df",
+        "/Users/joeleliason/Projects/qspio-pdac/cpp/qsp/ode/ODE_system.h": "09303143133f207fb027e4d35d57f16e4eaa9ba1d28ed2a185c6c88bc0241515",
+        "/Users/joeleliason/Projects/qspio-pdac/cpp/qsp/ode/QSPParam.h": "4f97d4e4e5c4e3d25f5d6465da95b85a7e4eae8b6480c281a295ad922c2bc765",
+        "/Users/joeleliason/Projects/qspio-pdac/cpp/qsp/ode/QSP_enum.h": "fe49b6eba6bacf0a181674c30f8ed0225d511b2714c9227c6118ca51555306be",
+        "/Users/joeleliason/Projects/qspio-pdac/cpp/qsp/ode/ODE_system.cpp": "ef526f3a1e1bdf5e07536def864e2b12c06ec17c5f13456ee53495bcd31f83a5",
+        "/Users/joeleliason/Projects/qspio-pdac/cpp/sim/build/_qsp_sim_core_build/libqsp_sim_core.a": "37c0f5e648ccc5bb791fc197515a1b542bd0ab429d957a094ca88fc2b058b16a",
+        "/Users/joeleliason/Projects/qspio-pdac/cpp/sim/build/_deps/sundials-build/src/cvode/libsundials_cvode.a": "4fd35be59777b67742aedeb8e91c22878508087365a685ba1fa7a9c8496d050c",
+        "/Users/joeleliason/Projects/qspio-pdac/cpp/sim/build/_deps/sundials-build/src/sundials/libsundials_core.a": "e0fe78e041a42e950c1d279fcb94394a7575f7cb60e854402f7615aef8abcef7",
+        "/opt/homebrew/lib/libboost_serialization.dylib": "706436ff7cc106e64e274b335528c267cbe28b9056940ea4a1baaf3a4835dd38",
+        "/Users/joeleliason/Projects/qspio-pdac/cpp/sim/build/_deps/yaml-cpp-build/libyaml-cpp.a": "97a48e5c6a1e22f5bf082618d5e9fd15a09d31ae9d2dd4f8549f9590e2df2af0"
+      },
+      "original_binary_sha256": "dabae846f58842cff0fb26bcf1a2403585aafce88b75692f0e2afd5bfc22b2f9",
+      "intervention": "Replay paired GVAX control (1-H_PD1_C1) only in ReactionFlux54",
+      "jacobian": "dense finite difference, explicitly disable analytical hooks",
+      "binary_sha256": "35e24e4b092cfa167b56476e9bdff6db6dbd3fbfd80b0cf3952204fb0b0843b9",
+      "modified_rhs_sha256": "04f0082c9e8b65c40245c9085cc343593aaf643d21c535c9e2d01b0b65a5992d",
+      "modified_header_sha256": "e257eb564fdc4479c157432deadc4c124891e6c2c961e6d47ffaa79fab626a2d"
+    },
+    "template_sha256": "d6a1b8caa2d974f818f9b317afc9ad754589946063cf0c24178fece10d247f8b",
+    "healthy_state_sha256": "0f4fc8dd5c796fbe783f2f3259c6eb0b7405481d828a71eb50c73b9b9cb43d88",
+    "drugs_sha256": "7643e0ea35d59e529447ccd7cb81a206db6837ba24403e02e7d6ace3a5b00bec",
+    "scenarios": {
+      "gvax": "9aeb6dc9fbd062212b6ab5c3323d8bd695bb1fdc6c8c32ce80c8d8025c0a81f8",
+      "nivo": "1318152c911488fabb691947b7a4934d95c885bbda5cae4a65ecd3471c80dbd9"
+    },
+    "reference": "paired original GVAX (1-H_PD1_C1), linearly interpolated in absolute solver seconds",
+    "cadence_hours": 6,
+    "endpoint_day": 21
+  },
+  "endpoints_sha256": "cae50021877ad0c4c8940a803193c0ec3d050426ef63efa90fb62fb86be3927c"
+}

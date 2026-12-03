@@ -17,6 +17,7 @@
 \usepackage{graphicx}
 \usepackage{xcolor}
 % Revisions made while addressing Chase's comments are blue.
+% Review baseline: a69d31e, immediately before the Chase revision series.
 \definecolor{ChaseRevisionBlue}{HTML}{2166C1}
 \DeclareRobustCommand{\chaserevision}[1]{\textcolor{ChaseRevisionBlue}{#1}}
 % Earlier session revisions are shown as ordinary manuscript text.
@@ -287,11 +288,11 @@ V_T &= V_{T,\min}+\frac{V_{\mathrm{cell}}}{\chaserevision{f_{\mathrm{cell}}}}+\f
 \label{eq:collagen-volume-fraction}
 \end{align}
 
-Here $C_x$ denotes nonviable cancer cells. $\chaserevision{X}$ and $\chaserevision{P}$ are terminally and
-progenitor-exhausted CD8 T cells; $\chaserevision{Z}$ is exhausted helper T cells;
+\chaserevision{Here $C_x$ denotes nonviable cancer cells. $X$ and $P$ are terminally and
+progenitor-exhausted CD8 T cells; $Z$ is exhausted helper T cells;
 $T_{\mathrm{tot}}$ is the remaining tumor T-cell count; and $N_M$ is the total
 macrophage count. Collagen does not multiply the cellular term by an additional
-packing factor; this avoids a circular dependence between $V_T$ and $\phi_L$.
+packing factor; this avoids a circular dependence between $V_T$ and $\phi_L$.}
 
 Only myCAFs produce collagen in the retained model. Production contains a basal
 component, a TGF-$\beta$-responsive component, and a physical packing ceiling:
@@ -2150,7 +2151,7 @@ the main text. The shared pre-branch evolution improves efficiency without
 altering the paired counterfactual design: all three arms use exactly the same
 patient parameters and diagnosis state.
 
-The reducer evaluated tumor CD8, Treg, and exhausted-CD8 fractions, CD8/Treg
+\chaserevision{We calculated} tumor CD8, Treg, and exhausted-CD8 fractions, CD8/Treg
 balance, tumor volume, exhausted-CD8 composition, M1/M2 ratio, cDC abundance
 and maturation, collagen volume fraction, and iCAF fraction at day 21. A
 patient contributed to a paired contrast only if the simulator returned a
@@ -2166,7 +2167,8 @@ because the full-QSP diagnosis trajectory reached the target outside the
 defined admissibility-time window, \ExactIntegrationFailureRejections{}
 encountered an integration failure in at least one arm, and
 \ExactNonfiniteRejections{} additional rows lacked one or more finite endpoints.
-The resulting common-complete set contained \ExactCompleteRows{} rows. Complete
+\chaserevision{The resulting set contained \ExactCompleteRows{} patient rows with
+successful simulations and finite endpoints in all three arms.} Complete
 counts and key conclusions across sample sizes are reported in
 Supplementary Table~\ref{tab:exact-treatment-convergence}.
 \revision{The accompanying simulation records preserve seeds, posterior draw
@@ -2177,8 +2179,9 @@ locations, code revisions, patient mappings, and input and output hashes.}
 \revision{For the longitudinal display, we selected the posterior population
 whose median $\Delta_G$ and $\Delta_N$ were closest, after standardization, to
 the corresponding posterior medians. We then selected
-\TrajectoryDisplayPatients{} unique common-complete
-virtual patients by fixed-seed simple random sampling and reran their matched
+\TrajectoryDisplayPatients{} unique virtual patients \chaserevision{with successful
+simulations and finite endpoints in all three arms}, using fixed-seed simple
+random sampling, and reran their matched
 untreated and treatment scenarios with a maximum output interval of
 \TrajectoryOutputCadenceHours{} hours.
 The upper and lower thirds of diagnosis-time progenitor-exhausted CD8 fraction
@@ -2269,6 +2272,26 @@ changed the intended controls. Halving or doubling unused progenitor space
 changed the median initial inflow gate to approximately 0.52 or 1.85 times its
 original value, respectively. Figure~\ref{fig:pex-counterfactuals} shows
 the paired intervention effects.}
+
+\subsubsection{\chaserevision{Sensitivity to vaccine-driven tumor CD8 proliferation}}
+
+\chaserevision{We tested the vaccine-specific tumor CD8 proliferation rate
+$k_{8,T}^{G}$ in Eq.~\eqref{eq:gvax-tumor-cd8-proliferation} in the same
+\GvaxProliferationPatients{} patients. Original, half-rate, and double-rate
+settings each began from the patient's original complete diagnosis state and
+were simulated under cyclophosphamide alone and GVAX plus cyclophosphamide
+through day~\TrajectoryEndpointDay. All other parameters and dosing schedules
+were unchanged. The vaccine effect was the paired log$_2$ CD8/Treg ratio
+between these two arms, or their absolute CD8-count difference. We subtracted
+each patient's original vaccine effect from their perturbed effect before
+summarizing medians and central 80\% patient ranges. These ranges describe
+patient variation within one representative posterior population. We also
+examined functional, progenitor-exhausted, terminally exhausted CD8, and Treg
+counts. All \GvaxProliferationBranches{} branches completed successfully with
+identical starting species values. Original endpoints reproduced the previous
+simulations to numerical precision, and changing the vaccine-specific rate
+left cyclophosphamide-only endpoints unchanged.
+Figure~\ref{fig:gvax-proliferation-sensitivity} shows the paired changes.}
 
 \subsection{Posterior reconstruction and parameter-learning summaries}
 \label{sec:posterior-learning-methods}
@@ -2365,8 +2388,9 @@ progression.}}
 \includegraphics[width=0.87\linewidth]{analysis/pex_counterfactual_diagnostics.png}
 \caption{\chaserevision{Post-diagnosis perturbations in
 \TrajectoryDisplayPatients{} patients from one representative population.
-Starting species values are fixed while the CD8 renewal density scale or
-unused progenitor-niche space is halved or doubled.
+Each simulation begins from the same diagnosis state. We halve or double
+either the CD8 density at which local proliferation slows or the remaining
+capacity for progenitor-exhausted cells.
 (A) Perturbed minus original log$_2$ CD8/Treg contrast.
 (B) Corresponding change in the absolute CD8-count increment.
 Both compare GVAX plus cyclophosphamide with untreated progression.
@@ -2395,6 +2419,25 @@ fraction association.}}
 \end{figure}
 \end{landscape}
 \FloatBarrier
+
+\clearpage
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.87\linewidth]{analysis/gvax_proliferation_sensitivity.png}
+\caption{\chaserevision{Sensitivity of the vaccine effect to tumor CD8
+proliferation in \GvaxProliferationPatients{} patients from one representative
+posterior population. The vaccine-specific proliferation rate is halved or
+doubled while starting cell counts and all other parameters remain fixed.
+The vaccine effect compares GVAX plus cyclophosphamide with cyclophosphamide
+alone at day~\TrajectoryEndpointDay. (A) Perturbed minus original log$_2$
+CD8/Treg vaccine effect. (B) Corresponding change in the vaccine-added total
+CD8 count. Points and bars show medians and central 80\% patient ranges.}}
+\label{fig:gvax-proliferation-sensitivity}
+\end{figure}
+\end{landscape}
+\FloatBarrier
+
 
 
 \clearpage

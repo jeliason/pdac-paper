@@ -1,0 +1,27 @@
+{
+  "reviewed": "2026-11-19",
+  "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9669212/",
+  "supplement_url": "https://ars.els-cdn.com/content/image/1-s2.0-S1535610822004925-mmc1.pdf",
+  "supplement_sha256": "db6a4e4e49d42fd879dfa42e33a19cee977cd28c578b3752e674eebc0a6f0d8f",
+  "pdf_page": 11,
+  "caption_page": 12,
+  "figure": "S4",
+  "panel_D": {
+    "phenotype": "CD8+PD-1+ T cells",
+    "region": "post-treatment non-LA tumor area",
+    "denominator": "all cells in the ROI",
+    "grouping": "treatment arm, then OS<2y versus OS>2y",
+    "assessment": "Matches the region/phenotype/denominator cited in both existing calibration records. Individual point digitizations were not re-extracted."
+  },
+  "panels_A_B": {
+    "region": "post-treatment LA",
+    "phenotype": "PD-1+EOMES- among CD8 T cells",
+    "assessment": "Lower with added nivolumab; different denominator and marker phenotype from the calibrated S4D readout."
+  },
+  "panels_F_G": {
+    "region": "post-treatment non-LA tumor area",
+    "phenotype": "PD-1+EOMES- among CD8 T cells",
+    "assessment": "Also lower with added nivolumab; panel G shows **. Panel F pie shares 16.8% GVAX and 8.5% GVAX+nivolumab, as displayed; not patient medians."
+  },
+  "mapping_limitation": "The model combines progenitor and terminal functional exhaustion states and does not resolve PD-1/EOMES staining phenotypes."
+}

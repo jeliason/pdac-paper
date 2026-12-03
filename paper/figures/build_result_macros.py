@@ -91,6 +91,26 @@ def make_macros(model_root: Path) -> str:
         "cyclophosphamide-only summary table hash mismatch",
     )
     selection = load_json(selection_path)
+    gvax_path = PAPER / "analysis/gvax_proliferation_summary.json"
+    gvax = load_json(gvax_path)
+    gvax_endpoints_path = PAPER / "analysis/gvax_proliferation_endpoints.csv"
+    gvax_script_path = PAPER / "analysis/gvax_proliferation_sensitivity.py"
+    require(gvax["manifest"]["selection_sha256"] == sha256(selection_path),
+            "GVAX proliferation sensitivity uses another patient selection")
+    require(gvax["endpoints_sha256"] == sha256(gvax_endpoints_path),
+            "GVAX proliferation endpoints hash mismatch")
+    require(gvax["manifest"]["script_sha256"] == sha256(gvax_script_path),
+            "GVAX proliferation script has changed since the recorded run")
+    require(gvax["manifest"]["shared_runner_sha256"] == sha256(PAPER / "analysis/run_pex_counterfactuals.py"),
+            "GVAX proliferation shared runner has changed since the recorded run")
+    require(gvax["population_id"] == selection["population_id"]
+            and gvax["n_patients"] == selection["n_requested"]
+            and gvax["n_successful_branches"] == 6 * gvax["n_patients"],
+            "GVAX proliferation sensitivity is not the complete selected design")
+    require(gvax["validation"]["maximum_original_relative_error"] < 1e-8
+            and gvax["validation"]["maximum_cy_only_relative_change"] < 1e-8,
+            "GVAX proliferation reproduction or vaccine-absent control failed")
+
     require(
         selection["source_patient_index_sha256"]
         == exact["provenance"]["patient_index_sha256"],
@@ -471,6 +491,14 @@ def make_macros(model_root: Path) -> str:
     add("GvaxIncrementBaselinePexRho", cy["day21"]["gvax_increment_baseline_pex_spearman_rho"], ".2f")
     add("GvaxIncrementCDEightBaselinePexRho", cy["day21"]["gvax_increment_cd8_fraction_baseline_pex_spearman_rho"], ".2f")
 
+    add("GvaxProliferationPatients", gvax["n_patients"])
+    add("GvaxProliferationBranches", gvax["n_successful_branches"])
+    half, double = gvax["cases"]["half"], gvax["cases"]["double"]
+    add("GvaxProliferationHalfBalanceReduction", -half["vaccine_balance_log2_interaction"]["median"], ".3f")
+    add("GvaxProliferationDoubleBalanceIncrease", double["vaccine_balance_log2_interaction"]["median"], ".3f")
+    add("GvaxProliferationHalfCountReduction", -half["vaccine_total_cd8_difference_interaction"]["median"] / 1e6, ".1f")
+    add("GvaxProliferationDoubleCountIncrease", double["vaccine_total_cd8_difference_interaction"]["median"] / 1e6, ".1f")
+
     external = posterior["external_sivakumar_assessment"]
     add("ExternalDigitizedPairs", external["digitized_paired_points"])
     metrics = external["density_metrics"]
@@ -507,7 +535,8 @@ def make_macros(model_root: Path) -> str:
     add("OutputMaxMeanMcseSD", output_diagnostics["maximum_output_mean_mcse_sd"], ".3f")
     add("OutputMinimumIntervalOverlap", output_diagnostics["minimum_pairwise_90_interval_overlap"], ".3f")
 
-    sources = (evidence_path, posterior_path, exact_path, baseline_response_path,
+    sources = (gvax_path, gvax_endpoints_path, gvax_script_path,
+               evidence_path, posterior_path, exact_path, baseline_response_path,
                cy_sensitivity_path, selection_path, cy_summary_csv_path, release_path,
                summary_path, output_diagnostics_path, model_path, basis_path, prior_path)
     def source_label(path: Path) -> str:

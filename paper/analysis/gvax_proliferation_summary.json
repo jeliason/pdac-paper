@@ -1,0 +1,263 @@
+{
+  "population_id": 60,
+  "n_patients": 60,
+  "n_successful_branches": 360,
+  "scope": "one representative population; ranges describe patients, not posterior uncertainty",
+  "comparison": "GVAX plus cyclophosphamide versus cyclophosphamide alone at day 21",
+  "validation": {
+    "original_endpoint_checks": 720,
+    "maximum_original_relative_error": 2.6041607048162907e-13,
+    "vaccine_absent_control_checks": 1080,
+    "maximum_cy_only_relative_change": 0.0
+  },
+  "cases": {
+    "double": {
+      "vaccine_balance_log2": {
+        "q10": 0.2780384449765188,
+        "median": 1.0893297503359385,
+        "q90": 2.698112768706967
+      },
+      "vaccine_total_cd8_difference": {
+        "q10": 4448832.736969203,
+        "median": 136882879.9755572,
+        "q90": 1335325973.2035162
+      },
+      "vaccine_functional_cd8_difference": {
+        "q10": 3069537.187667833,
+        "median": 136729690.22650412,
+        "q90": 1335248233.8332455
+      },
+      "vaccine_progenitor_cd8_difference": {
+        "q10": 1788.237598300702,
+        "median": 42186.50779934509,
+        "q90": 621809.8009138894
+      },
+      "vaccine_terminal_cd8_difference": {
+        "q10": 6844.29056027718,
+        "median": 82978.52410820356,
+        "q90": 1107572.2657991026
+      },
+      "vaccine_treg_difference": {
+        "q10": 60081.972412495415,
+        "median": 1034183.2140084989,
+        "q90": 41596125.07172758
+      },
+      "vaccine_cd8_fraction_difference": {
+        "q10": 0.00421037170774161,
+        "median": 0.037076174103318954,
+        "q90": 0.1598002702829772
+      },
+      "vaccine_balance_log2_interaction": {
+        "q10": 0.06838521516024783,
+        "median": 0.22257047604219288,
+        "q90": 0.4704673372846642
+      },
+      "vaccine_total_cd8_difference_interaction": {
+        "q10": 723346.7178621521,
+        "median": 31341841.501740187,
+        "q90": 268691283.6228725
+      },
+      "vaccine_functional_cd8_difference_interaction": {
+        "q10": 610076.5753344792,
+        "median": 30383774.804226752,
+        "q90": 268671986.053123
+      },
+      "vaccine_progenitor_cd8_difference_interaction": {
+        "q10": 134.2567979245098,
+        "median": 3517.589496623259,
+        "q90": 51193.534126240724
+      },
+      "vaccine_terminal_cd8_difference_interaction": {
+        "q10": 1712.3943731129636,
+        "median": 16568.918481449597,
+        "q90": 158347.26350871703
+      },
+      "vaccine_treg_difference_interaction": {
+        "q10": -8377.699290294107,
+        "median": 290.82543256971985,
+        "q90": 39529.350023627296
+      },
+      "vaccine_cd8_fraction_difference_interaction": {
+        "q10": 0.0009369926202206371,
+        "median": 0.009886494053196014,
+        "q90": 0.024196498854895162
+      }
+    },
+    "half": {
+      "vaccine_balance_log2": {
+        "q10": 0.03210858119607063,
+        "median": 0.6846099290545373,
+        "q90": 2.3192800395541893
+      },
+      "vaccine_total_cd8_difference": {
+        "q10": 3923998.4288466964,
+        "median": 50660610.808564804,
+        "q90": 1257541583.522281
+      },
+      "vaccine_functional_cd8_difference": {
+        "q10": 2735895.5083663138,
+        "median": 47780793.80870612,
+        "q90": 1257469461.1236904
+      },
+      "vaccine_progenitor_cd8_difference": {
+        "q10": 1216.2019861401177,
+        "median": 28028.119421333533,
+        "q90": 485403.20454140287
+      },
+      "vaccine_terminal_cd8_difference": {
+        "q10": 4078.908047467657,
+        "median": 54369.28361545596,
+        "q90": 897240.665793511
+      },
+      "vaccine_treg_difference": {
+        "q10": 61109.9457465169,
+        "median": 1037325.5529276654,
+        "q90": 41468388.06227193
+      },
+      "vaccine_cd8_fraction_difference": {
+        "q10": 0.0007402175572287838,
+        "median": 0.012989730797917293,
+        "q90": 0.13805237686271427
+      },
+      "vaccine_balance_log2_interaction": {
+        "q10": -0.22421074303221075,
+        "median": -0.10697168165794813,
+        "q90": -0.03382612627884935
+      },
+      "vaccine_total_cd8_difference_interaction": {
+        "q10": -131971214.96358432,
+        "median": -14209779.238290071,
+        "q90": -269463.7440374714
+      },
+      "vaccine_functional_cd8_difference_interaction": {
+        "q10": -131961433.99973263,
+        "median": -14197991.09866383,
+        "q90": -217150.3296767454
+      },
+      "vaccine_progenitor_cd8_difference_interaction": {
+        "q10": -24884.971292081485,
+        "median": -2094.6403560542967,
+        "q90": -165.2940377483406
+      },
+      "vaccine_terminal_cd8_difference_interaction": {
+        "q10": -90136.55988163334,
+        "median": -8449.63145120442,
+        "q90": -856.1021922815823
+      },
+      "vaccine_treg_difference_interaction": {
+        "q10": -19388.27050386518,
+        "median": -114.65608457662165,
+        "q90": 3964.7817761819815
+      },
+      "vaccine_cd8_fraction_difference_interaction": {
+        "q10": -0.01253248824039883,
+        "median": -0.004062496313515634,
+        "q90": -0.0003187136890770466
+      }
+    },
+    "original": {
+      "vaccine_balance_log2": {
+        "q10": 0.1266578465076934,
+        "median": 0.8213171897126772,
+        "q90": 2.345498444384763
+      },
+      "vaccine_total_cd8_difference": {
+        "q10": 4172070.2407676214,
+        "median": 83774678.94120376,
+        "q90": 1283346387.238893
+      },
+      "vaccine_functional_cd8_difference": {
+        "q10": 2828564.5605794745,
+        "median": 83641440.74763173,
+        "q90": 1283272392.8037531
+      },
+      "vaccine_progenitor_cd8_difference": {
+        "q10": 1412.3407452975403,
+        "median": 32551.133420712955,
+        "q90": 511002.60770591866
+      },
+      "vaccine_terminal_cd8_difference": {
+        "q10": 7100.161878912711,
+        "median": 70822.44288485125,
+        "q90": 931143.6780944722
+      },
+      "vaccine_treg_difference": {
+        "q10": 60843.70987016131,
+        "median": 1036280.1881684363,
+        "q90": 41510122.08010634
+      },
+      "vaccine_cd8_fraction_difference": {
+        "q10": 0.0008269189850611406,
+        "median": 0.02138423339710487,
+        "q90": 0.14686581137168317
+      },
+      "vaccine_balance_log2_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "vaccine_total_cd8_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "vaccine_functional_cd8_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "vaccine_progenitor_cd8_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "vaccine_terminal_cd8_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "vaccine_treg_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      },
+      "vaccine_cd8_fraction_difference_interaction": {
+        "q10": 0.0,
+        "median": 0.0,
+        "q90": 0.0
+      }
+    }
+  },
+  "manifest": {
+    "protocol": "fixed-diagnosis-gvax-proliferation-v1",
+    "population_id": 60,
+    "script_sha256": "1a25a3d3a06ce553d06af227f5e209156679f154dff26c39136188830a077bc9",
+    "shared_runner_sha256": "ee08ad87d8717c097abe83bc3d2e35661c330d864037aac9dd3d5bee74f3421c",
+    "selection_sha256": "a2b27e65f3d8fe39599d57b96c7dce173b461c9dfdab21f18810b859a619c1f9",
+    "binary_sha256": "dabae846f58842cff0fb26bcf1a2403585aafce88b75692f0e2afd5bfc22b2f9",
+    "theta_sha256": "ddb12302caa5047749640d524c92bd846390bd0fd0fcaf582ce846f7df7af289",
+    "template_sha256": "d6a1b8caa2d974f818f9b317afc9ad754589946063cf0c24178fece10d247f8b",
+    "healthy_state_sha256": "0f4fc8dd5c796fbe783f2f3259c6eb0b7405481d828a71eb50c73b9b9cb43d88",
+    "drug_metadata_sha256": "7643e0ea35d59e529447ccd7cb81a206db6837ba24403e02e7d6ace3a5b00bec",
+    "observables_sha256": "5aaf4b76dbe46a6914d87bbac6739bd101aa08ad0cd8df60df7df5f3f82659be",
+    "reference_endpoints_sha256": "302ed4f922f27948b9df27ec83afb9fbd0569af9944c20b6f40c4f1ddf4d43ef",
+    "scenarios": {
+      "cy_only": {
+        "path": "/Users/joeleliason/Projects/pdac-paper/paper/figures/longitudinal_biomarker/cyclophosphamide_only_day21.yaml",
+        "sha256": "d113361c9a4c5a2f6d47185332ff73948b3576b44c592d00252837aa8c6edab7"
+      },
+      "gvax": {
+        "path": "/Users/joeleliason/Projects/qspio-pdac/scenarios/gvax_neoadjuvant_zheng2022.yaml",
+        "sha256": "9aeb6dc9fbd062212b6ab5c3323d8bd695bb1fdc6c8c32ce80c8d8025c0a81f8"
+      }
+    },
+    "parameter": "k_CD8_T_vac_pro",
+    "factors": {
+      "original": 1.0,
+      "half": 0.5,
+      "double": 2.0
+    },
+    "snapshot_policy": "original-theta binding explicitly verified; branch XML hashes recorded; no retagging"
+  },
+  "endpoints_sha256": "a552fbf1e311ce0a8a041426f13541521d20214cb35f04d03258ac7d9c653014"
+}
