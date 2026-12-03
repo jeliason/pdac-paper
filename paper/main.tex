@@ -362,7 +362,8 @@ represent uncertainty about the population.}
 
 The \chaserevision{clinical calibration data} did not move all parameters uniformly away from their
 literature-informed priors (Figure~\ref{fig:parameter-learning}). Of the
-\EstimatedParameters{} estimated population centers, \CenterShiftLargeCount{}
+\EstimatedParameters{} estimated population centers
+\chaserevision{(the typical parameter values across patients)}, \CenterShiftLargeCount{}
 shifted by at least one marginal prior standard deviation,
 \CenterShiftMediumCount{} shifted by 0.5--1 prior standard deviation, and
 \CenterShiftSmallCount{}
@@ -373,28 +374,19 @@ dataset materially revised only a smaller set of mechanisms. Most population
 centers remained close to priors constructed from targeted experimental
 measurements.
 
-The clinical dataset contains limited information about many parameters and
-combinations, making prior quality consequential. Here, priors derived from
-targeted experiments preserved evidence-based distributions for parameters
-weakly informed by the clinical data.
+\chaserevision{The largest changes in typical parameter values involved CD8
+exhaustion. Progenitor-exhausted CD8 capacity decreased by
+\RhoPexCenterShift{} prior standard deviations, while the rate of progression
+to terminal exhaustion increased by \PexDiffCenterShift. The terminally
+exhausted CD8 loss rate decreased by \ExhaustedDeathCenterShift{} prior standard
+deviations. Additional changes involved immune-cell recruitment and tumor
+growth (Figure~\ref{fig:parameter-learning}, Supplementary
+Table~\ref{supp-tab:posterior-parameter-learning}).}
 
-The largest center updates were concentrated in connected immune and growth
-mechanisms rather than one isolated module. The progenitor-exhausted CD8 niche
-capacity shifted downward by \RhoPexCenterShift{} prior standard deviations, while the
-progenitor-to-terminal exhaustion rate shifted upward by \PexDiffCenterShift. The
-terminally-exhausted CD8 loss rate and IL-2 contribution to CD4 division
-shifted downward by \ExhaustedDeathCenterShift{} and \NILTwoCDFourCenterShift{}
-prior standard deviations, respectively, and the tumor extracellular-volume
-fraction shifted downward by \VeTCenterShift. Tumor-cell growth and the tumor
-cDC1 recruitment set point shifted upward by \TumorGrowthCenterShift{} and
-\CDConeRecruitCenterShift{} prior standard deviations, whereas naive-CD8 peripheral egress, the Treg
-niche capacity, the tumor cDC2 recruitment set point, and tumor-local CD8
-proliferation shifted downward by
-\OtherImmuneCenterShiftMin--\OtherImmuneCenterShiftMax.
-These shifts form a coordinated parameter combination that reconciles the
-cross-sectional readouts.
-
-Calibration learned a different pattern for between-patient variation. For
+\chaserevision{Population centers describe typical parameter values, while
+between-patient widths describe how much those values vary among patients.
+Calibration generally increased these widths while leaving most centers close
+to their priors.} For
 parameter $j$, the width $\omega_j$ describes the spread of patient values
 within one population, and $\omega_{0j}$ denotes its prior value. Across
 parameters, the median of the posterior-median
@@ -428,8 +420,7 @@ and (B) between-patient log widths, ranked within each panel by the absolute
 posterior mean shift plus nonnegative variance contraction. Coordinates are
 centered and scaled by their marginal prior standard deviations. Points and
 bars show posterior medians and 90\% intervals. The gray band is the marginal
-prior 90\% interval and the dashed vertical line is the prior mean. Selection is for
-display rather than an inferential threshold. All \EstimatedParameters{} estimated parameters are
+prior 90\% interval and the dashed vertical line is the prior mean. All \EstimatedParameters{} estimated parameters are
 reported in \chaserevision{Supplementary Table~\ref{supp-tab:posterior-parameter-learning}}.}
 \label{fig:parameter-learning}
 \end{figure}
@@ -448,30 +439,25 @@ interval was \BaselineCDEightTregQTenLower--\BaselineCDEightTregQTenUpper{} for 
 patient 10th percentile,
 \BaselineCDEightTregMedianLower--\BaselineCDEightTregMedianUpper{} for the population
 median, and \BaselineCDEightTregQNinetyLower--\BaselineCDEightTregQNinetyUpper{} for the
-patient 90th percentile. These intervals distinguish variation among patients
-from uncertainty about the population distribution.
+patient 90th percentile. \chaserevision{As discussed above, patient percentiles
+describe variation among patients, while these posterior intervals describe
+uncertainty about the population distribution.}
 
-The inferred heterogeneity was coordinated across additional mechanisms.
-Posterior-median patient 10th, 50th, and 90th percentiles were
-\BaselineTerminalExhaustedQTenPercent\%,
-\BaselineTerminalExhaustedMedianPercent\%, and
-\BaselineTerminalExhaustedQNinetyPercent\% for the terminally exhausted fraction
-of CD8 cells and \BaselineProgenitorExhaustedQTenPercent\%,
-\BaselineProgenitorExhaustedMedianPercent\%, and
-\BaselineProgenitorExhaustedQNinetyPercent\% for the progenitor-exhausted
-fraction. The corresponding M1/M2 ratios were \BaselineMoneMtwoQTen,
-\BaselineMoneMtwoMedian, and \BaselineMoneMtwoQNinety. Collagen volume fractions
-were \BaselineCollagenQTenPercent\%, \BaselineCollagenMedianPercent\%, and
-\BaselineCollagenQNinetyPercent\%. The iCAF fractions of total CAFs were
-\BaselineICafQTenPercent\%, \BaselineICafMedianPercent\%, and
-\BaselineICafQNinetyPercent\%. Subsequent untreated tumor growth also varied.
-Tumor-compartment volume was converted to an equivalent spherical diameter and
-its change through day 90 was annualized. Negative rates indicate shrinkage and
-positive rates indicate growth. Its posterior-median patient 10th and 90th
-percentiles were \BaselineGrowthQTen{} and \BaselineGrowthQNinety~cm/year,
-respectively. These distributions
-describe variation within a posterior population, whereas the horizontal
-intervals in the figure describe uncertainty across posterior populations.
+\chaserevision{Virtual patients also differed in CD8 exhaustion, macrophage
+balance, and stromal composition (Figure~\ref{fig:baseline-heterogeneity}).
+The patient 10th--90th percentile range was
+\BaselineTerminalExhaustedQTenPercent--\BaselineTerminalExhaustedQNinetyPercent\%
+for the terminally exhausted fraction of CD8 cells,
+\BaselineMoneMtwoQTen--\BaselineMoneMtwoQNinety{} for the M1/M2 ratio, and
+\BaselineCollagenQTenPercent--\BaselineCollagenQNinetyPercent\% for collagen
+volume fraction. These endpoints are posterior medians of the patient
+percentiles calculated within each population.}
+
+\chaserevision{Subsequent untreated tumor growth also varied. We converted
+tumor volume to an equivalent spherical diameter and annualized its change
+through day 90. The posterior medians of the patient 10th and 90th percentiles
+were \BaselineGrowthQTen{} and \BaselineGrowthQNinety~cm/year, respectively.
+Negative rates indicate shrinkage and positive rates indicate growth.}
 
 \begin{figure}[htbp]
 \centering
