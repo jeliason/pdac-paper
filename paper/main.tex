@@ -456,8 +456,7 @@ percentiles calculated within each population.}
 \chaserevision{Subsequent untreated tumor growth also varied. We converted
 tumor volume to an equivalent spherical diameter and annualized its change
 through day 90. The posterior medians of the patient 10th and 90th percentiles
-were \BaselineGrowthQTen{} and \BaselineGrowthQNinety~cm/year, respectively.
-Negative rates indicate shrinkage and positive rates indicate growth.}
+were \BaselineGrowthQTen{} and \BaselineGrowthQNinety~cm/year, respectively.}
 
 \begin{figure}[htbp]
 \centering
@@ -483,15 +482,14 @@ cyclophosphamide, with or without nivolumab, and were assessed at resection on
 day 21.
 Treatment effects were evaluated using the pharmacodynamic and
 mechanistic endpoints in Table~\ref{tab:biological-endpoints}.
-Because both treated arms contributed calibration data, the paired
-contrasts are model-based projections conditional on those data. They quantify
-how each regimen remodels the same virtual patients.
+\chaserevision{Using the calibrated model, we compared treatment scenarios
+within the same virtual patients.}
 
 \begin{table}[htbp]
 \centering
 \caption{Biological endpoints and reporting hierarchy. Primary
 immune endpoints are pharmacodynamic measures of tumor-microenvironment
-remodeling, not validated clinical-response surrogates. All treatment contrasts
+\chaserevision{remodeling.} All treatment contrasts
 are paired within virtual patient. $U$ denotes untreated progression, $G$ denotes
 GVAX plus low-dose cyclophosphamide, and $N$ denotes GVAX plus low-dose
 cyclophosphamide plus nivolumab.}
@@ -506,28 +504,31 @@ Endpoint & Definition & Scenario and time \\
 \multicolumn{3}{@{}l}{\textbf{Primary treatment endpoints}} \\
 \addlinespace[2pt]
 Immune remodeling & $f_8$, $f_R$, and
-$f_{8,\mathrm{exh}}$ from Equation~\ref{eq:primary-immune-endpoints}; components
-are always shown separately & $G$ and $N$ at resection, day 21 \\
+$f_{8,\mathrm{exh}}$ from Equation~\ref{eq:primary-immune-endpoints}
+& $G$ and $N$ at resection, day 21 \\
+\midrule[0.3pt]
 CD8/Treg balance & $B=N_8/N_R$ and the paired
 log$_2$ contrasts in Equation~\ref{eq:primary-paired-contrasts} & $G$ versus
 $U$, and $N$ versus $G$, day 21 \\
-\addlinespace[4pt]
+\midrule
 \multicolumn{3}{@{}l}{\textbf{Baseline and mechanistic summaries}} \\
 \addlinespace[2pt]
 Population heterogeneity & CD8/Treg balance;
 progenitor- and terminal-exhausted fractions of total CD8; M1/M2 ratio; mature
 cDC fraction; collagen fraction; iCAF fraction of CAFs; untreated diameter
 growth & Diagnosis, day 0; growth from the untreated trajectory \\
+\midrule[0.3pt]
 Treatment mechanism & Paired changes in exhausted CD8
 composition, M1/M2 ratio, cDC abundance and maturation, collagen fraction, and
 CAF composition & $G$ versus $U$, and $N$ versus $G$, day 21 \\
-\addlinespace[4pt]
+\midrule
 \multicolumn{3}{@{}l}{\textbf{Exploratory analyses}} \\
 \addlinespace[2pt]
 Baseline-response associations & Within-population rank associations between
 diagnosis-time immune--stromal phenotypes and paired CD8/Treg remodeling;
 multivariable and response-component sensitivity analyses & Day-0 phenotypes
 versus $\Delta_G$ and $\Delta_N$ at day 21 \\
+\midrule[0.3pt]
 Tumor burden & \chaserevision{Day-21 tumor volume, reported in Supplementary Table~\ref{supp-tab:exact-treatment-summary}}
 & \chaserevision{$U$, $G$, and $N$, day 21} \\
 \bottomrule
@@ -539,33 +540,28 @@ We next examined how GVAX plus low-dose cyclophosphamide remodels the
 tumor immune environment and what additional changes arise with nivolumab.
 Paired full-QSP simulations predicted a substantial but heterogeneous improvement
 in CD8/Treg balance with GVAX plus low-dose cyclophosphamide relative to
-untreated progression (Figure~\ref{fig:treatment-response}). Across posterior
-populations, the posterior median of the patient-median contrast $\Delta_G$ was
+untreated progression (Figure~\ref{fig:treatment-response}).
+\chaserevision{For each virtual patient, $\Delta_G$ measures the log$_2$ fold
+change in day-21 CD8/Treg balance with GVAX plus cyclophosphamide relative to
+untreated progression. We calculated the median effect within each posterior
+population, then summarized those medians across posterior draws. The resulting
+posterior median was}
 $\GvaxContrastMedian$ log$_2$ units (90\% posterior interval,
-\GvaxContrastMedianLower--\GvaxContrastMedianUpper). In a typical posterior
-population, the 10th and 90th patient percentiles were \GvaxContrastQTen{} and
-\GvaxContrastQNinety{} log$_2$ units, respectively. Under the 20\%
-practical-change threshold, posterior-median patient fractions were
-\GvaxUnfavorablePercent\% unfavorable, \GvaxNeutralPercent\% neutral, and
-\GvaxFavorablePercent\% favorable. Their 90\% posterior intervals were
-\GvaxUnfavorablePercentLower--\GvaxUnfavorablePercentUpper\%,
-\GvaxNeutralPercentLower--\GvaxNeutralPercentUpper\%, and
-\GvaxFavorablePercentLower--\GvaxFavorablePercentUpper\%.
+\GvaxContrastMedianLower--\GvaxContrastMedianUpper).
+\chaserevision{CD8/Treg balance increased by more than 20\% in
+\GvaxFavorablePercent\% of virtual patients, changed by no more than 20\% in
+\GvaxNeutralPercent\%, and decreased by more than 20\% in
+\GvaxUnfavorablePercent\%. These percentages are medians across posterior
+populations.}
 
-The incremental addition of nivolumab produced little day-21 change in modeled
-CD8/Treg composition for most patients. The
-posterior median of the patient-median $\Delta_N$
-was \NivoContrastMedian{} log$_2$ units (90\% posterior interval,
-\NivoContrastMedianLower--\NivoContrastMedianUpper), and the typical-population
-10th and 90th patient percentiles were \NivoContrastQTen{} and
-\NivoContrastQNinety. The posterior-median patient fractions were
-\NivoUnfavorablePercent\% unfavorable, \NivoNeutralPercent\% neutral, and
-\NivoFavorablePercent\% favorable under the 20\% threshold, although the
-corresponding 90\% intervals allowed tails of up to
-\NivoUnfavorablePercentUpper\% unfavorable and \NivoFavorablePercentUpper\%
-favorable. Estimates were stable across nested samples of 125, 250, and 500
-patients per population (\chaserevision{Supplementary Table~\ref{supp-tab:exact-treatment-convergence}}). Threshold sensitivity is
-reported in \chaserevision{Supplementary Table~\ref{supp-tab:response-threshold-sensitivity}}.
+\chaserevision{Adding nivolumab produced little further change in day-21
+CD8/Treg balance. The incremental effect relative to GVAX plus cyclophosphamide,
+$\Delta_N$, had a median of \NivoContrastMedian{} log$_2$ units across population
+medians. In \NivoNeutralPercent\% of virtual patients, the change remained
+within $\pm20\%$, summarized as the median percentage across posterior
+populations. Sample-size and threshold sensitivity checks are reported in
+Supplementary Tables~\ref{supp-tab:exact-treatment-convergence} and
+\ref{supp-tab:response-threshold-sensitivity}.}
 
 Relative to each patient's diagnosis state, both treated arms shifted most
 patients into the greater-than-20\% increase category, whereas untreated
@@ -588,31 +584,25 @@ decreased by more than 20\%, remained within $\pm20\%$, or increased by more tha
 \end{figure}
 \FloatBarrier
 
-Component distributions distinguish changes in the CD8/Treg numerator and
-denominator. Posterior medians of the
-within-population patient-median tumor CD8 fraction were
-\TreatmentCDEightUntreatedMedianPercent\% untreated,
-\TreatmentCDEightGvaxMedianPercent\% with GVAX, and
-\TreatmentCDEightNivoMedianPercent\% with nivolumab added. Corresponding Treg
-fractions were \TreatmentTregUntreatedMedianPercent\%,
-\TreatmentTregGvaxMedianPercent\%, and \TreatmentTregNivoMedianPercent\%.
-Exhausted-CD8 fractions were \TreatmentExhaustedCDEightUntreatedMedianPercent\%,
-\TreatmentExhaustedCDEightGvaxMedianPercent\%, and
-\TreatmentExhaustedCDEightNivoMedianPercent\%, respectively.
-\chaserevision{Posterior medians of the within-population patient-median tumor
-volume at day 21 were \TreatmentTumorVolumeUntreatedMedian{}~mL untreated,
+\chaserevision{The higher CD8/Treg balance mainly reflected greater CD8
+representation. Median CD8 fractions of all modeled tumor-tissue cells were
+\TreatmentCDEightUntreatedMedianPercent\% under untreated progression,
+\TreatmentCDEightGvaxMedianPercent\% with GVAX plus cyclophosphamide, and
+\TreatmentCDEightNivoMedianPercent\% with nivolumab added. Median Treg fractions
+remained within \TreatmentTregUntreatedMedianPercent--\TreatmentTregNivoMedianPercent\%,
+and median exhausted-CD8 fractions remained within
+\TreatmentExhaustedCDEightGvaxMedianPercent--\TreatmentExhaustedCDEightUntreatedMedianPercent\%
+across the three scenarios (Figure~\ref{fig:treatment-response}).}
+
+\chaserevision{Median tumor volumes at day 21 were
+\TreatmentTumorVolumeUntreatedMedian{}~mL under untreated progression,
 \TreatmentTumorVolumeGvaxMedian{}~mL with GVAX plus cyclophosphamide, and
-\TreatmentTumorVolumeNivoMedian{}~mL with nivolumab added
-(90\% posterior intervals in Supplementary Table~\ref{supp-tab:exact-treatment-summary}).} The complete
-endpoint inventory is provided in \chaserevision{Supplementary Table~\ref{supp-tab:exact-treatment-summary}}. The full-QSP treatment
-analysis comprised \ExactSampledRows{} virtual-patient assignments:
-\ExactPatientsPerPopulation{} patients sampled from each of
-\ExactPosteriorPopulations{} posterior populations. Full-QSP screening yielded
-\ExactCompleteRows{} assignments with
-finite outputs in all three treatment arms. The median complete count was
-\ExactCompleteMedianPerPopulation{} patients per posterior population (range,
-\ExactCompleteMinimumPerPopulation--\ExactCompleteMaximumPerPopulation). Detailed
-exclusion counts are reported in Supplementary Methods.
+\TreatmentTumorVolumeNivoMedian{}~mL with nivolumab added. These volumes correspond
+to equivalent spherical diameters of approximately
+\TreatmentTumorDiameterMedianMin--\TreatmentTumorDiameterMedianMax{}~cm.
+Full endpoint summaries
+and their 90\% posterior intervals are provided in Supplementary
+Table~\ref{supp-tab:exact-treatment-summary}.}
 
 \subsection{\chaserevision{Baseline CD8 abundance is associated with the scale
 of immune remodeling}}
@@ -666,8 +656,7 @@ baseline Treg fraction was also included. Higher progenitor-exhausted fractions
 were associated with larger CD8 fold changes but smaller absolute differences
 in CD8 fraction between GVAX plus cyclophosphamide and untreated progression
 (Supplementary Figure~\ref{supp-fig:baseline-pex-diagnostics}). Baseline progenitor-exhausted CD8 fraction therefore
-primarily marked differences in baseline CD8 abundance rather than an
-independently established mechanism of greater relative remodeling.}
+primarily marked differences in baseline CD8 abundance.}
 
 Component-wise analysis showed that baseline progenitor exhaustion was
 associated with the \chaserevision{fold change} in total CD8 fraction under GVAX plus low-dose
@@ -732,9 +721,7 @@ consistency using separate within-population analyses across all
 \end{figure}
 \FloatBarrier
 
-These results account for uncertainty in posterior population centers
-and widths while remaining conditional on the elicited between-patient
-covariance structure. Baseline progenitor exhaustion was also associated with the small
+Baseline progenitor exhaustion was also associated with the small
 incremental nivolumab contrast. Its adjusted coefficient for $\Delta_N$ was
 \BaselineResponsePexAdjustedNivo{}
 (\BaselineResponsePexAdjustedNivoLower--\BaselineResponsePexAdjustedNivoUpper),
@@ -882,8 +869,7 @@ patient-median Treg fraction nearly unchanged. The broad $\Delta_G$
 distribution nevertheless predicts that this remodeling is not uniform. By
 comparison, nivolumab produced almost no additional day-21 shift in CD8/Treg
 balance for most patients, and the separate CD8, Treg, and exhausted-CD8
-medians were similarly stable. Day-21 composition captures only part of the
-immune response. In
+medians were similarly stable. In
 \citet{li2022multiomic}, the significant between-arm increase in CD8 infiltration
 was in lymphoid aggregates, whereas our CD8 calibration targets describe
 non-aggregate tumor regions. Spatial niches and activation phenotypes are
@@ -943,7 +929,7 @@ Assessing cohort overlap, access, spatial sampling, and assay compatibility
 would identify data suitable for distinguishing baseline heterogeneity from
 treatment-associated change and constraining joint response distributions.
 
-Within its current evidence base, the model supports uncertainty-aware
+\chaserevision{The model supports} uncertainty-aware
 mechanistic projections and measurement priorities, providing a reproducible
 bridge from fragmented PDAC evidence to population-level neoadjuvant immune
 remodeling.
@@ -1458,8 +1444,9 @@ Because the treatment dataset reports marginal CD8 and Treg summaries rather
 than patient-level CD8/Treg ratios, the population distribution of $B$ is a
 model-derived quantity that depends partly on the inferred dependence
 structure. We therefore report $f_8$ and $f_R$ alongside every result for $B$.
-We also report $f_{8,\mathrm{exh}}$ so that accumulation of dysfunctional CD8
-cells is not interpreted automatically as favorable immune remodeling. The
+\chaserevision{We also report the exhausted-CD8 fraction
+$f_{8,\mathrm{exh}}$ to distinguish total CD8 accumulation from changes in
+exhaustion.} The
 paired effects remain continuous primary outcomes. For descriptive summaries,
 a ratio fold change above 1.20 is classified as favorable, a fold change from
 0.80 through 1.20 as neutral, and a fold change below 0.80 as unfavorable. We
@@ -1495,8 +1482,13 @@ completed successfully and passed the model's diagnosis-time admissibility
 rules. \chaserevision{Full-QSP screening found that approximately
 \ExactDiagnosisWindowRejectionPercent\% of sampled rows fell outside the
 admissible diagnosis window and \ExactIntegrationFailurePercent\% encountered
-integration failure.} Computational and provenance details are given in Supplementary
-Methods.
+integration failure.}
+\chaserevision{Of the \ExactSampledRows{} sampled virtual-patient assignments,
+\ExactCompleteRows{} had successful simulations and finite endpoints in all
+three arms. The median number retained per posterior population was
+\ExactCompleteMedianPerPopulation{} (range,
+\ExactCompleteMinimumPerPopulation--\ExactCompleteMaximumPerPopulation).}
+\chaserevision{Computational details and exclusion counts are given in Supplementary Methods.}
 
 \paragraph{Exploratory baseline-response associations.}
 We evaluated seven prespecified diagnosis-time phenotypes: CD8/Treg

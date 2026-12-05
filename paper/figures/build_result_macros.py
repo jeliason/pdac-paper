@@ -351,6 +351,12 @@ def make_macros(model_root: Path) -> str:
             endpoints["tumor_volume_ml"][arm]["median"]["posterior_median"],
             ".1f",
         )
+    tumor_diameter_medians = [
+        (6 * endpoints["tumor_volume_ml"][arm]["median"]["posterior_median"] / np.pi) ** (1 / 3)
+        for arm in ("untreated", "gvax", "nivo")
+    ]
+    add("TreatmentTumorDiameterMedianMin", min(tumor_diameter_medians), ".1f")
+    add("TreatmentTumorDiameterMedianMax", max(tumor_diameter_medians), ".1f")
     for prefix, endpoint in (("CDEight", "cd8_fraction"), ("Treg", "treg_fraction"), ("ExhaustedCDEight", "exhausted_cd8_fraction")):
         for arm_name, arm in (("Untreated", "untreated"), ("Gvax", "gvax"), ("Nivo", "nivo")):
             add(f"Treatment{prefix}{arm_name}MedianPercent", endpoints[endpoint][arm]["median"]["posterior_median"], "pct3" if prefix == "ExhaustedCDEight" else "pct2")
