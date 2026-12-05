@@ -477,9 +477,11 @@ cancer-associated fibroblast.}
 \subsection{\chaserevision{Paired virtual-patient simulations reveal heterogeneous immune remodeling under
 GVAX, low-dose cyclophosphamide, and nivolumab}}
 
-The modeled regimens comprised GVAX plus low-dose
-cyclophosphamide, with or without nivolumab, and were assessed at resection on
-day 21.
+\chaserevision{We first asked how the regimens changed tumor immune composition
+relative to untreated progression. We focused on CD8/Treg balance to summarize
+the relative representation of CD8 and regulatory T cells, then examined the
+individual cell fractions to identify what drove that change. We compared GVAX
+plus low-dose cyclophosphamide, with or without nivolumab, at resection on day 21.}
 Treatment effects were evaluated using the pharmacodynamic and
 mechanistic endpoints in Table~\ref{tab:biological-endpoints}.
 \chaserevision{Using the calibrated model, we compared treatment scenarios
@@ -536,8 +538,9 @@ Tumor burden & \chaserevision{Day-21 tumor volume, reported in Supplementary Tab
 \end{table}
 \FloatBarrier
 
-We next examined how GVAX plus low-dose cyclophosphamide remodels the
-tumor immune environment and what additional changes arise with nivolumab.
+\chaserevision{To distinguish treatment-associated remodeling from untreated
+changes, we compared each virtual patient under GVAX plus cyclophosphamide and
+untreated progression.}
 Paired full-QSP simulations predicted a substantial but heterogeneous improvement
 in CD8/Treg balance with GVAX plus low-dose cyclophosphamide relative to
 untreated progression (Figure~\ref{fig:treatment-response}).
@@ -552,20 +555,21 @@ $\GvaxContrastMedian$ log$_2$ units (90\% posterior interval,
 \GvaxFavorablePercent\% of virtual patients, changed by no more than 20\% in
 \GvaxNeutralPercent\%, and decreased by more than 20\% in
 \GvaxUnfavorablePercent\%. These percentages are medians across posterior
-populations.}
+populations. Compared with their own diagnosis state, most patients in both
+treated arms also showed a greater-than-20\% increase in CD8/Treg balance.
+Untreated patients generally remained within $\pm20\%$
+(Figure~\ref{fig:treatment-response}D). GVAX plus cyclophosphamide therefore increased CD8/Treg balance in
+most virtual patients, with substantial variation in the size of the response.}
 
-\chaserevision{Adding nivolumab produced little further change in day-21
-CD8/Treg balance. The incremental effect relative to GVAX plus cyclophosphamide,
+\chaserevision{We then asked whether adding PD-1 blockade further changed
+CD8/Treg balance beyond GVAX plus cyclophosphamide. The incremental effect,
 $\Delta_N$, had a median of \NivoContrastMedian{} log$_2$ units across population
 medians. In \NivoNeutralPercent\% of virtual patients, the change remained
 within $\pm20\%$, summarized as the median percentage across posterior
 populations. Sample-size and threshold sensitivity checks are reported in
 Supplementary Tables~\ref{supp-tab:exact-treatment-convergence} and
-\ref{supp-tab:response-threshold-sensitivity}.}
-
-Relative to each patient's diagnosis state, both treated arms shifted most
-patients into the greater-than-20\% increase category, whereas untreated
-progression was predominantly within $\pm20\%$ (Figure~\ref{fig:treatment-response}D).
+\ref{supp-tab:response-threshold-sensitivity}. Adding nivolumab left day-21
+CD8/Treg balance nearly unchanged in most virtual patients.}
 
 \begin{figure}[htbp]
 \centering
@@ -584,17 +588,20 @@ decreased by more than 20\%, remained within $\pm20\%$, or increased by more tha
 \end{figure}
 \FloatBarrier
 
-\chaserevision{The higher CD8/Treg balance mainly reflected greater CD8
-representation. Median CD8 fractions of all modeled tumor-tissue cells were
+\chaserevision{We next asked which cell population drove the higher CD8/Treg
+balance. Median CD8 fractions of all modeled tumor-tissue cells were
 \TreatmentCDEightUntreatedMedianPercent\% under untreated progression,
 \TreatmentCDEightGvaxMedianPercent\% with GVAX plus cyclophosphamide, and
 \TreatmentCDEightNivoMedianPercent\% with nivolumab added. Median Treg fractions
 remained within \TreatmentTregUntreatedMedianPercent--\TreatmentTregNivoMedianPercent\%,
 and median exhausted-CD8 fractions remained within
 \TreatmentExhaustedCDEightGvaxMedianPercent--\TreatmentExhaustedCDEightUntreatedMedianPercent\%
-across the three scenarios (Figure~\ref{fig:treatment-response}).}
+across the three scenarios (Figure~\ref{fig:treatment-response}). The increase
+mainly reflected greater CD8 representation, while Treg and exhausted-CD8
+fractions changed little.}
 
-\chaserevision{Median tumor volumes at day 21 were
+\chaserevision{We also examined whether the immune changes coincided with
+differences in tumor burden by day 21. Median tumor volumes were
 \TreatmentTumorVolumeUntreatedMedian{}~mL under untreated progression,
 \TreatmentTumorVolumeGvaxMedian{}~mL with GVAX plus cyclophosphamide, and
 \TreatmentTumorVolumeNivoMedian{}~mL with nivolumab added. These volumes correspond
@@ -602,14 +609,19 @@ to equivalent spherical diameters of approximately
 \TreatmentTumorDiameterMedianMin--\TreatmentTumorDiameterMedianMax{}~cm.
 Full endpoint summaries
 and their 90\% posterior intervals are provided in Supplementary
-Table~\ref{supp-tab:exact-treatment-summary}.}
+Table~\ref{supp-tab:exact-treatment-summary}. The changes in immune composition
+occurred without a corresponding reduction in median tumor volume at day 21.}
 
 \subsection{\chaserevision{Baseline CD8 abundance is associated with the scale
 of immune remodeling}}
 \label{sec:baseline-response}
 
-We next asked whether diagnosis-time tumor phenotypes distinguished
-virtual patients with greater or lesser paired immune remodeling. Associations
+\chaserevision{GVAX plus cyclophosphamide increased CD8/Treg balance in most
+virtual patients, but the size of the increase varied. We therefore asked
+whether differences already present at diagnosis could help explain why some
+patients showed greater remodeling than others. We examined seven baseline
+immune and stromal features, spanning T-cell composition, macrophage balance,
+dendritic cells, and fibrosis.} Associations
 were calculated separately within each posterior population so that patient
 assignments from distinct \chaserevision{posterior populations} were not treated as independent
 observations.
@@ -631,15 +643,15 @@ and a lower M1/M2 ratio ($\rho=\BaselineResponseMoneMtwoGvaxRho$,
 $\BaselineResponseMoneMtwoGvaxRhoLower$ to
 $\BaselineResponseMoneMtwoGvaxRhoUpper$). In contrast, baseline mature-cDC
 fraction, collagen fraction, and iCAF composition had weak, directionally
-inconsistent associations. Together, the stable associations define a baseline
-immune phenotype with lower effector--regulatory balance and greater enrichment
-of exhausted CD8 states.
+inconsistent associations. \chaserevision{Larger proportional treatment
+responses therefore tended to occur in tumors with lower baseline CD8/Treg
+balance and greater enrichment of exhausted CD8 cells.}
 
-\chaserevision{These baseline features describe correlated immune states.}
-\chaserevision{We fitted a regression using ranked values of treatment response and all
-\BaselineResponseCandidateFeatures{} baseline phenotypes together. This asks
-whether patients with a higher value of one phenotype also have a larger
-response after accounting for the other baseline features.
+\chaserevision{Because these baseline features vary together, we asked whether
+the progenitor-exhausted fraction remained associated with treatment response
+after accounting for the other features. We fitted a regression using ranked
+values of treatment response and all \BaselineResponseCandidateFeatures{}
+baseline phenotypes together.
 The progenitor-exhausted fraction retained the most stable association with
 $\Delta_G$:} the median standardized coefficient was
 \BaselineResponsePexAdjustedGvax{}
@@ -647,61 +659,61 @@ $\Delta_G$:} the median standardized coefficient was
 and was positive in \BaselineResponsePexAdjustedGvaxPositivePercent\% of
 posterior populations. The intervals for the adjusted
 terminal-exhaustion, M1/M2, cDC, collagen, and iCAF coefficients included zero.
+\chaserevision{The association persisted after adjustment for the other six
+baseline phenotypes.}
 
-\chaserevision{That model included baseline CD8/Treg balance but did not adjust
-directly for total baseline CD8 abundance. Higher progenitor-exhausted fractions
-marked lower baseline CD8 fractions. The association with CD8/Treg fold change
-weakened after accounting for baseline CD8 fraction, with similar results when
-baseline Treg fraction was also included. Higher progenitor-exhausted fractions
-were associated with larger CD8 fold changes but smaller absolute differences
-in CD8 fraction between GVAX plus cyclophosphamide and untreated progression
-(Supplementary Figure~\ref{supp-fig:baseline-pex-diagnostics}). Baseline progenitor-exhausted CD8 fraction therefore
-primarily marked differences in baseline CD8 abundance.}
+\chaserevision{The regression accounted for baseline CD8/Treg balance but not
+total CD8 abundance. We therefore asked whether the progenitor-exhausted
+fraction marked differences in how many CD8 cells were present before
+treatment. Higher progenitor-exhausted fractions marked tumors with fewer CD8
+cells at baseline. Accounting for baseline CD8 abundance weakened the
+association with CD8/Treg fold change, with similar results after also
+accounting for Tregs. These tumors showed larger CD8 fold changes but smaller
+absolute increases in CD8 fraction
+(Supplementary Figure~\ref{supp-fig:baseline-pex-diagnostics}). The larger fold
+changes primarily reflected lower starting CD8 abundance, rather than larger
+absolute CD8 gains.}
 
-Component-wise analysis showed that baseline progenitor exhaustion was
-associated with the \chaserevision{fold change} in total CD8 fraction under GVAX plus low-dose
-cyclophosphamide ($\rho=\BaselineResponsePexGvaxCDEightRho$) and
-even more strongly with the \chaserevision{fold change} in exhausted-CD8 fraction
-($\rho=\BaselineResponsePexGvaxExhaustedCDEightRho$),
-whereas no tested baseline phenotype consistently predicted the Treg-fraction
-change. \chaserevision{The relative change in CD8/Treg balance was therefore
-primarily CD8-centered and included changes in both total and exhausted CD8
-fractions.}
-
-The longitudinal form of this association was illustrated in
-\TrajectoryDisplayPatients{}
-virtual patients from a representative posterior population
-(Figure~\ref{fig:baseline-biomarker-trajectories}). The median day-\TrajectoryEndpointDay{}
+\chaserevision{We next asked when the responses of patients with high and low
+baseline progenitor-exhausted fractions began to diverge, and whether this
+occurred before or after vaccination. We followed treatment trajectories in
+\TrajectoryDisplayPatients{} virtual patients from a representative posterior
+population (Figure~\ref{fig:baseline-biomarker-trajectories}).}
+The median day-\TrajectoryEndpointDay{}
 $\Delta_G$ was \TrajectoryGvaxCyLowerPexThirdMedian{} log$_2$ units in the
 lower baseline-progenitor-exhaustion third and
-\TrajectoryGvaxCyUpperPexThirdMedian{} log$_2$ units in the upper third. Both
-groups showed an initial increase after cyclophosphamide on day
-\TrajectoryCyclophosphamideDay, followed by progressive separation after GVAX
-on day \TrajectoryGvaxDay. \chaserevision{Simulating the same patients with
+\TrajectoryGvaxCyUpperPexThirdMedian{} log$_2$ units in the upper third.
+\chaserevision{Cyclophosphamide was given on day
+\TrajectoryCyclophosphamideDay{} and GVAX on day \TrajectoryGvaxDay.}
+\chaserevision{Simulating the same patients with
 cyclophosphamide alone separated the early Treg-directed cyclophosphamide
 effect from the later CD8-centered increment after adding GVAX} (\chaserevision{Supplementary Figure~\ref{supp-fig:cy-only-biomarker-sensitivity}}).
+\chaserevision{Both groups showed an early increase after cyclophosphamide,
+while the difference between groups developed mainly after GVAX.}
 
-\chaserevision{In the same representative population, paired post-diagnosis
-simulations preserved each patient's starting cell counts while changing one
-of two controls: the CD8 density at which local proliferation slows, or the
-remaining capacity for progenitor-exhausted cells. Halving or doubling the
-first density scale shifted absolute CD8 increments while leaving the median
-CD8/Treg fold change nearly unchanged. Halving or doubling the remaining
-progenitor capacity also had little effect on the median fold change (Supplementary Figure~\ref{supp-fig:pex-counterfactuals}).
-These results distinguish absolute cell accumulation from proportional immune
-remodeling.}
+\chaserevision{One possible explanation for the larger proportional responses
+was that tumors with fewer CD8 cells faced weaker limits on expansion. In the
+same representative population, we held each patient's starting state fixed
+and halved or doubled either the density scale governing how strongly CD8
+crowding slows proliferation or the remaining capacity for progenitor-exhausted
+cells, changing one setting at a time. Changing these limits had little effect
+on the median CD8/Treg fold change, although the CD8 crowding setting altered
+absolute CD8 gains (Supplementary Figure~\ref{supp-fig:pex-counterfactuals}).}
 
-\chaserevision{In the same \GvaxProliferationPatients{} virtual patients,
-halving vaccine-driven tumor CD8 proliferation reduced the GVAX-associated
+\chaserevision{We then asked how strongly vaccine-driven proliferation of
+tumor CD8 cells contributed to immune remodeling. We halved the proliferation
+rate in the same
+\GvaxProliferationPatients{} virtual patients. This reduced the GVAX-associated
 log$_2$ CD8/Treg contrast by a median \GvaxProliferationHalfBalanceReduction{}
 and reduced vaccine-added CD8 accumulation by
-\GvaxProliferationHalfCountReduction{} million cells. Doubling the rate
-increased these measures by \GvaxProliferationDoubleBalanceIncrease{} and
+\GvaxProliferationHalfCountReduction{} million cells. We also doubled the rate,
+which increased these measures by \GvaxProliferationDoubleBalanceIncrease{} and
 \GvaxProliferationDoubleCountIncrease{} million cells, respectively.
-Comparisons used cyclophosphamide alone as the control and preserved each
-patient's starting state. Changes primarily involved functional CD8 cells,
-while Treg counts remained nearly unchanged
-(Supplementary Figure~\ref{supp-fig:gvax-proliferation-sensitivity}).}
+We used cyclophosphamide alone as the control and preserved each
+patient's starting state. Treg counts remained nearly unchanged
+(Supplementary Figure~\ref{supp-fig:gvax-proliferation-sensitivity}). Changing
+vaccine-driven proliferation altered both CD8/Treg remodeling and absolute CD8
+gains, primarily through functional CD8 cells.}
 
 \begin{figure}[htbp]
 \centering
@@ -721,8 +733,10 @@ consistency using separate within-population analyses across all
 \end{figure}
 \FloatBarrier
 
-Baseline progenitor exhaustion was also associated with the small
-incremental nivolumab contrast. Its adjusted coefficient for $\Delta_N$ was
+\chaserevision{Although nivolumab had little effect in most patients, we asked
+whether baseline progenitor-exhausted fraction could identify patients with a
+larger incremental response.} Baseline progenitor exhaustion was associated
+with the small incremental nivolumab contrast. Its adjusted coefficient for $\Delta_N$ was
 \BaselineResponsePexAdjustedNivo{}
 (\BaselineResponsePexAdjustedNivoLower--\BaselineResponsePexAdjustedNivoUpper),
 positive in \BaselineResponsePexAdjustedNivoPositivePercent\% of posterior
@@ -731,12 +745,16 @@ the posterior-median fraction of patients with a
 greater-than-\BaselineResponseNivoThresholdPercent\% incremental
 increase in CD8/Treg balance was \BaselineResponseNivoTwentyMedianPercent\%,
 and the 90\% posterior interval extended only to
-\BaselineResponseNivoTwentyUpperPercent\%, providing no clear separation into a nivolumab-responsive
-subgroup. \chaserevision{Baseline progenitor-exhausted fraction served as a
-marker of variation in short-term relative immune remodeling.}
+\BaselineResponseNivoTwentyUpperPercent\%. \chaserevision{The association
+tracked small changes and did not reveal a subgroup with a substantial
+additional CD8/Treg response to nivolumab.}
 
 \subsection{An independent cohort reveals macrophage and cross-cell covariance mismatches}
 
+\chaserevision{We next asked whether the calibrated baseline population
+reproduced immune-cell measurements in a cohort that was not used for
+calibration. Paired CD8 and CD163 measurements allowed us to examine both cell
+densities and whether CD8-rich tumors also contained more macrophages.}
 We compared the diagnosed virtual population with an independent treatment-naive
 resection cohort. \citet{sivakumar2025immune} reported paired CD8-positive and
 CD163-positive densities for 486 quality-controlled APACT tumors. Digitization
@@ -745,43 +763,33 @@ publication-level assessment (Figure~\ref{fig:external-sivakumar}). CD163 was
 compared with modeled M2-like macrophages and, as a sensitivity mapping, total
 tumor-associated macrophage (TAM) density.
 
-The external CD8 mean was consistent with the calibrated population, but its
-distributional shape was only partly reproduced. The digitized mean was
-\ExternalCDEightMeanObserved~cells/mm$^2$, compared with a posterior-predictive
-median of \ExternalCDEightMeanPredicted~cells/mm$^2$ (90\% interval,
-\ExternalCDEightMeanLower--\ExternalCDEightMeanUpper). The observed standard deviation
-of \ExternalCDEightSDObserved~cells/mm$^2$ was near the lower edge of the 90\%
-predictive interval (\ExternalCDEightSDLower--\ExternalCDEightSDUpper), well below
-the predictive median of \ExternalCDEightSDPredicted~cells/mm$^2$, whereas the observed median of
-\ExternalCDEightMedianObserved~cells/mm$^2$ was above the predictive interval of
-\ExternalCDEightMedianLower--\ExternalCDEightMedianUpper. Thus the model recovered the mean CD8
-density while producing a more strongly right-skewed population.
+\chaserevision{We first examined whether the model reproduced both average
+CD8 density and its variation across patients. The observed mean was
+\ExternalCDEightMeanObserved~cells/mm$^2$, compared with a median model
+prediction of \ExternalCDEightMeanPredicted~cells/mm$^2$. However, the observed
+median exceeded the model's 90\% predictive interval, and the observed standard
+deviation was below the median prediction. The model therefore reproduced the
+mean while generating a more uneven distribution with a longer tail of
+CD8-rich tumors.}
 
-The macrophage comparison showed a clear scale discrepancy. Observed CD163
-quartiles were \ExternalCDOneSixThreeQOneObserved,
-\ExternalCDOneSixThreeMedianObserved, and
-\ExternalCDOneSixThreeQThreeObserved~cells/mm$^2$, whereas posterior-median M2 quartiles
-were \ExternalCDOneSixThreeQOnePredicted,
-\ExternalCDOneSixThreeMedianPredicted, and
-\ExternalCDOneSixThreeQThreePredicted~cells/mm$^2$. Comparing CD163 directly with total
-modeled TAM density increased the corresponding predictions to
-\ExternalTotalTamQOnePredicted, \ExternalTotalTamMedianPredicted, and
-\ExternalTotalTamQThreePredicted~cells/mm$^2$ but did not resolve the mismatch.
-The observed Pearson correlation between log CD8 and log CD163 density was
-\ExternalCorrelationObserved. Posterior predictive cohorts were centered near
-zero (median \ExternalCorrelationPredicted, 90\% interval
-\ExternalCorrelationLower{} to \ExternalCorrelationUpper).
-Because calibration did not estimate cross-patient correlations, this comparison
-tests the fixed, elicited covariance structure out of sample. The external
-cohort supports the scale of mean CD8 infiltration but not CD163 density, CD8
-distributional shape, or their cross-patient association. Differences in
-macrophage segmentation and classification may contribute. The
-calibration source used hierarchical lineage phenotyping, whereas the external
-study counted CD163-positive cells in registered serial sections using a
-separate HALO pipeline. These procedures may assign different sets of cells to
-the macrophage compartment and thereby produce different apparent densities.
-CD163 remained underpredicted against total TAM, prioritizing matched macrophage
-measurements and assay-aligned model observables.
+\chaserevision{We next examined macrophage abundance using the CD163-positive
+cell measurements. The observed median density was
+\ExternalCDOneSixThreeMedianObserved~cells/mm$^2$, compared with
+\ExternalCDOneSixThreeMedianPredicted~cells/mm$^2$ for modeled M2 macrophages.
+To check whether the discrepancy depended on comparing CD163 only with M2
+cells, we also compared it with all modeled tumor-associated macrophages.
+Their predicted median was \ExternalTotalTamMedianPredicted~cells/mm$^2$.
+The model therefore underpredicted macrophage density even with this broader
+comparison.}
+
+\chaserevision{We finally asked whether the model reproduced the relationship
+between CD8 and macrophage densities within patients. Observed CD8 and CD163
+densities were positively correlated on the log scale
+(Pearson $r=\ExternalCorrelationObserved$), whereas simulated cohorts showed
+little association (median $r=\ExternalCorrelationPredicted$). Because the
+patient correlation structure was fixed before calibration, this provided an
+independent test of that assumption. The model did not reproduce the observed
+tendency for CD8-rich tumors to also be macrophage-rich.}
 
 \begin{figure}[htbp]
 \centering
