@@ -34,6 +34,25 @@ def modified_rhs(source):
     return '#include "antigen_gate_reference.h"\n'+''.join(lines)
 
 
+def relink_command(links, objects, binary):
+    """Replace executable objects in place, before their static libraries."""
+    command=[];inserted=False;i=0
+    while i<len(links):
+        token=links[i]
+        if token.endswith('.o'):
+            if not inserted:command.extend(map(str,objects));inserted=True
+            i+=1;continue
+        if token=='-o':
+            command.extend(['-o',str(binary)]);i+=2;continue
+        command.append(token);i+=1
+    if not inserted:raise ValueError('native link command has no executable objects')
+    return command
+
+
+def is_library(token):
+    return not token.startswith('-') and (token.endswith(('.a','.dylib','.so')) or '.so.' in Path(token).name)
+
+
 def build(*, build_dir=BUILD, hook=HOOK, transform=modified_rhs, intervention=None, binary_name="qsp_sim_antigen_reference"):
     BUILD, HOOK = build_dir, hook
     source_dir=MODEL/'cpp/qsp/ode'
@@ -58,7 +77,7 @@ def build(*, build_dir=BUILD, hook=HOOK, transform=modified_rhs, intervention=No
     sources.append(driver_source)
     tracked_inputs=[Path(__file__),Path(transform.__code__.co_filename),HOOK,flags_path,link_path,*sources,*source_dir.glob('*.h'),source_dir/'ODE_system.cpp']
     libraries=[(native_build/token).resolve() if not Path(token).is_absolute() else Path(token)
-               for token in links if token.endswith(('.a','.dylib'))]
+               for token in links if is_library(token)]
     tracked_inputs+=libraries
     manifest={'inputs':{str(path):sha256(path) for path in tracked_inputs},
               'original_binary_sha256':sha256(native_build/'qsp_sim'),
@@ -88,16 +107,7 @@ def build(*, build_dir=BUILD, hook=HOOK, transform=modified_rhs, intervention=No
         command=[links[0],*get('CXX_DEFINES'),'-I'+str(BUILD),*get('CXX_INCLUDES'),*get('CXX_FLAGS'),'-c',str(source),'-o',str(obj)]
         subprocess.run(command,check=True,cwd=native_build,capture_output=True,text=True)
         objects.append(str(obj))
-    # Preserve native link flags/libraries but replace all executable objects.
-    new_links=[];i=0
-    while i<len(links):
-        token=links[i]
-        if token.endswith('.o'):
-            i+=1;continue
-        if token=='-o':
-            new_links+=['-o',str(binary)];i+=2;continue
-        new_links.append(token);i+=1
-    new_links+=objects
+    new_links=relink_command(links,objects,binary)
     subprocess.run(new_links,check=True,cwd=native_build,capture_output=True,text=True)
     manifest.update(binary_sha256=sha256(binary),modified_rhs_sha256=sha256(rhs),
                     modified_header_sha256=sha256(BUILD/'ODE_system.h'))
