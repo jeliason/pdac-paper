@@ -1,0 +1,9 @@
+# Focused Python 3.12 environment for the selected mechanism workflow.
+numpy==2.5.2
+pandas==3.0.5
+scipy==1.18.1
+matplotlib==3.11.1
+PyYAML==6.0.3
+pyarrow==25.0.1
+qsp-codegen @ git+https://github.com/popellab/qsp-codegen.git@d4b1e99b4b67e2c68b7ea593be21946f0b36c690
+qsp-hpc-tools @ git+https://github.com/popellab/qsp-hpc-tools.git@029bbf7352ec5dadd688ebd87fe3ea96fa4c68ab

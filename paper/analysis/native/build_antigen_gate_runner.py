@@ -14,11 +14,11 @@ import shlex
 import subprocess
 import sys
 
-ROOT=Path(__file__).resolve().parents[2]
+ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
-from paper.analysis.run_pex_counterfactuals import MODEL, sha256
+from paper.analysis.native.run_pex_counterfactuals import MODEL, sha256
 BUILD=ROOT/'tmp/antigen_gate_runner'
-HOOK=ROOT/'paper/analysis/cpp/antigen_gate_reference.h'
+HOOK=ROOT/'paper/analysis/native/cpp/antigen_gate_reference.h'
 
 
 def modified_rhs(source):
@@ -34,7 +34,8 @@ def modified_rhs(source):
     return '#include "antigen_gate_reference.h"\n'+''.join(lines)
 
 
-def build():
+def build(*, build_dir=BUILD, hook=HOOK, transform=modified_rhs, intervention=None, binary_name="qsp_sim_antigen_reference"):
+    BUILD, HOOK = build_dir, hook
     source_dir=MODEL/'cpp/qsp/ode'
     native_build=MODEL/'cpp/sim/build'
     flags_path=native_build/'CMakeFiles/qsp_sim.dir/flags.make'
@@ -55,16 +56,16 @@ def build():
     if not driver_source.is_file():
         raise ValueError(f'cannot locate driver source: {driver_source}')
     sources.append(driver_source)
-    tracked_inputs=[Path(__file__),HOOK,flags_path,link_path,*sources,*source_dir.glob('*.h'),source_dir/'ODE_system.cpp']
+    tracked_inputs=[Path(__file__),Path(transform.__code__.co_filename),HOOK,flags_path,link_path,*sources,*source_dir.glob('*.h'),source_dir/'ODE_system.cpp']
     libraries=[(native_build/token).resolve() if not Path(token).is_absolute() else Path(token)
                for token in links if token.endswith(('.a','.dylib'))]
     tracked_inputs+=libraries
     manifest={'inputs':{str(path):sha256(path) for path in tracked_inputs},
               'original_binary_sha256':sha256(native_build/'qsp_sim'),
-              'intervention':'Replay paired GVAX control (1-H_PD1_C1) only in ReactionFlux54',
+              'intervention':intervention or 'Replay paired GVAX control (1-H_PD1_C1) only in ReactionFlux54',
               'jacobian':'dense finite difference, explicitly disable analytical hooks'}
     manifest_path=BUILD/'build_manifest.json'
-    binary=BUILD/'qsp_sim_antigen_reference'
+    binary=BUILD/binary_name
     if binary.exists() and manifest_path.exists():
         old=json.loads(manifest_path.read_text())
         if old.get('inputs')==manifest['inputs'] and old.get('binary_sha256')==sha256(binary):
@@ -79,7 +80,7 @@ def build():
         (BUILD/path.name).write_text(text)
     (BUILD/HOOK.name).write_text(HOOK.read_text())
     rhs=BUILD/'ODE_system.cpp'
-    rhs.write_text(modified_rhs((source_dir/'ODE_system.cpp').read_text()))
+    rhs.write_text(transform((source_dir/'ODE_system.cpp').read_text()))
     sources.append(rhs)
     objects=[]
     for i,source in enumerate(sources):

@@ -30,7 +30,7 @@ LIVE_TARGETS := $(shell find $(addprefix corpus/,$(LIVE_ARMS)) -name '*.yaml' 2>
 
 .PHONY: help check-model-root check-priors-sync check-posterior-ready \
         paper-evidence paper-results paper-exact-treatment paper-baseline-response \
-        paper-biomarker-trajectories paper-baseline-mechanism paper-gvax-proliferation paper-nivolumab-diagnostics paper-antigen-gate-compensation paper-exhaustion-turnover paper-model-schematic \
+        paper-biomarker-trajectories paper-baseline-mechanism paper-gvax-proliferation paper-nivolumab-diagnostics paper-antigen-gate-compensation paper-exhaustion-turnover paper-treatment-followup paper-collagen-vaccine paper-stromal-barriers paper-collagen-growth-diagnostic paper-caf-state paper-caf-growth-diagnostic paper-macrophage paper-pex-space paper-nivolumab-cell-balance paper-progenitor-supply paper-progenitor-sources paper-model-schematic \
         paper-macros check-paper-sync paper-pdfs paper-chase-responses paper-reproduce \
         exact-treatment-pool \
         refresh-observables check-observables-sync check-cpp-sync \
@@ -102,7 +102,7 @@ paper-biomarker-trajectories: check-model-root check-posterior-ready
 
 paper-baseline-mechanism: check-model-root check-posterior-ready
 	$(PY) paper/analysis/baseline_pex_mechanism.py
-	$(PY) paper/analysis/run_pex_counterfactuals.py --n 60 --workers 4
+	$(PY) -m paper.analysis.native.run_pex_counterfactuals --n 60 --workers 4
 	$(PY) paper/analysis/summarize_pex_counterfactuals.py
 
 paper-gvax-proliferation: check-model-root check-posterior-ready
@@ -116,6 +116,41 @@ paper-antigen-gate-compensation: check-model-root check-posterior-ready
 
 paper-exhaustion-turnover: check-model-root check-posterior-ready
 	$(PY) paper/analysis/exhaustion_turnover_diagnostics.py --n 60 --workers 4
+
+paper-treatment-followup: check-model-root check-posterior-ready
+	$(PY) -m paper.analysis.experiments.treatment.treatment_followup --n 60 --workers 4
+
+paper-collagen-vaccine: check-model-root check-posterior-ready paper-treatment-followup
+	$(PY) -m paper.analysis.experiments.stroma.collagen_vaccine_interaction --n 60 --workers 4
+
+paper-stromal-barriers: check-model-root check-posterior-ready paper-collagen-vaccine
+	$(PY) -m paper.analysis.experiments.stroma.stromal_barrier_comparison --n 60 --workers 4
+	$(PY) -m paper.analysis.experiments.stroma.stromal_entry_balance
+
+paper-collagen-growth-diagnostic: check-model-root check-posterior-ready paper-collagen-vaccine
+	$(PY) -m paper.analysis.experiments.stroma.collagen_growth_diagnostic --n 60 --workers 4
+
+paper-caf-state: check-model-root check-posterior-ready paper-collagen-vaccine
+	$(PY) -m paper.analysis.experiments.stroma.caf_state_experiment --n 60 --workers 4
+
+paper-caf-growth-diagnostic: check-model-root check-posterior-ready paper-caf-state
+	$(PY) -m paper.analysis.experiments.stroma.caf_growth_diagnostic --n 60 --workers 4
+
+paper-macrophage: check-model-root check-posterior-ready paper-collagen-vaccine
+	$(PY) -m paper.analysis.experiments.macrophages.macrophage_experiment --n 60 --workers 4
+
+paper-pex-space: check-model-root check-posterior-ready paper-treatment-followup
+	$(PY) -m paper.analysis.experiments.nivolumab.pex_space_diagnostic --n 60 --workers 4
+
+paper-nivolumab-cell-balance: check-model-root check-posterior-ready paper-pex-space
+	$(PY) -m paper.analysis.experiments.nivolumab.nivolumab_cell_balance
+
+paper-progenitor-supply: check-model-root check-posterior-ready paper-pex-space
+	$(PY) -m paper.analysis.experiments.nivolumab.progenitor_supply_experiment --n 60 --workers 4
+	$(PY) -m paper.analysis.experiments.nivolumab.progenitor_pool_audit
+
+paper-progenitor-sources: check-model-root check-posterior-ready paper-progenitor-supply
+	$(PY) -m paper.analysis.experiments.nivolumab.progenitor_source_experiment --n 60 --workers 4
 
 paper-model-schematic: check-model-root
 	$(MAKE) -C $(MODEL_ROOT) schematic
@@ -193,3 +228,20 @@ test-fast:
 
 test-slow:
 	$(PYTEST) tests/ -m slow -q
+
+# Selected-mechanism confirmation. Scientific choices live in the frozen JSON.
+CONFIRMATION_SELECTION ?= paper/analysis/confirmation/selections/selection_posterior_v2.json
+CONFIRMATION_OUTPUT ?= paper/analysis/confirmation/results_posterior_v2
+CONFIRMATION_WORK ?= tmp/confirmation_posterior_v2
+CONFIRMATION_WORKERS ?= 4
+.PHONY: paper-confirmation paper-confirmation-preflight paper-confirmation-select
+paper-confirmation-preflight: check-model-root check-posterior-ready
+	$(PY) -m paper.analysis.confirmation.reproduce_mechanisms --selection "$(CONFIRMATION_SELECTION)" \
+	  --output-dir "$(CONFIRMATION_OUTPUT)" --work-dir "$(CONFIRMATION_WORK)" --dry-run
+
+paper-confirmation: check-model-root check-posterior-ready
+	$(PY) -m paper.analysis.confirmation.reproduce_mechanisms --selection "$(CONFIRMATION_SELECTION)" \
+	  --output-dir "$(CONFIRMATION_OUTPUT)" --work-dir "$(CONFIRMATION_WORK)" --workers $(CONFIRMATION_WORKERS)
+
+paper-confirmation-select: check-model-root check-posterior-ready
+	$(PY) -m paper.analysis.confirmation.select_confirmation

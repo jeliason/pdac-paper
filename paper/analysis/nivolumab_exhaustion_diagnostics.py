@@ -20,7 +20,7 @@ os.environ.setdefault('MPLCONFIGDIR', str(ROOT / 'tmp/matplotlib'))
 os.environ.setdefault('XDG_CACHE_HOME', str(ROOT / 'tmp/cache'))
 from paper.analysis.baseline_response_analysis import load_analysis_frame
 from paper.figures.exact_treatment_analysis import ARM_SCENARIOS
-from paper.analysis import run_pex_counterfactuals as shared
+from paper.analysis.native import run_pex_counterfactuals as shared
 from qsp_hpc.cpp.batch_runner import CppBatchRunner, FusedScenarioSpec
 
 OUT = Path(__file__).resolve().parent

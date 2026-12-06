@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 os.environ.setdefault("MPLCONFIGDIR", str(ROOT / "tmp/matplotlib"))
 os.environ.setdefault("XDG_CACHE_HOME", str(ROOT / "tmp/cache"))
-from paper.analysis.run_pex_counterfactuals import CASES, DATA, SELECTION, sha256  # noqa: E402
+from paper.analysis.native.run_pex_counterfactuals import CASES, DATA, SELECTION, sha256  # noqa: E402
 
 OUT = Path(__file__).resolve().parent
 LABELS = {
@@ -266,7 +266,7 @@ def write_review(report):
         "the summary script.",
         "",
         "```sh",
-        ".venv/bin/python paper/analysis/run_pex_counterfactuals.py --n 60 --workers 4",
+        ".venv/bin/python -m paper.analysis.native.run_pex_counterfactuals --n 60 --workers 4",
         ".venv/bin/python paper/analysis/summarize_pex_counterfactuals.py",
         "```",
         "",

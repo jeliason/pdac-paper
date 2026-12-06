@@ -20,7 +20,7 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
 os.environ.setdefault('MPLCONFIGDIR',str(ROOT/'tmp/matplotlib'))
 os.environ.setdefault('XDG_CACHE_HOME',str(ROOT/'tmp/cache'))
-from paper.analysis import run_pex_counterfactuals as shared
+from paper.analysis.native import run_pex_counterfactuals as shared
 from paper.analysis.nivolumab_exhaustion_diagnostics import SCENARIOS
 from paper.analysis.baseline_response_analysis import load_analysis_frame
 

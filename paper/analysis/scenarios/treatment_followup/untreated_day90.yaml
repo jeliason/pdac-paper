@@ -1,0 +1,16 @@
+scenario_id: clinical_progression_day21_exact
+scenario_context: Unchanged untreated regimen from a shared diagnosis state to exact
+  day 90. No surgery or additional doses.
+sim_config:
+  start_time: 0
+  stop_time: 90
+  time_units: day
+  solver: sundials
+  abs_tolerance: 1.0e-09
+  rel_tolerance: 1.0e-06
+  initialization_function: evolve_to_diagnosis
+dosing:
+  drugs: []
+indication: PDAC
+notes: Research follow-up for biological question 1. Doses, schedules, initialization,
+  solver settings, and indication match the source scenario. Only the stop time changes.

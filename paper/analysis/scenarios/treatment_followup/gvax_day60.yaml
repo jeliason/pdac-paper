@@ -1,0 +1,30 @@
+scenario_id: gvax_neoadjuvant_zheng2022
+scenario_context: Unchanged gvax regimen from a shared diagnosis state to exact day
+  60. No surgery or additional doses.
+sim_config:
+  start_time: 0
+  stop_time: 60
+  time_units: day
+  solver: sundials
+  abs_tolerance: 1.0e-09
+  rel_tolerance: 1.0e-06
+  initialization_function: evolve_to_diagnosis
+dosing:
+  drugs:
+  - GVAX
+  - cyclophosphamide
+  GVAX_dose: 500000000.0
+  GVAX_schedule:
+  - 7
+  - 0
+  - 1
+  cyclophosphamide_dose: 380
+  cyclophosphamide_schedule:
+  - 6
+  - 0
+  - 1
+  patientWeight: 70
+  patientBSA: 1.9
+indication: PDAC
+notes: Research follow-up for biological question 1. Doses, schedules, initialization,
+  solver settings, and indication match the source scenario. Only the stop time changes.

@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT))
 os.environ.setdefault("MPLCONFIGDIR", str(ROOT / "tmp/matplotlib"))
 os.environ.setdefault("XDG_CACHE_HOME", str(ROOT / "tmp/cache"))
 
-from paper.analysis import run_pex_counterfactuals as shared  # noqa: E402
+from paper.analysis.native import run_pex_counterfactuals as shared  # noqa: E402
 
 OUT = Path(__file__).resolve().parent
 DATA = ROOT / "tmp/gvax_proliferation_sensitivity"

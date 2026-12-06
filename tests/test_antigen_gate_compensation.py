@@ -5,7 +5,7 @@ import subprocess
 import numpy as np
 import pandas as pd
 import pytest
-from paper.analysis.build_antigen_gate_runner import modified_rhs, HOOK
+from paper.analysis.native.build_antigen_gate_runner import modified_rhs, HOOK
 from paper.analysis.antigen_gate_compensation import contrasts, CASES, ENDPOINTS
 
 

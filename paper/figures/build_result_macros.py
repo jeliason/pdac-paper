@@ -101,7 +101,7 @@ def make_macros(model_root: Path) -> str:
             "GVAX proliferation endpoints hash mismatch")
     require(gvax["manifest"]["script_sha256"] == sha256(gvax_script_path),
             "GVAX proliferation script has changed since the recorded run")
-    require(gvax["manifest"]["shared_runner_sha256"] == sha256(PAPER / "analysis/run_pex_counterfactuals.py"),
+    require(gvax["manifest"]["shared_runner_sha256"] == sha256(PAPER / "analysis/native/run_pex_counterfactuals.py"),
             "GVAX proliferation shared runner has changed since the recorded run")
     require(gvax["population_id"] == selection["population_id"]
             and gvax["n_patients"] == selection["n_requested"]

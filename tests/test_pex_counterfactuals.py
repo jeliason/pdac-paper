@@ -3,7 +3,7 @@
 import pytest
 import pandas as pd
 
-from paper.analysis.run_pex_counterfactuals import intervention_parameters
+from paper.analysis.native.run_pex_counterfactuals import intervention_parameters
 from paper.analysis.summarize_pex_counterfactuals import contrasts
 
 

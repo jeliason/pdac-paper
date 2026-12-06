@@ -21,7 +21,7 @@ import time
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 
 from campaign.generated import observables  # noqa: E402
@@ -29,7 +29,9 @@ from qsp_hpc.cpp.param_xml import ParamXMLRenderer  # noqa: E402
 from qsp_hpc.cpp.qsth import QsthHeader, wire_hash  # noqa: E402
 from qsp_hpc.cpp.runner import CppRunner, read_binary_trajectory  # noqa: E402
 
-MODEL = ROOT.parent / "qspio-pdac"
+from scripts.model_root import MODEL_ROOT
+
+MODEL = MODEL_ROOT.resolve()
 DATA = ROOT / "tmp/pex_counterfactuals"
 SELECTION = ROOT / "paper/analysis/longitudinal_biomarker_selection.json"
 BINARY = MODEL / "cpp/sim/build/qsp_sim"
