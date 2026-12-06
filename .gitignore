@@ -144,3 +144,9 @@ paper/analysis/confirmation/INTERPRETATION.md
 paper/analysis/confirmation/STROMAL_INTERPRETATION.md
 paper/analysis/SOURCE_LAYOUT_MAP.json
 paper/analysis/hpc_transfer_spec.json
+
+# Generated experiment outputs are archived separately from public source.
+paper/analysis/*.csv
+paper/analysis/*.json
+paper/analysis/*.png
+paper/analysis/confirmation/results_*/

@@ -27,5 +27,7 @@ python -m pytest tests/analysis -q
 ```
 
 Generated trajectories, detailed run outputs and research notes are stored
-separately from the source repository. Run manifests record the inputs,
+separately from the source repository. Generated root-level CSV/JSON/PNG files
+and confirmation result directories are ignored; protocols and selections
+remain versioned in their dedicated subdirectories. Run manifests record the inputs,
 source hashes, software versions and numerical checks needed to identify a run.
