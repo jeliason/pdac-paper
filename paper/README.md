@@ -87,7 +87,7 @@ under `paper/analysis/nivolumab_*`; the review is
 `make paper-antigen-gate-compensation` tests the direct `(1-H_PD1)` coupling
 in the chronic-antigen exhaustion route. It builds an isolated runner using
 the local simulator's compiler/link configuration and existing dependency
-libraries, with the tracked `paper/analysis/cpp/antigen_gate_reference.h` hook.
+libraries, with the tracked `paper/analysis/native/cpp/antigen_gate_reference.h` hook.
 The production model checkout is read only. For each frozen patient, the
 original GVAX gate trajectory is replayed in both arms from the same diagnosis
 state. Rebuilt-original and GVAX self-replay controls accompany the intervention.
@@ -114,3 +114,11 @@ its external section, figure, and table references resolve automatically.
 The rendered review copy is `paper/chase_responses.pdf`. Each item preserves
 the original comment, gives a response and manuscript/analysis location, and
 explicitly identifies pending work. Update this document as comments close.
+
+The mechanism-analysis code is organized under `analysis/experiments/`,
+`analysis/native/` and `analysis/confirmation/`. The
+[analysis directory guide](analysis/README.md) lists the entry points, and the
+[reproduction guide](analysis/REPRODUCING_MECHANISM_EXPERIMENTS.md) describes
+pinned dependencies, required release inputs, frozen designs, numerical checks
+and resume commands. Run `make paper-confirmation-preflight` to validate the
+selected confirmation inputs without simulating.
