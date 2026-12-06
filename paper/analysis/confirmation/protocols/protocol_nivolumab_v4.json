@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "name": "posterior-nivolumab-patient-convergence-v4",
+  "exclude_population_ids": [
+    60
+  ],
+  "patients_per_population": 60,
+  "random_seed": 20261205,
+  "days": [
+    21,
+    90
+  ],
+  "experiments": {
+    "treatment": [
+      "original"
+    ]
+  },
+  "selection_basis": "Retain the same eight posterior populations and original 20 patients per population. Append 40 uniformly sampled eligible unique patients without replacement, using a fixed independent expansion seed. No response or baseline-feature ranking.",
+  "analysis_policy": "Keep posterior draws separate. Report unique-patient paired medians, central 80% patient ranges and direction fractions. Eight draws provide a consistency screen, not a precise posterior interval. Preserve original patient multiplicities for an explicit weighted sensitivity.",
+  "success_policy": "Report every selected patient and failure. Do not replace failed simulations or change selection after examining outcomes. Verify starting-state identity, original snapshot binding, native flux reconstruction, relevant cell budgets, source-off numerical controls and replay self-controls.",
+  "population_selection": "posterior_random_by_fitting_run",
+  "draws_per_fitting_run": 2,
+  "expansion_seed": 20261205,
+  "treatment_arms": [
+    "gvax",
+    "nivo"
+  ],
+  "nested_patient_counts": [
+    20,
+    40,
+    60
+  ],
+  "trajectory_analysis": "Compare cumulative cancer proliferation, CD8 killing, macrophage killing, natural death, functional-CD8 exposure and reinvigoration between paired arms. Compare prespecified baseline immune, stromal and growth features descriptively. Retain posterior populations separately.",
+  "quality_policy": "Record every failed branch. Require successful paired dense runs and original-executable endpoint controls. Also retain prior numerical flags for the original patients and show sensitivity to those flags. Do not replace failed patients."
+}

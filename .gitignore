@@ -130,3 +130,6 @@ paper/*.synctex.gz
 .env
 .env.*
 !.env.example
+
+# Regenerable population-selection audit tables.
+paper/analysis/confirmation/selections/*_population_ranking.csv

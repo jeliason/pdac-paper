@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "name": "posterior-mechanism-confirmation-v2",
+  "exclude_population_ids": [
+    60
+  ],
+  "patients_per_population": 20,
+  "random_seed": 20261205,
+  "days": [
+    21,
+    90
+  ],
+  "experiments": {
+    "treatment": [
+      "original"
+    ],
+    "collagen": [
+      "production_50pct"
+    ],
+    "caf": [
+      "toward_iCAF",
+      "toward_myCAF"
+    ],
+    "macrophage": [
+      "recruitment_tenth",
+      "M1_transition_4x"
+    ],
+    "pex-space": [
+      "space_replay"
+    ]
+  },
+  "selection_basis": "Fixed-seed uniform sample of two released posterior draws per fitting run, excluding the original pilot population. Within each draw, sample unique common-complete patients uniformly without replacement. Outcomes and baseline cell composition do not determine selection.",
+  "analysis_policy": "Keep posterior draws separate. Report unique-patient paired medians, central 80% patient ranges and direction fractions. Eight draws provide a consistency screen, not a precise posterior interval. Preserve original patient multiplicities for an explicit weighted sensitivity.",
+  "success_policy": "Report every selected patient and failure. Do not replace failed simulations or change selection after examining outcomes. Verify starting-state identity, original snapshot binding, native flux reconstruction, relevant cell budgets, source-off numerical controls and replay self-controls.",
+  "population_selection": "posterior_random_by_fitting_run",
+  "draws_per_fitting_run": 2
+}

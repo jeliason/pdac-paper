@@ -1,0 +1,802 @@
+{
+  "schema_version": 1,
+  "protocol": {
+    "schema_version": 1,
+    "name": "posterior-mechanism-confirmation-v2",
+    "exclude_population_ids": [
+      60
+    ],
+    "patients_per_population": 20,
+    "random_seed": 20261205,
+    "days": [
+      21,
+      90
+    ],
+    "experiments": {
+      "treatment": [
+        "original"
+      ],
+      "collagen": [
+        "production_50pct"
+      ],
+      "caf": [
+        "toward_iCAF",
+        "toward_myCAF"
+      ],
+      "macrophage": [
+        "recruitment_tenth",
+        "M1_transition_4x"
+      ],
+      "pex-space": [
+        "space_replay"
+      ]
+    },
+    "selection_basis": "Fixed-seed uniform sample of two released posterior draws per fitting run, excluding the original pilot population. Within each draw, sample unique common-complete patients uniformly without replacement. Outcomes and baseline cell composition do not determine selection.",
+    "analysis_policy": "Keep posterior draws separate. Report unique-patient paired medians, central 80% patient ranges and direction fractions. Eight draws provide a consistency screen, not a precise posterior interval. Preserve original patient multiplicities for an explicit weighted sensitivity.",
+    "success_policy": "Report every selected patient and failure. Do not replace failed simulations or change selection after examining outcomes. Verify starting-state identity, original snapshot binding, native flux reconstruction, relevant cell budgets, source-off numerical controls and replay self-controls.",
+    "population_selection": "posterior_random_by_fitting_run",
+    "draws_per_fitting_run": 2
+  },
+  "protocol_sha256": "38210e29d756e27451d348745094823d6cc05d4c7da3cf85a76557fbfb519774",
+  "selector_sha256": "fa91bbbbfad9f20a55b7d9cc3723d6a35014fa3ab280e2b4c7890b1867e62f12",
+  "populations": [
+    {
+      "population_id": 7,
+      "target_quantile": null,
+      "baseline_progenitor_median": 0.004744422957949402,
+      "n_eligible_unique": 115,
+      "patients": [
+        {
+          "sample_index": 3369,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3419,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3482,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3506,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3512,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3577,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3581,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3585,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3601,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3678,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3710,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3745,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3750,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3761,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3767,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3771,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3783,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3793,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3807,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3833,
+          "assignment_multiplicity": 1
+        }
+      ],
+      "posterior_draw_location": {
+        "chain": 0,
+        "walker": 18,
+        "iteration": 66666
+      }
+    },
+    {
+      "population_id": 20,
+      "target_quantile": null,
+      "baseline_progenitor_median": 0.030785390858736435,
+      "n_eligible_unique": 229,
+      "patients": [
+        {
+          "sample_index": 9658,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9659,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9681,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9700,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9750,
+          "assignment_multiplicity": 2
+        },
+        {
+          "sample_index": 9759,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9781,
+          "assignment_multiplicity": 2
+        },
+        {
+          "sample_index": 9783,
+          "assignment_multiplicity": 2
+        },
+        {
+          "sample_index": 9847,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9868,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9876,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9877,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9887,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9893,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9904,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9928,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 10012,
+          "assignment_multiplicity": 2
+        },
+        {
+          "sample_index": 10019,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 10034,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 10048,
+          "assignment_multiplicity": 2
+        }
+      ],
+      "posterior_draw_location": {
+        "chain": 0,
+        "walker": 53,
+        "iteration": 33332
+      }
+    },
+    {
+      "population_id": 28,
+      "target_quantile": null,
+      "baseline_progenitor_median": 0.0416801432343319,
+      "n_eligible_unique": 357,
+      "patients": [
+        {
+          "sample_index": 13566,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13571,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13572,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13574,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13612,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13628,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13690,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13727,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13773,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13826,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13828,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13830,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13847,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13882,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13915,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13991,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 14024,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 14025,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 14035,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 14046,
+          "assignment_multiplicity": 1
+        }
+      ],
+      "posterior_draw_location": {
+        "chain": 1,
+        "walker": 7,
+        "iteration": 99999
+      }
+    },
+    {
+      "population_id": 40,
+      "target_quantile": null,
+      "baseline_progenitor_median": 0.04059871372278417,
+      "n_eligible_unique": 189,
+      "patients": [
+        {
+          "sample_index": 19401,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19412,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19418,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19429,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19445,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19474,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19527,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19626,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19634,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19664,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19675,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19685,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19687,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19693,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19707,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19709,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19778,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19782,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19785,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19861,
+          "assignment_multiplicity": 1
+        }
+      ],
+      "posterior_draw_location": {
+        "chain": 1,
+        "walker": 39,
+        "iteration": 99999
+      }
+    },
+    {
+      "population_id": 63,
+      "target_quantile": null,
+      "baseline_progenitor_median": 0.02261564348671305,
+      "n_eligible_unique": 328,
+      "patients": [
+        {
+          "sample_index": 30505,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30552,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30583,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30604,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30608,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30643,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30660,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30701,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30707,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30722,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30760,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30810,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30822,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30839,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30845,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30873,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30897,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30900,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30926,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30938,
+          "assignment_multiplicity": 1
+        }
+      ],
+      "posterior_draw_location": {
+        "chain": 2,
+        "walker": 34,
+        "iteration": 66666
+      }
+    },
+    {
+      "population_id": 67,
+      "target_quantile": null,
+      "baseline_progenitor_median": 0.004148502954746624,
+      "n_eligible_unique": 231,
+      "patients": [
+        {
+          "sample_index": 32471,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32482,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32497,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32509,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32527,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32558,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32559,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32578,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32601,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32640,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32665,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32737,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32747,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32755,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32793,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32821,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32834,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32882,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32889,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32921,
+          "assignment_multiplicity": 1
+        }
+      ],
+      "posterior_draw_location": {
+        "chain": 2,
+        "walker": 45,
+        "iteration": 33332
+      }
+    },
+    {
+      "population_id": 79,
+      "target_quantile": null,
+      "baseline_progenitor_median": 0.016681824462224597,
+      "n_eligible_unique": 280,
+      "patients": [
+        {
+          "sample_index": 38404,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38447,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38471,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38500,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38523,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38536,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38595,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38621,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38629,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38651,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38653,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38665,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38698,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38707,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38716,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38756,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38760,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38796,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38820,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38856,
+          "assignment_multiplicity": 1
+        }
+      ],
+      "posterior_draw_location": {
+        "chain": 3,
+        "walker": 10,
+        "iteration": 66666
+      }
+    },
+    {
+      "population_id": 85,
+      "target_quantile": null,
+      "baseline_progenitor_median": 0.007023235822999605,
+      "n_eligible_unique": 252,
+      "patients": [
+        {
+          "sample_index": 41187,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41214,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41215,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41242,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41263,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41272,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41285,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41338,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41345,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41428,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41460,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41472,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41498,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41548,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41573,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41592,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41619,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41621,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41628,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41629,
+          "assignment_multiplicity": 1
+        }
+      ],
+      "posterior_draw_location": {
+        "chain": 3,
+        "walker": 26,
+        "iteration": 66666
+      }
+    }
+  ],
+  "required_hashes": {
+    "theta": "ddb12302caa5047749640d524c92bd846390bd0fd0fcaf582ce846f7df7af289",
+    "binary": "dabae846f58842cff0fb26bcf1a2403585aafce88b75692f0e2afd5bfc22b2f9",
+    "template": "d6a1b8caa2d974f818f9b317afc9ad754589946063cf0c24178fece10d247f8b",
+    "healthy": "0f4fc8dd5c796fbe783f2f3259c6eb0b7405481d828a71eb50c73b9b9cb43d88",
+    "drugs": "7643e0ea35d59e529447ccd7cb81a206db6837ba24403e02e7d6ace3a5b00bec",
+    "model_rhs": "ef526f3a1e1bdf5e07536def864e2b12c06ec17c5f13456ee53495bcd31f83a5"
+  },
+  "source_hashes": {
+    "patient_index": "07f8f0c3b6930ce5064b845d2470927538efae9b384a0a502294d12b8c013580",
+    "reduction_summary": "c8b68f378dec4b0d25b044605fd28455a23c05c02ac91bef4302600e7eab4b1f",
+    "pool_meta": "edf3478707b703d8889def3c32aedb9cfa7837d6143005a429b01e1f73339581",
+    "baseline": "54767b8a8d73ed30e216a0c3fbabfd116cdb707b67f2d3805c149e29954c6232"
+  }
+}

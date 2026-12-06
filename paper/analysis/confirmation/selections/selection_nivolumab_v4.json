@@ -1,0 +1,2090 @@
+{
+  "schema_version": 1,
+  "protocol": {
+    "schema_version": 1,
+    "name": "posterior-nivolumab-patient-convergence-v4",
+    "exclude_population_ids": [
+      60
+    ],
+    "patients_per_population": 60,
+    "random_seed": 20261205,
+    "days": [
+      21,
+      90
+    ],
+    "experiments": {
+      "treatment": [
+        "original"
+      ]
+    },
+    "selection_basis": "Retain the same eight posterior populations and original 20 patients per population. Append 40 uniformly sampled eligible unique patients without replacement, using a fixed independent expansion seed. No response or baseline-feature ranking.",
+    "analysis_policy": "Keep posterior draws separate. Report unique-patient paired medians, central 80% patient ranges and direction fractions. Eight draws provide a consistency screen, not a precise posterior interval. Preserve original patient multiplicities for an explicit weighted sensitivity.",
+    "success_policy": "Report every selected patient and failure. Do not replace failed simulations or change selection after examining outcomes. Verify starting-state identity, original snapshot binding, native flux reconstruction, relevant cell budgets, source-off numerical controls and replay self-controls.",
+    "population_selection": "posterior_random_by_fitting_run",
+    "draws_per_fitting_run": 2,
+    "expansion_seed": 20261205,
+    "treatment_arms": [
+      "gvax",
+      "nivo"
+    ],
+    "nested_patient_counts": [
+      20,
+      40,
+      60
+    ],
+    "trajectory_analysis": "Compare cumulative cancer proliferation, CD8 killing, macrophage killing, natural death, functional-CD8 exposure and reinvigoration between paired arms. Compare prespecified baseline immune, stromal and growth features descriptively. Retain posterior populations separately.",
+    "quality_policy": "Record every failed branch. Require successful paired dense runs and original-executable endpoint controls. Also retain prior numerical flags for the original patients and show sensitivity to those flags. Do not replace failed patients."
+  },
+  "protocol_sha256": "f49eaccab47bdd10e37b972e7ac6dc08076bc2124c3fced685c14e4e79c96106",
+  "selector_sha256": "fa91bbbbfad9f20a55b7d9cc3723d6a35014fa3ab280e2b4c7890b1867e62f12",
+  "populations": [
+    {
+      "population_id": 7,
+      "target_quantile": null,
+      "baseline_progenitor_median": 0.004744422957949402,
+      "n_eligible_unique": 115,
+      "patients": [
+        {
+          "sample_index": 3369,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3419,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3482,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3506,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3512,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3577,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3581,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3585,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3601,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3678,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3710,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3745,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3750,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3761,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3767,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3771,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3783,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3793,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3807,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3833,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3848,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3497,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3766,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3672,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3738,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3355,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3499,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3713,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3704,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3661,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3663,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3623,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3702,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3693,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3366,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3662,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3699,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3454,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3800,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3655,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3747,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3835,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3743,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3843,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3602,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3683,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3587,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3473,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3592,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3604,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3426,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3510,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3668,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3429,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3786,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3394,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3633,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3491,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3543,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 3769,
+          "assignment_multiplicity": 1
+        }
+      ],
+      "posterior_draw_location": {
+        "chain": 0,
+        "walker": 18,
+        "iteration": 66666
+      },
+      "initial_patient_count": 20
+    },
+    {
+      "population_id": 20,
+      "target_quantile": null,
+      "baseline_progenitor_median": 0.030785390858736435,
+      "n_eligible_unique": 229,
+      "patients": [
+        {
+          "sample_index": 9658,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9659,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9681,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9700,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9750,
+          "assignment_multiplicity": 2
+        },
+        {
+          "sample_index": 9759,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9781,
+          "assignment_multiplicity": 2
+        },
+        {
+          "sample_index": 9783,
+          "assignment_multiplicity": 2
+        },
+        {
+          "sample_index": 9847,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9868,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9876,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9877,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9887,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9893,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9904,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9928,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 10012,
+          "assignment_multiplicity": 2
+        },
+        {
+          "sample_index": 10019,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 10034,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 10048,
+          "assignment_multiplicity": 2
+        },
+        {
+          "sample_index": 9999,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9745,
+          "assignment_multiplicity": 2
+        },
+        {
+          "sample_index": 9831,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9959,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9958,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9926,
+          "assignment_multiplicity": 2
+        },
+        {
+          "sample_index": 9918,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9693,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9780,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9953,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9796,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9782,
+          "assignment_multiplicity": 2
+        },
+        {
+          "sample_index": 9692,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9747,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9710,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9652,
+          "assignment_multiplicity": 2
+        },
+        {
+          "sample_index": 9657,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9803,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9762,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9757,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9676,
+          "assignment_multiplicity": 2
+        },
+        {
+          "sample_index": 9643,
+          "assignment_multiplicity": 2
+        },
+        {
+          "sample_index": 9837,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9705,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9882,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 10013,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9823,
+          "assignment_multiplicity": 2
+        },
+        {
+          "sample_index": 9886,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9769,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9766,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9841,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9961,
+          "assignment_multiplicity": 2
+        },
+        {
+          "sample_index": 10000,
+          "assignment_multiplicity": 2
+        },
+        {
+          "sample_index": 9751,
+          "assignment_multiplicity": 2
+        },
+        {
+          "sample_index": 9810,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 10026,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9726,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9773,
+          "assignment_multiplicity": 2
+        },
+        {
+          "sample_index": 9714,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 9798,
+          "assignment_multiplicity": 1
+        }
+      ],
+      "posterior_draw_location": {
+        "chain": 0,
+        "walker": 53,
+        "iteration": 33332
+      },
+      "initial_patient_count": 20
+    },
+    {
+      "population_id": 28,
+      "target_quantile": null,
+      "baseline_progenitor_median": 0.0416801432343319,
+      "n_eligible_unique": 357,
+      "patients": [
+        {
+          "sample_index": 13566,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13571,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13572,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13574,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13612,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13628,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13690,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13727,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13773,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13826,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13828,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13830,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13847,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13882,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13915,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13991,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 14024,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 14025,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 14035,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 14046,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13702,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13871,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13760,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13646,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13831,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13857,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13798,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13565,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13738,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13884,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13570,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13931,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13647,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13962,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 14036,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13896,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13904,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13953,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13868,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13833,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13891,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13749,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 14029,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13575,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13977,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13927,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 14017,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13603,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13651,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13912,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13918,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13819,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 14044,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13609,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 14045,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13932,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13555,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13898,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13563,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 13834,
+          "assignment_multiplicity": 1
+        }
+      ],
+      "posterior_draw_location": {
+        "chain": 1,
+        "walker": 7,
+        "iteration": 99999
+      },
+      "initial_patient_count": 20
+    },
+    {
+      "population_id": 40,
+      "target_quantile": null,
+      "baseline_progenitor_median": 0.04059871372278417,
+      "n_eligible_unique": 189,
+      "patients": [
+        {
+          "sample_index": 19401,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19412,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19418,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19429,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19445,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19474,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19527,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19626,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19634,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19664,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19675,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19685,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19687,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19693,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19707,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19709,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19778,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19782,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19785,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19861,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19372,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19745,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19420,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19517,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19480,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19796,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19493,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19491,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19603,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19816,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19843,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19690,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19553,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19559,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19866,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19747,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19374,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19561,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19754,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19431,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19722,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19844,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19738,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19614,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19714,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19760,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19858,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19413,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19805,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19531,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19715,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19703,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19625,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19783,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19385,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19560,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19757,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19578,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19864,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 19633,
+          "assignment_multiplicity": 1
+        }
+      ],
+      "posterior_draw_location": {
+        "chain": 1,
+        "walker": 39,
+        "iteration": 99999
+      },
+      "initial_patient_count": 20
+    },
+    {
+      "population_id": 63,
+      "target_quantile": null,
+      "baseline_progenitor_median": 0.02261564348671305,
+      "n_eligible_unique": 328,
+      "patients": [
+        {
+          "sample_index": 30505,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30552,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30583,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30604,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30608,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30643,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30660,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30701,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30707,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30722,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30760,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30810,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30822,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30839,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30845,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30873,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30897,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30900,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30926,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30938,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30948,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30930,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30890,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30684,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30691,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30959,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30805,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30659,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30790,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30916,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30511,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30925,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30874,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30683,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30887,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30902,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30801,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30835,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30841,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30789,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30484,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30798,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30601,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30882,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30635,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30553,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30955,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30775,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30632,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30768,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30773,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30785,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30472,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30927,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30861,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30717,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30820,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30742,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30515,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 30731,
+          "assignment_multiplicity": 1
+        }
+      ],
+      "posterior_draw_location": {
+        "chain": 2,
+        "walker": 34,
+        "iteration": 66666
+      },
+      "initial_patient_count": 20
+    },
+    {
+      "population_id": 67,
+      "target_quantile": null,
+      "baseline_progenitor_median": 0.004148502954746624,
+      "n_eligible_unique": 231,
+      "patients": [
+        {
+          "sample_index": 32471,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32482,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32497,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32509,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32527,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32558,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32559,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32578,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32601,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32640,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32665,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32737,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32747,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32755,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32793,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32821,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32834,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32882,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32889,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32921,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32616,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32537,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32901,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32895,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32729,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32796,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32628,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32902,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32794,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32728,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32596,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32510,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32856,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32484,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32506,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32837,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32505,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32648,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32801,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32651,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32931,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32807,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32705,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32838,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32669,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32814,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32775,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32846,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32835,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32579,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32943,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32689,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32485,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32890,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32492,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32817,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32933,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32929,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32522,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 32906,
+          "assignment_multiplicity": 1
+        }
+      ],
+      "posterior_draw_location": {
+        "chain": 2,
+        "walker": 45,
+        "iteration": 33332
+      },
+      "initial_patient_count": 20
+    },
+    {
+      "population_id": 79,
+      "target_quantile": null,
+      "baseline_progenitor_median": 0.016681824462224597,
+      "n_eligible_unique": 280,
+      "patients": [
+        {
+          "sample_index": 38404,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38447,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38471,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38500,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38523,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38536,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38595,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38621,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38629,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38651,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38653,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38665,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38698,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38707,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38716,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38756,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38760,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38796,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38820,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38856,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38632,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38806,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38381,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38862,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38497,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38432,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38392,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38749,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38831,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38737,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38830,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38421,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38603,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38718,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38677,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38639,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38784,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38620,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38591,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38697,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38641,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38789,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38429,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38568,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38623,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38666,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38405,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38611,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38530,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38397,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38663,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38478,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38755,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38798,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38678,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38606,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38490,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38588,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38864,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 38481,
+          "assignment_multiplicity": 1
+        }
+      ],
+      "posterior_draw_location": {
+        "chain": 3,
+        "walker": 10,
+        "iteration": 66666
+      },
+      "initial_patient_count": 20
+    },
+    {
+      "population_id": 85,
+      "target_quantile": null,
+      "baseline_progenitor_median": 0.007023235822999605,
+      "n_eligible_unique": 252,
+      "patients": [
+        {
+          "sample_index": 41187,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41214,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41215,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41242,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41263,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41272,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41285,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41338,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41345,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41428,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41460,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41472,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41498,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41548,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41573,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41592,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41619,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41621,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41628,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41629,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41301,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41296,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41634,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41406,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41149,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41347,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41146,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41424,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41466,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41222,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41376,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41478,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41523,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41435,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41229,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41605,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41335,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41159,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41236,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41306,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41484,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41183,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41340,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41369,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41505,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41540,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41297,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41426,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41405,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41579,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41246,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41212,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41547,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41456,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41173,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41528,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41237,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41218,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41644,
+          "assignment_multiplicity": 1
+        },
+        {
+          "sample_index": 41554,
+          "assignment_multiplicity": 1
+        }
+      ],
+      "posterior_draw_location": {
+        "chain": 3,
+        "walker": 26,
+        "iteration": 66666
+      },
+      "initial_patient_count": 20
+    }
+  ],
+  "required_hashes": {
+    "theta": "ddb12302caa5047749640d524c92bd846390bd0fd0fcaf582ce846f7df7af289",
+    "binary": "dabae846f58842cff0fb26bcf1a2403585aafce88b75692f0e2afd5bfc22b2f9",
+    "template": "d6a1b8caa2d974f818f9b317afc9ad754589946063cf0c24178fece10d247f8b",
+    "healthy": "0f4fc8dd5c796fbe783f2f3259c6eb0b7405481d828a71eb50c73b9b9cb43d88",
+    "drugs": "7643e0ea35d59e529447ccd7cb81a206db6837ba24403e02e7d6ace3a5b00bec",
+    "model_rhs": "ef526f3a1e1bdf5e07536def864e2b12c06ec17c5f13456ee53495bcd31f83a5"
+  },
+  "source_hashes": {
+    "patient_index": "07f8f0c3b6930ce5064b845d2470927538efae9b384a0a502294d12b8c013580",
+    "reduction_summary": "c8b68f378dec4b0d25b044605fd28455a23c05c02ac91bef4302600e7eab4b1f",
+    "pool_meta": "edf3478707b703d8889def3c32aedb9cfa7837d6143005a429b01e1f73339581",
+    "baseline": "54767b8a8d73ed30e216a0c3fbabfd116cdb707b67f2d3805c149e29954c6232"
+  },
+  "parent_selection_sha256": "d530c8727e31dbfcb1f96b6a7c6a1e8876083600be5e600c4c92f2aeda3a2bcd",
+  "expansion_script_sha256": "00e83f03d64312afce50465a26d0005a56e44521ed619135f0c86a11b568b4ca"
+}
