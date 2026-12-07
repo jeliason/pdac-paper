@@ -20,6 +20,9 @@ export MODEL_ROOT
 # command line. Found by running Phase 3 on the cluster, where := did not.
 PY         ?= .venv/bin/python
 PYTEST     ?= $(PY) -m pytest
+RECORDED_SOURCE_ROOT ?=
+RECORDED_SOURCE_ARG = $(if $(RECORDED_SOURCE_ROOT),--recorded-source-root "$(RECORDED_SOURCE_ROOT)",)
+FINAL_REVIEW_DIR ?= work/final-six-250-review-v1
 SOURCE_DATE_EPOCH ?= 0
 export SOURCE_DATE_EPOCH
 
@@ -157,10 +160,12 @@ paper-model-schematic: check-model-root
 	cp $(MODEL_ROOT)/figures/qsp_schematic.pdf paper/figures/qsp_schematic.pdf
 
 paper-macros: check-model-root check-posterior-ready
-	$(PY) paper/figures/build_result_macros.py
+	$(PY) paper/figures/build_result_macros.py $(RECORDED_SOURCE_ARG)
+	$(PY) paper/figures/build_final_biology_macros.py --review-dir "$(FINAL_REVIEW_DIR)"
 
 check-paper-sync: check-model-root check-posterior-ready
-	$(PY) paper/figures/build_result_macros.py --check
+	$(PY) paper/figures/build_result_macros.py $(RECORDED_SOURCE_ARG) --check
+	$(PY) paper/figures/build_final_biology_macros.py --review-dir "$(FINAL_REVIEW_DIR)" --check
 
 paper-pdfs: paper-macros
 	mkdir -p paper/build/main paper/build/supplement

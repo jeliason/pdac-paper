@@ -216,3 +216,327 @@ These individual targets reproduce their frozen exploratory designs and run
 upstream dependencies. The configurable confirmation runner supports the
 selected cross-population designs above. Manuscript regeneration is handled
 separately by `make paper-reproduce`.
+
+## Final six-question posterior experiments
+
+The final design is `confirmation/protocols/protocol_final_six_v1.json`.
+It runs all six questions in 100 released posterior draws (25 per fitting run),
+starting with 60 shared, unique patients per draw and nested 20/40/60 summaries.
+Patient selection uses diagnosis eligibility only, without treatment outcome
+screening. The small top-up uses independently generated patient residuals in
+the same reconstructed posterior population. Main-paper comparisons later expand
+to 125 and 250 patients per draw before final quantities are accepted.
+
+Freeze patient inputs on a machine with the original Bayes-VPop reconstruction
+checkout and released artifacts available:
+
+```sh
+python -m paper.analysis.confirmation.prepare_final_patients freeze \
+  --inputs work/final-six/inputs
+```
+
+Copy this input directory and the source checkout to the HPC workspace. The
+workspace must contain sibling `pdac-paper`, `qspio-pdac`, `qsp-codegen` and
+`qsp-hpc-tools` checkouts and a `.venv` with the documented CPP runtime. The
+production Linux simulator must already be built and smoke-tested. Preview
+scripts by omitting `--submit`:
+
+```sh
+python -m paper.analysis.confirmation.submit_final_six \
+  --workspace /path/to/workspace \
+  --inputs /path/to/workspace/pdac-paper/work/final-six/inputs \
+  --account YOUR_ACCOUNT --partition YOUR_PARTITION --qos YOUR_QOS \
+  --boost-lib /path/to/boost/lib --tag final-six-v1 --submit
+```
+
+The submission writes private Slurm scripts and a job receipt under
+`WORKSPACE/runs/TAG/slurm/`. A diagnostic build and tests run first. A preparation
+array evolves the shared diagnosis states. A one-patient smoke run exercises
+all six questions and their numerical controls. Six parallel question arrays
+are released only after that smoke run succeeds and their corresponding
+population's preparation completes. Each array has 100 tasks, with four tasks
+per question running at once by default. Each task uses four worker threads.
+
+Every question can also run directly with `python -m
+paper.analysis.confirmation.final_experiments --help`. Repeating its original
+command resumes verified completed branches. Branch file locks allow the six
+questions to share original/control and overlapping intervention simulations.
+All branches restart from the same complete diagnosis state for that patient.
+All replay times use the original absolute diagnosis clock.
+
+Each task writes endpoints, paired contrasts, numerical controls, nested
+population summaries, failures and a status file. The conservative primary
+summary excludes an entire question's patient when a branch fails or its
+numerical control exceeds tolerance. All completed contrasts remain available
+separately. Cancer percentages are undefined below one comparison cancer cell.
+Absolute differences and sub-cell flags remain available.
+
+The isolated runner leaves production sources unchanged. Its direct PD-1 test
+changes only the PD-1 multiplier in cancer killing. It exports a gate-free
+killing rule so analysis can reconstruct the actual replayed killing rate even
+when the natural gate approaches zero. Capacity replays and progenitor sources
+likewise receive their corresponding export/flux corrections before budgets
+are checked. Progenitor source variants are structural sensitivity tests.
+
+Dense trajectories are integrated and checked before compaction. Successful
+branches retain six-hour derived series, exact landmarks, integrated accounting,
+source/input identities, native sidecars, logs and trajectory hashes. Original
+branches retain dense replay references. Full successful native trajectories
+are then removed and can be regenerated from pinned inputs. Failed analyses
+retain dense output for numerical review. These generated files are not Git
+content. Do not treat the compact six-hour series as the original quadrature
+grid. Numerical convergence review at 3600/1800/900-second maximum steps remains
+required before scientific claims are finalized.
+
+
+## Local postprocessing of completed mechanism experiments
+
+These modules run locally and do not modify production or running Slurm sources:
+
+```sh
+python -m paper.analysis.experiments.response_patterns.compare_intervention_responses   --output-dir work/response-patterns/pilot-eight-v2
+python -m paper.analysis.experiments.pathway_audits.audit_delivery_and_feedback   --output-dir work/pathway-audits/eight-populations-v1
+```
+
+They require the validated posterior_v2 and stromal_v3 confirmation tables and
+released parameter/baseline inputs. The pathway audit also requires the matching
+model source checkout. Generated manifests record input/source hashes. These
+first passes use the completed eight-population cohorts. Repeat the selected
+comparisons on the broader final results before manuscript claims.
+
+The response analysis keeps within-population patient relationships separate
+from between-population variation and checks absolute effects and shared-control
+sensitivity. The pathway audit verifies entry-flux factorization, derives a
+conditional circulation/peripheral supply balance, audits native feedback
+expressions and quantifies cumulative tumor-antigen input. Conditional steady
+states and endpoint danger-gate lower bounds are labeled separately from measured
+trajectories. The audit does not estimate downstream loop gain from antigen input.
+
+## Reviewing the completed 100-population run
+
+The original run is immutable during review. Create a separate output directory
+and freeze every flagged patient plus one fixed-seed passing patient per fitting
+run before the step-size tests:
+
+```sh
+python -m paper.analysis.confirmation.review_final_six \
+  --run-root /path/to/completed-run --output-dir /path/to/review
+python -m paper.analysis.confirmation.run_final_convergence \
+  --plan /path/to/review/numerical_review_plan.json --task-index 0 \
+  --theta /path/to/frozen-inputs/theta.csv \
+  --work-dir /path/to/convergence-work --output-dir /path/to/convergence-results
+```
+
+Run one independent Slurm task for each frozen task index. The runner compares
+3600/1800/900-second maximum steps on identical original diagnosis snapshots.
+Missing diagnosis snapshots receive separate source-off dense diagnosis attempts
+and state/clock checks. Production failures remain in the provenance. Recovery
+does not automatically restore a patient to the original primary analysis.
+
+```sh
+python -m paper.analysis.confirmation.summarize_final_convergence \
+  --plan /path/to/review/numerical_review_plan.json \
+  --results /path/to/convergence-results --output-dir /path/to/convergence-summary
+python -m paper.analysis.confirmation.final_numerical_sensitivity \
+  --run-root /path/to/completed-run --output-dir /path/to/review
+python -m paper.analysis.confirmation.propagate_final_review \
+  --plan /path/to/review/numerical_review_plan.json \
+  --review-results /path/to/convergence-results \
+  --run-root /path/to/completed-run --output-dir /path/to/stricter-sensitivity
+python -m paper.analysis.confirmation.analyze_final_summaries \
+  --population-summaries /path/to/completed-run/summary/population_summaries.csv \
+  --output-dir /path/to/interpretation
+python -m paper.analysis.confirmation.profile_final_treatment_mechanisms \
+  --run-root /path/to/completed-run --output-dir /path/to/review
+```
+
+The all-completed-pair sensitivity retains numerical flags and partial designs.
+The propagated-review sensitivity removes any further unstable patient branch
+from every question sharing that branch. Neither overwrites the frozen primary.
+Patient-count stability records 20/40/60 changes, sign reversals, effect magnitude
+and population ordering. Original treatments, mechanism tests and unfitted
+progenitor-supply variants are distinguished in the convergence-control report.
+
+The standalone overview figure can be regenerated from the interpretation output:
+
+```sh
+python -m paper.analysis.confirmation.plot_final_review \
+  --interpretation-dir /path/to/interpretation \
+  --population-summaries /path/to/completed-run/summary/population_summaries.csv
+```
+
+Generated tables, review documents and figures stay outside Git. They are working
+analysis outputs, and do not replace manuscript quantities before the selected
+125/250-patient expansions and final reconciliation.
+
+
+## Nested 250-patient final expansion
+
+`confirmation/protocols/protocol_final_six_250_v2.json` retains the six-question
+cases and both progenitor-renewal and external-supply sensitivities. Keep the
+original 60 slots and order, append 190 new independently generated patients,
+and define 125 as the original 60 plus the first 65 additions before treatment
+outcomes are evaluated. Numerical failures retain slots and reviewed exclusions.
+
+`prepare_final_expansion.py freeze` freezes the same full posterior populations
+from released parameter vectors and known latent residuals, checks held-out
+vectors and canonical posterior reconstruction, and records input identities.
+The private inputs include the unmodified canonical NumPy reconstruction source
+and the five matching eligibility artifacts. They are not public source content.
+`prepare` generates new candidates, screens exact diagnosis eligibility and
+persists every decision so resumption preserves the same selected slots.
+
+`run_final_expansion.py` reuses verified original endpoint rows and their reviewed
+exclusions. It checks the original scientific source identity and simulates only
+new patients using the unchanged scientific runner. It reports nested
+20/40/60/125/250 summaries. The newly generated patients use a separate shared
+cache with the same verified compaction policy.
+
+`submit_final_expansion.py` writes and submits the catalog, whole preparation
+array, fresh-patient startup test, six parallel treatment arrays and automatic
+aggregation. Whole-array dependencies avoid the aftercorr issue observed in the
+initial run. The generation and treatment records, frozen patient inputs,
+canonical-source copies and generated outputs remain outside Git.
+
+### Reduced storage for the 250-patient confirmation
+
+`paper.analysis.storage.run_patient` is the storage adapter used by
+`run_final_expansion`. The fitted model, parameter changes, native solver,
+dense numerical integration and numerical checks use the frozen
+`confirmation/final_experiments.py` implementation. The adapter retains 34
+plotting fields daily, with six-hour samples on days 5–9 and exact endpoint
+landmarks. Numerical endpoint and integral records are computed before thinning.
+Patient orders 0 and 60 retain the full plotting series as fixed examples.
+Failed native output remains available for numerical review.
+
+Between calls, each patient's JSON records, native sidecars, parameter XML,
+logs and dense replay references are losslessly packed in
+`.retained-metadata.tar.gz`. The archive contains SHA-256 hashes for every
+member. `storage.retention.patient_cache(folder)` restores these files under an
+exclusive patient lock and repacks them on exit. Use this context when inspecting
+individual numerical records or replay inputs. Plot NPZ files remain directly
+readable. This also serializes concurrent questions that share a patient cache.
+
+Existing full plotting caches can be migrated with:
+
+```sh
+python -m paper.analysis.storage.retention \
+  --run-root /path/to/completed/run --population 0 \
+  --report /path/to/reports/retention-pop0.jsonl
+```
+
+Only run migration when the older workers that do not use the patient lock have
+finished. Original numerical JSON records are never rewritten. A separate
+`.retention.json` receipt binds each reduced plot to the original plot hash and
+the unchanged numerical record. The adapter understands both original and
+reduced caches. The frozen original runner expects full plotting caches, so use
+the storage adapter to resume migrated caches. Additional unretained plotting
+fields can be regenerated from pinned inputs and executables. Generated caches,
+archives and migration receipts are outputs and must stay outside Git.
+
+On shared Weka storage, the adapter uses an atomic directory lock
+(`.retention-owner`) rather than advisory file locking. The owner records its
+Slurm job, host and process. An abandoned lock is reclaimed only after the
+scheduler confirms that its owning job has ended. A two-node check exercised
+mutual exclusion and simultaneous resumption of two questions for the same
+patient. Incomplete cache records are preserved under `RECOVERED_*.json` before
+their branches are regenerated from unchanged inputs. Recovery events are
+recorded separately from scientific numerical failures. Corrupt archives are
+preserved for audit, with missing branches regenerated. Storage execution
+upgrades retain the previous execution manifests and do not retag the frozen
+scientific source identity.
+
+### Final expansion audit and numerical review
+
+Use `confirmation.review_final_six` on a completed expansion to inventory every
+failure and control discrepancy and freeze the finer-step review selection.
+Coverage uses each task's selected slot count, so it supports both the original
+60-slot run and the 250-slot expansion. `confirmation.audit_final_expansion`
+checks the frozen catalog, unchanged original rows, exact horizons, pairing,
+percentage definitions, exclusions and both patient-level and posterior
+summaries. Its absolute-difference check allows CSV round-trip error scaled to
+the underlying cancer counts, which matters when subtracting large values.
+
+`confirmation.analyze_final_summaries --target-patients 250` reports the final
+contrasts and all nested comparisons, including the prespecified 125-versus-250
+comparison. Omitting the option retains the original 60-patient report.
+
+For each task in the frozen numerical review plan, run:
+
+```sh
+python -m paper.analysis.confirmation.run_final_convergence \
+  --plan /path/to/numerical_review_plan.json --task-index INDEX \
+  --theta /path/to/run/patients/POPULATION/theta.csv \
+  --work-dir /path/to/review-cache --output-dir /path/to/review-results \
+  --reduced-storage
+```
+
+The review repeats the selected branches at 3600-, 1800- and 900-second caps.
+Missing diagnosis states receive separate source-off diagnosis checks. Recovered
+states remain a sensitivity and do not replace original slots. Reduced review
+storage retains exact numerical JSON records and replay references, with an
+explicit receipt for regenerable plotting output. Main-run plotting retention
+is unaffected. Transient file errors are retried and logged as execution events.
+Persistent file errors stop the task instead of becoming scientific exclusions.
+
+Collect the review with `confirmation.summarize_final_convergence`, then run
+`confirmation.propagate_final_review` to quantify a conservative sensitivity
+excluding patients from other questions that share a flagged branch. This
+keeps original primary results intact. The summary also reports paired cancer
+effect changes across solver steps for the four passing controls, allowing
+numerical variation to be compared with small biological effects. Finally,
+`confirmation.plot_final_review --target-patients 250` creates an overview from
+the matching final summaries.
+
+### Manuscript quantities from the final confirmation
+
+`paper/figures/build_final_biology_macros.py` reads the audited final review's
+`interpretation/patient_count_population_changes.csv` and
+`consistency/consistency_status.json`. It uses the explicit 125-to-250 records'
+250-slot values and requires exactly one finite median for each of the 100
+posterior populations. It generates `paper/generated/final_biology_macros.tex`
+and `paper/tables/final_treatment_cancer_control.tex` from the same data, with
+source hashes. Manuscript prose uses these macros and cross-references the
+generated table. `make paper-macros` and `make check-paper-sync` include both
+outputs. Set `FINAL_REVIEW_DIR` to the downloaded final review directory.
+
+The nivolumab section also uses `mechanisms/population_treatment_mechanisms.csv`
+and `posterior_summary.csv` from that review directory. The generator checks
+that the activity profiles and original/held-factor cancer comparisons cover
+the same 100 populations and agree on their reference cancer effects. It adds
+nivolumab mechanism macros and `paper/tables/final_nivolumab_mechanisms.tex`.
+Time-averaged activity covers diagnosis through day 90, while exhausted-cell
+counts and cancer comparisons use day-90 endpoints. These quantities use the
+common passing mechanism cohort, which can differ from the treatment-only
+cohort. Both generation and synchronization checks include this table.
+
+Historical GVAX proliferation results retain their original source hashes.
+After source reorganization, use an archive containing the exact recorded files
+when generating those legacy macros:
+
+```sh
+make paper-pdfs FINAL_REVIEW_DIR=/path/to/final-review \
+  RECORDED_SOURCE_ROOT=/path/to/recorded-source-root
+make check-paper-sync FINAL_REVIEW_DIR=/path/to/final-review \
+  RECORDED_SOURCE_ROOT=/path/to/recorded-source-root
+```
+
+The recorded-source root must contain the original
+`paper/analysis/gvax_proliferation_sensitivity.py` and
+`paper/analysis/run_pex_counterfactuals.py`. Their contents must match the
+historical experiment manifest exactly. This option validates the actual
+historical source instead of retagging results to a relocated or edited file.
+Without this option, validation remains against the current source. No numeric
+results are changed by selecting the verified historical source.
+
+
+The same final-biology generator produces the collagen/CXCL12 macros and
+`paper/tables/final_stroma.tex` from day-90, target-250 records in
+`posterior_summary.csv`. It requires 100 fitted populations and finite ordered
+intervals, and cross-checks cancer summaries against the per-population records
+in `interpretation/patient_count_population_changes.csv`. The common-cohort
+question-2 comparisons supply collagen, growth-restraint and added-GVAX effects.
+Question 3 supplies the CXCL12 factorial contrasts. The combination's incremental
+effect is taken directly from its paired comparison with collagen reduction,
+not from subtraction of separately summarized effects. Source hashes are
+included in both generated outputs, which are covered by `check-paper-sync`.

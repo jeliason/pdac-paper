@@ -36,6 +36,7 @@
 ]{hyperref}
 \pdfstringdefDisableCommands{\def\revision#1{#1}}
 \input{generated/results_macros.tex}
+\input{generated/final_biology_macros.tex}
 
 \hypersetup{
   pdftitle={Supplementary Information: A calibrated virtual population model
@@ -2302,6 +2303,241 @@ simulations to numerical precision, and changing the vaccine-specific rate
 left cyclophosphamide-only endpoints unchanged.
 Figure~\ref{fig:gvax-proliferation-sensitivity} shows the paired changes.}
 
+\subsection{\chaserevision{Baseline CD8 abundance and relative immune remodeling}}
+\label{sec:baseline-response}
+\begingroup
+\color{ChaseRevisionBlue}
+
+These analyses use the original day-21 paired treatment cohort described above.
+The later nivolumab mechanism comparisons use the separate confirmation cohort
+described in Section~\ref{sec:final-nivolumab-tests}.
+
+
+\chaserevision{GVAX plus cyclophosphamide increased CD8/Treg balance in most
+virtual patients, but the size of the increase varied. We therefore asked
+whether differences already present at diagnosis could help explain why some
+patients showed greater remodeling than others. We examined seven baseline
+immune and stromal features, spanning T-cell composition, macrophage balance,
+dendritic cells, and fibrosis.} Associations
+were calculated separately within each posterior population so that patient
+assignments from distinct \chaserevision{posterior populations} were not treated as independent
+observations.
+\chaserevision{The seven baseline phenotype associations are shown together in
+Supplementary Figure~\ref{fig:baseline-phenotype-associations}.}
+The clearest correlate of the GVAX plus low-dose cyclophosphamide contrast was
+the baseline progenitor-exhausted fraction of CD8 cells. Its median
+within-population Spearman correlation with $\Delta_G$ was
+\BaselineResponsePexGvaxRho{} (90\% posterior interval across \chaserevision{posterior
+draws}, \BaselineResponsePexGvaxRhoLower--\BaselineResponsePexGvaxRhoUpper),
+and the association was positive in all \BaselineResponsePosteriorPopulations{}
+posterior populations. Larger $\Delta_G$ also occurred in patients with lower
+baseline CD8/Treg balance ($\rho=\BaselineResponseCDEightTregGvaxRho$,
+$\BaselineResponseCDEightTregGvaxRhoLower$ to
+$\BaselineResponseCDEightTregGvaxRhoUpper$), a larger terminally exhausted
+fraction ($\rho=\BaselineResponseTerminalExhaustedGvaxRho$,
+\BaselineResponseTerminalExhaustedGvaxRhoLower--\BaselineResponseTerminalExhaustedGvaxRhoUpper),
+and a lower M1/M2 ratio ($\rho=\BaselineResponseMoneMtwoGvaxRho$,
+$\BaselineResponseMoneMtwoGvaxRhoLower$ to
+$\BaselineResponseMoneMtwoGvaxRhoUpper$). In contrast, baseline mature-cDC
+fraction, collagen fraction, and iCAF composition had weak, directionally
+inconsistent associations. \chaserevision{Larger proportional treatment
+responses therefore tended to occur in tumors with lower baseline CD8/Treg
+balance and greater enrichment of exhausted CD8 cells.}
+
+\chaserevision{Because these baseline features vary together, we asked whether
+the progenitor-exhausted fraction remained associated with treatment response
+after accounting for the other features. We fitted a regression using ranked
+values of treatment response and all \BaselineResponseCandidateFeatures{}
+baseline phenotypes together.
+The progenitor-exhausted fraction retained the most stable association with
+$\Delta_G$:} the median standardized coefficient was
+\BaselineResponsePexAdjustedGvax{}
+(\BaselineResponsePexAdjustedGvaxLower--\BaselineResponsePexAdjustedGvaxUpper)
+and was positive in \BaselineResponsePexAdjustedGvaxPositivePercent\% of
+posterior populations. The intervals for the adjusted
+terminal-exhaustion, M1/M2, cDC, collagen, and iCAF coefficients included zero.
+\chaserevision{The association persisted after adjustment for the other six
+baseline phenotypes.}
+
+\chaserevision{The regression accounted for baseline CD8/Treg balance but not
+total CD8 abundance. We therefore asked whether the progenitor-exhausted
+fraction marked differences in how many CD8 cells were present before
+treatment. Higher progenitor-exhausted fractions marked tumors with fewer CD8
+cells at baseline. Accounting for baseline CD8 abundance weakened the
+association with CD8/Treg fold change, with similar results after also
+accounting for Tregs. These tumors showed larger CD8 fold changes but smaller
+absolute increases in CD8 fraction
+(Supplementary Figure~\ref{fig:baseline-pex-diagnostics}). The larger fold
+changes primarily reflected lower starting CD8 abundance, rather than larger
+absolute CD8 gains.}
+
+\chaserevision{We next asked when the responses of patients with high and low
+baseline progenitor-exhausted fractions began to diverge, and whether this
+occurred before or after vaccination. We followed treatment trajectories in
+\TrajectoryDisplayPatients{} virtual patients from a representative posterior
+population (Figure~\ref{fig:baseline-biomarker-trajectories}).}
+The median day-\TrajectoryEndpointDay{}
+$\Delta_G$ was \TrajectoryGvaxCyLowerPexThirdMedian{} log$_2$ units in the
+lower baseline-progenitor-exhaustion third and
+\TrajectoryGvaxCyUpperPexThirdMedian{} log$_2$ units in the upper third.
+\chaserevision{Cyclophosphamide was given on day
+\TrajectoryCyclophosphamideDay{} and GVAX on day \TrajectoryGvaxDay.}
+\chaserevision{Simulating the same patients with
+cyclophosphamide alone separated the early Treg-directed cyclophosphamide
+effect from the later CD8-centered increment after adding GVAX} (\chaserevision{Supplementary Figure~\ref{fig:cy-only-biomarker-sensitivity}}).
+\chaserevision{Both groups showed an early increase after cyclophosphamide,
+while the difference between groups developed mainly after GVAX.}
+
+\chaserevision{One possible explanation for the larger proportional responses
+was that tumors with fewer CD8 cells faced weaker limits on expansion. In the
+same representative population, we held each patient's starting state fixed
+and halved or doubled either the density scale governing how strongly CD8
+crowding slows proliferation or the remaining capacity for progenitor-exhausted
+cells, changing one setting at a time. Changing these limits had little effect
+on the median CD8/Treg fold change, although the CD8 crowding setting altered
+absolute CD8 gains (Supplementary Figure~\ref{fig:pex-counterfactuals}).}
+
+\chaserevision{We then asked how strongly vaccine-driven proliferation of
+tumor CD8 cells contributed to immune remodeling. We halved the proliferation
+rate in the same
+\GvaxProliferationPatients{} virtual patients. This reduced the GVAX-associated
+log$_2$ CD8/Treg contrast by a median \GvaxProliferationHalfBalanceReduction{}
+and reduced vaccine-added CD8 accumulation by
+\GvaxProliferationHalfCountReduction{} million cells. We also doubled the rate,
+which increased these measures by \GvaxProliferationDoubleBalanceIncrease{} and
+\GvaxProliferationDoubleCountIncrease{} million cells, respectively.
+We used cyclophosphamide alone as the control and preserved each
+patient's starting state. Treg counts remained nearly unchanged
+(Supplementary Figure~\ref{fig:gvax-proliferation-sensitivity}). Changing
+vaccine-driven proliferation altered both CD8/Treg remodeling and absolute CD8
+gains, primarily through functional CD8 cells.}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/baseline_biomarker_trajectories.pdf}
+\caption{Longitudinal immune remodeling under GVAX plus low-dose
+cyclophosphamide, stratified by baseline progenitor-exhausted CD8 fraction.
+Thin curves show paired log$_2$ CD8/Treg changes relative to untreated
+progression for individual virtual patients from one representative posterior
+\chaserevision{population. Bold curves show group medians.} The upper and lower baseline
+thirds are displayed ($n=\TrajectoryDisplayPatientsPerThird$ each), with the
+middle third omitted for clarity. Cyclophosphamide was administered on day
+\TrajectoryCyclophosphamideDay{} and GVAX on day \TrajectoryGvaxDay. The trajectories
+\chaserevision{show how the association develops over time. We examined how this association varied
+using separate within-population analyses across all
+\BaselineResponsePosteriorPopulations{} posterior populations.}}
+\label{fig:baseline-biomarker-trajectories}
+\end{figure}
+\FloatBarrier
+
+\chaserevision{Although nivolumab had little effect on day-21 CD8/Treg balance in most patients, we asked
+whether baseline progenitor-exhausted fraction could identify patients with a
+larger incremental response.} Baseline progenitor exhaustion was associated
+with the small incremental nivolumab contrast. Its adjusted coefficient for $\Delta_N$ was
+\BaselineResponsePexAdjustedNivo{}
+(\BaselineResponsePexAdjustedNivoLower--\BaselineResponsePexAdjustedNivoUpper),
+positive in \BaselineResponsePexAdjustedNivoPositivePercent\% of posterior
+populations. Nevertheless,
+the posterior-median fraction of patients with a
+greater-than-\BaselineResponseNivoThresholdPercent\% incremental
+increase in CD8/Treg balance was \BaselineResponseNivoTwentyMedianPercent\%,
+and the 90\% posterior interval extended only to
+\BaselineResponseNivoTwentyUpperPercent\%. \chaserevision{The association
+tracked small changes and did not reveal a subgroup with a substantial
+additional CD8/Treg response to nivolumab.}
+
+\endgroup
+\FloatBarrier
+
+\subsection{\chaserevision{Matched nivolumab mechanism comparisons}}
+\label{sec:final-nivolumab-tests}
+
+\chaserevision{The final confirmation used the same
+\PosteriorPopulationDraws{} fitted posterior populations, balanced across the
+four fitting runs, with a target of 250 selected patient slots per population.
+The original 60 slots were retained in their original order, and 190 additional
+patient vectors were sampled independently from the same population parameters
+with eligibility weighting and exact diagnosis screening. Numerical failures
+occupied slots and were not replaced. Each treatment branch began from the
+same complete diagnosis state for that patient. The mechanism comparisons
+excluded patients with a failure in any requested branch or a failed numerical
+control. This common mechanism cohort can therefore differ from the larger
+cohort passing the treatment-only comparisons.}
+
+\chaserevision{We isolated the direct effect of PD-1 inhibition on cancer
+killing by using the matched Cy+GVAX PD-1 inhibitory factor only in the
+CD8-mediated cancer-killing rate. Other PD-1-dependent processes and all other
+state variables remained dynamic. In a separate test, we used the matched
+Cy+GVAX available-space factor in all four routes from functional to
+progenitor-exhausted CD8 cells. This prevented changes in pool occupancy from
+altering that component of entry. The other factors controlling entry remained
+dynamic. Both settings were simulated under Cy+GVAX and added nivolumab, with
+Cy+GVAX self-replays as numerical controls. Neither test changed the fitted
+parameters or the patient's starting state.}
+
+\chaserevision{Time-averaged functional CD8 counts and killing rates were
+calculated by integrating each quantity from diagnosis to day 90 and dividing
+by 90 days. The killing-rate readout was CD8-mediated cancer death per live
+cancer cell. We calculated percentage effects within matched patients, took
+the median within each fitted population, and summarized those medians across
+populations. Exhausted-CD8 counts combined progenitor-exhausted and terminally
+exhausted model states. These states do not distinguish PD-1/EOMES marker
+combinations. Cancer-cell percentage effects were undefined when the control
+contained fewer than one live cancer cell. Supplementary
+Table~\ref{tab:final-nivolumab-mechanisms} uses the same passing mechanism cohort
+for the reference and held-factor comparisons.}
+
+\subsubsection{\chaserevision{Replacement helps maintain the exhausted CD8 pool}}
+\label{sec:nivolumab-replacement}
+
+\chaserevision{Nivolumab also acts on CD8 exhaustion in the model by returning
+progenitor-exhausted cells to a functional state. We therefore asked why this
+action produced only a small reduction in exhausted-cell numbers. One possibility
+was that other CD8 cells entered the exhausted pool and replaced those leaving
+it. Moving cells out of the progenitor-exhausted pool opens space for other
+functional CD8 cells to become progenitor-exhausted. We prevented this increase
+in available space
+from speeding up replacement, while keeping nivolumab's other effects active. The typical day-90 reduction in exhausted-CD8
+counts increased from \FinalNivoExhaustedOriginalReduction\% to
+\FinalNivoExhaustedSpaceHeldReduction\%, while the cancer benefit remained nearly
+unchanged (Supplementary Table~\ref{tab:final-nivolumab-mechanisms}).
+The replacement feedback therefore helped maintain the exhausted pool, while
+the killing route drove most of the cancer benefit.}
+
+\subsection{\chaserevision{Collagen, immune access and cancer growth}}
+\label{sec:final-stroma-tests}
+
+\chaserevision{The stromal comparisons used the same posterior selection,
+250-slot target and paired diagnosis states described in
+Section~\ref{sec:final-nivolumab-tests}. Each question retained patients passing
+its requested branches and numerical controls. We halved collagen production
+under Cy alone and Cy+GVAX, retaining the original doses and timing through
+day 90. To isolate collagen's direct growth restraint, we held only its
+multiplier of cancer-growth capacity at the trajectory from the same patient's
+original simulation under the same drug arm. Collagen mass, immune-access and
+stiffness effects, and all other contributors to growth capacity remained
+dynamic. Original-trajectory self-replays provided numerical controls. We
+compared tumor volume and live cancer cells separately, and calculated the
+added-GVAX cancer effect within each collagen setting.}
+
+\chaserevision{To distinguish physical matrix effects from CXCL12-mediated
+exclusion, we also reduced production from both modeled CXCL12 sources by
+90\%, alone and with halved collagen production, under both drug arms. These
+production changes specify mechanism tests rather than equivalent drug doses.
+Effects were calculated within matched patients, summarized by the median
+within each population, and then summarized across the 100 fitted populations.
+Cancer-cell percentage changes were undefined when the control contained fewer
+than one live cancer cell. Full day-90 contrasts are reported in
+Supplementary Table~\ref{tab:final-stroma}.}
+
+\chaserevision{We asked whether reducing CXCL12 production added cancer control
+beyond collagen reduction. Under Cy+GVAX, CXCL12 reduction alone produced a
+typical \FinalStromaCxclCancerReduction\% decrease in cancer cells at day 90.
+Adding it to halved collagen production produced a further
+\FinalStromaCxclIncrementReduction\% decrease relative to collagen reduction
+alone. Relieving CXCL12-mediated exclusion therefore provided a small additional
+benefit in these simulations.}
+
 \subsection{Posterior reconstruction and parameter-learning summaries}
 \label{sec:posterior-learning-methods}
 
@@ -2518,6 +2754,14 @@ that do not represent an independently varying patient property. \\
 
 \clearpage
 \input{tables/exact_treatment_convergence.tex}
+
+\FloatBarrier
+\input{tables/final_treatment_cancer_control.tex}
+\FloatBarrier
+\input{tables/final_nivolumab_mechanisms.tex}
+
+\input{tables/final_stroma.tex}
+\FloatBarrier
 
 \section*{Data availability}
 

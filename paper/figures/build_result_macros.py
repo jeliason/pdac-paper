@@ -44,7 +44,9 @@ def tex_escape(value: object) -> str:
     return str(value).replace("_", r"\_")
 
 
-def make_macros(model_root: Path) -> str:
+def make_macros(model_root: Path, recorded_source_root: Path | None = None) -> str:
+    if recorded_source_root is not None:
+        recorded_source_root = recorded_source_root.resolve()
     evidence_path = PAPER / "evidence_numbers.json"
     posterior_path = PAPER / "numbers.json"
     exact_path = PAPER / "exact_treatment_numbers.json"
@@ -95,13 +97,19 @@ def make_macros(model_root: Path) -> str:
     gvax = load_json(gvax_path)
     gvax_endpoints_path = PAPER / "analysis/gvax_proliferation_endpoints.csv"
     gvax_script_path = PAPER / "analysis/gvax_proliferation_sensitivity.py"
+    gvax_runner_path = PAPER / "analysis/native/run_pex_counterfactuals.py"
+    if recorded_source_root is not None:
+        # Validate the exact source used for historical results, not a later
+        # relocated/edited implementation. All recorded hashes still must match.
+        gvax_script_path = recorded_source_root / "paper/analysis/gvax_proliferation_sensitivity.py"
+        gvax_runner_path = recorded_source_root / "paper/analysis/run_pex_counterfactuals.py"
     require(gvax["manifest"]["selection_sha256"] == sha256(selection_path),
             "GVAX proliferation sensitivity uses another patient selection")
     require(gvax["endpoints_sha256"] == sha256(gvax_endpoints_path),
             "GVAX proliferation endpoints hash mismatch")
     require(gvax["manifest"]["script_sha256"] == sha256(gvax_script_path),
             "GVAX proliferation script has changed since the recorded run")
-    require(gvax["manifest"]["shared_runner_sha256"] == sha256(PAPER / "analysis/native/run_pex_counterfactuals.py"),
+    require(gvax["manifest"]["shared_runner_sha256"] == sha256(gvax_runner_path),
             "GVAX proliferation shared runner has changed since the recorded run")
     require(gvax["population_id"] == selection["population_id"]
             and gvax["n_patients"] == selection["n_requested"]
@@ -541,11 +549,13 @@ def make_macros(model_root: Path) -> str:
     add("OutputMaxMeanMcseSD", output_diagnostics["maximum_output_mean_mcse_sd"], ".3f")
     add("OutputMinimumIntervalOverlap", output_diagnostics["minimum_pairwise_90_interval_overlap"], ".3f")
 
-    sources = (gvax_path, gvax_endpoints_path, gvax_script_path,
+    sources = (gvax_path, gvax_endpoints_path, gvax_script_path, gvax_runner_path,
                evidence_path, posterior_path, exact_path, baseline_response_path,
                cy_sensitivity_path, selection_path, cy_summary_csv_path, release_path,
                summary_path, output_diagnostics_path, model_path, basis_path, prior_path)
     def source_label(path: Path) -> str:
+        if recorded_source_root is not None and path.is_relative_to(recorded_source_root):
+            return f"RECORDED_SOURCE/{path.relative_to(recorded_source_root)}"
         try:
             return str(path.relative_to(ROOT))
         except ValueError:
@@ -565,9 +575,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="fail if the macro file is stale")
     parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--recorded-source-root", type=Path, help="archive containing the exact historical GVAX source files; recorded hashes are checked unchanged")
     args = parser.parse_args()
     model_root = Path(os.environ.get("MODEL_ROOT", ROOT.parent / "qspio-pdac")).resolve()
-    rendered = make_macros(model_root)
+    rendered = make_macros(model_root, args.recorded_source_root)
     if args.check:
         if not args.output.exists() or args.output.read_text(encoding="utf-8") != rendered:
             raise SystemExit(f"STALE: regenerate {args.output.relative_to(ROOT)} with make paper-macros")

@@ -26,6 +26,7 @@
 \usepackage{caption}
 \captionsetup[table]{skip=8pt}
 \usepackage{placeins}
+\usepackage{needspace}
 \usepackage{pdflscape}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc,fit}
@@ -40,6 +41,7 @@
 % Import supplementary numbering without importing its bibliography entries.
 \externaldocument[supp-][nocite]{build/supplement/paper_supplement}[supplement.pdf]
 \input{generated/results_macros.tex}
+\input{generated/final_biology_macros.tex}
 
 \title{A calibrated virtual population quantitative systems pharmacology model of pancreatic cancer
 heterogeneity and neoadjuvant \chaserevision{immune remodeling}}
@@ -481,18 +483,43 @@ cancer-associated fibroblast.}
 \end{figure}
 \FloatBarrier
 
-\subsection{\chaserevision{Paired virtual-patient simulations reveal heterogeneous immune remodeling under
-GVAX, low-dose cyclophosphamide, and nivolumab}}
+\subsection{\chaserevision{Early immune remodeling precedes larger effects on cancer burden}}
+\label{sec:early-remodeling-cancer-control}
 
-\chaserevision{We first asked how the regimens changed tumor immune composition
-relative to untreated progression. We focused on CD8/Treg balance to summarize
-the relative representation of CD8 and regulatory T cells, then examined the
-individual cell fractions to identify what drove that change. We compared GVAX
-plus low-dose cyclophosphamide, with or without nivolumab, at resection on day 21.}
-Treatment effects were evaluated using the pharmacodynamic and
-mechanistic endpoints in Table~\ref{tab:biological-endpoints}.
-\chaserevision{Using the calibrated model, we compared treatment scenarios
-within the same virtual patients.}
+\chaserevision{We first asked whether treatment-induced immune remodeling at
+resection was accompanied by cancer-cell control. At day 21, GVAX plus low-dose
+cyclophosphamide increased the fraction of tumor-tissue cells that were CD8 T
+cells relative to untreated progression,
+while Treg and exhausted-CD8 fractions changed little. Adding nivolumab produced
+little further change in immune composition (Figure~\ref{fig:treatment-response}).
+To separate vaccine effects from those of cyclophosphamide, we also compared
+Cy+GVAX with Cy alone. Adding GVAX to Cy produced a typical
+\FinalGvaxCancerDayTwentyOne\% reduction in live cancer cells. Adding nivolumab
+to Cy+GVAX produced a typical \FinalNivoCancerDayTwentyOne\% reduction.
+At resection, the immune-composition changes were therefore accompanied by
+only small differences in live cancer burden.}
+
+\chaserevision{Because changes in killing can precede changes in cancer burden,
+we next asked whether the early endpoint understated later treatment effects.
+We continued matched simulations to day 90, leaving tumors in place and
+keeping the original treatment doses and timing, with no additional doses. We calculated the median paired
+percentage effect within each fitted population, then summarized these medians
+across the \PosteriorPopulationDraws{} posterior populations
+(Supplementary Table~\ref{supp-tab:final-treatment-cancer-control}).
+By day 90, the median cancer-cell reduction reached
+\FinalGvaxCancerDayNinety\% for GVAX added to Cy and
+\FinalNivoCancerDayNinety\% for nivolumab added to Cy+GVAX.
+Longer follow-up therefore revealed larger cancer-control effects than were
+apparent at the day-21 immune assessment.}
+
+\chaserevision{We next asked whether nivolumab produced a similar cancer-cell reduction
+across the fitted populations or whether its benefit varied substantially. At day 90, the typical cancer-cell reduction from adding nivolumab
+ranged from \FinalNivoCancerDayNinetyLower\% to
+\FinalNivoCancerDayNinetyUpper\% across the middle 90\% of fitted populations.
+The same treatment schedule therefore produced substantially different
+predicted benefits across the fitted populations. Early immune composition
+captured only part of a treatment response that developed over time and varied
+across populations.}
 
 \begin{table}[htbp]
 \centering
@@ -501,7 +528,9 @@ immune endpoints are pharmacodynamic measures of tumor-microenvironment
 \chaserevision{remodeling.} All treatment contrasts
 are paired within virtual patient. $U$ denotes untreated progression, $G$ denotes
 GVAX plus low-dose cyclophosphamide, and $N$ denotes GVAX plus low-dose
-cyclophosphamide plus nivolumab.}
+cyclophosphamide plus nivolumab. \chaserevision{For the day-21 immune analyses,
+$\Delta_G=\log_2(B_G/B_U)$ and $\Delta_N=\log_2(B_N/B_G)$ denote the paired
+CD8/Treg contrasts.}}
 \label{tab:biological-endpoints}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -535,48 +564,18 @@ CAF composition & $G$ versus $U$, and $N$ versus $G$, day 21 \\
 \addlinespace[2pt]
 Baseline-response associations & Within-population rank associations between
 diagnosis-time immune--stromal phenotypes and paired CD8/Treg remodeling;
-multivariable and response-component sensitivity analyses & Day-0 phenotypes
+multivariable and response-component sensitivity analyses
+\chaserevision{(Supplementary Section~\ref{supp-sec:baseline-response})} & Day-0 phenotypes
 versus $\Delta_G$ and $\Delta_N$ at day 21 \\
 \midrule[0.3pt]
-Tumor burden & \chaserevision{Day-21 tumor volume, reported in Supplementary Table~\ref{supp-tab:exact-treatment-summary}}
-& \chaserevision{$U$, $G$, and $N$, day 21} \\
+Tumor burden & \chaserevision{Live cancer-cell contrasts
+(Supplementary Table~\ref{supp-tab:final-treatment-cancer-control}) and tumor
+volume (Supplementary Table~\ref{supp-tab:exact-treatment-summary})}
+& \chaserevision{Cancer cells: days 21 and 90; volume: day 21} \\
 \bottomrule
 \end{tabular}
 \end{table}
 \FloatBarrier
-
-\chaserevision{To distinguish treatment-associated remodeling from untreated
-changes, we compared each virtual patient under GVAX plus cyclophosphamide and
-untreated progression.}
-Paired full-QSP simulations predicted a substantial but heterogeneous improvement
-in CD8/Treg balance with GVAX plus low-dose cyclophosphamide relative to
-untreated progression (Figure~\ref{fig:treatment-response}).
-\chaserevision{For each virtual patient, $\Delta_G$ measures the log$_2$ fold
-change in day-21 CD8/Treg balance with GVAX plus cyclophosphamide relative to
-untreated progression. We calculated the median effect within each posterior
-population, then summarized those medians across posterior draws. The resulting
-posterior median was}
-$\GvaxContrastMedian$ log$_2$ units (90\% posterior interval,
-\GvaxContrastMedianLower--\GvaxContrastMedianUpper).
-\chaserevision{CD8/Treg balance increased by more than 20\% in
-\GvaxFavorablePercent\% of virtual patients, changed by no more than 20\% in
-\GvaxNeutralPercent\%, and decreased by more than 20\% in
-\GvaxUnfavorablePercent\%. These percentages are medians across posterior
-populations. Compared with their own diagnosis state, most patients in both
-treated arms also showed a greater-than-20\% increase in CD8/Treg balance.
-Untreated patients generally remained within $\pm20\%$
-(Figure~\ref{fig:treatment-response}D). GVAX plus cyclophosphamide therefore increased CD8/Treg balance in
-most virtual patients, with substantial variation in the size of the response.}
-
-\chaserevision{We then asked whether adding PD-1 blockade further changed
-CD8/Treg balance beyond GVAX plus cyclophosphamide. The incremental effect,
-$\Delta_N$, had a median of \NivoContrastMedian{} log$_2$ units across population
-medians. In \NivoNeutralPercent\% of virtual patients, the change remained
-within $\pm20\%$, summarized as the median percentage across posterior
-populations. Sample-size and threshold sensitivity checks are reported in
-Supplementary Tables~\ref{supp-tab:exact-treatment-convergence} and
-\ref{supp-tab:response-threshold-sensitivity}. Adding nivolumab left day-21
-CD8/Treg balance nearly unchanged in most virtual patients.}
 
 \begin{figure}[htbp]
 \centering
@@ -595,166 +594,62 @@ decreased by more than 20\%, remained within $\pm20\%$, or increased by more tha
 \end{figure}
 \FloatBarrier
 
-\chaserevision{We next asked which cell population drove the higher CD8/Treg
-balance. Median CD8 fractions of all modeled tumor-tissue cells were
-\TreatmentCDEightUntreatedMedianPercent\% under untreated progression,
-\TreatmentCDEightGvaxMedianPercent\% with GVAX plus cyclophosphamide, and
-\TreatmentCDEightNivoMedianPercent\% with nivolumab added. Median Treg fractions
-remained within \TreatmentTregUntreatedMedianPercent--\TreatmentTregNivoMedianPercent\%,
-and median exhausted-CD8 fractions remained within
-\TreatmentExhaustedCDEightGvaxMedianPercent--\TreatmentExhaustedCDEightUntreatedMedianPercent\%
-across the three scenarios (Figure~\ref{fig:treatment-response}). The increase
-mainly reflected greater CD8 representation, while Treg and exhausted-CD8
-fractions changed little.}
+\Needspace{18\baselineskip}
+\subsection{\chaserevision{CD8 numbers alone do not explain predicted cancer control}}
+\label{sec:nivolumab-killing}
 
-\chaserevision{We also examined whether the immune changes coincided with
-differences in tumor burden by day 21. Median tumor volumes were
-\TreatmentTumorVolumeUntreatedMedian{}~mL under untreated progression,
-\TreatmentTumorVolumeGvaxMedian{}~mL with GVAX plus cyclophosphamide, and
-\TreatmentTumorVolumeNivoMedian{}~mL with nivolumab added. These volumes correspond
-to equivalent spherical diameters of approximately
-\TreatmentTumorDiameterMedianMin--\TreatmentTumorDiameterMedianMax{}~cm.
-Full endpoint summaries
-and their 90\% posterior intervals are provided in Supplementary
-Table~\ref{supp-tab:exact-treatment-summary}. The changes in immune composition
-occurred without a corresponding reduction in median tumor volume at day 21.}
+\chaserevision{Adding nivolumab improved later cancer control despite little change
+in functional CD8 numbers. We therefore asked whether this benefit came mainly
+from stronger CD8-mediated killing. We compared
+matched Cy+GVAX simulations with and without nivolumab, measuring average
+functional CD8 numbers and CD8-mediated killing over the 90 days. Adding nivolumab produced a typical
+\FinalNivoMeanFunctionalDecrease\% decrease in the average functional CD8 count,
+while the average killing rate per live cancer cell increased by
+\FinalNivoMeanKillingIncrease\%
+(Supplementary Table~\ref{supp-tab:final-nivolumab-mechanisms}). Stronger modeled
+killing therefore coexisted with little change in the number of functional CD8
+cells.}
 
-\subsection{\chaserevision{Baseline CD8 abundance is associated with the scale
-of immune remodeling}}
-\label{sec:baseline-response}
+\chaserevision{We next tested whether nivolumab's direct effect on cancer killing
+explained this benefit. We kept PD-1 inhibition of CD8-mediated killing at the
+level in the matched Cy+GVAX arm, while retaining nivolumab's other actions.
+The typical day-90 cancer-cell reduction then fell from
+\FinalNivoMechanismOriginalReduction\% to
+\FinalNivoMechanismKillingHeldReduction\%.
+Most of the predicted cancer benefit therefore relied on removing PD-1
+inhibition of CD8 killing.}
 
-\chaserevision{GVAX plus cyclophosphamide increased CD8/Treg balance in most
-virtual patients, but the size of the increase varied. We therefore asked
-whether differences already present at diagnosis could help explain why some
-patients showed greater remodeling than others. We examined seven baseline
-immune and stromal features, spanning T-cell composition, macrophage balance,
-dendritic cells, and fibrosis.} Associations
-were calculated separately within each posterior population so that patient
-assignments from distinct \chaserevision{posterior populations} were not treated as independent
-observations.
-\chaserevision{The seven baseline phenotype associations are shown together in
-Supplementary Figure~\ref{supp-fig:baseline-phenotype-associations}.}
-The clearest correlate of the GVAX plus low-dose cyclophosphamide contrast was
-the baseline progenitor-exhausted fraction of CD8 cells. Its median
-within-population Spearman correlation with $\Delta_G$ was
-\BaselineResponsePexGvaxRho{} (90\% posterior interval across \chaserevision{posterior
-draws}, \BaselineResponsePexGvaxRhoLower--\BaselineResponsePexGvaxRhoUpper),
-and the association was positive in all \BaselineResponsePosteriorPopulations{}
-posterior populations. Larger $\Delta_G$ also occurred in patients with lower
-baseline CD8/Treg balance ($\rho=\BaselineResponseCDEightTregGvaxRho$,
-$\BaselineResponseCDEightTregGvaxRhoLower$ to
-$\BaselineResponseCDEightTregGvaxRhoUpper$), a larger terminally exhausted
-fraction ($\rho=\BaselineResponseTerminalExhaustedGvaxRho$,
-\BaselineResponseTerminalExhaustedGvaxRhoLower--\BaselineResponseTerminalExhaustedGvaxRhoUpper),
-and a lower M1/M2 ratio ($\rho=\BaselineResponseMoneMtwoGvaxRho$,
-$\BaselineResponseMoneMtwoGvaxRhoLower$ to
-$\BaselineResponseMoneMtwoGvaxRhoUpper$). In contrast, baseline mature-cDC
-fraction, collagen fraction, and iCAF composition had weak, directionally
-inconsistent associations. \chaserevision{Larger proportional treatment
-responses therefore tended to occur in tumors with lower baseline CD8/Treg
-balance and greater enrichment of exhausted CD8 cells.}
+\subsection{\chaserevision{Reducing collagen changes tumor size and cancer control differently}}
+\label{sec:stromal-control}
 
-\chaserevision{Because these baseline features vary together, we asked whether
-the progenitor-exhausted fraction remained associated with treatment response
-after accounting for the other features. We fitted a regression using ranked
-values of treatment response and all \BaselineResponseCandidateFeatures{}
-baseline phenotypes together.
-The progenitor-exhausted fraction retained the most stable association with
-$\Delta_G$:} the median standardized coefficient was
-\BaselineResponsePexAdjustedGvax{}
-(\BaselineResponsePexAdjustedGvaxLower--\BaselineResponsePexAdjustedGvaxUpper)
-and was positive in \BaselineResponsePexAdjustedGvaxPositivePercent\% of
-posterior populations. The intervals for the adjusted
-terminal-exhaustion, M1/M2, cDC, collagen, and iCAF coefficients included zero.
-\chaserevision{The association persisted after adjustment for the other six
-baseline phenotypes.}
+\chaserevision{Tumor volume includes extracellular matrix as well as cells, so
+removing matrix can shrink a tumor without a comparable reduction in cancer
+cells. We therefore asked whether reducing collagen production mainly decreased
+tumor volume or also reduced the number of cancer cells. We halved collagen production while keeping the same
+starting tumor and Cy+GVAX schedule. At day 90, tumor volume was typically
+\FinalStromaCollagenVolumeReduction\% lower than with unchanged collagen
+production, while live cancer cells were only
+\FinalStromaCollagenCancerReduction\% lower
+(Supplementary Table~\ref{supp-tab:final-stroma}). The smaller tumor therefore
+overstated the reduction in cancer-cell burden.}
 
-\chaserevision{The regression accounted for baseline CD8/Treg balance but not
-total CD8 abundance. We therefore asked whether the progenitor-exhausted
-fraction marked differences in how many CD8 cells were present before
-treatment. Higher progenitor-exhausted fractions marked tumors with fewer CD8
-cells at baseline. Accounting for baseline CD8 abundance weakened the
-association with CD8/Treg fold change, with similar results after also
-accounting for Tregs. These tumors showed larger CD8 fold changes but smaller
-absolute increases in CD8 fraction
-(Supplementary Figure~\ref{supp-fig:baseline-pex-diagnostics}). The larger fold
-changes primarily reflected lower starting CD8 abundance, rather than larger
-absolute CD8 gains.}
+\chaserevision{Collagen can restrict immune access, but it also limits cancer
+growth in the model. We asked whether releasing this growth restraint offset
+some benefit of matrix reduction. We repeated the intervention while keeping
+collagen's restraint on cancer growth at its original level over time, allowing
+its effects on immune access and other processes to change. The typical
+cancer-cell reduction increased from \FinalStromaCollagenCancerReduction\% to
+\FinalStromaCollagenGrowthHeldReduction\%. Removing collagen therefore had
+competing effects: improved access to cancer cells was accompanied by weaker
+restraint on their growth.}
 
-\chaserevision{We next asked when the responses of patients with high and low
-baseline progenitor-exhausted fractions began to diverge, and whether this
-occurred before or after vaccination. We followed treatment trajectories in
-\TrajectoryDisplayPatients{} virtual patients from a representative posterior
-population (Figure~\ref{fig:baseline-biomarker-trajectories}).}
-The median day-\TrajectoryEndpointDay{}
-$\Delta_G$ was \TrajectoryGvaxCyLowerPexThirdMedian{} log$_2$ units in the
-lower baseline-progenitor-exhaustion third and
-\TrajectoryGvaxCyUpperPexThirdMedian{} log$_2$ units in the upper third.
-\chaserevision{Cyclophosphamide was given on day
-\TrajectoryCyclophosphamideDay{} and GVAX on day \TrajectoryGvaxDay.}
-\chaserevision{Simulating the same patients with
-cyclophosphamide alone separated the early Treg-directed cyclophosphamide
-effect from the later CD8-centered increment after adding GVAX} (\chaserevision{Supplementary Figure~\ref{supp-fig:cy-only-biomarker-sensitivity}}).
-\chaserevision{Both groups showed an early increase after cyclophosphamide,
-while the difference between groups developed mainly after GVAX.}
-
-\chaserevision{One possible explanation for the larger proportional responses
-was that tumors with fewer CD8 cells faced weaker limits on expansion. In the
-same representative population, we held each patient's starting state fixed
-and halved or doubled either the density scale governing how strongly CD8
-crowding slows proliferation or the remaining capacity for progenitor-exhausted
-cells, changing one setting at a time. Changing these limits had little effect
-on the median CD8/Treg fold change, although the CD8 crowding setting altered
-absolute CD8 gains (Supplementary Figure~\ref{supp-fig:pex-counterfactuals}).}
-
-\chaserevision{We then asked how strongly vaccine-driven proliferation of
-tumor CD8 cells contributed to immune remodeling. We halved the proliferation
-rate in the same
-\GvaxProliferationPatients{} virtual patients. This reduced the GVAX-associated
-log$_2$ CD8/Treg contrast by a median \GvaxProliferationHalfBalanceReduction{}
-and reduced vaccine-added CD8 accumulation by
-\GvaxProliferationHalfCountReduction{} million cells. We also doubled the rate,
-which increased these measures by \GvaxProliferationDoubleBalanceIncrease{} and
-\GvaxProliferationDoubleCountIncrease{} million cells, respectively.
-We used cyclophosphamide alone as the control and preserved each
-patient's starting state. Treg counts remained nearly unchanged
-(Supplementary Figure~\ref{supp-fig:gvax-proliferation-sensitivity}). Changing
-vaccine-driven proliferation altered both CD8/Treg remodeling and absolute CD8
-gains, primarily through functional CD8 cells.}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.92\linewidth]{figures/baseline_biomarker_trajectories.pdf}
-\caption{Longitudinal immune remodeling under GVAX plus low-dose
-cyclophosphamide, stratified by baseline progenitor-exhausted CD8 fraction.
-Thin curves show paired log$_2$ CD8/Treg changes relative to untreated
-progression for individual virtual patients from one representative posterior
-\chaserevision{population. Bold curves show group medians.} The upper and lower baseline
-thirds are displayed ($n=\TrajectoryDisplayPatientsPerThird$ each), with the
-middle third omitted for clarity. Cyclophosphamide was administered on day
-\TrajectoryCyclophosphamideDay{} and GVAX on day \TrajectoryGvaxDay. The trajectories
-\chaserevision{show how the association develops over time. We assessed its
-consistency using separate within-population analyses across all
-\BaselineResponsePosteriorPopulations{} posterior populations.}}
-\label{fig:baseline-biomarker-trajectories}
-\end{figure}
-\FloatBarrier
-
-\chaserevision{Although nivolumab had little effect in most patients, we asked
-whether baseline progenitor-exhausted fraction could identify patients with a
-larger incremental response.} Baseline progenitor exhaustion was associated
-with the small incremental nivolumab contrast. Its adjusted coefficient for $\Delta_N$ was
-\BaselineResponsePexAdjustedNivo{}
-(\BaselineResponsePexAdjustedNivoLower--\BaselineResponsePexAdjustedNivoUpper),
-positive in \BaselineResponsePexAdjustedNivoPositivePercent\% of posterior
-populations. Nevertheless,
-the posterior-median fraction of patients with a
-greater-than-\BaselineResponseNivoThresholdPercent\% incremental
-increase in CD8/Treg balance was \BaselineResponseNivoTwentyMedianPercent\%,
-and the 90\% posterior interval extended only to
-\BaselineResponseNivoTwentyUpperPercent\%. \chaserevision{The association
-tracked small changes and did not reveal a subgroup with a substantial
-additional CD8/Treg response to nivolumab.}
+\chaserevision{We also asked whether reducing collagen changed the benefit of
+vaccination. We compared Cy+GVAX with Cy alone under both original and halved
+collagen production. At day 90, adding GVAX produced a typical
+\FinalStromaGvaxOriginalReduction\% cancer-cell reduction with original collagen
+production and a \FinalStromaGvaxCollagenReduction\% reduction when production
+was halved (Supplementary Table~\ref{supp-tab:final-stroma}). Reducing collagen production therefore increased the predicted benefit of
+vaccination.}
 
 \subsection{An independent cohort reveals macrophage and cross-cell covariance mismatches}
 
