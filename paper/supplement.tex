@@ -2172,8 +2172,28 @@ encountered an integration failure in at least one arm, and
 successful simulations and finite endpoints in all three arms.} Complete
 counts and key conclusions across sample sizes are reported in
 Supplementary Table~\ref{tab:exact-treatment-convergence}.
+\chaserevision{Detailed immune quantiles and response categories are retained
+in Supplementary Figure~\ref{fig:detailed-treatment-response}.}
 \revision{The accompanying simulation records preserve seeds, posterior draw
 locations, code revisions, patient mappings, and input and output hashes.}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.99\linewidth]{figures/treatment_response.pdf}
+\caption{\chaserevision{Detailed day-21 immune composition and CD8/Treg
+changes. (A--C) Patient 10th percentile, median and 90th percentile for tumor
+CD8, Treg and exhausted-CD8 fractions under untreated progression, Cy+GVAX
+and added nivolumab. All three fractions use the modeled total number of cells
+in tumor tissue as the denominator, approximating the measured total of
+nucleated cells. Points and bars show posterior medians and 90\% intervals
+across fitted populations. (D) Posterior-mean fractions of patients whose
+CD8/Treg ratio decreased by more than 20\%, remained within $\pm20\%$, or
+increased by more than 20\% from diagnosis to day 21. These are the original
+\ExactPatientsPerPopulation-patient-target immune summaries retained alongside
+the condensed main-text treatment figure. Cy, cyclophosphamide.}}
+\label{fig:detailed-treatment-response}
+\end{figure}
+\FloatBarrier
 
 \subsubsection{\revision{Longitudinal display and cyclophosphamide-only sensitivity}}
 
@@ -2538,6 +2558,105 @@ Adding it to halved collagen production produced a further
 alone. Relieving CXCL12-mediated exclusion therefore provided a small additional
 benefit in these simulations.}
 
+\subsection{\chaserevision{Fibroblast-state and growth-support tests}}
+\label{sec:final-caf-tests}
+
+\chaserevision{Equation~\eqref{eq:pdac-cancer-capacity} represents CAF support
+as an additive, subtype-weighted contribution to cancer-growth capacity,
+followed by collagen-dependent attenuation. The overall support scale is
+informed by the stellate-cell co-injection submodel evidence. The relative
+subtype weights instead have priors based on their structural, inflammatory
+and antigen-presenting roles. Those roles motivate an allocation of support
+among states, but do not directly measure subtype-specific effects on cancer
+growth capacity. The coefficients vary during inference. The state-shift and
+held-support comparisons examine the consequences of this model representation.}
+
+\chaserevision{The CAF comparisons used the same posterior selection,
+250-slot target, paired diagnosis states and numerical screening described in
+Section~\ref{sec:final-nivolumab-tests}, retaining a common passing cohort for
+question 4. To shift toward iCAFs, we doubled the myCAF-to-iCAF transition rate
+and halved the iCAF-to-myCAF rate. The reverse shift used the reciprocal
+multipliers. A separate intervention quadrupled the death coefficients for
+all three activated CAF states. These settings were mechanism perturbations,
+not matched drug doses, and were tested under Cy alone and Cy+GVAX with the
+original doses and timing through day 90.}
+
+\chaserevision{To test whether altered growth support contributed to the
+iCAF-directed effect, we held only the additive CAF contribution to
+cancer-growth capacity at its trajectory from the same patient's original
+simulation in the same drug arm. CAF states, collagen's growth-capacity
+multiplier, vascular effects and immune processes remained dynamic. Original
+and self-replay branches provided numerical controls. We calculated paired
+patient percentage effects and summarized patient medians across the 100
+fitted populations. Cancer percentages were undefined when the control
+contained fewer than one live cancer cell. Supplementary
+Table~\ref{tab:final-caf} reports the day-90 cancer effects and changes in
+collagen, CXCL12 and CAF growth support. The growth-support readout in the free
+state shifts is the CAF component of cancer-growth capacity, rather than total
+capacity or cancer proliferation rate.}
+
+\subsection{\chaserevision{Macrophage recruitment and state tests}}
+\label{sec:final-macrophage-tests}
+
+\chaserevision{The macrophage comparisons used the same posterior selection,
+250-slot target, paired diagnosis states and numerical screening described in
+Section~\ref{sec:final-nivolumab-tests}, retaining a common passing cohort for
+question 5. We reduced the macrophage recruitment coefficient to 10\% of its
+original value or multiplied the M2-to-M1 transition coefficient by four.
+Both interventions were tested under Cy alone and Cy+GVAX with the original
+doses and timing through day 90. Their strengths were not matched to a common
+achieved cell count or drug exposure.}
+
+\chaserevision{As described in Section~\ref{sec:myeloid}, recruitment supplies
+the M1 state, with subsequent transitions between M1 and M2. The model assigns
+direct cancer-cell phagocytosis to M1 macrophages and suppressive mediator
+production to M2 macrophages. These features explain why recruitment and
+state interventions need not have the same cancer effect. The interventions
+left these equations unchanged and allowed collagen turnover, cytokines and
+other immune processes to evolve. We calculated paired patient percentage
+changes, summarized patient medians within each population, and then summarized
+those medians across the 100 fitted populations. Cancer-cell percentages were
+undefined when the control contained fewer than one live cancer cell.
+Supplementary Table~\ref{tab:final-macrophages} reports cancer effects and
+changes in M1, M2 and collagen. These joint changes were not separate pathway
+interventions and do not establish how much of the cancer effect comes from
+direct killing, suppression or matrix turnover.}
+
+\subsection{\chaserevision{Interventions and the added benefit of vaccination}}
+\label{sec:final-vaccine-comparisons}
+
+\chaserevision{The collagen, CXCL12, CAF and macrophage experiments each crossed
+mechanism changes with Cy alone and Cy+GVAX. We compared an intervention with
+the original model within each drug arm, then compared Cy+GVAX with Cy alone
+within each mechanism setting. The first comparison measures the effect of
+changing the mechanism under a fixed drug regimen. The second measures the
+additional effect of GVAX with that mechanism setting in place. Cy alone
+includes cyclophosphamide and is not an untreated condition. All comparisons
+used the same diagnosis states and each question's common passing cohort.}
+
+\chaserevision{For each comparison, cancer-cell percentage effects were
+calculated within patients, then summarized by their median within each fitted
+population and across the 100 populations. Supplementary
+Table~\ref{tab:final-vaccine-effects} places the day-90 intervention effects and
+added-GVAX effects together. These estimates describe the treatment benefit
+within each condition. A difference between the reported posterior medians is
+not a median patient-level interaction. Relative cancer effects also use the
+Cy-arm burden in the corresponding mechanism setting as their denominator,
+which changes when that intervention alters cancer growth.}
+
+\chaserevision{We also calculated the change in added-GVAX benefit within each
+patient. For each mechanism setting, the vaccine benefit was the percentage
+reduction in cancer cells under Cy+GVAX relative to Cy alone. We subtracted
+that patient's original-setting benefit from the benefit with the intervention,
+then summarized these paired differences within each population and across
+populations. Both Cy controls
+had to contain at least one live cancer cell for the paired percentage change
+to be defined. Positive values indicate an increased percentage reduction from
+vaccination. This relative-effect interaction uses the Cy burden in each
+setting as its denominator. An absolute cancer-cell difference-in-differences
+was calculated separately, retaining the distinction between relative and
+additive effects.}
+
 \subsection{Posterior reconstruction and parameter-learning summaries}
 \label{sec:posterior-learning-methods}
 
@@ -2586,12 +2705,41 @@ F_{\omega j}=\frac{\omega_j}{\omega_{0j}}
 
 The analysis used 25 deterministically spaced \chaserevision{posterior draws} from each of the
 four independent sampler runs and one reproducibly seeded omitted-coordinate
-reconstruction per \chaserevision{draw}. The main-text figure selects the ten center and ten width
-coordinates with the largest
-$|\operatorname{E}_{\mathrm{post}}d|+\max(C,0)$ only to keep the display
-legible. Supplementary Table~\ref{tab:posterior-parameter-learning} reports all
+reconstruction per \chaserevision{draw}. \chaserevision{We ranked center and width coordinates separately by
+$|\operatorname{E}_{\mathrm{post}}d|+\max(C,0)$. The main-text figure shows
+six of each, and Figure~\ref{fig:parameter-learning-full} shows ten of each.}
+Supplementary Table~\ref{tab:posterior-parameter-learning} reports all
 \EstimatedParameters{} estimated parameters; asserted initial tumor diameter is omitted because
 neither its center nor width was fitted.
+
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.99\linewidth]{figures/parameter_learning_full.pdf}
+\caption{\chaserevision{Extended prior-to-posterior parameter-learning display.
+The ten highest-ranked coordinates are shown for (A) population centers and
+(B) between-patient log widths. Ranking uses the absolute posterior mean shift
+plus nonnegative variance contraction. Coordinates are centered and scaled
+by their marginal prior standard deviations. Points and bars show posterior
+medians and 90\% intervals. The gray band is the marginal prior 90\% interval,
+and the dashed line is the prior mean.}}
+\label{fig:parameter-learning-full}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.99\linewidth]{figures/baseline_heterogeneity_full.pdf}
+\caption{\chaserevision{Extended baseline biological heterogeneity display.
+Immune, myeloid, and stromal features are evaluated at untreated diagnosis
+(day 0), and diameter growth is calculated through day 90 without treatment.
+Each row is a patient-level quantile within a posterior population. Points
+and bars show the posterior median and 90\% posterior interval of that quantile.
+Patients are summarized separately within each posterior population.
+CAF, cancer-associated fibroblast; cDC, conventional dendritic cell.}}
+\label{fig:baseline-heterogeneity-full}
+\end{figure}
+
+\input{tables/calibration_misses.tex}
 
 \clearpage
 % Moved from the main text while addressing Chase's comments.
@@ -2761,6 +2909,12 @@ that do not represent an independently varying patient property. \\
 \input{tables/final_nivolumab_mechanisms.tex}
 
 \input{tables/final_stroma.tex}
+
+\input{tables/final_caf.tex}
+
+\input{tables/final_macrophages.tex}
+
+\input{tables/final_vaccine_effects.tex}
 \FloatBarrier
 
 \section*{Data availability}

@@ -23,6 +23,7 @@ PYTEST     ?= $(PY) -m pytest
 RECORDED_SOURCE_ROOT ?=
 RECORDED_SOURCE_ARG = $(if $(RECORDED_SOURCE_ROOT),--recorded-source-root "$(RECORDED_SOURCE_ROOT)",)
 FINAL_REVIEW_DIR ?= work/final-six-250-review-v1
+FIGURE_FONT ?= Optima
 SOURCE_DATE_EPOCH ?= 0
 export SOURCE_DATE_EPOCH
 
@@ -167,7 +168,46 @@ check-paper-sync: check-model-root check-posterior-ready
 	$(PY) paper/figures/build_result_macros.py $(RECORDED_SOURCE_ARG) --check
 	$(PY) paper/figures/build_final_biology_macros.py --review-dir "$(FINAL_REVIEW_DIR)" --check
 
-paper-pdfs: paper-macros
+paper-intervention-figure:
+	mkdir -p paper/figures/out/intervention_matrix tmp/matplotlib tmp/xdg-cache
+	MPLCONFIGDIR="$(CURDIR)/tmp/matplotlib" XDG_CACHE_HOME="$(CURDIR)/tmp/xdg-cache" $(PY) paper/figures/build_intervention_matrix.py \
+		--summary "$(FINAL_REVIEW_DIR)/posterior_summary.csv" \
+		--interactions "$(FINAL_REVIEW_DIR)/vaccine_interactions/posterior_vaccine_interactions.csv" \
+		--font-family "$(FIGURE_FONT)" --output-dir paper/figures/out/intervention_matrix
+	cp paper/figures/out/intervention_matrix/intervention_matrix.pdf paper/figures/intervention_matrix.pdf
+
+.PHONY: paper-intervention-figure
+
+paper-treatment-overview:
+	mkdir -p paper/figures/out/treatment_overview tmp/matplotlib tmp/xdg-cache
+	MPLCONFIGDIR="$(CURDIR)/tmp/matplotlib" XDG_CACHE_HOME="$(CURDIR)/tmp/xdg-cache" $(PY) paper/figures/build_treatment_overview.py \
+		--immune-record paper/exact_treatment_numbers.json \
+		--summary "$(FINAL_REVIEW_DIR)/posterior_summary.csv" \
+		--font-family "$(FIGURE_FONT)" --output-dir paper/figures/out/treatment_overview
+	cp paper/figures/out/treatment_overview/treatment_overview.pdf paper/figures/treatment_overview.pdf
+
+.PHONY: paper-treatment-overview
+
+# Reconstruct plotting arrays only when their frozen source record changes.
+FOUNDATION_PLOT_DATA ?= work/foundation-figure-review/source
+$(FOUNDATION_PLOT_DATA)/provenance.json: paper/numbers.json paper/figures/prepare_foundation_plot_data.py paper/figures/build_posterior_results.py
+	mkdir -p tmp/matplotlib tmp/xdg-cache
+	OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MPLCONFIGDIR="$(CURDIR)/tmp/matplotlib" XDG_CACHE_HOME="$(CURDIR)/tmp/xdg-cache" $(PY) paper/figures/prepare_foundation_plot_data.py --output-dir "$(FOUNDATION_PLOT_DATA)"
+
+paper-foundation-figures: $(FOUNDATION_PLOT_DATA)/provenance.json
+	mkdir -p paper/figures/out/foundation tmp/matplotlib tmp/xdg-cache
+	MPLCONFIGDIR="$(CURDIR)/tmp/matplotlib" XDG_CACHE_HOME="$(CURDIR)/tmp/xdg-cache" $(PY) paper/figures/build_foundation_figures.py --data-dir "$(FOUNDATION_PLOT_DATA)" --output-dir paper/figures/out/foundation --font-family "$(FIGURE_FONT)"
+	cp paper/figures/out/foundation/*.pdf paper/figures/
+	cp paper/figures/out/foundation/calibration_misses.tex paper/tables/calibration_misses.tex
+
+paper-workflow-figure: paper-macros
+	mkdir -p paper/build/model_workflow tmp/luatex-cache
+	cd paper && TEXMFVAR="$(CURDIR)/tmp/luatex-cache" TEXMFCACHE="$(CURDIR)/tmp/luatex-cache" lualatex -interaction=nonstopmode -halt-on-error -jobname=model_workflow -output-directory=build/model_workflow '\def\FigureFont{$(FIGURE_FONT)}\input{figures/model_workflow_standalone.tex}'
+	cp paper/build/model_workflow/model_workflow.pdf paper/figures/model_workflow.pdf
+
+.PHONY: paper-foundation-figures paper-workflow-figure
+
+paper-pdfs: paper-macros paper-intervention-figure paper-treatment-overview paper-foundation-figures paper-workflow-figure
 	mkdir -p paper/build/main paper/build/supplement
 	cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error \
 		-jobname=paper_supplement -outdir=build/supplement supplement.tex

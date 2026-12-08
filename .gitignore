@@ -81,6 +81,11 @@ figures/
 !paper/figures/baseline_heterogeneity.pdf
 !paper/figures/treatment_response.pdf
 !paper/figures/external_sivakumar.pdf
+!paper/figures/model_workflow.pdf
+!paper/figures/treatment_overview.pdf
+!paper/figures/intervention_matrix.pdf
+!paper/figures/parameter_learning_full.pdf
+!paper/figures/baseline_heterogeneity_full.pdf
 
 # Working and scratch directories
 scratch

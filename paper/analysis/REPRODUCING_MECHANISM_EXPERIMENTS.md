@@ -540,3 +540,145 @@ Question 3 supplies the CXCL12 factorial contrasts. The combination's incrementa
 effect is taken directly from its paired comparison with collagen reduction,
 not from subtraction of separately summarized effects. Source hashes are
 included in both generated outputs, which are covered by `check-paper-sync`.
+
+
+The CAF section and `paper/tables/final_caf.tex` use question-4, day-90,
+250-slot records from those same final summaries. The generator validates
+coverage and finite intervals, checks cancer effects against all 100
+per-population medians, and records source hashes. It reports the two state
+shifts, the direct growth-support test and the separate activated-CAF death
+intervention. The main text uses only the state-shift cancer effects and the
+held-support contrast. Free-shift CAF growth support is a component of modeled
+cancer-growth capacity, not total capacity or cancer proliferation rate.
+
+
+The macrophage section and `paper/tables/final_macrophages.tex` use question-5,
+day-90, 250-slot summaries. The generator validates coverage of 100 fitted
+populations, finite ordered intervals and agreement of cancer summaries with
+the per-population records. It generates the two Cy+GVAX cancer-effect macros
+and a supporting table of cancer, M1, M2 and collagen changes, including cancer
+effects under Cy alone. The comparisons change recruitment or the M2-to-M1
+transition coefficient; they are not isolated direct-killing pathway tests.
+All generated outputs carry source hashes and are checked by `check-paper-sync`.
+
+
+### Vaccination within each mechanism setting
+
+`build_final_biology_macros.py` also generates
+`paper/tables/final_vaccine_effects.tex` and the corresponding manuscript
+macros from the final 250-slot `posterior_summary.csv`, cross-checked against
+all 100 per-population cancer medians. The table places intervention effects
+under Cy and Cy+GVAX beside the added-GVAX effect within each mechanism setting.
+These are existing paired treatment effects, not differences of their medians.
+
+For a separate patient-level change-in-effects analysis, run:
+
+```sh
+python -m paper.analysis.confirmation.summarize_vaccine_interactions \
+  --run-root /path/to/final-six-250-v1 \
+  --output-dir /path/to/new-vaccine-interaction-summary \
+  --target-patients 250
+```
+
+This reads the frozen primary `paired_effects.csv` files, checks identical
+patient identities across treatment comparisons, and subtracts vaccine effects
+within patients before taking population medians. It writes per-population and
+posterior summaries and hashes all source files. Six immune/volume/cancer
+percentage readouts are retained, alongside absolute cancer-cell difference-
+in-differences. Day-90 cancer percentage-effect change is the primary summary;
+the other outcomes and day 21 are descriptive. Relative and additive scales
+can disagree, so do not interpret a negative percentage-point change as a
+scale-independent synergy claim. The command launches no simulations and does
+not change frozen cohorts or production model files.
+
+
+### Shared intervention comparison figure
+
+`paper/figures/build_intervention_matrix.py` draws aligned rows for matrix,
+CAF and macrophage interventions. Panel A places day-90 intervention effects
+under Cy alone and Cy+GVAX on one shared axis, using gray circles and blue
+squares for the two drug backgrounds. These are already within-patient
+intervention-versus-no-intervention percentage changes. Panel B uses the
+required paired-interaction summary to show the within-patient change in
+added-GVAX benefit, in black. It has a separate percentage-point axis. Both
+panels reverse the sign of the underlying cancer-effect quantities so
+rightward means greater benefit. Dots show medians and bars the middle 90% of
+population medians. The caption defines all four patient-matched conditions,
+the distinct controls and the intervention strengths.
+
+```sh
+python paper/figures/build_intervention_matrix.py \
+  --summary /path/to/final-review/posterior_summary.csv \
+  --interactions /path/to/vaccine-interactions/posterior_vaccine_interactions.csv \
+  --output-dir /path/to/figure-demo
+```
+
+The generator exports PDF, SVG, PNG, a separate caption, plotted values and
+source hashes. The figure is a draft for review and is not yet included in the
+main manuscript.
+
+
+The figure generator accepts `--font-family` for an installed family or
+`--font-file` for a specific font file. It embeds the selected font in the PDF
+and records its family and file hash. The current local typeface preview uses
+Optima via `--font-file /System/Library/Fonts/Optima.ttc`; omit that option to
+use the portable default until the manuscript-wide typeface is settled.
+
+
+The reviewed shared figure is now included in the main manuscript as
+`fig:intervention-matrix`. `make paper-intervention-figure` regenerates it from
+`FINAL_REVIEW_DIR/posterior_summary.csv` and
+`FINAL_REVIEW_DIR/vaccine_interactions/posterior_vaccine_interactions.csv`,
+then copies only the PDF into `paper/figures/intervention_matrix.pdf`.
+Intermediate SVG/PNG, caption, plotted values and provenance remain under the
+ignored `paper/figures/out/intervention_matrix/`. `paper-pdfs` includes this
+figure target. `FIGURE_FONT=Optima` is the default for this figure; supply an
+installed alternative explicitly when reproducing on another machine.
+
+
+### Treatment overview figure demo
+
+`paper/figures/build_treatment_overview.py` reads the existing
+`paper/exact_treatment_numbers.json` immune summaries and the final
+`posterior_summary.csv` cancer effects. It validates finite intervals and
+100-population coverage, then exports a standalone three-panel PDF/SVG/PNG,
+caption, plotted values and source hashes. Panel A retains the original
+immune cohort; B and C use final 250-slot treatment/mechanism cohorts.
+
+```sh
+python paper/figures/build_treatment_overview.py \
+  --summary /path/to/final-review/posterior_summary.csv \
+  --font-family Optima \
+  --output-dir /path/to/treatment-overview-demo
+```
+
+This figure is now main Figure 5. `make paper-treatment-overview` regenerates
+it, writes intermediate exports under the ignored
+`paper/figures/out/treatment_overview/`, and copies the PDF to
+`paper/figures/treatment_overview.pdf`. The target is included in `paper-pdfs`
+and uses `FIGURE_FONT`. The original four-panel
+`paper/figures/treatment_response.pdf` remains in the supplement as
+`fig:detailed-treatment-response`. No simulation data are regenerated. An
+installed font family or `--font-file` can be supplied explicitly.
+
+
+### Foundation figure refresh
+
+`make paper-foundation-figures` renders main Figures 2–4 and 7, the extended
+parameter and baseline displays in the supplement, and the calibration-miss
+table. It reads the frozen `paper/numbers.json` and parameter-learning CSV.
+`prepare_foundation_plot_data.py` reconstructs plotting arrays for the fit and
+independent-assessment panels from the recorded draws and seeds. It verifies
+artifact hashes and reproduces the recorded summaries before writing an ignored
+cache under `work/foundation-figure-review/source`. It does not refit or run ODE
+experiments. `build_foundation_figures.py` renders from that cache and writes
+its source/font hashes alongside the ignored outputs under
+`paper/figures/out/foundation`. The full displays retain ten coordinates per
+parameter panel and all eight baseline features.
+
+`make paper-workflow-figure` compiles the TikZ source separately with LuaLaTeX
+and `fontspec`, using the same `FIGURE_FONT` as the other main figures. Optima
+must be installed, or supply another installed family with `FIGURE_FONT`.
+Both targets run as part of `paper-pdfs`. The manuscript itself still uses
+pdfLaTeX. Supply the recorded-source argument used by `paper-macros` when
+building from the reorganized analysis checkout.

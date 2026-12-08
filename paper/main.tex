@@ -84,14 +84,16 @@ parameter priors, while Bayesian population calibration retained uncertainty in
 patient variability and predictions. \chaserevision{Following calibration, 90\% posterior
 predictive intervals contained \PpcOverallCovered{} of the \PpcOverallTotal{}
 statistics used for fitting.}
-Paired simulations predicted improved CD8/Treg balance with GVAX plus low-dose
-cyclophosphamide for a posterior-median \GvaxFavorablePercent\% of patients.
-\NivoNeutralPercent\% were neutral to added nivolumab under a 20\% practical-change
-threshold. Independent assessment reproduced mean CD8 density but underestimated
+\chaserevision{Paired simulations compared early immune changes with later
+cancer control and tested whether stromal and myeloid interventions changed
+the benefit of adding GVAX to cyclophosphamide. Reducing collagen production
+increased the predicted vaccine benefit. An M1-directed macrophage shift
+reduced cancer burden while leaving the typical benefit of GVAX nearly
+unchanged.} Independent assessment reproduced mean CD8 density but underestimated
 central CD8 and macrophage densities and missed their positive association.
-These findings support an uncertainty-aware representation of PDAC heterogeneity
-and identify macrophage biology, cross-cell covariance, and alignment of modeled
-and measured observables as priorities for refinement.
+\chaserevision{The model connects PDAC heterogeneity to predicted treatment
+interactions and identifies macrophage abundance, cross-cell relationships and
+measurement definitions as priorities for refinement.}
 \end{abstract}
 
 \section{Introduction}
@@ -134,7 +136,7 @@ whole-cell vaccine, can induce tumor-antigen cross-priming and convert some PDAC
 tumors into immunogenic foci, while also exposing regulatory mechanisms that
 may constrain the resulting response
 \citep{thomas2004crosspriming,lutz2014gvax}. More recent studies have evaluated
-GVAX with low-dose cyclophosphamide and the addition of PD-1 blockade in
+GVAX with \chaserevision{low-dose cyclophosphamide (Cy)} and the addition of PD-1 blockade in
 resectable PDAC. Multi-omic analysis and an associated platform trial showed
 measurable remodeling of the tumor immune microenvironment, but also substantial
 variation across patients and treatment arms
@@ -159,16 +161,23 @@ generate biologically plausible patients and select or weight them to reproduce
 clinical population measurements
 \citep{allen2016virtual,cheng2022virtual}. For PDAC, this representation can
 connect stromal, myeloid, dendritic-cell, and T-cell measurements that are
-rarely available together. Because sparse cohort summaries cannot identify all
+rarely available together. \chaserevision{Paired simulations can also test
+whether changing a stromal or immune mechanism changes the benefit of a
+treatment. Comparing the same virtual patient under Cy alone and Cy+GVAX,
+with and without a mechanism change, separates an intervention's effect from
+its effect on vaccine benefit. This
+allows us to ask which mechanisms support or limit vaccination, in addition
+to describing how individual interventions change the tumor.} Because sparse cohort summaries cannot identify all
 parameters or their relationships, mechanistic evidence must constrain
 plausible variation and predictions must retain population uncertainty.
 
 QSP workflows distinguish data used to construct and calibrate a model from
 data used to test its predictions
 \citep{gadkar2016workflow}. Here, the intended use is to investigate
-heterogeneous, early immune remodeling and prioritize mechanistic hypotheses
-and measurements. Model evaluation therefore centers on immune-cell
-distributions, their joint behavior, and early tissue remodeling.
+\chaserevision{heterogeneous immune remodeling and investigate how stromal
+and myeloid interventions change the predicted benefit of vaccination. Model
+assessment uses immune-cell measurements, while paired mechanism experiments
+examine cancer control and treatment interactions.}
 
 The present model builds on a cumulative QSP lineage. The systemic model of \citet{wang2022macrophages} linked tumor
 growth, antigen presentation, T-cell dynamics, macrophage polarization,
@@ -189,8 +198,11 @@ GVAX with low-dose cyclophosphamide, with or without nivolumab. Targeted
 mechanistic experiments informed parameter distributions before the clinical
 data calibrated population characteristics. We describe this calibration using
 prior and posterior probability distributions for population parameters. We evaluated fit to the retained
-measurements, parameter learning, \chaserevision{paired treatment-induced immune remodeling}, and transfer of
-predicted immune-cell distributions and associations to an independent cohort.
+measurements and parameter learning. \chaserevision{We then used paired
+simulations to examine early immune remodeling, later cancer control, and how
+stromal and macrophage interventions changed the benefit of adding GVAX to
+cyclophosphamide.} We also assessed transfer of predicted immune-cell
+distributions and associations to an independent cohort.
 
 
 \section{Results}
@@ -246,7 +258,7 @@ patient.
 
 \begin{figure}[htbp]
 \centering
-\resizebox{0.985\linewidth}{!}{\input{figures/model_workflow.tex}}
+\includegraphics[width=0.985\linewidth]{figures/model_workflow.pdf}
 \caption{\chaserevision{PDAC model and evidence-to-population workflow. (A) The cumulative QSP
 model couples PDAC tumor dynamics to stromal and ECM remodeling,
 subtype-resolved dendritic cells, adaptive immunity and exhaustion, and myeloid
@@ -258,7 +270,8 @@ interaction map is provided in Supplementary Figure~\ref{supp-fig:detailed-model
 priors, while clinical PDAC cohorts define whole-model observables. These inputs
 are combined in a correlated \VariedParameters-parameter population prior, evaluated under
 \CalibrationScenarios{} scenarios, and calibrated with Bayes-VPop. Posterior virtual patients
-are then simulated in paired treatment scenarios.}}
+are then used for predictive checks, mechanism tests, and paired comparisons
+of treatments and biological interventions.}}
 \label{fig:model-workflow}
 \end{figure}
 \FloatBarrier
@@ -339,12 +352,13 @@ baseline dataset.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.99\linewidth]{figures/posterior_predictive_check.pdf}
-\caption{\chaserevision{Posterior predictive checks of fit to the whole-model calibration dataset.}
-(A) Each point represents one reported statistic, ordered by scenario. The
-vertical coordinate is the percentile of the observed value in its posterior
+\caption{\chaserevision{Posterior predictive checks of fit to the whole-model calibration dataset.
+(A) Each point represents one reported statistic, indexed and ordered by scenario.
+Its vertical coordinate is the percentile of the observed value in its posterior
 predictive distribution. The shaded region denotes the central 90\% interval.
-Red points fall outside that interval. (B) Coverage by scenario and overall. The
-dashed line marks the nominal 90\% level. Cy, cyclophosphamide.}
+Red points fall outside that interval and are identified in Supplementary
+Table~\ref{supp-tab:calibration-misses}. (B) Coverage by scenario and overall.
+The dashed line marks the nominal 90\% level. Cy, cyclophosphamide.}}
 \label{fig:posterior-predictive-check}
 \end{figure}
 \FloatBarrier
@@ -416,14 +430,16 @@ literature-supported population centers. A complete inventory is provided in
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.99\linewidth]{figures/parameter_learning.pdf}
-\caption{Prior-to-posterior learning in the calibrated population. The ten
-most informative coordinates are shown separately for (A) population centers
+\caption{\chaserevision{Prior-to-posterior learning in the calibrated population.
+The six most informative coordinates are shown separately for (A) population centers
 and (B) between-patient log widths, ranked within each panel by the absolute
 posterior mean shift plus nonnegative variance contraction. Coordinates are
 centered and scaled by their marginal prior standard deviations. Points and
 bars show posterior medians and 90\% intervals. The gray band is the marginal
-prior 90\% interval and the dashed vertical line is the prior mean. All \EstimatedParameters{} estimated parameters are
-reported in \chaserevision{Supplementary Table~\ref{supp-tab:posterior-parameter-learning}}.}
+prior 90\% interval and the dashed vertical line is the prior mean.
+Supplementary Figure~\ref{supp-fig:parameter-learning-full} shows ten coordinates
+per panel. All \EstimatedParameters{} estimated parameters are reported in
+Supplementary Table~\ref{supp-tab:posterior-parameter-learning}.}}
 \label{fig:parameter-learning}
 \end{figure}
 \FloatBarrier
@@ -448,7 +464,8 @@ describe variation among patients, while these posterior intervals describe
 uncertainty about the population distribution.}
 
 \chaserevision{Virtual patients also differed in CD8 exhaustion, macrophage
-balance, and stromal composition (Figure~\ref{fig:baseline-heterogeneity}).
+balance, and stromal composition (Figure~\ref{fig:baseline-heterogeneity};
+Supplementary Figure~\ref{supp-fig:baseline-heterogeneity-full}).
 The patient 10th--90th percentile range was
 \BaselineTerminalExhaustedQTenPercent--\BaselineTerminalExhaustedQNinetyPercent\%
 for the terminally exhausted fraction of CD8 cells,
@@ -470,15 +487,16 @@ patients to examine how treatment changed their tumor immune environment.}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.99\linewidth]{figures/baseline_heterogeneity.pdf}
-\caption{Biological heterogeneity in the diagnosed PDAC population. Immune,
-myeloid, and stromal features are evaluated at the untreated diagnosis baseline
+\caption{\chaserevision{Biological heterogeneity in the diagnosed PDAC population.
+Immune, myeloid, and stromal features are evaluated at the untreated diagnosis baseline
 (day 0). Diameter growth is calculated over the subsequent untreated trajectory
 through day 90. Each row is a patient-level quantile within a posterior
 population. Points show the posterior median of that population quantile, and
-horizontal bars show its 90\% posterior interval across \chaserevision{posterior draws}.
-Patients are summarized within each \chaserevision{posterior population} and are not pooled across
-posterior populations. cDC, conventional dendritic cell; CAF,
-cancer-associated fibroblast.}
+horizontal bars show its 90\% posterior interval across posterior draws.
+Patients are summarized within each posterior population and are not pooled across
+populations. Supplementary Figure~\ref{supp-fig:baseline-heterogeneity-full}
+also includes terminally exhausted CD8 and mature dendritic-cell fractions.
+CAF, cancer-associated fibroblast.}}
 \label{fig:baseline-heterogeneity}
 \end{figure}
 \FloatBarrier
@@ -491,7 +509,7 @@ resection was accompanied by cancer-cell control. At day 21, GVAX plus low-dose
 cyclophosphamide increased the fraction of tumor-tissue cells that were CD8 T
 cells relative to untreated progression,
 while Treg and exhausted-CD8 fractions changed little. Adding nivolumab produced
-little further change in immune composition (Figure~\ref{fig:treatment-response}).
+little further change in immune composition (Figure~\ref{fig:treatment-response}A).
 To separate vaccine effects from those of cyclophosphamide, we also compared
 Cy+GVAX with Cy alone. Adding GVAX to Cy produced a typical
 \FinalGvaxCancerDayTwentyOne\% reduction in live cancer cells. Adding nivolumab
@@ -508,7 +526,8 @@ across the \PosteriorPopulationDraws{} posterior populations
 (Supplementary Table~\ref{supp-tab:final-treatment-cancer-control}).
 By day 90, the median cancer-cell reduction reached
 \FinalGvaxCancerDayNinety\% for GVAX added to Cy and
-\FinalNivoCancerDayNinety\% for nivolumab added to Cy+GVAX.
+\FinalNivoCancerDayNinety\% for nivolumab added to Cy+GVAX
+(Figure~\ref{fig:treatment-response}B).
 Longer follow-up therefore revealed larger cancer-control effects than were
 apparent at the day-21 immune assessment.}
 
@@ -579,17 +598,21 @@ volume (Supplementary Table~\ref{supp-tab:exact-treatment-summary})}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.99\linewidth]{figures/treatment_response.pdf}
-\caption{GVAX plus low-dose cyclophosphamide shifts the modeled tumor
-immune composition toward higher CD8 representation, with little additional
-change after adding nivolumab at day 21. (A--C) Patient 10th
-percentile, median, and 90th percentile for tumor CD8, Treg, and exhausted-CD8
-fractions in each arm. All three fractions use the modeled total
-number of cells in the tumor tissue as the denominator, approximating the
-measured total of nucleated cells. Points and bars show posterior medians and 90\%
-intervals. (D) Posterior-mean fractions of patients whose CD8/Treg ratio
-decreased by more than 20\%, remained within $\pm20\%$, or increased by more than
-20\% from diagnosis to day 21.}
+\includegraphics[width=0.99\linewidth]{figures/treatment_overview.pdf}
+\caption{\chaserevision{Early immune changes, later cancer control and the
+contribution of CD8 killing. (A) Patient-median CD8, Treg and exhausted-CD8
+fractions at day 21 under untreated progression, Cy+GVAX and added nivolumab.
+Fractions use all modeled cells in tumor tissue as the denominator. (B) Paired
+cancer-cell reductions from adding GVAX to Cy and nivolumab to Cy+GVAX at days
+21 and 90. Day-90 projections leave tumors in place and retain the original
+doses and timing. (C) Day-90 cancer-cell reduction from adding nivolumab in
+the original model and with PD-1 inhibition of CD8 killing held at the matched
+Cy+GVAX level, retaining nivolumab's other actions. Points summarize patient
+medians across \PosteriorPopulationDraws{} fitted populations, and bars span
+the middle 90\% of population medians. A retains the original immune-analysis
+cohort, while B and C use the respective final treatment and mechanism cohorts
+(Supplementary Sections~\ref{supp-sec:exact-treatment-simulations}
+and~\ref{supp-sec:final-nivolumab-tests}). Cy, cyclophosphamide.}}
 \label{fig:treatment-response}
 \end{figure}
 \FloatBarrier
@@ -615,7 +638,8 @@ explained this benefit. We kept PD-1 inhibition of CD8-mediated killing at the
 level in the matched Cy+GVAX arm, while retaining nivolumab's other actions.
 The typical day-90 cancer-cell reduction then fell from
 \FinalNivoMechanismOriginalReduction\% to
-\FinalNivoMechanismKillingHeldReduction\%.
+\FinalNivoMechanismKillingHeldReduction\%
+(Figure~\ref{fig:treatment-response}C).
 Most of the predicted cancer benefit therefore relied on removing PD-1
 inhibition of CD8 killing.}
 
@@ -643,13 +667,120 @@ cancer-cell reduction increased from \FinalStromaCollagenCancerReduction\% to
 competing effects: improved access to cancer cells was accompanied by weaker
 restraint on their growth.}
 
-\chaserevision{We also asked whether reducing collagen changed the benefit of
-vaccination. We compared Cy+GVAX with Cy alone under both original and halved
-collagen production. At day 90, adding GVAX produced a typical
+\chaserevision{We next asked how collagen reduction affected the additional
+cancer control provided by vaccination. Collagen reduction slightly increased
+cancer cells under Cy alone but decreased them under Cy+GVAX. We compared
+Cy+GVAX with Cy alone under both original and halved collagen production to
+test how the added vaccine benefit changed. At day 90, adding GVAX produced a typical
 \FinalStromaGvaxOriginalReduction\% cancer-cell reduction with original collagen
 production and a \FinalStromaGvaxCollagenReduction\% reduction when production
-was halved (Supplementary Table~\ref{supp-tab:final-stroma}). Reducing collagen production therefore increased the predicted benefit of
+was halved (Figure~\ref{fig:intervention-matrix}A,B; Supplementary
+Table~\ref{supp-tab:final-vaccine-effects}). Reducing collagen production therefore increased the predicted benefit of
 vaccination.}
+
+\Needspace{22\baselineskip}
+\subsection{\chaserevision{Changing fibroblast state also changes support for cancer growth}}
+\label{sec:caf-growth-support}
+
+\chaserevision{Our model gives CAFs a role in supporting cancer growth
+separate from their effects through collagen and immune regulation. Each CAF
+state contributes to the number of cancer cells the tumor can sustain. The
+prior assigns a larger contribution per myofibroblastic CAF (myCAF) than per
+inflammatory CAF (iCAF) or antigen-presenting CAF (apCAF). These relative
+weights are modeling assumptions informed by CAF functions, rather than
+measured differences in cancer-growth support, and can vary during inference.
+We therefore asked how changing CAF state affected cancer control under this
+model setup.}
+
+\chaserevision{We increased transitions from myCAFs to iCAFs and decreased the
+reverse transition, then tested the opposite shift. Under Cy+GVAX, shifting toward iCAFs produced a typical
+\FinalCafShiftReduction\% reduction in cancer cells at day 90 compared with
+the same patients receiving Cy+GVAX without the CAF shift. The shift toward myCAFs instead increased cancer cells by
+\FinalCafReverseIncrease\%
+(Figure~\ref{fig:intervention-matrix}A; Supplementary
+Table~\ref{supp-tab:final-caf}). Changing fibroblast state could
+therefore either improve or worsen predicted cancer control.}
+
+\chaserevision{We next asked whether reduced fibroblast support for cancer
+growth helped explain the benefit of the iCAF-directed shift. We repeated
+the shift while keeping the direct CAF contribution to cancer-growth capacity
+at its original level over
+time, allowing fibroblast states, collagen and immune processes to change.
+The typical cancer-cell reduction fell from \FinalCafShiftReduction\% to
+\FinalCafSupportHeldReduction\%
+(Supplementary Table~\ref{supp-tab:final-caf}). Reduced fibroblast support for
+cancer growth therefore accounted for part of the predicted benefit of changing
+CAF state.}
+
+\chaserevision{We also asked whether CAF-state changes altered the added
+benefit of vaccination. The iCAF-directed shift reduced cancer cells under Cy
+alone as well as Cy+GVAX. Adding GVAX produced a typical
+\FinalVaccineCafOriginalReduction\% cancer-cell reduction without the shift and
+a \FinalVaccineCafICafReduction\% reduction with it at day 90. The reverse
+shift toward myCAFs weakened the added vaccine benefit
+(Figure~\ref{fig:intervention-matrix}B; Supplementary
+Table~\ref{supp-tab:final-vaccine-effects}). CAF state therefore affected both
+cancer burden under Cy alone and the additional benefit of vaccination.}
+
+\subsection{\chaserevision{Reducing recruitment and shifting macrophages toward M1 have opposite effects}}
+\label{sec:macrophage-interventions}
+
+\chaserevision{In the model, M1-like macrophages can kill cancer cells, whereas
+M2-like macrophages suppress T-cell function. We therefore asked whether
+reducing macrophage recruitment affected cancer control differently from
+shifting macrophages toward the M1 state. We assume that newly recruited macrophages enter
+the M1 state and can later become M2 cells. Reducing recruitment therefore
+limits the supply of both cancer-killing M1 cells and suppressive M2 cells. We compared a 90\% reduction in the recruitment coefficient with
+a fourfold increase in the rate coefficient for transitions from M2 to M1,
+keeping each patient's starting tumor and Cy+GVAX schedule unchanged. These
+tests compared reducing the supply of macrophages with changing the state of
+cells already present.}
+
+\chaserevision{At day 90, reducing recruitment produced a typical
+\FinalMacRecruitmentIncrease\% increase in cancer cells compared with the same
+patients receiving Cy+GVAX without the recruitment change. The M1-directed
+shift instead produced a \FinalMacMOneShiftReduction\% reduction
+(Figure~\ref{fig:intervention-matrix}A; Supplementary
+Table~\ref{supp-tab:final-macrophages}). Reducing recruitment
+lowered both M1 and M2 counts, whereas shifting cells toward M1 lowered M2
+counts while increasing M1 counts. These opposite cancer effects show why the
+assumed route of macrophage recruitment matters: reducing recruitment also
+limits the supply of cancer-killing cells.}
+
+\Needspace{10\baselineskip}
+\chaserevision{We then asked whether the M1-directed shift made vaccination
+more effective or provided a benefit also present under Cy alone. It reduced
+cancer cells in both drug arms. At day 90, the typical cancer-cell reduction
+from adding GVAX was \FinalVaccineMacOriginalReduction\% without a macrophage
+intervention and \FinalVaccineMacMOneReduction\% with the M1-directed shift.
+Reducing recruitment lowered the added-GVAX benefit to
+\FinalVaccineMacRecruitmentReduction\%
+(Figure~\ref{fig:intervention-matrix}B; Supplementary
+Table~\ref{supp-tab:final-vaccine-effects}). The M1-directed
+shift thus improved cancer control while leaving the typical added benefit of
+vaccination nearly unchanged.}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.99\linewidth]{figures/intervention_matrix.pdf}
+\caption{\chaserevision{Paired intervention and vaccination effects at day 90.
+(A) Cancer-cell reduction from each mechanism intervention relative to the
+same patients without it, under Cy alone (gray circles) and Cy+GVAX (blue
+squares). (B) Change in the cancer-cell percentage reduction from adding GVAX
+to Cy, comparing vaccination benefit with versus without the mechanism
+intervention. This change is calculated within each patient before taking
+medians and is reported in percentage points. It therefore differs from
+subtracting separately summarized vaccination effects. Rightward indicates
+greater cancer-cell reduction in A and greater added-GVAX benefit in B. Points
+summarize patient medians across \PosteriorPopulationDraws{} fitted populations,
+and bars span the middle 90\% of population medians. All branches share each
+patient's diagnosis state and retain the original treatment doses and timing.
+Intervention strengths and numerical screening are described in Supplementary
+Sections~\ref{supp-sec:final-stroma-tests}, \ref{supp-sec:final-caf-tests}
+and~\ref{supp-sec:final-macrophage-tests}. Cy, cyclophosphamide.}}
+\label{fig:intervention-matrix}
+\end{figure}
+\FloatBarrier
 
 \subsection{An independent cohort reveals macrophage and cross-cell covariance mismatches}
 
@@ -696,14 +827,16 @@ tendency for CD8-rich tumors to also be macrophage-rich.}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.99\linewidth]{figures/external_sivakumar.pdf}
-\caption{Independent assessment against digitized data from
-\citet{sivakumar2025immune}. (A) Paired CD8-positive and CD163-positive
-densities from Figure~6a. (B) A representative posterior-predictive cohort of
+\caption{\chaserevision{Independent assessment against digitized data from
+\citet{sivakumar2025immune}. (A) Observed CD8-positive and CD163-positive
+cell densities from their Figure~6a. (B) A representative simulated cohort of
 the same size. Modeled M2 density is reconstructed from total TAM and M1/M2.
-(C) Observed summaries (black diamonds) and 90\% posterior-predictive intervals
-\chaserevision{(blue). Orange intervals map observed CD163 to total modeled TAM.} The
-\ExternalDigitizedPairs{} digitized pairs yield approximate summaries. Scatter
-axes show the central 99\% of pooled values.}
+(C) Observed summaries (black diamonds) and modeled medians with 90\%
+posterior-predictive intervals. Blue intervals use modeled CD8 or M2 density.
+Orange intervals compare observed CD163 density with total modeled TAM.
+The \ExternalDigitizedPairs{} digitized pairs yield approximate summaries.
+Scatter axes show the central 99\% of pooled values.
+SD, standard deviation; Q1 and Q3, first and third quartiles; TAM, tumor-associated macrophage.}}
 \label{fig:external-sivakumar}
 \end{figure}
 \FloatBarrier
@@ -720,11 +853,22 @@ within 90\% posterior predictive intervals despite their origin in multiple
 studies, assays, and measurement scales. Second, calibration preserved most
 literature-informed population centers but increased patient-level variation
 across many mechanisms, with the strongest width changes in macrophage,
-T-cell-trafficking, exhaustion, and dendritic-cell processes. Third, full-QSP
-paired simulations projected that GVAX improves CD8/Treg balance for most
-patients at day 21, whereas adding nivolumab produces little further shift.
-The calibrated population thereby connects stromal and immune states that vary
-jointly across patients.
+T-cell-trafficking, exhaustion, and dendritic-cell processes. \chaserevision{Third, paired simulations connected early immune changes to
+later cancer control and examined how stromal and myeloid interventions changed
+the added benefit of vaccination. The fitted population therefore supports
+questions about both patient variation and interactions between treatment and
+the tumor microenvironment.}
+
+\chaserevision{The paired experiments distinguish an intervention's effect
+on cancer burden from its effect on treatment benefit. Comparing Cy+GVAX with
+Cy alone within each intervention tests whether the added vaccine benefit
+changes, while retaining the same starting tumor for each virtual patient.
+Reducing collagen production increased the predicted benefit of adding
+GVAX, despite competing effects on immune access and cancer-growth restraint. The
+M1-directed macrophage shift instead reduced cancer burden under both Cy alone
+and Cy+GVAX, with little change in the typical added vaccine benefit. These
+comparisons distinguish interventions that improve cancer control across both
+drug arms from those that also increase what vaccination achieves.}
 
 Wide distributions of
 CD8/Treg balance and T-cell exhaustion coexist with variation in macrophage

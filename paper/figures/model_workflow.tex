@@ -6,19 +6,19 @@
 \definecolor{PDACBlue}{HTML}{2166C1}
 
 \begin{tikzpicture}[
-  font=\rmfamily\scriptsize,
+  font=\rmfamily\footnotesize,
   text=FigInk,
   >={Latex[length=2mm]},
   module/.style={draw=FigInk, rounded corners=2pt, minimum height=1.55cm,
     align=center, inner sep=5pt, line width=0.65pt},
   inherited/.style={draw=InheritedInk, fill=InheritedFill, text=InheritedInk},
   pdac/.style={draw=PDACBlue, fill=PDACBlue!3, text=PDACBlue},
-  core/.style={module, inherited, text width=3.25cm},
-  stroma/.style={module, pdac, text width=3.25cm},
-  immune/.style={module, inherited, text width=3.25cm},
-  myeloid/.style={module, inherited, text width=3.25cm},
+  core/.style={module, inherited, text width=3.4cm},
+  stroma/.style={module, pdac, text width=3.4cm},
+  immune/.style={module, inherited, text width=3.4cm},
+  myeloid/.style={module, inherited, text width=3.4cm},
   treatment/.style={module, inherited,
-    text width=2.45cm, minimum height=1.18cm},
+    text width=2.6cm, minimum height=1.18cm},
   workflowbox/.style={module, draw=PDACBlue!70, fill=PDACBlue!4,
     text=InheritedInk},
   flowbox/.style={workflowbox,
@@ -37,10 +37,10 @@
 ]
 
 % Panel A: mechanistic organization.
-\node[anchor=west, font=\rmfamily\bfseries\small] at (-7.9,5.85) {(A) PDAC extensions to the inherited QSP framework};
+\node[anchor=west, font=\rmfamily\bfseries\normalsize] at (-7.9,6.5) {(A) PDAC extensions to the inherited QSP framework};
 % Give the panel title room above the highest diagram node.
 \begin{scope}[yshift=-6mm]
-\node[anchor=west, align=left, font=\rmfamily\scriptsize] at (-7.9,4.65)
+\node[anchor=west, align=left, font=\rmfamily\footnotesize] at (-7.9,4.65)
   {\textcolor{InheritedInk}{Inherited mechanisms}\\[3pt]
    \textcolor{PDACBlue}{PDAC additions or extensions}};
 
@@ -57,7 +57,7 @@
   \textnormal{-}\ collagen mechanics\\
   \textnormal{-}\ immune exclusion
   \end{tabular}};
-\node[immune, pdac] (dc) at (0,4.70) {\textbf{cDC1 and cDC2}\\[1.5pt]
+\node[immune, pdac] (dc) at (0,5.1) {\textbf{cDC1 and cDC2}\\[1.5pt]
   \begin{tabular}{@{}l@{}}
   \textnormal{-}\ recruitment\\
   \textnormal{-}\ maturation\\
@@ -71,7 +71,7 @@
   \textnormal{-}\ tumor-cell killing\\
   \textcolor{PDACBlue}{\textnormal{-}\ niches and exhaustion}
   \end{tabular}};
-\node[myeloid, text width=3.45cm] (myeloid) at (0,-0.70) {\textbf{Myeloid regulation}\\[1.5pt]
+\node[myeloid, text width=3.75cm] (myeloid) at (0,-1.05) {\textbf{Myeloid regulation}\\[1.5pt]
   \begin{tabular}{@{}l@{}}
   \textnormal{-}\ M1, M2, and MDSC\\
   \textcolor{PDACBlue}{\textnormal{-}\ stromal coupling}\\
@@ -90,19 +90,19 @@
 \draw[arrow, draw=PDACBlue] (caf.south east) to[bend right=9] (myeloid.west);
 \draw[arrow, draw=InheritedInk] (myeloid.east) to[bend right=9] (tcell.south west);
 
-\node[treatment, pdac, text width=2.75cm] (gvax) at (-4.90,-2.45)
+\node[treatment, pdac, text width=2.9cm] (gvax) at (-4.90,-2.45)
   {\textbf{GVAX}\\[1.5pt]
   \begin{tabular}{@{}l@{}}
   \textnormal{-}\ injection-site depot\\
   \textnormal{-}\ antigen handoff\\
   \textnormal{-}\ T-cell priming
   \end{tabular}};
-\node[treatment, pdac, text width=2.85cm] (cy) at (3.20,-3.10) {\textbf{Cyclophosphamide}\\[1.5pt]
+\node[treatment, pdac, text width=3.05cm] (cy) at (3.20,-3.35) {\textbf{Cyclophosphamide}\\[1.5pt]
   \begin{tabular}{@{}l@{}}
   \textnormal{-}\ acute Treg loss\\
   \textnormal{-}\ durable suppression
   \end{tabular}};
-\node[treatment] (nivo) at (6.30,-3.10) {\textbf{Nivolumab}\\[1.5pt]
+\node[treatment] (nivo) at (6.55,-3.35) {\textbf{Nivolumab}\\[1.5pt]
   \begin{tabular}{@{}l@{}}
   \textnormal{-}\ PD-1 blockade\\
   \textnormal{-}\ reinvigoration
@@ -134,19 +134,19 @@
   node[edgelabel, below, sloped] {suppression} (tcell.south west);
 
 % Keep the workflow panel clear of the lowered treatment blocks.
-\begin{scope}[yshift=-8mm]
+\begin{scope}[yshift=-11mm]
 \draw[NeutralBorder!45, line width=0.45pt] (-8.0,-3.35) -- (8.0,-3.35);
 
 % Panel B: evidence-to-population workflow.
-\node[anchor=west, font=\rmfamily\bfseries\small] at (-8.0,-3.85) {(B) Evidence-to-population workflow};
+\node[anchor=west, font=\rmfamily\bfseries\normalsize] at (-8.0,-3.85) {(B) Evidence-to-population workflow};
 
-\node[priorbox, text width=2.75cm] (submodel) at (-6.65,-5.25)
+\node[priorbox, text width=3.0cm] (submodel) at (-6.65,-5.1)
   {\textbf{Submodel evidence}\\[1.5pt]
   \begin{tabular}{@{}l@{}}
   \textnormal{-}\ \SubmodelEvidenceTargets{} targets\\
   \textnormal{-}\ \SubmodelPriorMarginals{} prior marginals
   \end{tabular}};
-\node[flowbox, text width=2.55cm] (clinical) at (-6.65,-7.25)
+\node[flowbox, text width=3.0cm] (clinical) at (-6.65,-7.65)
   {\textbf{Clinical PDAC evidence}\\[1.5pt]
   \begin{tabular}{@{}l@{}}
   \textnormal{-}\ \CalibrationStudies{} studies\\
@@ -162,7 +162,7 @@
   \textnormal{-}\ patient widths\\
   \textnormal{-}\ latent axes
   \end{tabular}};
-\node[flowbox, text width=2.4cm] (scenarios) at (0.35,-6.25)
+\node[flowbox, text width=2.5cm] (scenarios) at (0.35,-6.25)
   {\textbf{QSP scenarios}\\[1.5pt]
   \begin{tabular}{@{}l@{}}
   \textnormal{-}\ baseline\\
@@ -177,12 +177,14 @@
   \textnormal{-}\ emulators\\
   \textnormal{-}\ reduced space
   \end{tabular}};
-\node[fitbox, text width=2.55cm] (posterior) at (6.55,-6.25)
+\node[fitbox, text width=2.65cm] (posterior) at (6.55,-6.25)
   {\textbf{Posterior analysis}\\[1.5pt]
   \begin{tabular}{@{}l@{}}
   \textnormal{-}\ virtual patients\\
   \textnormal{-}\ predictive checks\\
-  \textnormal{-}\ paired treatments
+  \textnormal{-}\ mechanism tests\\
+  \textnormal{-}\ treatment\\
+  \phantom{\textnormal{-}\ }interactions
   \end{tabular}};
 
 \draw[arrow] (submodel.east) -- (prior.west);
