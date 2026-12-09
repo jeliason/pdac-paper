@@ -293,20 +293,10 @@ contributed \BaselineStatistics{} statistics from \BaselineCohorts{} cohorts. Un
 \ProgressionStatistics{} tumor-growth statistics. The neoadjuvant evidence comprised
 \GvaxStatistics{} statistics from the GVAX arm and \CombinationStatistics{} from the GVAX plus nivolumab arm of the same randomized
 platform study. Baseline calibration therefore draws on multiple studies,
-whereas treatment calibration is concentrated in one small trial. Together,
-these sources define calibration targets across untreated disease, progression,
-and treatment-induced immune remodeling.
-
-The dataset spans immune and stromal composition, collagen, soluble mediators,
-circulating CD8 abundance, and tumor growth. Fractions were the most common
-target type (\FractionTargets{} of \CalibrationTargets), followed by densities
-(\DensityTargets), concentrations (\ConcentrationTargets), ratios
-(\RatioTargets), and a diameter-change rate (\GrowthTargets). Multiplex
-immunohistochemistry supplied \MihcTargets{} targets, flow cytometry
-\FlowTargets{}, multiplex immunoassays and immunofluorescence
-\ImmunoassayTargets{} each, and three imaging modalities \ImagingTargets{} each.
-Their denominators, units, sampling regions, and definitions were harmonized to
-model observables.
+whereas treatment calibration is concentrated in one small trial. \chaserevision{The dataset
+spans immune and stromal composition, collagen, soluble mediators, circulating
+CD8 abundance, and tumor growth. Fractions were the most common target type
+(\FractionTargets{} of \CalibrationTargets{}).}
 
 Published evidence also differed in how population variation was reported.
 \chaserevision{Of the \CalibrationStatistics{} reported statistics used for calibration, \QuantileStatisticRows{} were quantiles.} The remainder comprised
@@ -341,10 +331,7 @@ baseline immune and stromal phenotypes.}
 
 \chaserevision{We initially evaluated the calibrated model against the same data used to
 fit it. We generated virtual cohorts matching each study's sample size and
-calculated the same reported
-summary statistics. Summaries from one cohort
-used the same virtual patients, and published and simulated values underwent
-the same transformations before comparison.}
+calculated the same reported summary statistics.}
 Across \PosteriorPopulationDraws{} \chaserevision{posterior draws} sampled evenly
 from the \chaserevision{\PosteriorEnsembles{} independent runs of the Bayesian fitting procedure},
 \PpcOverallCovered{} of
@@ -372,16 +359,14 @@ The dashed line marks the nominal 90\% level. Cy, cyclophosphamide.}}
 
 \subsubsection*{\chaserevision{Changes in population parameters}}
 
-Calibration was joint rather than module-by-module. All \CalibrationStatistics{}
+Calibration was joint rather than module-by-module, meaning that all \CalibrationStatistics{}
 clinical statistics entered one likelihood. \chaserevision{We simulated each
 virtual patient using all \VariedParameters{} varying parameters together,
 then calculated cohort summary statistics for comparison with the clinical
-data.} \chaserevision{Calibration adjusted both typical parameter values and
-the extent of variation among virtual patients.}
-\chaserevision{Each posterior draw specifies population parameters that define
-a distribution of virtual patients. Variation among patients within that
-population represents heterogeneity, while differences across posterior draws
-represent uncertainty about the population.}
+data.} \chaserevision{Calibration estimated typical parameter values and how
+much they vary from patient to patient. Each posterior draw describes one
+plausible population. Patients differ within each population, and differences
+between populations show what remains uncertain after fitting the model.}
 
 The \chaserevision{clinical calibration data} did not move all parameters uniformly away from their
 literature-informed priors (Figure~\ref{fig:parameter-learning}). Of the
@@ -457,18 +442,9 @@ Supplementary Table~\ref{supp-tab:posterior-parameter-learning}.}}
 translated into differences in tumor immune and stromal composition at
 diagnosis (day 0).} The calibrated population retained substantial immune,
 myeloid, and stromal heterogeneity
-(Figure~\ref{fig:baseline-heterogeneity}). For a typical posterior population,
-the patient-level 10th percentile, median, and 90th percentile of the CD8/Treg
-ratio at this baseline were \BaselineCDEightTregQTen, \BaselineCDEightTregMedian, and
-\BaselineCDEightTregQNinety, respectively. Uncertainty
-about these population features also remained appreciable: the 90\% posterior
-interval was \BaselineCDEightTregQTenLower--\BaselineCDEightTregQTenUpper{} for the
-patient 10th percentile,
-\BaselineCDEightTregMedianLower--\BaselineCDEightTregMedianUpper{} for the population
-median, and \BaselineCDEightTregQNinetyLower--\BaselineCDEightTregQNinetyUpper{} for the
-patient 90th percentile. \chaserevision{As discussed above, patient percentiles
-describe variation among patients, while these posterior intervals describe
-uncertainty about the population distribution.}
+(Figure~\ref{fig:baseline-heterogeneity}). \chaserevision{In a typical fitted
+population, the CD8/Treg ratio ranged from \BaselineCDEightTregQTen{} to
+\BaselineCDEightTregQNinety{} across the middle 80\% of patients.}
 
 \chaserevision{Virtual patients also differed in CD8 exhaustion, macrophage
 balance, and stromal composition (Figure~\ref{fig:baseline-heterogeneity};
@@ -535,8 +511,8 @@ By day 90, the median cancer-cell reduction reached
 \FinalGvaxCancerDayNinety\% for GVAX added to Cy and
 \FinalNivoCancerDayNinety\% for nivolumab added to Cy+GVAX
 (Figure~\ref{fig:treatment-response}B).
-Longer follow-up therefore revealed larger cancer-control effects than were
-apparent at the day-21 immune assessment.}
+Both reductions were larger than at day 21 but still modest. They compare
+successive treatment steps, each against a different control.}
 
 \chaserevision{We next asked whether nivolumab produced a similar cancer-cell reduction
 across the fitted populations or whether its benefit varied substantially. At day 90, the typical cancer-cell reduction from adding nivolumab
@@ -549,14 +525,13 @@ across populations.}
 
 \begin{table}[htbp]
 \centering
-\caption{Biological endpoints and reporting hierarchy. Primary
-immune endpoints are pharmacodynamic measures of tumor-microenvironment
-\chaserevision{remodeling.} All treatment contrasts
+\caption{\chaserevision{Model outcomes, comparisons, and time points.} All treatment contrasts
 are paired within virtual patient. $U$ denotes untreated progression, $G$ denotes
 GVAX plus low-dose cyclophosphamide, and $N$ denotes GVAX plus low-dose
 cyclophosphamide plus nivolumab. \chaserevision{For the day-21 immune analyses,
 $\Delta_G=\log_2(B_G/B_U)$ and $\Delta_N=\log_2(B_N/B_G)$ denote the paired
-CD8/Treg contrasts.}}
+CD8/Treg contrasts. Day-90 results are model projections with no resection
+or additional doses.}}
 \label{tab:biological-endpoints}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -567,12 +542,12 @@ Endpoint & Definition & Scenario and time \\
 \midrule
 \multicolumn{3}{@{}l}{\textbf{Primary treatment endpoints}} \\
 \addlinespace[2pt]
-Immune remodeling & $f_8$, $f_R$, and
-$f_{8,\mathrm{exh}}$ from Equation~\ref{eq:primary-immune-endpoints}
-& $G$ and $N$ at resection, day 21 \\
+Immune remodeling & \chaserevision{Fractions of modeled nucleated tumor-tissue
+cells that are total CD8 T cells, Tregs, or exhausted CD8 T cells}
+& \chaserevision{$U$, $G$, and $N$ at day 21 (scheduled resection in the treatment arms)} \\
 \midrule[0.3pt]
-CD8/Treg balance & $B=N_8/N_R$ and the paired
-log$_2$ contrasts in Equation~\ref{eq:primary-paired-contrasts} & $G$ versus
+CD8/Treg balance & \chaserevision{Ratio of total CD8 T cells to Tregs and its
+within-patient log$_2$ fold change between scenarios} & $G$ versus
 $U$, and $N$ versus $G$, day 21 \\
 \midrule
 \multicolumn{3}{@{}l}{\textbf{Baseline and mechanistic summaries}} \\
@@ -582,7 +557,7 @@ progenitor- and terminal-exhausted fractions of total CD8; M1/M2 ratio; mature
 cDC fraction; collagen fraction; iCAF fraction of CAFs; untreated diameter
 growth & Diagnosis, day 0; growth from the untreated trajectory \\
 \midrule[0.3pt]
-Treatment mechanism & Paired changes in exhausted CD8
+Treatment mechanism \chaserevision{(early immune and stromal changes)} & Paired changes in exhausted CD8
 composition, M1/M2 ratio, cDC abundance and maturation, collagen fraction, and
 CAF composition & $G$ versus $U$, and $N$ versus $G$, day 21 \\
 \midrule
@@ -597,7 +572,15 @@ versus $\Delta_G$ and $\Delta_N$ at day 21 \\
 Tumor burden & \chaserevision{Live cancer-cell contrasts
 (Supplementary Table~\ref{supp-tab:final-treatment-cancer-control}) and tumor
 volume (Supplementary Table~\ref{supp-tab:exact-treatment-summary})}
-& \chaserevision{Cancer cells: days 21 and 90; volume: day 21} \\
+& \chaserevision{Cancer cells: adding GVAX to Cy or nivolumab to $G$, days 21
+and 90. Volume: day 21 in the original treatment comparisons.} \\
+\midrule[0.3pt]
+\chaserevision{Mechanistic interventions} &
+\chaserevision{Live cancer-cell counts after changing CD8 killing, collagen
+production, CAF state, or macrophage recruitment or state. Tumor volume was
+also assessed after reducing collagen production.} &
+\chaserevision{Matched simulations with and without the mechanism change,
+day 90. Vaccination effects compare Cy alone with $G$.} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -610,16 +593,17 @@ volume (Supplementary Table~\ref{supp-tab:exact-treatment-summary})}
 contribution of CD8 killing. (A) Patient-median CD8, Treg and exhausted-CD8
 fractions at day 21 under untreated progression, Cy+GVAX and added nivolumab.
 Fractions use all modeled cells in tumor tissue as the denominator. (B) Paired
-cancer-cell reductions from adding GVAX to Cy and nivolumab to Cy+GVAX at days
-21 and 90. Day-90 projections leave tumors in place and retain the original
+reductions in live cancer cells at days 21 and 90. The two colors use different
+controls: blue compares Cy+GVAX with Cy alone, and orange compares
+Cy+GVAX+nivolumab with Cy+GVAX. Each reduction is relative to its own control.
+Day-90 projections leave tumors in place and retain the original
 doses and timing. (C) Day-90 cancer-cell reduction from adding nivolumab in
 the original model and with PD-1 inhibition of CD8 killing held at the matched
 Cy+GVAX level, retaining nivolumab's other actions. Points summarize patient
 medians across \PosteriorPopulationDraws{} fitted populations, and bars span
-the middle 90\% of population medians. A retains the original immune-analysis
-cohort, while B and C use the respective final treatment and mechanism cohorts
-(Supplementary Sections~\ref{supp-sec:exact-treatment-simulations}
-and~\ref{supp-sec:final-nivolumab-tests}). Cy, cyclophosphamide.}}
+the middle 90\% of population medians. The original-model point in C uses
+the same treatment comparison as the day-90 orange point in B.
+Cy, cyclophosphamide.}}
 \label{fig:treatment-response}
 \end{figure}
 \FloatBarrier
@@ -628,8 +612,9 @@ and~\ref{supp-sec:final-nivolumab-tests}). Cy, cyclophosphamide.}}
 \subsection{\chaserevision{CD8 numbers alone do not explain predicted cancer control}}
 \label{sec:nivolumab-killing}
 
-\chaserevision{Adding nivolumab improved later cancer control despite little change
-in functional CD8 numbers. We therefore asked whether this benefit came mainly
+\chaserevision{At day 90, adding nivolumab to Cy+GVAX produced a modest
+additional reduction in live cancer cells (Figure~\ref{fig:treatment-response}B).
+We asked whether this reduction came mainly
 from stronger CD8-mediated killing. We compared
 matched Cy+GVAX simulations with and without nivolumab, measuring average
 functional CD8 numbers and CD8-mediated killing over the 90 days. Adding nivolumab produced a typical
@@ -647,7 +632,7 @@ The typical day-90 cancer-cell reduction then fell from
 \FinalNivoMechanismOriginalReduction\% to
 \FinalNivoMechanismKillingHeldReduction\%
 (Figure~\ref{fig:treatment-response}C).
-Most of the predicted cancer benefit therefore relied on removing PD-1
+Most of this modest predicted reduction therefore relied on removing PD-1
 inhibition of CD8 killing.}
 
 \subsection{\chaserevision{Reducing collagen changes tumor size and cancer control differently}}
@@ -866,9 +851,8 @@ can give an incomplete picture of cancer control. At day 21, Cy+GVAX increased
 the fraction of tumor-tissue cells that were CD8 T cells, but live cancer-cell
 differences remained small. Continuing the original schedules to day 90 revealed
 larger cancer effects, with substantial variation across fitted populations.
-These later projections leave tumors in place after the clinical resection
-time and add no further doses. Early immune remodeling and later cancer
-control therefore describe different parts of the modeled treatment course.}
+Early immune remodeling and later cancer control therefore describe different
+ parts of the modeled treatment course.}
 
 \chaserevision{CD8 numbers also did not fully explain cancer control.
 Nivolumab increased CD8-mediated killing despite little change in average
@@ -930,8 +914,7 @@ structure, which was fixed using biological axes. The ODE model does not
 resolve tissue-scale spatial organization or PD-1/EOMES marker combinations.
 Relative CAF growth-support weights and M1 entry of recruited macrophages
 are modeling assumptions, so their intervention findings depend on those
-choices. Treatment summaries require admissible diagnosis trajectories and
-successful paired simulations. Patient-count and numerical checks assessed
+choices. Patient-count and numerical checks assessed
 sampling and simulation stability, but alternative correlation structures
 and population-width priors remain untested. The treatment and mechanism
 results are model projections rather than validated clinical benefits.}
@@ -1171,6 +1154,9 @@ cohorts in \CalibrationStudies{} studies. These comprise
 statistics. \chaserevision{Supplementary Table~\ref{supp-tab:full-evidence}} accounts for the contributing
 cohorts and source studies at the level of individual statistics.
 
+\chaserevision{A target is a model-linked quantity measured at one time in a defined patient
+group from a source study (a cohort). Each reported summary of that target
+(e.g., a mean, standard error, or quantile) contributes one calibration row.}
 Each target includes an observation function that converts the simulated state
 into the quantity reported by its source. For virtual patient $n$ in scenario
 $a$, the model is evaluated at the target time $t_q$, converted to observable
@@ -1575,7 +1561,7 @@ Claude Opus 4.6 (Anthropic, model identifier
 \texttt{claude-opus-4-6}) and GPT-5.1 (OpenAI, model identifier
 \texttt{gpt-5.1}) supported literature search, data extraction, and code
 generation. Claude Code assisted manuscript preparation and interactive
-curation. OpenAI Codex assisted manuscript revision, reference checking, and
+curation. OpenAI Codex \chaserevision{(including GPT-6.1 Sol)} assisted manuscript revision, reference checking, and
 code and document editing. The evidence-curation and review procedures are
 described above. The authors retain responsibility for the scientific content.
 
