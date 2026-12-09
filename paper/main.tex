@@ -162,22 +162,23 @@ clinical population measurements
 \citep{allen2016virtual,cheng2022virtual}. For PDAC, this representation can
 connect stromal, myeloid, dendritic-cell, and T-cell measurements that are
 rarely available together. \chaserevision{Paired simulations can also test
-whether changing a stromal or immune mechanism changes the benefit of a
-treatment. Comparing the same virtual patient under Cy alone and Cy+GVAX,
-with and without a mechanism change, separates an intervention's effect from
-its effect on vaccine benefit. This
-allows us to ask which mechanisms support or limit vaccination, in addition
-to describing how individual interventions change the tumor.} Because sparse cohort summaries cannot identify all
-parameters or their relationships, mechanistic evidence must constrain
-plausible variation and predictions must retain population uncertainty.
+whether changing a stromal or immune mechanism changes the size of a treatment
+effect. For example, we can measure how much adding GVAX to Cy reduces cancer
+cells, then ask whether reducing collagen makes that reduction larger or
+smaller. This is a treatment interaction: the mechanism change modifies the
+effect of vaccination. An intervention could instead reduce cancer burden
+under both regimens while leaving the added effect of GVAX unchanged.
+Because stromal and immune processes can reinforce or offset treatment actions,
+tracking these interactions is a central use of mechanistic models.}
 
 QSP workflows distinguish data used to construct and calibrate a model from
 data used to test its predictions
-\citep{gadkar2016workflow}. Here, the intended use is to investigate
-\chaserevision{heterogeneous immune remodeling and investigate how stromal
-and myeloid interventions change the predicted benefit of vaccination. Model
-assessment uses immune-cell measurements, while paired mechanism experiments
-examine cancer control and treatment interactions.}
+\citep{gadkar2016workflow}. \chaserevision{We first asked whether the model
+reproduced immune-cell measurements from patients with PDAC. We checked fit to
+the data used for calibration and separately compared simulated measurements
+with an independent cohort that was not used for fitting. We then used paired
+simulations to investigate how stromal and immune mechanisms changed cancer
+control and the effect of vaccination.}
 
 The present model builds on a cumulative QSP lineage. The systemic model of \citet{wang2022macrophages} linked tumor
 growth, antigen presentation, T-cell dynamics, macrophage polarization,
@@ -191,13 +192,19 @@ provide the mechanistic foundation for integrating PDAC-specific stromal
 states, dendritic-cell specialization, local exhaustion niches, and the
 neoadjuvant GVAX protocol in a single framework.
 
-In this study, we extended the inherited framework to represent
+\chaserevision{Here, we use a fitted PDAC population model to investigate how
+stromal and immune mechanisms affect cancer control and treatment interactions.
+We extended the inherited framework to represent}
 PDAC-specific stromal, immune, and vaccine mechanisms and assembled a
 source-backed dataset spanning untreated disease, progression, and neoadjuvant
-GVAX with low-dose cyclophosphamide, with or without nivolumab. Targeted
+GVAX with low-dose cyclophosphamide, with or without nivolumab.
+\chaserevision{Because sparse cohort summaries cannot identify all
+parameters or their relationships, mechanistic evidence must constrain
+plausible variation and predictions must retain population uncertainty.} Targeted
 mechanistic experiments informed parameter distributions before the clinical
-data calibrated population characteristics. We describe this calibration using
-prior and posterior probability distributions for population parameters. We evaluated fit to the retained
+data calibrated population characteristics. \chaserevision{We calibrated the
+population using Bayes-VPop, described in the companion methods study
+\citep{eliason2026bayesvpop}.} We evaluated fit to the retained
 measurements and parameter learning. \chaserevision{We then used paired
 simulations to examine early immune remodeling, later cancer control, and how
 stromal and macrophage interventions changed the benefit of adding GVAX to
@@ -667,11 +674,11 @@ cancer-cell reduction increased from \FinalStromaCollagenCancerReduction\% to
 competing effects: improved access to cancer cells was accompanied by weaker
 restraint on their growth.}
 
-\chaserevision{We next asked how collagen reduction affected the additional
-cancer control provided by vaccination. Collagen reduction slightly increased
-cancer cells under Cy alone but decreased them under Cy+GVAX. We compared
-Cy+GVAX with Cy alone under both original and halved collagen production to
-test how the added vaccine benefit changed. At day 90, adding GVAX produced a typical
+\chaserevision{We next asked whether collagen reduction changed the size of
+the vaccine effect. Here, the vaccine effect is the percentage reduction in
+cancer cells from adding GVAX to Cy. We calculated this effect with original
+collagen production and again with production halved, using the same patients.
+This tests whether collagen reduction modifies the effect of vaccination. At day 90, adding GVAX produced a typical
 \FinalStromaGvaxOriginalReduction\% cancer-cell reduction with original collagen
 production and a \FinalStromaGvaxCollagenReduction\% reduction when production
 was halved (Figure~\ref{fig:intervention-matrix}A,B; Supplementary
@@ -766,10 +773,11 @@ vaccination nearly unchanged.}
 \caption{\chaserevision{Paired intervention and vaccination effects at day 90.
 (A) Cancer-cell reduction from each mechanism intervention relative to the
 same patients without it, under Cy alone (gray circles) and Cy+GVAX (blue
-squares). (B) Change in the cancer-cell percentage reduction from adding GVAX
-to Cy, comparing vaccination benefit with versus without the mechanism
-intervention. This change is calculated within each patient before taking
-medians and is reported in percentage points. It therefore differs from
+squares). (B) Interaction effect: how much the mechanism intervention changes
+the percentage reduction in cancer cells from adding GVAX to Cy. For each patient,
+we subtract the vaccine effect without the mechanism intervention from the
+effect with it, then summarize these differences using medians. The difference
+is reported in percentage points. It therefore differs from
 subtracting separately summarized vaccination effects. Rightward indicates
 greater cancer-cell reduction in A and greater added-GVAX benefit in B. Points
 summarize patient medians across \PosteriorPopulationDraws{} fitted populations,
@@ -844,149 +852,98 @@ SD, standard deviation; Q1 and Q3, first and third quartiles; TAM, tumor-associa
 \section{Discussion}
 \label{sec:discussion}
 
-This study develops a population-level mechanistic account of PDAC in which
-tumor growth, stromal remodeling, antigen presentation, T-cell state, and
-myeloid regulation vary jointly across patients. Three findings emerge. First,
-the calibrated population reproduced \PpcOverallCovered{} of \PpcOverallTotal{}
-retained clinical statistics
-within 90\% posterior predictive intervals despite their origin in multiple
-studies, assays, and measurement scales. Second, calibration preserved most
-literature-informed population centers but increased patient-level variation
-across many mechanisms, with the strongest width changes in macrophage,
-T-cell-trafficking, exhaustion, and dendritic-cell processes. \chaserevision{Third, paired simulations connected early immune changes to
-later cancer control and examined how stromal and myeloid interventions changed
-the added benefit of vaccination. The fitted population therefore supports
-questions about both patient variation and interactions between treatment and
-the tumor microenvironment.}
+\chaserevision{We used a calibrated PDAC population model to ask how immune
+and stromal mechanisms affect cancer control and the benefit of treatment.
+The model reproduced \PpcOverallCovered{} of \PpcOverallTotal{} fitting statistics
+within 90\% posterior predictive intervals while retaining differences in
+immune composition, stroma and growth among patients. The paired experiments
+then connected these differences to biological questions beyond calibration:
+when immune changes lead to cancer control, how CD8 killing contributes, and
+whether changing the tumor environment increases the benefit of vaccination.}
 
-\chaserevision{The paired experiments distinguish an intervention's effect
-on cancer burden from its effect on treatment benefit. Comparing Cy+GVAX with
-Cy alone within each intervention tests whether the added vaccine benefit
-changes, while retaining the same starting tumor for each virtual patient.
-Reducing collagen production increased the predicted benefit of adding
-GVAX, despite competing effects on immune access and cancer-growth restraint. The
-M1-directed macrophage shift instead reduced cancer burden under both Cy alone
-and Cy+GVAX, with little change in the typical added vaccine benefit. These
-comparisons distinguish interventions that improve cancer control across both
-drug arms from those that also increase what vaccination achieves.}
+\chaserevision{The treatment comparisons showed why an early immune measurement
+can give an incomplete picture of cancer control. At day 21, Cy+GVAX increased
+the fraction of tumor-tissue cells that were CD8 T cells, but live cancer-cell
+differences remained small. Continuing the original schedules to day 90 revealed
+larger cancer effects, with substantial variation across fitted populations.
+These later projections leave tumors in place after the clinical resection
+time and add no further doses. Early immune remodeling and later cancer
+control therefore describe different parts of the modeled treatment course.}
 
-Wide distributions of
-CD8/Treg balance and T-cell exhaustion coexist with variation in macrophage
-polarization, dendritic-cell maturation, collagen, CAF composition, and tumor
-growth. The largest center updates further connect these observable phenotypes:
-the fitted population jointly revised progenitor and terminal CD8-exhaustion
-dynamics, local T-cell capacities, cDC recruitment, and tumor growth.
-These joint shifts provide a common biological framework for measurements from
-different cohorts.
+\chaserevision{CD8 numbers also did not fully explain cancer control.
+Nivolumab increased CD8-mediated killing despite little change in average
+functional CD8 counts. Keeping PD-1 inhibition of killing at its Cy+GVAX level
+removed most of the added cancer benefit. Separately, entry of other CD8 cells
+into the progenitor-exhausted pool partly replaced cells returning to the
+functional state, helping maintain exhausted-cell numbers. These tests identify
+stronger killing as the main route to cancer benefit in the fitted model,
+while replacement helps explain the smaller change in the exhausted pool.}
 
-Targeted mechanistic analyses supplied parameter distributions that became
-priors for the complete population model. Whole-model calibration then
-updated all varied mechanisms simultaneously against all retained cohorts, so
-no module was fitted in isolation and every posterior shift was conditional on
-the full evidence system. This preserved information where clinical data were
-weak while allowing coherent changes where they were informative.
+\chaserevision{The stromal experiments showed why tumor shrinkage and cancer-cell
+control should be assessed separately. Reducing collagen production removed
+matrix and decreased tumor volume more than live cancer burden. Collagen
+reduction also released a modeled restraint on cancer growth, offsetting part
+of the benefit from improved immune access. CAF-state changes affected cancer
+control through another route: their direct contribution to cancer-growth
+capacity. The model assigns greater support per myCAF than per iCAF, and keeping
+that support fixed removed part of the benefit of an iCAF-directed shift.
+These comparisons separate matrix removal from changes in the conditions
+that support cancer growth.}
 
-Many virtual-population workflows generate plausible patients within broad
-ranges before selecting or weighting them to match clinical targets
-\citep{allen2016virtual,cheng2022virtual}. Quantitative treatment of model
-uncertainty remains an acknowledged gap in QSP practice
-\citep{bai2019translational}. Broad bounds can define an admissible parameter
-space, but they do not by themselves encode the relative empirical support for
-values within it. When clinical targets weakly constrain a parameter, the
-resulting virtual population and its predictions can therefore depend strongly
-on the chosen ranges and fitting procedure. By contrast, targeted evidence here
-supplied probability distributions rather than only bounds, and the inferred
-object was itself a posterior distribution over population centers and
-between-patient widths, carrying population uncertainty into treatment
-projections.
+\chaserevision{The treatment interactions ask whether changing a mechanism
+makes the effect of vaccination larger or smaller. We measured the percentage
+reduction in cancer cells from adding GVAX to Cy, then compared that reduction
+with and without each mechanism intervention. Collagen reduction increased
+the vaccine effect. An M1-directed macrophage shift instead reduced cancer
+burden under both regimens while leaving the typical added vaccine effect
+nearly unchanged. Reducing macrophage recruitment increased cancer burden
+under the model's assumption that recruited cells enter the cancer-killing
+M1 state. These comparisons show why it helps to model interventions and
+treatments together: improving cancer control does not necessarily mean
+increasing the effect of vaccination.}
 
-The \CalibrationStatistics{} population statistics cannot identify arbitrary
-changes in \VariedParameters{} biological parameters, particularly when
-\chaserevision{several statistics summarize measurements from the same cohorts
-and are therefore correlated.} Submodel evidence and
-biological role assignments constrain weakly identified parameters. Most center
-coordinates moved less than half a prior standard
-deviation, while a relatively small group was materially updated. In contrast,
-the clinical dataset supported a broad increase in between-patient widths. The
-inference thus adds heterogeneity to the literature-derived baseline while
-distinguishing population-mean uncertainty from variation among patients.
+\chaserevision{The baseline analyses further showed why immune fractions need
+careful interpretation. A higher progenitor-exhausted fraction mainly marked
+tumors with fewer CD8 cells at diagnosis, which had larger proportional gains
+but smaller absolute increases in CD8 fraction. Adjustment for starting CD8
+abundance weakened the association with fold change. Similarly, the trial's
+CD8 infiltration increase was measured in lymphoid aggregates, whereas our
+calibration targets describe non-aggregate tumor regions
+\citep{li2022multiomic}. These findings make baseline abundance and tissue
+location important when relating model readouts to measured immune changes.}
 
-\chaserevision{A high progenitor-exhausted CD8 fraction mainly marked tumors
-with fewer CD8 cells at baseline. These tumors showed larger proportional gains
-but smaller absolute increases in CD8 fraction. Accounting for baseline CD8
-abundance weakened the association with fold change, supporting its
-interpretation as a marker of starting immune composition.}
+\chaserevision{The independent Sivakumar cohort exposed discrepancies that
+calibration-fit checks could not reveal. Mean CD8 density transferred
+reasonably, but the model underestimated central CD8 and macrophage densities
+and missed their positive association within patients. These differences
+could reflect biological relationships absent from the model, its fixed
+patient-correlation structure, or differences in tissue sampling and cell
+classification. Matched measurements of immune and stromal states within
+patients would help distinguish these explanations and constrain their
+relationships directly.}
 
-GVAX plus low-dose cyclophosphamide increased CD8/Treg
-balance primarily through greater CD8 abundance while leaving the
-patient-median Treg fraction nearly unchanged. The broad $\Delta_G$
-distribution nevertheless predicts that this remodeling is not uniform. By
-comparison, nivolumab produced almost no additional day-21 shift in CD8/Treg
-balance for most patients, and the separate CD8, Treg, and exhausted-CD8
-medians were similarly stable. In
-\citet{li2022multiomic}, the significant between-arm increase in CD8 infiltration
-was in lymphoid aggregates, whereas our CD8 calibration targets describe
-non-aggregate tumor regions. Spatial niches and activation phenotypes are
-therefore important targets for a more complete comparison.
+\chaserevision{The main limitations concern the data and the biological
+assumptions underlying these projections. Calibration relied largely on
+aggregate, cross-sectional measurements with different markers, denominators
+and tissue regions. These data do not identify the full patient-correlation
+structure, which was fixed using biological axes. The ODE model does not
+resolve tissue-scale spatial organization or PD-1/EOMES marker combinations.
+Relative CAF growth-support weights and M1 entry of recruited macrophages
+are modeling assumptions, so their intervention findings depend on those
+choices. Treatment summaries require admissible diagnosis trajectories and
+successful paired simulations. Patient-count and numerical checks assessed
+sampling and simulation stability, but alternative correlation structures
+and population-width priors remain untested. The treatment and mechanism
+results are model projections rather than validated clinical benefits.}
 
-The independent Sivakumar cohort tests transfer beyond the calibration data,
-consistent with model-credibility frameworks that tie evaluation to context of
-use \citep{musuamba2020verification,musuamba2021credibility}. Mean CD8 density
-transferred reasonably,
-but its central distribution was too low and too right-skewed. CD163 density
-remained substantially underpredicted even when total TAM replaced modeled M2,
-and the positive cross-patient CD8--CD163 association was absent. The latter
-result may reflect missing biological covariance, the fixed patient-axis
-structure, spatial sampling, or macrophage classification. Marker positivity in
-registered serial sections is not the same observable as a hierarchically
-classified lineage in another ROI scheme. The discrepancies motivate both
-biological refinement and assay-aligned model readouts.
-Independent sources that measure the same nominal readout test transportability
-and expose cohort- or assay-specific disagreement. Joint measurements within
-patients provide the most direct path to learning covariance across immune and
-stromal states.
-
-\chaserevision{The main limitations arise from the available measurements and
-the model's representation of patient variation. Calibration relied largely on
-aggregate, cross-sectional summaries from studies with different assay
-denominators, tissue regions, preservation methods, and phenotyping. These data
-cannot identify the full between-patient covariance structure, which was fixed
-using elicited biological axes. Changing the CD8/Treg classification cutoff and
-the number of simulated patients tested sensitivity to reporting choices and
-Monte Carlo sampling. We did not test alternative patient correlation
-structures or population-width priors. The ODE model does not resolve
-tissue-scale spatial organization, and treatment summaries include only patients
-with admissible diagnosis trajectories and successful simulations in all three
-arms. Joint patient-level measurements, alternative covariance structures, and
-sensitivity analyses of eligibility weighting and simulation failures would
-strengthen the interpretation of predicted heterogeneity.}
-
-Public evidence made each target, transformation, and model mapping auditable.
-Adding multivariate patient-level data would strengthen estimation of cross-cell
-and cross-mechanism relationships.
-
-Existing studies also support extending the treatment mechanisms. The platform
-trial included the CD137 agonist urelumab with GVAX,
-cyclophosphamide, and nivolumab \citep{heumann2023platform}, and subsequent
-single-cell and T-cell-receptor analyses associated its addition with increased
-abundance of clonally expanded CD8 T cells and changes in myeloid signaling
-\citep{montagne2025cd137}. Representing CD137 agonism would require urelumab
-pharmacology, CD137-dependent mechanisms, assay mappings, and independent
-evaluation data.
-
-Patient-level tissue, single-cell, and T-cell-receptor datasets from these
-studies provide a path forward \citep{li2022multiomic,montagne2025cd137}.
-Priorities include paired
-pretreatment and post-treatment measurements where available, activation and
-exhaustion phenotypes, myeloid states, and joint measurements within patients.
-Assessing cohort overlap, access, spatial sampling, and assay compatibility
-would identify data suitable for distinguishing baseline heterogeneity from
-treatment-associated change and constraining joint response distributions.
-
-\chaserevision{The model supports} uncertainty-aware
-mechanistic projections and measurement priorities, providing a reproducible
-bridge from fragmented PDAC evidence to population-level neoadjuvant immune
-remodeling.
+\chaserevision{The next useful measurements are paired pretreatment and
+post-treatment cell counts, activation and exhaustion phenotypes, and joint
+immune--stromal measurements from the same patients. Spatial and single-cell
+data from the neoadjuvant studies could help connect these readouts to the
+model \citep{li2022multiomic,montagne2025cd137}. The current comparisons identify
+specific questions for those data: whether collagen reduction increases vaccine
+benefit, how CAF state supports cancer growth, and when macrophage recruitment
+or polarization favors cancer control.}
 
 \section{Methods}
 
