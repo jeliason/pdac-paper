@@ -85,7 +85,8 @@ Sections~\ref{sec:calibration-corpus}--\ref{sec:population-prior}.}
 \item \revision{Population calibration and posterior analysis:
 Sections~\ref{sec:vpop-calibration}--\ref{sec:posterior-learning-methods}.}
 \item \revision{Evidence and parameter inventories: Tables~\ref{tab:full-evidence}--\ref{tab:posterior-parameter-learning}.
-Supporting summaries and checks: Tables~\ref{tab:whole-model-corpus}--\ref{tab:exact-treatment-convergence}.}
+\chaserevision{Supporting summaries and checks:
+Tables~\ref{tab:omega-roles}--\ref{tab:final-vaccine-effects}.}}
 \end{itemize}
 
 \section{Detailed mathematical and computational methods}
@@ -1494,9 +1495,9 @@ experimental context, assumptions and limitations, the reported summary
 statistics or executable derivation of them, and an executable definition of
 the corresponding model observable. The active \revision{dataset} contains
 \CalibrationTargets{} targets and \CalibrationStatistics{} reported statistics
-from \CalibrationCohorts{} contributing cohorts in \CalibrationStudies{} source studies
-(Table~\ref{tab:whole-model-corpus}). Six additional entries in the cohort
-registry have no retained target and therefore contribute no likelihood row.
+from \CalibrationCohorts{} contributing cohorts in
+\chaserevision{\CalibrationStudies{} source studies. The main-text scenario
+table gives the counts by scenario.}
 The \CalibrationTargets{} targets comprise \FractionTargets{} fractions,
 \DensityTargets{} densities, \ConcentrationTargets{} concentrations,
 three ratios, and one signed tumor-growth rate.
@@ -2844,27 +2845,6 @@ CD8 count. Points and bars show medians and central 80\% patient ranges.}}
 
 \clearpage
 \input{tables/posterior_parameter_learning.tex}
-
-\clearpage
-\begin{table}[htbp]
-\centering
-\caption{Composition of the whole-model calibration \revision{dataset}. A statistic is one
-reported scalar entering the observation vector; several statistics can
-describe one target.}
-\label{tab:whole-model-corpus}
-\begin{tabular}{lrrr}
-\toprule
-Simulation scenario & Targets & Statistics & Contributing cohorts \\
-\midrule
-Untreated baseline & \BaselineTargets{} & \BaselineStatistics{} & \BaselineCohorts{} \\
-Untreated clinical progression & \ProgressionTargets{} & \ProgressionStatistics{} & \ProgressionCohorts{} \\
-Neoadjuvant GVAX & \GvaxTargets{} & \GvaxStatistics{} & \GvaxCohorts{} \\
-Neoadjuvant GVAX plus nivolumab & \CombinationTargets{} & \CombinationStatistics{} & \CombinationCohorts{} \\
-\midrule
-Total & \CalibrationTargets{} & \CalibrationStatistics{} & \CalibrationCohorts{} \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \clearpage
 \begin{table}[htbp]
