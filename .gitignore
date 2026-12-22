@@ -34,6 +34,7 @@ yarn-error.log*
 *.html
 *.pdf
 *.xlsx
+*.docx
 sources
 
 # Per-paper source folders for submodel target extraction
@@ -140,6 +141,7 @@ paper/*.synctex.gz
 paper/analysis/confirmation/selections/*_population_ranking.csv
 
 # Private research planning and exploratory review notes.
+paper/SUBMISSION_RELEASE_CHECKLIST.md
 paper/analysis/PDAC_BIOLOGICAL_QUESTIONS.md
 paper/analysis/MANUSCRIPT_WRITING_GUIDE.md
 paper/analysis/FINAL_ANALYSIS_PLAN.md
