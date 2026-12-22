@@ -16,12 +16,6 @@
 \usepackage{longtable}
 \usepackage{graphicx}
 \usepackage{xcolor}
-% Revisions made while addressing Chase's comments are blue.
-% Review baseline: a69d31e, immediately before the Chase revision series.
-\definecolor{ChaseRevisionBlue}{HTML}{2166C1}
-\DeclareRobustCommand{\chaserevision}[1]{\textcolor{ChaseRevisionBlue}{#1}}
-% Earlier session revisions are shown as ordinary manuscript text.
-\DeclareRobustCommand{\revision}[1]{#1}
 \usepackage{caption}
 \captionsetup[table]{skip=8pt}
 \usepackage{placeins}
@@ -57,13 +51,13 @@
 {\LARGE\bfseries Supplementary Information\par}
 \vspace{6pt}
 {\large A calibrated virtual population model of pancreatic cancer
-heterogeneity and neoadjuvant \chaserevision{immune remodeling}\par}
+heterogeneity and neoadjuvant immune remodeling\par}
 \vspace{8pt}
 % Affiliations pending confirmation as in the main manuscript.
-{\normalsize\revision{Joel Eliason\textsuperscript{1}, Chase Christenson, Samantha Downing,\\
-Elizabeth M. Jaffee, Atul Deshpande, and Aleksander Popel\textsuperscript{1}}\par}
+{\normalsizeJoel Eliason\textsuperscript{1}, Chase Christenson, Samantha Downing,\\
+Elizabeth M. Jaffee, Atul Deshpande, and Aleksander Popel\textsuperscript{1}\par}
 \vspace{3pt}
-{\small\revision{\textsuperscript{1}Department of Biomedical Engineering, Johns Hopkins University,}\par}
+{\small\textsuperscript{1}Department of Biomedical Engineering, Johns Hopkins University,\par}
 {\small Baltimore, Maryland, USA\par}
 \end{center}
 
@@ -75,18 +69,18 @@ Table~\ref{tab:full-evidence} are available in the
 GitHub repository}.
 
 \medskip
-\noindent\revision{Reading guide. The supplement follows the path from model
-mechanisms to evidence, inference, and supporting results.}
+\noindentReading guide. The supplement follows the path from model
+mechanisms to evidence, inference, and supporting results.
 \begin{itemize}
-\item \revision{Model equations and treatments:
-Sections~\ref{sec:model-lineage}--\ref{sec:review-nivolumab}.}
-\item \revision{Clinical measurements and parameter priors:
-Sections~\ref{sec:calibration-corpus}--\ref{sec:population-prior}.}
-\item \revision{Population calibration and posterior analysis:
-Sections~\ref{sec:vpop-calibration}--\ref{sec:posterior-learning-methods}.}
-\item \revision{Evidence and parameter inventories: Tables~\ref{tab:full-evidence}--\ref{tab:posterior-parameter-learning}.
-\chaserevision{Supporting summaries and checks:
-Tables~\ref{tab:omega-roles}--\ref{tab:final-vaccine-effects}.}}
+\item Model equations and treatments:
+Sections~\ref{sec:model-lineage}--\ref{sec:review-nivolumab}.
+\item Clinical measurements and parameter priors:
+Sections~\ref{sec:calibration-corpus}--\ref{sec:population-prior}.
+\item Population calibration and posterior analysis:
+Sections~\ref{sec:vpop-calibration}--\ref{sec:posterior-learning-methods}.
+\item Evidence and parameter inventories: Tables~\ref{tab:full-evidence}--\ref{tab:posterior-parameter-learning}.
+Supporting summaries and checks:
+Tables~\ref{tab:omega-roles}--\ref{tab:final-vaccine-effects}.
 \end{itemize}
 
 \section{Detailed mathematical and computational methods}
@@ -94,9 +88,9 @@ Tables~\ref{tab:omega-roles}--\ref{tab:final-vaccine-effects}.}}
 
 \label{sec:methods}
 
-\chaserevision{Tables~\ref{tab:submodel-prior-inventory} and
+Tables~\ref{tab:submodel-prior-inventory} and
 \ref{tab:posterior-parameter-learning} list equation symbols alongside model
-parameter identifiers to connect the equations to their numerical summaries.}
+parameter identifiers to connect the equations to their numerical summaries.
 
 \subsection{Cumulative QSP framework and PDAC scope}
 \label{sec:model-lineage}
@@ -134,8 +128,8 @@ represent antigen processing and immune-cell synapses but do not encode
 tissue-scale spatial organization. The assembled PDAC implementation contains
 \ModelSpecies{} dynamic species and \ModelReactions{} reactions across
 \ModelCompartments{} physiological and mechanistic compartments.
-\chaserevision{Figure~\ref{fig:detailed-model-schematic} shows the complete
-compartmental interaction map and treatment routes.}
+Figure~\ref{fig:detailed-model-schematic} shows the complete
+compartmental interaction map and treatment routes.
 
 \FloatBarrier
 % Moved from main Figure 2 while addressing Chase's comments.
@@ -145,7 +139,7 @@ compartmental interaction map and treatment routes.}
 \begin{figure}[p]
 \centering
 \includegraphics[width=0.99\linewidth]{figures/qsp_schematic.pdf}
-\caption{\chaserevision{Detailed compartmental interaction map of the cumulative PDAC QSP
+\caption{Detailed compartmental interaction map of the cumulative PDAC QSP
 model. The schematic resolves the intradermal GVAX injection site, primary
 draining lymph nodes (dLNs), blood, and primary tumor. Rectangles denote cell
 populations, cellular states, or administered agents, whereas circles denote
@@ -154,7 +148,7 @@ differentiation, migration, or transport. Red tee-ended links denote inhibition,
 teal dashed links denote modulation or gating, and purple bidirectional links
 denote reversible phenotypic transitions. Pharmacokinetic detail is omitted for
 clarity. The diagram emphasizes the PDAC-relevant cellular and
-signaling network.}}
+signaling network.}
 \label{fig:detailed-model-schematic}
 \end{figure}
 \end{landscape}
@@ -222,7 +216,7 @@ s_A &= f_A,
 s_M &= (1-f_A)(1-f_I),
 &s_A+s_I+s_M &= 1,
 \label{eq:caf-capacity-shares}\\
-K_F &= f_{F,\max}C+K_{E,F}\chaserevision{H_{\mathrm{stiff},F}},
+K_F &= f_{F,\max}C+K_{E,F}H_{\mathrm{stiff},F},
 \label{eq:caf-total-capacity}\\
 J_{\mathrm{pro},X}
 &= k_{\mathrm{pro},X}X
@@ -231,7 +225,7 @@ J_{\mathrm{pro},X}
 \label{eq:caf-proliferation}
 \end{align}
 
-where $\chaserevision{H_{\mathrm{stiff},F}}$ is the stiffness-dependent fibroblast-maintenance signal defined
+where $H_{\mathrm{stiff},F}$ is the stiffness-dependent fibroblast-maintenance signal defined
 in Eq.~\eqref{eq:ecm-stiffness-gates}, and $\varepsilon_c$ is the one-cell
 regularizer used in the implementation. The stiffness term permits activated
 CAFs to persist in a fibrotic niche even when the cancer-cell contribution to
@@ -245,7 +239,7 @@ G_C=\frac{K_{C,\mathrm{clr}}}{C^2+K_{C,\mathrm{clr}}}.
 \end{equation}
 
 For qPSCs the corresponding flux is $k_{\mathrm{clr}}QG_C$. For each activated
-phenotype it is $k_{\mathrm{clr}}XG_C(1-\chaserevision{H_{\mathrm{stiff},F}})$, allowing a stiff matrix to
+phenotype it is $k_{\mathrm{clr}}XG_C(1-H_{\mathrm{stiff},F})$, allowing a stiff matrix to
 oppose clearance. Including constitutive death, the four state balances are
 
 \begin{align}
@@ -256,16 +250,16 @@ oppose clearance. Including constitutive death, the four state balances are
 \frac{\mathrm{d}I}{\mathrm{d}t}
  &=J_{Q\rightarrow I}+J_{M\rightarrow I}-J_{I\rightarrow M}
    +J_{\mathrm{pro},I}
-   -k_{\mathrm{clr}}IG_C(1-\chaserevision{H_{\mathrm{stiff},F}})-k_{d,I}I,
+   -k_{\mathrm{clr}}IG_C(1-H_{\mathrm{stiff},F})-k_{d,I}I,
 \label{eq:icaf-balance}\\
 \frac{\mathrm{d}M}{\mathrm{d}t}
  &=J_{Q\rightarrow M}+J_{I\rightarrow M}-J_{M\rightarrow I}
    +J_{\mathrm{pro},M}
-   -k_{\mathrm{clr}}MG_C(1-\chaserevision{H_{\mathrm{stiff},F}})-k_{d,M}M,
+   -k_{\mathrm{clr}}MG_C(1-H_{\mathrm{stiff},F})-k_{d,M}M,
 \label{eq:mycaf-balance}\\
 \frac{\mathrm{d}A}{\mathrm{d}t}
  &=J_{Q\rightarrow A}+J_{\mathrm{pro},A}
-   -k_{\mathrm{clr}}AG_C(1-\chaserevision{H_{\mathrm{stiff},F}})-k_{d,A}A.
+   -k_{\mathrm{clr}}AG_C(1-H_{\mathrm{stiff},F})-k_{d,A}A.
 \label{eq:apcaf-balance}
 \end{align}
 
@@ -276,25 +270,25 @@ The model represents the extracellular matrix component through
 collagen rather than resolving its full molecular composition. Let $L$ denote
 tumor collagen mass and $\rho_L$ its material density. The tumor
 volume is the sum of a minimum volume, cellular volumes corrected by the tumor
-cellular-volume fraction $\chaserevision{f_{\mathrm{cell}}}$, and collagen volume:
+cellular-volume fraction $f_{\mathrm{cell}}$, and collagen volume:
 
 \begin{align}
 V_{\mathrm{cell}}
- &= (C_x+C)v_C+(\chaserevision{X}+\chaserevision{P}+\chaserevision{Z}+T_{\mathrm{tot}})v_T
+ &= (C_x+C)v_C+(X+P+Z+T_{\mathrm{tot}})v_T
     +N_Mv_M+Qv_Q+Iv_I+Mv_{M,F}+Av_A,
 \label{eq:tumor-cell-volume}\\
-V_T &= V_{T,\min}+\frac{V_{\mathrm{cell}}}{\chaserevision{f_{\mathrm{cell}}}}+\frac{L}{\rho_L},
+V_T &= V_{T,\min}+\frac{V_{\mathrm{cell}}}{f_{\mathrm{cell}}}+\frac{L}{\rho_L},
 \label{eq:tumor-volume}\\
 \phi_L &=
-\frac{L/\rho_L}{L/\rho_L+V_{T,\min}+V_{\mathrm{cell}}/\chaserevision{f_{\mathrm{cell}}}}.
+\frac{L/\rho_L}{L/\rho_L+V_{T,\min}+V_{\mathrm{cell}}/f_{\mathrm{cell}}}.
 \label{eq:collagen-volume-fraction}
 \end{align}
 
-\chaserevision{Here $C_x$ denotes nonviable cancer cells. $X$ and $P$ are terminally and
+Here $C_x$ denotes nonviable cancer cells. $X$ and $P$ are terminally and
 progenitor-exhausted CD8 T cells; $Z$ is exhausted helper T cells;
 $T_{\mathrm{tot}}$ is the remaining tumor T-cell count; and $N_M$ is the total
 macrophage count. Collagen does not multiply the cellular term by an additional
-packing factor; this avoids a circular dependence between $V_T$ and $\phi_L$.}
+packing factor; this avoids a circular dependence between $V_T$ and $\phi_L$.
 
 Only myCAFs produce collagen in the retained model. Production contains a basal
 component, a TGF-$\beta$-responsive component, and a physical packing ceiling:
@@ -339,20 +333,20 @@ H_{\mathrm{pore},T}
 H_{\mathrm{pore},APC}
  &=\frac{1}{1+(d_{\mathrm{pore}}/d_{APC})^{n_{\mathrm{pore}}}},
 \label{eq:ecm-pore-gates}\\
-\chaserevision{\mathcal{E}} &=E_{\mathrm{ref}}
+\mathcal{E} &=E_{\mathrm{ref}}
  \left(\frac{\phi_L}{\phi_{\mathrm{ref}}}\right)^{n_E},
 \label{eq:ecm-stiffness}\\
-\chaserevision{H_{\mathrm{stiff},8}}
- &=\frac{\chaserevision{\mathcal{E}}^{n_{E,T}}}{E_{50,T}^{n_{E,T}}+\chaserevision{\mathcal{E}}^{n_{E,T}}},
+H_{\mathrm{stiff},8}
+ &=\frac{\mathcal{E}^{n_{E,T}}}{E_{50,T}^{n_{E,T}}+\mathcal{E}^{n_{E,T}}},
 &
-\chaserevision{H_{\mathrm{stiff},F}}
- &=\frac{\chaserevision{\mathcal{E}}^{n_{E,F}}}{E_{50,F}^{n_{E,F}}+\chaserevision{\mathcal{E}}^{n_{E,F}}}.
+H_{\mathrm{stiff},F}
+ &=\frac{\mathcal{E}^{n_{E,F}}}{E_{50,F}^{n_{E,F}}+\mathcal{E}^{n_{E,F}}}.
 \label{eq:ecm-stiffness-gates}
 \end{align}
 
 The pore gates represent physical exclusion of T cells and antigen-presenting
-cells \citep{wolf2013migration}; $\chaserevision{H_{\mathrm{stiff},8}}$ supplies the matrix-driven CD8
-exhaustion signal, whereas $\chaserevision{H_{\mathrm{stiff},F}}$ sustains the CAF niche
+cells \citep{wolf2013migration}; $H_{\mathrm{stiff},8}$ supplies the matrix-driven CD8
+exhaustion signal, whereas $H_{\mathrm{stiff},F}$ sustains the CAF niche
 \citep{kuczek2019collagen,calvo2013mechanotransduction}.
 
 The inherited tumor-growth model uses a dynamic cancer-cell carrying capacity.
@@ -429,7 +423,7 @@ source fluxes to the inherited TGF-$\beta$ and angiogenic-factor balances:
 \begin{equation}
 J_{T,+}^{M}=f_{T,\mathrm{act}}k_{T,F}M,
 \qquad
-J_{\mathrm{vas},+}^{M}=\chaserevision{k_{\mathrm{vas},F}}M.
+J_{\mathrm{vas},+}^{M}=k_{\mathrm{vas},F}M.
 \label{eq:mycaf-secreted-factors}
 \end{equation}
 
@@ -442,7 +436,7 @@ H_{P,A} &= \frac{P_1}{P_1+K_{P,A}},
 \label{eq:apcaf-antigen-gate}\\
 J_{Th\rightarrow Treg}
 &= k_{Th,Treg}N_{Th}H_{T,Th\rightarrow Treg}
-   \bigl(1+E_{\mathrm{Arg}}\chaserevision{H_{\mathrm{Arg},R}}\bigr)
+   \bigl(1+E_{\mathrm{Arg}}H_{\mathrm{Arg},R}\bigr)
  +k_{A,Treg}N_{Th}\frac{A}{F+\varepsilon_c}H_{P,A}.
 \label{eq:apcaf-treg-conversion}
 \end{align}
@@ -892,30 +886,30 @@ The myeloid layer retains the macrophage and myeloid-derived suppressor cell
 (MDSC) populations of the antecedent model \citep{wang2022macrophages}, but
 revises their recruitment, polarization, mediator production, and stromal
 coupling for PDAC. Let $B$, $M_1$, and $M_2$ denote tumor MDSCs, M1-like
-macrophages, and M2-like macrophages, respectively; $\chaserevision{L_{\mathrm{CCL2}}}$ denotes the tumor CCL2
+macrophages, and M2-like macrophages, respectively; $L_{\mathrm{CCL2}}$ denotes the tumor CCL2
 concentration. Viable cancer cells are the modeled CCL2 source, consistent with
 CCL2-dependent monocytic MDSC accumulation in PDAC
 \citep{huang2007ccl2,gu2021ccl2}:
 
 \begin{align}
-\frac{\mathrm{d}(V_T\chaserevision{L_{\mathrm{CCL2}}})}{\mathrm{d}t}
- &=k_{Q,C}C-k_{Q,d}V_T\chaserevision{L_{\mathrm{CCL2}}},
+\frac{\mathrm{d}(V_TL_{\mathrm{CCL2}})}{\mathrm{d}t}
+ &=k_{Q,C}C-k_{Q,d}V_TL_{\mathrm{CCL2}},
 \label{eq:ccl2-balance}\\
-H_Q&=\frac{\chaserevision{L_{\mathrm{CCL2}}}}{\chaserevision{L_{\mathrm{CCL2}}}+K_Q},
+H_Q&=\frac{L_{\mathrm{CCL2}}}{L_{\mathrm{CCL2}}+K_Q},
 \qquad
 G_C=\frac{K_{C2}}{C^2+K_{C2}}.
 \label{eq:ccl2-and-clearance-gates}
 \end{align}
 
 MDSCs enter through CCL2-dependent, IL-6-amplified, vascularly accessible
-tumor regions. The IL-6 gate $\chaserevision{H_{6,MDSC}}$ is defined by
+tumor regions. The IL-6 gate $H_{6,MDSC}$ is defined by
 Eq.~\eqref{eq:il6-myeloid-gates}; its unit-amplitude additive form permits at
 most a twofold recruitment increase, consistent with the association between
 IL-6 and MDSC expansion in PDAC \citep{sharma2021il6}. Thus,
 
 \begin{align}
 J_{B,\mathrm{in}}
- &=k_{B,\mathrm{in}}V_TH_Q(1+\chaserevision{H_{6,MDSC}})H_{\mathrm{vas}},
+ &=k_{B,\mathrm{in}}V_TH_Q(1+H_{6,MDSC})H_{\mathrm{vas}},
 \label{eq:mdsc-recruitment}\\
 \frac{\mathrm{d}B}{\mathrm{d}t}
  &=J_{B,\mathrm{in}}-\left(k_{B,d}+k_{\mathrm{clear}}G_C\right)B.
@@ -996,7 +990,7 @@ TGF-$\beta$ and VEGF source fluxes,
 \begin{equation}
 J_{T,+}^{M2}=f_{T,\mathrm{act}}k_{T,M2}M_2,
 \qquad
-J_{\mathrm{vas},+}^{M2}=\chaserevision{k_{\mathrm{vas},M2}}M_2.
+J_{\mathrm{vas},+}^{M2}=k_{\mathrm{vas},M2}M_2.
 \label{eq:m2-tgfb-vegf-sources}
 \end{equation}
 
@@ -1382,11 +1376,11 @@ pharmacodynamic memory of the dose:
 
 Thus $E_Y$ accumulates only while parent drug is present and subsequently
 decays with first-order rate $k_{Y,E}$. The model separates two consequences of
-this exposure. First, parent drug acutely depletes tumor Tregs. If $\chaserevision{R}$ is the
+this exposure. First, parent drug acutely depletes tumor Tregs. If $R$ is the
 tumor Treg count, the depletion flux is
 
 \begin{equation}
-J_{R,-}^{Y}=k_{Y,R}\chaserevision{R}H_Y.
+J_{R,-}^{Y}=k_{Y,R}RH_Y.
 \label{eq:cy-acute-treg-depletion}
 \end{equation}
 
@@ -1422,7 +1416,7 @@ inherited Treg trafficking, differentiation, clearance, and death terms, the
 complete cyclophosphamide-modified tumor-Treg balance is
 
 \begin{equation}
-\frac{\mathrm{d}\chaserevision{R}}{\mathrm{d}t}
+\frac{\mathrm{d}R}{\mathrm{d}t}
 =\mathcal{F}_{R}^{\mathrm{other}}+J_{R,+}^{Y}-J_{R,-}^{Y}.
 \label{eq:cy-treg-balance}
 \end{equation}
@@ -1455,30 +1449,30 @@ A_C(t_N^+)=A_C(t_N^-)+\frac{70D_N}{MW_N}.
 \label{eq:nivolumab-dose-jump}
 \end{equation}
 
-\revision{The four-compartment antibody-distribution and bivalent
+The four-compartment antibody-distribution and bivalent
 PD-1-binding structure follows the inherited QSP framework
 \citep{wang2022macrophages}. Related spatial HCC applications modeled nivolumab
 with cabozantinib \citep{zhang2024spatial,zhang2026hcc}. The current nivolumab
 parameter implementation attributes central clearance, central-to-peripheral
 exchange, and central and peripheral volume fractions to
 \citet{bajaj2017nivolumab}. It uses fixed parameter values rather than that
-study's full covariate and time-varying-clearance model.}
-\revision{PD-1 blockade modulates CD8 killing
+study's full covariate and time-varying-clearance model.
+PD-1 blockade modulates CD8 killing
 (Eq.~\eqref{eq:effective-tcell-killing}), entry into exhaustion
 (Eqs.~\eqref{eq:tpex-antigen-flux} and \eqref{eq:tpex-pd1-flux}),
 progenitor-exhausted reinvigoration (Eq.~\eqref{eq:tpex-balance}), and inherited
-macrophage phagocytosis (Eq.~\eqref{eq:macrophage-checkpoint-gate}).} The reduced model does not assign nivolumab a
+macrophage phagocytosis (Eq.~\eqref{eq:macrophage-checkpoint-gate}). The reduced model does not assign nivolumab a
 separate priming-side costimulation multiplier or a direct effect on GVAX-cell
 clearance, dendritic-cell recruitment, or tumor growth.
 
-\subsection{Whole-model calibration \revision{dataset} and model-observable mapping}
+\subsection{Whole-model calibration dataset and model-observable mapping}
 \label{sec:calibration-corpus}
 
-\revision{The preceding sections define the model dynamics. We next describe
+The preceding sections define the model dynamics. We next describe
 how the simulated states are mapped to clinical measurements, followed by the
-construction of parameter priors and population calibration.}
+construction of parameter priors and population calibration.
 
-The whole-model calibration \revision{dataset} was restricted to quantitative summaries
+The whole-model calibration dataset was restricted to quantitative summaries
 from human PDAC cohorts that could be assigned to a defined simulation
 scenario, cohort size, observation time, and model readout. Evidence from
 perturbation experiments or proxy systems that constrained an individual
@@ -1487,23 +1481,23 @@ construct parameter priors as described in
 Section~\ref{sec:submodel-priors}. Records awaiting review,
 records without a resolvable cohort, and explicitly excluded records were not
 available to the whole-model likelihood. No target-level sensitivity exclusion
-was applied in the primary \revision{dataset}.
+was applied in the primary dataset.
 
 Each retained target is a machine-readable extraction record containing the
 source and location of the reported values, units, cohort identifier,
 experimental context, assumptions and limitations, the reported summary
 statistics or executable derivation of them, and an executable definition of
-the corresponding model observable. The active \revision{dataset} contains
+the corresponding model observable. The active dataset contains
 \CalibrationTargets{} targets and \CalibrationStatistics{} reported statistics
 from \CalibrationCohorts{} contributing cohorts in
-\chaserevision{\CalibrationStudies{} source studies. The main-text scenario
-table gives the counts by scenario.}
+\CalibrationStudies{} source studies. The main-text scenario
+table gives the counts by scenario.
 The \CalibrationTargets{} targets comprise \FractionTargets{} fractions,
 \DensityTargets{} densities, \ConcentrationTargets{} concentrations,
 three ratios, and one signed tumor-growth rate.
 
 
-\subsubsection{\chaserevision{Mapping model states to measured quantities}}
+\subsubsection{Mapping model states to measured quantities}
 
 Let $\boldsymbol{y}^{(a)}(t;\boldsymbol{\theta}_n)$ denote the simulated state
 of virtual patient $n$ under scenario $a$. Target $q$ defines a deterministic
@@ -1583,7 +1577,7 @@ is approximately logarithmic at larger magnitudes. Spread statistics are
 positive and are compared on the log scale. This gives \LogitScaleRows{}
 logit-scale, \AsinhScaleRows{} inverse-hyperbolic-sine-scale,
 \LogScaleRows{} log-scale, and \RawScaleRows{} identity-scale rows in the active
-\revision{dataset}.
+dataset.
 
 Rows from the same cohort are not treated as independent merely because a paper
 reported several cell types or several summaries of one target. One set of
@@ -1610,15 +1604,15 @@ targets. Its purpose is to translate heterogeneous experimental and clinical
 measurements into biologically supported prior distributions for individual
 QSP parameters and small, jointly identifiable parameter groups.
 
-\subsubsection{\revision{Evidence extraction and review}}
+\subsubsection{Evidence extraction and review}
 
 Literature evidence was identified and codified using MAPLE (Model-Aware
 Parameterization from Literature Evidence) \citep{eliason2026maple}. Its
 model-aware, LLM-assisted workflow supported literature search, paper
 assessment, and structured extraction into machine-readable submodel-target
 records. Extracted values were linked to source locations or text excerpts and
-were subjected to \chaserevision{automated checks of record structure, units,
-source information, and calculation code}. \revision{Investigators} then reviewed the source fidelity, mechanistic mapping,
+were subjected to automated checks of record structure, units,
+source information, and calculation code. Investigators then reviewed the source fidelity, mechanistic mapping,
 assumptions, and uncertainty model. MAPLE was used to construct and validate
 the evidence records; Bayesian parameter inference and posterior aggregation
 were performed subsequently with \texttt{qsp-submodel}
@@ -1631,13 +1625,13 @@ define \SubmodelObservationTerms{} observation terms and directly constrain
 families are constrained by partial pooling. Each machine-readable target
 records the experimental context, source location and extracted values,
 derived-unit conversions, modeling assumptions, study limitations, parameters
-to be estimated, \chaserevision{a mathematical model relating parameters to observations}, and executable code for reconstructing
+to be estimated, a mathematical model relating parameters to observations, and executable code for reconstructing
 the observation and its uncertainty. The forward models range from direct
 algebraic inversions and dose-response relationships to accumulation models and
 small ODE systems. Excluded and retired targets are retained separately so that
 changes in evidence use are auditable rather than silently removed.
 
-\subsubsection{\revision{Observation uncertainty and likelihoods}}
+\subsubsection{Observation uncertainty and likelihoods}
 
 Let $\boldsymbol{x}_j$ denote the extracted inputs for observation $j$, and let
 $g_j$ denote its recorded derivation. Bootstrap replication of the reported
@@ -1707,7 +1701,7 @@ $\mathcal{S}_j$. The 0.15 floor represents irreducible uncertainty in mapping a
 reduced submodel to the corresponding full-model parameter. The individual
 penalties and their justifications remain attached to the target records.
 
-\subsubsection{\revision{Joint inference and partial pooling}}
+\subsubsection{Joint inference and partial pooling}
 
 Broad starting distributions $p_0(\boldsymbol{\theta})$ were specified before
 conditioning on the submodel evidence. Parameters shared by two targets are
@@ -1750,7 +1744,7 @@ effective sample size, and posterior predictive coverage. Neural posterior
 components additionally used held-out simulation-based calibration and prior
 and posterior predictive checks.
 
-\subsubsection{\revision{Posterior aggregation and transfer to population priors}}
+\subsubsection{Posterior aggregation and transfer to population priors}
 
 The component posteriors were aggregated without forcing them into a single
 parametric family. For parameter $i$, \SubmodelQuantileGridPoints{} interior quantiles of
@@ -1802,9 +1796,9 @@ In the present model, the vaccine-dependent intratumoral CD8 proliferation
 increment is a noisy fraction of the constitutive intratumoral CD8
 proliferation rate.
 
-\revision{These submodel results describe uncertainty about parameter values.
+These submodel results describe uncertainty about parameter values.
 To use them in population inference, we first construct the prior for the
-population center. The next section then introduces variation among patients.}
+population center. The next section then introduces variation among patients.
 For virtual-population inference, the empirical submodel marginals are reduced
 to their log-space median vector $\boldsymbol{\mu}_0$ and log-space standard
 deviations, and their copula supplies the epistemic correlation of the
@@ -1826,16 +1820,16 @@ and is therefore epistemic. It is not used as the correlation of parameters
 across virtual patients. Between-patient widths and correlations are specified
 separately in the population prior described below.
 
-\revision{Component records retain hashes of targets, priors, configuration,
+Component records retain hashes of targets, priors, configuration,
 reference values, and software versions. These records were used to check that
-the aggregate matched the evidence and settings used for inference.}
+the aggregate matched the evidence and settings used for inference.
 
 \subsection{Construction of the virtual-population prior}
 \label{sec:population-prior}
 
 The population prior is a consequential part of the PDAC analysis rather than
 a diffuse initialization for whole-model fitting. The retained calibration
-\revision{dataset} contains \CalibrationTargets{} empirical targets contributing
+dataset contains \CalibrationTargets{} empirical targets contributing
 \CalibrationStatistics{} reported statistics from \CalibrationCohorts{}
 contributing cohorts, whereas the population model contains \VariedParameters{} varying
 parameters.
@@ -1843,7 +1837,7 @@ Several statistics also arise from the same cohorts or describe related
 quantities and therefore do not constitute independent information about
 \VariedParameters{}
 parameter directions. We consequently use the source-backed parameter priors
-to regularize directions that the whole-model \revision{dataset} cannot identify and
+to regularize directions that the whole-model dataset cannot identify and
 interpret the calibrated population as a posterior conditional on these
 biological assumptions. Parameters or parameter combinations that do not move
 away from their prior are not described as having been learned from the
@@ -2021,7 +2015,7 @@ s&\sim\mathcal{N}(0,\tau_s^2),
 Centering $u_j$ makes $s$ the unique global width level, while $u_j$ changes
 the relative width profile. The presentation-size parameter is excluded from
 both updates. The subsequent sensitivity reduction restricts the estimated
-center and width changes to directions that the \CalibrationStatistics-statistic \revision{dataset} can
+center and width changes to directions that the \CalibrationStatistics-statistic dataset can
 meaningfully constrain; that calibration parameterization is described in the
 following subsection.
 
@@ -2034,12 +2028,12 @@ Section~\ref{sec:population-prior} and evaluated with the QSP model under four
 scenarios: untreated baseline, untreated clinical progression, neoadjuvant
 GVAX, and neoadjuvant GVAX plus nivolumab. Scenario-specific neural-network
 emulators mapped the \VariedParameters{} patient parameters to the model readouts required by
-the calibration \revision{dataset}. A separately held-out portion of the simulation design
+the calibration dataset. A separately held-out portion of the simulation design
 was used to quantify prediction error before whole-model fitting, with an
 additional held-out sample drawn from a broader parameter region used to assess
 performance away from the fitting region.
 
-\subsubsection{\revision{Reduced coordinates and eligibility}}
+\subsubsection{Reduced coordinates and eligibility}
 
 The fit estimated changes in the population center and between-patient widths
 relative to their priors. These changes were represented in sensitivity-based
@@ -2069,17 +2063,17 @@ likelihood gate, or post-fit reweighting.
 The classifier was evaluated against independent QSP simulations from both the
 fitting region and a deliberately broader parameter region.
 
-\subsubsection{\revision{Cohort likelihood}}
+\subsubsection{Cohort likelihood}
 
 The selected candidates were propagated through the emulators and reduced to
-the same cohort-level summary statistics as the empirical \revision{dataset}. For each
+the same cohort-level summary statistics as the empirical dataset. For each
 cohort, 1,000 fixed bootstrap replicates estimated the mean and covariance of
 its transformed finite-cohort statistics. The likelihood propagated that
 finite-cohort covariance and the linearized covariance from omitted parameter
 directions. Emulator and classifier approximation errors were evaluated on
 held-out simulations rather than added as separate discrepancy parameters.
 
-\subsubsection{\revision{Posterior sampling and diagnostics}}
+\subsubsection{Posterior sampling and diagnostics}
 
 Posterior sampling used the gradient-free differential-evolution
 affine-invariant ensemble sampler (AIES) implemented in NumPyro. We initialized
@@ -2103,7 +2097,7 @@ four runs in total.
 Because the manuscript reports biological outputs rather than individual
 reduced parameter coordinates, we separately evaluated the 10th, 50th, and
 90th patient percentiles of eight baseline and seven treatment outputs using
-the calibration emulators and \OutputDiagnosticDrawsPerEnsemble{} time-ordered \chaserevision{posterior draws} per independent run. Across these output
+the calibration emulators and \OutputDiagnosticDrawsPerEnsemble{} time-ordered posterior draws per independent run. Across these output
 summaries, the maximum rank $\widehat R$ was \OutputMaxRhat, the maximum mean
 range was \OutputMaxMeanRangeSD{} posterior standard deviations, the maximum
 mean Monte Carlo standard error was \OutputMaxMeanMcseSD{} posterior standard
@@ -2126,12 +2120,12 @@ results.
 
 Treatment results were generated with the full QSP ordinary differential
 equations, not with the neural-network emulators used inside the
-population likelihood. We selected 25 retained \chaserevision{posterior draws} from each of
+population likelihood. We selected 25 retained posterior draws from each of
 the \PosteriorEnsembles{} independent sampler runs, for
 \ExactPosteriorPopulations{} posterior
 populations in total. Omitted center and
 width coordinates were reconstructed under the same conditional linear model
-used for posterior summaries. For \chaserevision{posterior draw} $p$, the reconstructed
+used for posterior summaries. For posterior draw $p$, the reconstructed
 center and widths transformed one fixed set of 2,000 correlated residual
 vectors into candidate patients. Candidate $n$ was assigned selection weight
 $p_{\chi}(D=1\mid\boldsymbol\eta_n)$, and \ExactPatientsPerPopulation{} patients were drawn by systematic
@@ -2153,14 +2147,14 @@ the main text. The shared pre-branch evolution improves efficiency without
 altering the paired counterfactual design: all three arms use exactly the same
 patient parameters and diagnosis state.
 
-\chaserevision{We calculated} tumor CD8, Treg, and exhausted-CD8 fractions, CD8/Treg
+We calculated tumor CD8, Treg, and exhausted-CD8 fractions, CD8/Treg
 balance, tumor volume, exhausted-CD8 composition, M1/M2 ratio, cDC abundance
 and maturation, collagen volume fraction, and iCAF fraction at day 21. A
 patient contributed to a paired contrast only if the simulator returned a
 successful status and finite endpoints in all three arms. Summaries were first
 calculated within each posterior population and then aggregated across the
 \ExactPosteriorPopulations{}
-\chaserevision{posterior draws. No patient rows were pooled across posterior populations.} We
+posterior draws. No patient rows were pooled across posterior populations. We
 compared the resulting 125-, 250-, and
 \ExactPatientsPerPopulation-patient estimates before retaining the
 \ExactPatientsPerPopulation-patient analysis. Of the
@@ -2169,19 +2163,19 @@ because the full-QSP diagnosis trajectory reached the target outside the
 defined admissibility-time window, \ExactIntegrationFailureRejections{}
 encountered an integration failure in at least one arm, and
 \ExactNonfiniteRejections{} additional rows lacked one or more finite endpoints.
-\chaserevision{The resulting set contained \ExactCompleteRows{} patient rows with
-successful simulations and finite endpoints in all three arms.} Complete
+The resulting set contained \ExactCompleteRows{} patient rows with
+successful simulations and finite endpoints in all three arms. Complete
 counts and key conclusions across sample sizes are reported in
 Supplementary Table~\ref{tab:exact-treatment-convergence}.
-\chaserevision{Detailed immune quantiles and response categories are retained
-in Supplementary Figure~\ref{fig:detailed-treatment-response}.}
-\revision{The accompanying simulation records preserve seeds, posterior draw
-locations, code revisions, patient mappings, and input and output hashes.}
+Detailed immune quantiles and response categories are retained
+in Supplementary Figure~\ref{fig:detailed-treatment-response}.
+The accompanying simulation records preserve seeds, posterior draw
+locations, code revisions, patient mappings, and input and output hashes.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.99\linewidth]{figures/treatment_response.pdf}
-\caption{\chaserevision{Detailed day-21 immune composition and CD8/Treg
+\caption{Detailed day-21 immune composition and CD8/Treg
 changes. (A--C) Patient 10th percentile, median and 90th percentile for tumor
 CD8, Treg and exhausted-CD8 fractions under untreated progression, Cy+GVAX
 and added nivolumab. All three fractions use the modeled total number of cells
@@ -2191,26 +2185,26 @@ across fitted populations. (D) Posterior-mean fractions of patients whose
 CD8/Treg ratio decreased by more than 20\%, remained within $\pm20\%$, or
 increased by more than 20\% from diagnosis to day 21. These are the original
 \ExactPatientsPerPopulation-patient-target immune summaries retained alongside
-the condensed main-text treatment figure. Cy, cyclophosphamide.}}
+the condensed main-text treatment figure. Cy, cyclophosphamide.}
 \label{fig:detailed-treatment-response}
 \end{figure}
 \FloatBarrier
 
-\subsubsection{\revision{Longitudinal display and cyclophosphamide-only sensitivity}}
+\subsubsection{Longitudinal display and cyclophosphamide-only sensitivity}
 
-\revision{For the longitudinal display, we selected the posterior population
+For the longitudinal display, we selected the posterior population
 whose median $\Delta_G$ and $\Delta_N$ were closest, after standardization, to
 the corresponding posterior medians. We then selected
-\TrajectoryDisplayPatients{} unique virtual patients \chaserevision{with successful
-simulations and finite endpoints in all three arms}, using fixed-seed simple
+\TrajectoryDisplayPatients{} unique virtual patients with successful
+simulations and finite endpoints in all three arms, using fixed-seed simple
 random sampling, and reran their matched
 untreated and treatment scenarios with a maximum output interval of
 \TrajectoryOutputCadenceHours{} hours.
 The upper and lower thirds of diagnosis-time progenitor-exhausted CD8 fraction
 were displayed; this stratification was used for visualization and did not
-replace the continuous posterior-wide association analysis.}
+replace the continuous posterior-wide association analysis.
 
-\revision{To distinguish the two components of the GVAX plus cyclophosphamide
+To distinguish the two components of the GVAX plus cyclophosphamide
 regimen, we also simulated an exploratory cyclophosphamide-only counterfactual
 in the same \TrajectoryDisplayPatients{} patients. This scenario retained the
 \TrajectoryCyclophosphamideDoseMg-mg cyclophosphamide dose on day
@@ -2230,26 +2224,26 @@ $\rho=\GvaxIncrementBaselinePexRho$ and was driven primarily by the CD8-fraction
 change ($\rho=\GvaxIncrementCDEightBaselinePexRho$). Thus, in this
 representative population, cyclophosphamide
 generated the early CD8/Treg increase, whereas most later biomarker-dependent
-separation emerged after adding GVAX.}
+separation emerged after adding GVAX.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.99\linewidth]{figures/cy_only_biomarker_sensitivity.pdf}
-\caption{\revision{Cyclophosphamide-only sensitivity analysis in the
+\caption{Cyclophosphamide-only sensitivity analysis in the
 representative posterior population used for the longitudinal display. (A)
 Paired CD8/Treg change under cyclophosphamide alone relative to untreated
 progression. (B) Incremental change after adding GVAX to cyclophosphamide.
 Thin curves show individual virtual patients and bold curves show medians for
 the upper and lower thirds of baseline progenitor-exhausted CD8 fraction
 ($n=\TrajectoryDisplayPatientsPerThird$ each). The cyclophosphamide-only arm is an exploratory model
-counterfactual and was not calibrated to a clinical cohort.}}
+counterfactual and was not calibrated to a clinical cohort.}
 \label{fig:cy-only-biomarker-sensitivity}
 \end{figure}
 \FloatBarrier
 
-\subsubsection{\chaserevision{Baseline abundance and post-diagnosis mechanism checks}}
+\subsubsection{Baseline abundance and post-diagnosis mechanism checks}
 
-\chaserevision{We examined whether baseline progenitor-exhausted CD8 fraction
+We examined whether baseline progenitor-exhausted CD8 fraction
 marked differences in baseline CD8 abundance. In each posterior population,
 we ranked that fraction and $\Delta_G$, regressed both ranks on an intercept
 and ranked baseline total CD8 fraction, and correlated the residuals. A second
@@ -2258,18 +2252,18 @@ correlations across posterior draws and repeated the analysis after removing
 repeated patient parameter vectors within each population. We also compared
 baseline progenitor-exhausted fraction with the log$_2$ ratio and the absolute
 difference of day-21 CD8 fractions under GVAX plus cyclophosphamide versus
-untreated progression (Figure~\ref{fig:baseline-pex-diagnostics}).}
+untreated progression (Figure~\ref{fig:baseline-pex-diagnostics}).
 
-\chaserevision{We also examined which cell populations contributed to the
+We also examined which cell populations contributed to the
 baseline-response association. Baseline progenitor-exhausted CD8 fraction was
 associated with fold changes in total CD8 fraction
 ($\rho=\BaselineResponsePexGvaxCDEightRho$) and exhausted-CD8 fraction
 ($\rho=\BaselineResponsePexGvaxExhaustedCDEightRho$) under GVAX plus
 cyclophosphamide relative to untreated progression. These coefficients are
 median within-population Spearman correlations across posterior draws.
-No tested baseline phenotype consistently predicted the Treg-fraction change.}
+No tested baseline phenotype consistently predicted the Treg-fraction change.
 
-\chaserevision{In the existing \TrajectoryDisplayPatients-patient trajectory
+In the existing \TrajectoryDisplayPatients-patient trajectory
 subset, we calculated absolute functional, progenitor-exhausted, and terminally
 exhausted CD8 counts, the available progenitor-niche fraction in
 Eq.~\eqref{eq:tpex-niche}, and the local CD8 renewal gate in
@@ -2278,9 +2272,9 @@ patient was evolved to diagnosis once with their original parameters. Every
 subsequent branch began from that same complete state. We changed one density
 parameter at a time and applied the change in all three arms: untreated
 progression, cyclophosphamide alone, and GVAX plus cyclophosphamide. The local
-CD8 renewal scale $\rho_{8,50}$ was halved or doubled.}
+CD8 renewal scale $\rho_{8,50}$ was halved or doubled.
 
-\chaserevision{To vary the progenitor niche without making its initial inflow
+To vary the progenitor niche without making its initial inflow
 gate negative, we halved or doubled unused niche space rather than the total
 density scale. With baseline progenitor count $P$, tumor volume $V_T$, and
 original density $\rho_{P,\max}$, unused space is
@@ -2290,9 +2284,9 @@ $\rho'_{P,\max}=(P+ah-\varepsilon_c)/V_T$.
 The four perturbations and original setting were each simulated in all three
 arms through day~\TrajectoryEndpointDay. We verified identical diagnosis-state
 species values across branches and nonnegative progenitor-niche gates at all
-recorded times.}
+recorded times.
 
-\chaserevision{For each patient and setting, we calculated the paired log$_2$
+For each patient and setting, we calculated the paired log$_2$
 CD8/Treg contrast and absolute CD8-count difference between GVAX plus
 cyclophosphamide and untreated progression. The intervention effect was the
 perturbed contrast minus the same patient's original contrast. We reported
@@ -2302,11 +2296,11 @@ endpoints to numerical precision. We also verified that the interventions
 changed the intended controls. Halving or doubling unused progenitor space
 changed the median initial inflow gate to approximately 0.52 or 1.85 times its
 original value, respectively. Figure~\ref{fig:pex-counterfactuals} shows
-the paired intervention effects.}
+the paired intervention effects.
 
-\subsubsection{\chaserevision{Sensitivity to vaccine-driven tumor CD8 proliferation}}
+\subsubsection{Sensitivity to vaccine-driven tumor CD8 proliferation}
 
-\chaserevision{We tested the vaccine-specific tumor CD8 proliferation rate
+We tested the vaccine-specific tumor CD8 proliferation rate
 $k_{8,T}^{G}$ in Eq.~\eqref{eq:gvax-tumor-cd8-proliferation} in the same
 \GvaxProliferationPatients{} patients. Original, half-rate, and double-rate
 settings each began from the patient's original complete diagnosis state and
@@ -2322,34 +2316,32 @@ counts. All \GvaxProliferationBranches{} branches completed successfully with
 identical starting species values. Original endpoints reproduced the previous
 simulations to numerical precision, and changing the vaccine-specific rate
 left cyclophosphamide-only endpoints unchanged.
-Figure~\ref{fig:gvax-proliferation-sensitivity} shows the paired changes.}
+Figure~\ref{fig:gvax-proliferation-sensitivity} shows the paired changes.
 
-\subsection{\chaserevision{Baseline CD8 abundance and relative immune remodeling}}
+\subsection{Baseline CD8 abundance and relative immune remodeling}
 \label{sec:baseline-response}
-\begingroup
-\color{ChaseRevisionBlue}
 
 These analyses use the original day-21 paired treatment cohort described above.
 The later nivolumab mechanism comparisons use the separate confirmation cohort
 described in Section~\ref{sec:final-nivolumab-tests}.
 
 
-\chaserevision{GVAX plus cyclophosphamide increased CD8/Treg balance in most
+GVAX plus cyclophosphamide increased CD8/Treg balance in most
 virtual patients, but the size of the increase varied. We therefore asked
 whether differences already present at diagnosis could help explain why some
 patients showed greater remodeling than others. We examined seven baseline
 immune and stromal features, spanning T-cell composition, macrophage balance,
-dendritic cells, and fibrosis.} Associations
+dendritic cells, and fibrosis. Associations
 were calculated separately within each posterior population so that patient
-assignments from distinct \chaserevision{posterior populations} were not treated as independent
+assignments from distinct posterior populations were not treated as independent
 observations.
-\chaserevision{The seven baseline phenotype associations are shown together in
-Supplementary Figure~\ref{fig:baseline-phenotype-associations}.}
+The seven baseline phenotype associations are shown together in
+Supplementary Figure~\ref{fig:baseline-phenotype-associations}.
 The clearest correlate of the GVAX plus low-dose cyclophosphamide contrast was
 the baseline progenitor-exhausted fraction of CD8 cells. Its median
 within-population Spearman correlation with $\Delta_G$ was
-\BaselineResponsePexGvaxRho{} (90\% posterior interval across \chaserevision{posterior
-draws}, \BaselineResponsePexGvaxRhoLower--\BaselineResponsePexGvaxRhoUpper),
+\BaselineResponsePexGvaxRho{} (90\% posterior interval across posterior
+draws, \BaselineResponsePexGvaxRhoLower--\BaselineResponsePexGvaxRhoUpper),
 and the association was positive in all \BaselineResponsePosteriorPopulations{}
 posterior populations. Larger $\Delta_G$ also occurred in patients with lower
 baseline CD8/Treg balance ($\rho=\BaselineResponseCDEightTregGvaxRho$,
@@ -2361,26 +2353,26 @@ and a lower M1/M2 ratio ($\rho=\BaselineResponseMoneMtwoGvaxRho$,
 $\BaselineResponseMoneMtwoGvaxRhoLower$ to
 $\BaselineResponseMoneMtwoGvaxRhoUpper$). In contrast, baseline mature-cDC
 fraction, collagen fraction, and iCAF composition had weak, directionally
-inconsistent associations. \chaserevision{Larger proportional treatment
+inconsistent associations. Larger proportional treatment
 responses therefore tended to occur in tumors with lower baseline CD8/Treg
-balance and greater enrichment of exhausted CD8 cells.}
+balance and greater enrichment of exhausted CD8 cells.
 
-\chaserevision{Because these baseline features vary together, we asked whether
+Because these baseline features vary together, we asked whether
 the progenitor-exhausted fraction remained associated with treatment response
 after accounting for the other features. We fitted a regression using ranked
 values of treatment response and all \BaselineResponseCandidateFeatures{}
 baseline phenotypes together.
 The progenitor-exhausted fraction retained the most stable association with
-$\Delta_G$:} the median standardized coefficient was
+$\Delta_G$: the median standardized coefficient was
 \BaselineResponsePexAdjustedGvax{}
 (\BaselineResponsePexAdjustedGvaxLower--\BaselineResponsePexAdjustedGvaxUpper)
 and was positive in \BaselineResponsePexAdjustedGvaxPositivePercent\% of
 posterior populations. The intervals for the adjusted
 terminal-exhaustion, M1/M2, cDC, collagen, and iCAF coefficients included zero.
-\chaserevision{The association persisted after adjustment for the other six
-baseline phenotypes.}
+The association persisted after adjustment for the other six
+baseline phenotypes.
 
-\chaserevision{The regression accounted for baseline CD8/Treg balance but not
+The regression accounted for baseline CD8/Treg balance but not
 total CD8 abundance. We therefore asked whether the progenitor-exhausted
 fraction marked differences in how many CD8 cells were present before
 treatment. Higher progenitor-exhausted fractions marked tumors with fewer CD8
@@ -2390,35 +2382,35 @@ accounting for Tregs. These tumors showed larger CD8 fold changes but smaller
 absolute increases in CD8 fraction
 (Supplementary Figure~\ref{fig:baseline-pex-diagnostics}). The larger fold
 changes primarily reflected lower starting CD8 abundance, rather than larger
-absolute CD8 gains.}
+absolute CD8 gains.
 
-\chaserevision{We next asked when the responses of patients with high and low
+We next asked when the responses of patients with high and low
 baseline progenitor-exhausted fractions began to diverge, and whether this
 occurred before or after vaccination. We followed treatment trajectories in
 \TrajectoryDisplayPatients{} virtual patients from a representative posterior
-population (Figure~\ref{fig:baseline-biomarker-trajectories}).}
+population (Figure~\ref{fig:baseline-biomarker-trajectories}).
 The median day-\TrajectoryEndpointDay{}
 $\Delta_G$ was \TrajectoryGvaxCyLowerPexThirdMedian{} log$_2$ units in the
 lower baseline-progenitor-exhaustion third and
 \TrajectoryGvaxCyUpperPexThirdMedian{} log$_2$ units in the upper third.
-\chaserevision{Cyclophosphamide was given on day
-\TrajectoryCyclophosphamideDay{} and GVAX on day \TrajectoryGvaxDay.}
-\chaserevision{Simulating the same patients with
+Cyclophosphamide was given on day
+\TrajectoryCyclophosphamideDay{} and GVAX on day \TrajectoryGvaxDay.
+Simulating the same patients with
 cyclophosphamide alone separated the early Treg-directed cyclophosphamide
-effect from the later CD8-centered increment after adding GVAX} (\chaserevision{Supplementary Figure~\ref{fig:cy-only-biomarker-sensitivity}}).
-\chaserevision{Both groups showed an early increase after cyclophosphamide,
-while the difference between groups developed mainly after GVAX.}
+effect from the later CD8-centered increment after adding GVAX (Supplementary Figure~\ref{fig:cy-only-biomarker-sensitivity}).
+Both groups showed an early increase after cyclophosphamide,
+while the difference between groups developed mainly after GVAX.
 
-\chaserevision{One possible explanation for the larger proportional responses
+One possible explanation for the larger proportional responses
 was that tumors with fewer CD8 cells faced weaker limits on expansion. In the
 same representative population, we held each patient's starting state fixed
 and halved or doubled either the density scale governing how strongly CD8
 crowding slows proliferation or the remaining capacity for progenitor-exhausted
 cells, changing one setting at a time. Changing these limits had little effect
 on the median CD8/Treg fold change, although the CD8 crowding setting altered
-absolute CD8 gains (Supplementary Figure~\ref{fig:pex-counterfactuals}).}
+absolute CD8 gains (Supplementary Figure~\ref{fig:pex-counterfactuals}).
 
-\chaserevision{We then asked how strongly vaccine-driven proliferation of
+We then asked how strongly vaccine-driven proliferation of
 tumor CD8 cells contributed to immune remodeling. We halved the proliferation
 rate in the same
 \GvaxProliferationPatients{} virtual patients. This reduced the GVAX-associated
@@ -2431,7 +2423,7 @@ We used cyclophosphamide alone as the control and preserved each
 patient's starting state. Treg counts remained nearly unchanged
 (Supplementary Figure~\ref{fig:gvax-proliferation-sensitivity}). Changing
 vaccine-driven proliferation altered both CD8/Treg remodeling and absolute CD8
-gains, primarily through functional CD8 cells.}
+gains, primarily through functional CD8 cells.
 
 \begin{figure}[htbp]
 \centering
@@ -2440,20 +2432,20 @@ gains, primarily through functional CD8 cells.}
 cyclophosphamide, stratified by baseline progenitor-exhausted CD8 fraction.
 Thin curves show paired log$_2$ CD8/Treg changes relative to untreated
 progression for individual virtual patients from one representative posterior
-\chaserevision{population. Bold curves show group medians.} The upper and lower baseline
+population. Bold curves show group medians. The upper and lower baseline
 thirds are displayed ($n=\TrajectoryDisplayPatientsPerThird$ each), with the
 middle third omitted for clarity. Cyclophosphamide was administered on day
 \TrajectoryCyclophosphamideDay{} and GVAX on day \TrajectoryGvaxDay. The trajectories
-\chaserevision{show how the association develops over time. We examined how this association varied
+show how the association develops over time. We examined how this association varied
 using separate within-population analyses across all
-\BaselineResponsePosteriorPopulations{} posterior populations.}}
+\BaselineResponsePosteriorPopulations{} posterior populations.}
 \label{fig:baseline-biomarker-trajectories}
 \end{figure}
 \FloatBarrier
 
-\chaserevision{Although nivolumab had little effect on day-21 CD8/Treg balance in most patients, we asked
+Although nivolumab had little effect on day-21 CD8/Treg balance in most patients, we asked
 whether baseline progenitor-exhausted fraction could identify patients with a
-larger incremental response.} Baseline progenitor exhaustion was associated
+larger incremental response. Baseline progenitor exhaustion was associated
 with the small incremental nivolumab contrast. Its adjusted coefficient for $\Delta_N$ was
 \BaselineResponsePexAdjustedNivo{}
 (\BaselineResponsePexAdjustedNivoLower--\BaselineResponsePexAdjustedNivoUpper),
@@ -2463,17 +2455,16 @@ the posterior-median fraction of patients with a
 greater-than-\BaselineResponseNivoThresholdPercent\% incremental
 increase in CD8/Treg balance was \BaselineResponseNivoTwentyMedianPercent\%,
 and the 90\% posterior interval extended only to
-\BaselineResponseNivoTwentyUpperPercent\%. \chaserevision{The association
+\BaselineResponseNivoTwentyUpperPercent\%. The association
 tracked small changes and did not reveal a subgroup with a substantial
-additional CD8/Treg response to nivolumab.}
+additional CD8/Treg response to nivolumab.
 
-\endgroup
 \FloatBarrier
 
-\subsection{\chaserevision{Matched nivolumab mechanism comparisons}}
+\subsection{Matched nivolumab mechanism comparisons}
 \label{sec:final-nivolumab-tests}
 
-\chaserevision{The final confirmation used the same
+The final confirmation used the same
 \PosteriorPopulationDraws{} fitted posterior populations, balanced across the
 four fitting runs, with a target of 250 selected patient slots per population.
 The original 60 slots were retained in their original order, and 190 additional
@@ -2483,9 +2474,9 @@ occupied slots and were not replaced. Each treatment branch began from the
 same complete diagnosis state for that patient. The mechanism comparisons
 excluded patients with a failure in any requested branch or a failed numerical
 control. This common mechanism cohort can therefore differ from the larger
-cohort passing the treatment-only comparisons.}
+cohort passing the treatment-only comparisons.
 
-\chaserevision{We isolated the direct effect of PD-1 inhibition on cancer
+We isolated the direct effect of PD-1 inhibition on cancer
 killing by using the matched Cy+GVAX PD-1 inhibitory factor only in the
 CD8-mediated cancer-killing rate. Other PD-1-dependent processes and all other
 state variables remained dynamic. In a separate test, we used the matched
@@ -2494,9 +2485,9 @@ progenitor-exhausted CD8 cells. This prevented changes in pool occupancy from
 altering that component of entry. The other factors controlling entry remained
 dynamic. Both settings were simulated under Cy+GVAX and added nivolumab, with
 Cy+GVAX self-replays as numerical controls. Neither test changed the fitted
-parameters or the patient's starting state.}
+parameters or the patient's starting state.
 
-\chaserevision{Time-averaged functional CD8 counts and killing rates were
+Time-averaged functional CD8 counts and killing rates were
 calculated by integrating each quantity from diagnosis to day 90 and dividing
 by 90 days. The killing-rate readout was CD8-mediated cancer death per live
 cancer cell. We calculated percentage effects within matched patients, took
@@ -2506,12 +2497,12 @@ exhausted model states. These states do not distinguish PD-1/EOMES marker
 combinations. Cancer-cell percentage effects were undefined when the control
 contained fewer than one live cancer cell. Supplementary
 Table~\ref{tab:final-nivolumab-mechanisms} uses the same passing mechanism cohort
-for the reference and held-factor comparisons.}
+for the reference and held-factor comparisons.
 
-\subsubsection{\chaserevision{Replacement helps maintain the exhausted CD8 pool}}
+\subsubsection{Replacement helps maintain the exhausted CD8 pool}
 \label{sec:nivolumab-replacement}
 
-\chaserevision{Nivolumab also acts on CD8 exhaustion in the model by returning
+Nivolumab also acts on CD8 exhaustion in the model by returning
 progenitor-exhausted cells to a functional state. We therefore asked why this
 action produced only a small reduction in exhausted-cell numbers. One possibility
 was that other CD8 cells entered the exhausted pool and replaced those leaving
@@ -2523,12 +2514,12 @@ counts increased from \FinalNivoExhaustedOriginalReduction\% to
 \FinalNivoExhaustedSpaceHeldReduction\%, while the cancer benefit remained nearly
 unchanged (Supplementary Table~\ref{tab:final-nivolumab-mechanisms}).
 The replacement feedback therefore helped maintain the exhausted pool, while
-the killing route drove most of the cancer benefit.}
+the killing route drove most of the cancer benefit.
 
-\subsection{\chaserevision{Collagen, immune access and cancer growth}}
+\subsection{Collagen, immune access and cancer growth}
 \label{sec:final-stroma-tests}
 
-\chaserevision{The stromal comparisons used the same posterior selection,
+The stromal comparisons used the same posterior selection,
 250-slot target and paired diagnosis states described in
 Section~\ref{sec:final-nivolumab-tests}. Each question retained patients passing
 its requested branches and numerical controls. We halved collagen production
@@ -2539,9 +2530,9 @@ original simulation under the same drug arm. Collagen mass, immune-access and
 stiffness effects, and all other contributors to growth capacity remained
 dynamic. Original-trajectory self-replays provided numerical controls. We
 compared tumor volume and live cancer cells separately, and calculated the
-added-GVAX cancer effect within each collagen setting.}
+added-GVAX cancer effect within each collagen setting.
 
-\chaserevision{To distinguish physical matrix effects from CXCL12-mediated
+To distinguish physical matrix effects from CXCL12-mediated
 exclusion, we also reduced production from both modeled CXCL12 sources by
 90\%, alone and with halved collagen production, under both drug arms. These
 production changes specify mechanism tests rather than equivalent drug doses.
@@ -2549,20 +2540,20 @@ Effects were calculated within matched patients, summarized by the median
 within each population, and then summarized across the 100 fitted populations.
 Cancer-cell percentage changes were undefined when the control contained fewer
 than one live cancer cell. Full day-90 contrasts are reported in
-Supplementary Table~\ref{tab:final-stroma}.}
+Supplementary Table~\ref{tab:final-stroma}.
 
-\chaserevision{We asked whether reducing CXCL12 production added cancer control
+We asked whether reducing CXCL12 production added cancer control
 beyond collagen reduction. Under Cy+GVAX, CXCL12 reduction alone produced a
 typical \FinalStromaCxclCancerReduction\% decrease in cancer cells at day 90.
 Adding it to halved collagen production produced a further
 \FinalStromaCxclIncrementReduction\% decrease relative to collagen reduction
 alone. Relieving CXCL12-mediated exclusion therefore provided a small additional
-benefit in these simulations.}
+benefit in these simulations.
 
-\subsection{\chaserevision{Fibroblast-state and growth-support tests}}
+\subsection{Fibroblast-state and growth-support tests}
 \label{sec:final-caf-tests}
 
-\chaserevision{Equation~\eqref{eq:pdac-cancer-capacity} represents CAF support
+Equation~\eqref{eq:pdac-cancer-capacity} represents CAF support
 as an additive, subtype-weighted contribution to cancer-growth capacity,
 followed by collagen-dependent attenuation. The overall support scale is
 informed by the stellate-cell co-injection submodel evidence. The relative
@@ -2570,9 +2561,9 @@ subtype weights instead have priors based on their structural, inflammatory
 and antigen-presenting roles. Those roles motivate an allocation of support
 among states, but do not directly measure subtype-specific effects on cancer
 growth capacity. The coefficients vary during inference. The state-shift and
-held-support comparisons examine the consequences of this model representation.}
+held-support comparisons examine the consequences of this model representation.
 
-\chaserevision{The CAF comparisons used the same posterior selection,
+The CAF comparisons used the same posterior selection,
 250-slot target, paired diagnosis states and numerical screening described in
 Section~\ref{sec:final-nivolumab-tests}, retaining a common passing cohort for
 question 4. To shift toward iCAFs, we doubled the myCAF-to-iCAF transition rate
@@ -2580,9 +2571,9 @@ and halved the iCAF-to-myCAF rate. The reverse shift used the reciprocal
 multipliers. A separate intervention quadrupled the death coefficients for
 all three activated CAF states. These settings were mechanism perturbations,
 not matched drug doses, and were tested under Cy alone and Cy+GVAX with the
-original doses and timing through day 90.}
+original doses and timing through day 90.
 
-\chaserevision{To test whether altered growth support contributed to the
+To test whether altered growth support contributed to the
 iCAF-directed effect, we held only the additive CAF contribution to
 cancer-growth capacity at its trajectory from the same patient's original
 simulation in the same drug arm. CAF states, collagen's growth-capacity
@@ -2594,21 +2585,21 @@ contained fewer than one live cancer cell. Supplementary
 Table~\ref{tab:final-caf} reports the day-90 cancer effects and changes in
 collagen, CXCL12 and CAF growth support. The growth-support readout in the free
 state shifts is the CAF component of cancer-growth capacity, rather than total
-capacity or cancer proliferation rate.}
+capacity or cancer proliferation rate.
 
-\subsection{\chaserevision{Macrophage recruitment and state tests}}
+\subsection{Macrophage recruitment and state tests}
 \label{sec:final-macrophage-tests}
 
-\chaserevision{The macrophage comparisons used the same posterior selection,
+The macrophage comparisons used the same posterior selection,
 250-slot target, paired diagnosis states and numerical screening described in
 Section~\ref{sec:final-nivolumab-tests}, retaining a common passing cohort for
 question 5. We reduced the macrophage recruitment coefficient to 10\% of its
 original value or multiplied the M2-to-M1 transition coefficient by four.
 Both interventions were tested under Cy alone and Cy+GVAX with the original
 doses and timing through day 90. Their strengths were not matched to a common
-achieved cell count or drug exposure.}
+achieved cell count or drug exposure.
 
-\chaserevision{As described in Section~\ref{sec:myeloid}, recruitment supplies
+As described in Section~\ref{sec:myeloid}, recruitment supplies
 the M1 state, with subsequent transitions between M1 and M2. The model assigns
 direct cancer-cell phagocytosis to M1 macrophages and suppressive mediator
 production to M2 macrophages. These features explain why recruitment and
@@ -2621,21 +2612,21 @@ undefined when the control contained fewer than one live cancer cell.
 Supplementary Table~\ref{tab:final-macrophages} reports cancer effects and
 changes in M1, M2 and collagen. These joint changes were not separate pathway
 interventions and do not establish how much of the cancer effect comes from
-direct killing, suppression or matrix turnover.}
+direct killing, suppression or matrix turnover.
 
-\subsection{\chaserevision{Interventions and the added benefit of vaccination}}
+\subsection{Interventions and the added benefit of vaccination}
 \label{sec:final-vaccine-comparisons}
 
-\chaserevision{The collagen, CXCL12, CAF and macrophage experiments each crossed
+The collagen, CXCL12, CAF and macrophage experiments each crossed
 mechanism changes with Cy alone and Cy+GVAX. We compared an intervention with
 the original model within each drug arm, then compared Cy+GVAX with Cy alone
 within each mechanism setting. The first comparison measures the effect of
 changing the mechanism under a fixed drug regimen. The second measures the
 additional effect of GVAX with that mechanism setting in place. Cy alone
 includes cyclophosphamide and is not an untreated condition. All comparisons
-used the same diagnosis states and each question's common passing cohort.}
+used the same diagnosis states and each question's common passing cohort.
 
-\chaserevision{For each comparison, cancer-cell percentage effects were
+For each comparison, cancer-cell percentage effects were
 calculated within patients, then summarized by their median within each fitted
 population and across the 100 populations. Supplementary
 Table~\ref{tab:final-vaccine-effects} places the day-90 intervention effects and
@@ -2643,9 +2634,9 @@ added-GVAX effects together. These estimates describe the treatment benefit
 within each condition. A difference between the reported posterior medians is
 not a median patient-level interaction. Relative cancer effects also use the
 Cy-arm burden in the corresponding mechanism setting as their denominator,
-which changes when that intervention alters cancer growth.}
+which changes when that intervention alters cancer growth.
 
-\chaserevision{We defined the interaction as a change in the size of the
+We defined the interaction as a change in the size of the
 vaccine effect: does a mechanism intervention make the percentage reduction
 from adding GVAX larger or smaller? We calculated this change within each
 patient. For each mechanism setting, the vaccine benefit was the percentage
@@ -2658,17 +2649,17 @@ to be defined. Positive values indicate an increased percentage reduction from
 vaccination. This relative-effect interaction uses the Cy burden in each
 setting as its denominator. An absolute cancer-cell difference-in-differences
 was calculated separately, retaining the distinction between relative and
-additive effects.}
+additive effects.
 
 \subsection{Posterior reconstruction and parameter-learning summaries}
 \label{sec:posterior-learning-methods}
 
-\revision{To relate the reduced calibration coordinates back to individual
+To relate the reduced calibration coordinates back to individual
 biological parameters, we reconstructed full population centers and widths
-before calculating the learning summaries below.}
+before calculating the learning summaries below.
 
 The posterior archives retain the 20 center and 12 log-width coordinates in
-the sensitivity bases. For each reported \chaserevision{posterior draw}, omitted coordinates
+the sensitivity bases. For each reported posterior draw, omitted coordinates
 were sampled and conditioned on the observed summary vector under the same
 linear approximation used to propagate omitted-direction uncertainty in the
 likelihood. Let $\boldsymbol B_\mu$ and $\boldsymbol B_\omega$ denote the two
@@ -2706,11 +2697,11 @@ F_{\omega j}=\frac{\omega_j}{\omega_{0j}}
 \label{eq:supp-width-factor}
 \end{equation}
 
-The analysis used 25 deterministically spaced \chaserevision{posterior draws} from each of the
+The analysis used 25 deterministically spaced posterior draws from each of the
 four independent sampler runs and one reproducibly seeded omitted-coordinate
-reconstruction per \chaserevision{draw}. \chaserevision{We ranked center and width coordinates separately by
+reconstruction per draw. We ranked center and width coordinates separately by
 $|\operatorname{E}_{\mathrm{post}}d|+\max(C,0)$. The main-text figure shows
-six of each, and Figure~\ref{fig:parameter-learning-full} shows ten of each.}
+six of each, and Figure~\ref{fig:parameter-learning-full} shows ten of each.
 Supplementary Table~\ref{tab:posterior-parameter-learning} reports all
 \EstimatedParameters{} estimated parameters; asserted initial tumor diameter is omitted because
 neither its center nor width was fitted.
@@ -2719,26 +2710,26 @@ neither its center nor width was fitted.
 \begin{figure}[p]
 \centering
 \includegraphics[width=0.99\linewidth]{figures/parameter_learning_full.pdf}
-\caption{\chaserevision{Extended prior-to-posterior parameter-learning display.
+\caption{Extended prior-to-posterior parameter-learning display.
 The ten highest-ranked coordinates are shown for (A) population centers and
 (B) between-patient log widths. Ranking uses the absolute posterior mean shift
 plus nonnegative variance contraction. Coordinates are centered and scaled
 by their marginal prior standard deviations. Points and bars show posterior
 medians and 90\% intervals. The gray band is the marginal prior 90\% interval,
-and the dashed line is the prior mean.}}
+and the dashed line is the prior mean.}
 \label{fig:parameter-learning-full}
 \end{figure}
 
 \begin{figure}[p]
 \centering
 \includegraphics[width=0.99\linewidth]{figures/baseline_heterogeneity_full.pdf}
-\caption{\chaserevision{Extended baseline biological heterogeneity display.
+\caption{Extended baseline biological heterogeneity display.
 Immune, myeloid, and stromal features are evaluated at untreated diagnosis
 (day 0), and diameter growth is calculated through day 90 without treatment.
 Each row is a patient-level quantile within a posterior population. Points
 and bars show the posterior median and 90\% posterior interval of that quantile.
 Patients are summarized separately within each posterior population.
-CAF, cancer-associated fibroblast; cDC, conventional dendritic cell.}}
+CAF, cancer-associated fibroblast; cDC, conventional dendritic cell.}
 \label{fig:baseline-heterogeneity-full}
 \end{figure}
 
@@ -2749,11 +2740,11 @@ CAF, cancer-associated fibroblast; cDC, conventional dendritic cell.}}
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.99\linewidth]{figures/evidence_corpus.pdf}
-\caption{\chaserevision{Composition of the whole-model calibration dataset. (A) Statistic rows
+\caption{Composition of the whole-model calibration dataset. (A) Statistic rows
 by scenario. Targets by (B) quantity and (C) assay. (D) Reported summary types.
 Counts summarize the calibration dataset. Cy, cyclophosphamide;
 mIHC, multiplex immunohistochemistry; IQR, interquartile range; SD, standard
-deviation; SE, standard error.}}
+deviation; SE, standard error.}
 \label{fig:evidence-corpus}
 \end{figure}
 \FloatBarrier
@@ -2763,7 +2754,7 @@ deviation; SE, standard error.}}
 \begin{figure}[p]
 \centering
 \includegraphics[width=0.87\linewidth]{analysis/baseline_pex_mechanism_diagnostics.png}
-\caption{\chaserevision{Baseline abundance and the scale of immune remodeling.
+\caption{Baseline abundance and the scale of immune remodeling.
 (A) Association of diagnosis-time progenitor-exhausted CD8 fraction with
 $\Delta_G$ before and after adjustment for baseline CD8 and Treg fractions.
 Points and bars show the median and central 90\% range of within-population
@@ -2771,7 +2762,7 @@ rank correlations across \BaselineResponsePosteriorPopulations{} posterior
 populations. Adjusted estimates are partial rank correlations.
 (B) Association of the same baseline phenotype with relative and absolute
 changes in CD8 fraction under GVAX plus cyclophosphamide versus untreated
-progression.}}
+progression.}
 \label{fig:baseline-pex-diagnostics}
 \end{figure}
 \end{landscape}
@@ -2782,7 +2773,7 @@ progression.}}
 \begin{figure}[p]
 \centering
 \includegraphics[width=0.87\linewidth]{analysis/pex_counterfactual_diagnostics.png}
-\caption{\chaserevision{Post-diagnosis perturbations in
+\caption{Post-diagnosis perturbations in
 \TrajectoryDisplayPatients{} patients from one representative population.
 Each simulation begins from the same diagnosis state. We halve or double
 either the CD8 density at which local proliferation slows or the remaining
@@ -2790,7 +2781,7 @@ capacity for progenitor-exhausted cells.
 (A) Perturbed minus original log$_2$ CD8/Treg contrast.
 (B) Corresponding change in the absolute CD8-count increment.
 Both compare GVAX plus cyclophosphamide with untreated progression.
-Points and bars show medians and central 80\% patient ranges.}}
+Points and bars show medians and central 80\% patient ranges.}
 \label{fig:pex-counterfactuals}
 \end{figure}
 \end{landscape}
@@ -2801,7 +2792,7 @@ Points and bars show medians and central 80\% patient ranges.}}
 \begin{figure}[p]
 \centering
 \includegraphics[width=0.87\linewidth]{figures/baseline_response_associations.png}
-\caption{\chaserevision{Baseline immune and stromal phenotypes associated
+\caption{Baseline immune and stromal phenotypes associated
 with paired day-21 CD8/Treg remodeling. (A) GVAX plus cyclophosphamide versus
 untreated progression. (B) Added nivolumab versus GVAX plus cyclophosphamide.
 Points and bars show the median and central 90\% range of within-population
@@ -2810,7 +2801,7 @@ populations. Positive values indicate a larger paired log$_2$ CD8/Treg contrast
 at higher baseline values of the indicated phenotype. These are unadjusted
 associations. Supplementary Figure~\ref{fig:baseline-pex-diagnostics} examines
 the contribution of baseline CD8 abundance to the progenitor-exhausted
-fraction association.}}
+fraction association.}
 \label{fig:baseline-phenotype-associations}
 \end{figure}
 \end{landscape}
@@ -2821,14 +2812,14 @@ fraction association.}}
 \begin{figure}[p]
 \centering
 \includegraphics[width=0.87\linewidth]{analysis/gvax_proliferation_sensitivity.png}
-\caption{\chaserevision{Sensitivity of the vaccine effect to tumor CD8
+\caption{Sensitivity of the vaccine effect to tumor CD8
 proliferation in \GvaxProliferationPatients{} patients from one representative
 posterior population. The vaccine-specific proliferation rate is halved or
 doubled while starting cell counts and all other parameters remain fixed.
 The vaccine effect compares GVAX plus cyclophosphamide with cyclophosphamide
 alone at day~\TrajectoryEndpointDay. (A) Perturbed minus original log$_2$
 CD8/Treg vaccine effect. (B) Corresponding change in the vaccine-added total
-CD8 count. Points and bars show medians and central 80\% patient ranges.}}
+CD8 count. Points and bars show medians and central 80\% patient ranges.}
 \label{fig:gvax-proliferation-sensitivity}
 \end{figure}
 \end{landscape}
@@ -2909,9 +2900,9 @@ transformations, model mappings, and review annotations---are available in the
 \href{https://github.com/jeliason/pdac-paper/tree/main/corpus}{\texttt{corpus/}
 directory of the \texttt{pdac-paper} repository}. The complete evidence,
 submodel-prior, and posterior-learning inventories are reproduced here as
-\chaserevision{Supplementary Tables~\ref{tab:full-evidence}--\ref{tab:posterior-parameter-learning}.}
+Supplementary Tables~\ref{tab:full-evidence}--\ref{tab:posterior-parameter-learning}.
 Generated posterior summaries, full-QSP treatment
-numerical records, the \chaserevision{record of full-QSP simulation inputs and settings}, and the
+numerical records, the record of full-QSP simulation inputs and settings, and the
 external-assessment statistics are distributed with the versioned manuscript
 source.
 
@@ -2919,15 +2910,15 @@ source.
 
 The PDAC QSP model and simulation code are available in
 \href{https://github.com/popellab/qspio-pdac}{\texttt{qspio-pdac}}. The
-calibration \revision{dataset}, prior construction, \chaserevision{simulation preparation and output processing},
+calibration dataset, prior construction, simulation preparation and output processing,
 manuscript sources, and figure and table generation code are available in
 \href{https://github.com/jeliason/pdac-paper}{\texttt{pdac-paper}}. The
 submodel-fitting software is available in
 \href{https://github.com/popellab/qsp-submodel}{\texttt{qsp-submodel}}, and the
 Bayes-VPop inference software is maintained in \texttt{bayes-vpop}, with
 methods-paper analyses in \texttt{bayes-vpop-paper}. The generated analysis
-record stores the source revisions and \chaserevision{file checksums identifying
-the exact analysis inputs} used for every reported posterior result.
+record stores the source revisions and file checksums identifying
+the exact analysis inputs used for every reported posterior result.
 
 \bibliographystyle{plainnat}
 \begingroup

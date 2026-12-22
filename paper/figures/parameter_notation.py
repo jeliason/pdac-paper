@@ -232,12 +232,12 @@ EQUATION_SYMBOLS = {
 
 
 def tex_equation_symbol(name: str) -> str:
-    """Render the shared alias in review blue, or a dash for unlisted symbols."""
+    """Render the shared alias, or a dash for unlisted symbols."""
     symbol = EQUATION_SYMBOLS.get(name)
     if symbol is None:
-        return r"\chaserevision{--}"
+        return "--"
     # Allow multiple aliases to wrap independently inside narrow table cells.
     return r"\newline ".join(
-        r"\chaserevision{\(" + part + r"\)}"
+        r"\(" + part + r"\)"
         for part in symbol.split(r",\ ")
     )

@@ -199,8 +199,8 @@ def outlier_table(rows,path):
     studies={'delitto2015_milieu':'Delitto 2015','freed_pastor2021_cd8_tpex':'Freed-Pastor 2021',
              'ghassemzadeh2017':'Ghassemzadeh 2017','golesworthy2022_hrd':'Golesworthy 2022',
              'jansen2021_dog1_neg':'Jansen 2021','li2022_baseline':'Li 2022','xu2017_mpm':'Xu 2017'}
-    lines=[r'\begin{table}[htbp]',r'\centering',r'\color{ChaseRevisionBlue}',
-           r'\caption{\chaserevision{Calibration statistics outside their 90\% posterior-predictive intervals. The index matches the calibration-statistic axis in the main-text fit assessment. All nine belong to diagnosis-time cohorts. The observed percentile locates the reported statistic in its predictive distribution, rather than describing a patient-level quantile. Values below 5\% indicate model overprediction and values above 95\% indicate model underprediction. SE, standard error; SD, standard deviation; IQR, interquartile range.}}',
+    lines=[r'\begin{table}[htbp]',r'\centering',
+           r'\caption{Calibration statistics outside their 90\% posterior-predictive intervals. The index matches the calibration-statistic axis in the main-text fit assessment. All nine belong to diagnosis-time cohorts. The observed percentile locates the reported statistic in its predictive distribution, rather than describing a patient-level quantile. Values below 5\% indicate model overprediction and values above 95\% indicate model underprediction. SE, standard error; SD, standard deviation; IQR, interquartile range.}',
            r'\label{tab:calibration-misses}',r'\footnotesize',r'\setlength{\tabcolsep}{4pt}',r'\renewcommand{\arraystretch}{1.2}',
            r'\begin{tabular}{@{}r>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedleft\arraybackslash}p{0.19\linewidth}@{}}',
            r'\toprule',r'Index & Study & Measurement & Statistic & Observed percentile (\%) \\',r'\midrule']
