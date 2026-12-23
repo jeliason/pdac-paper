@@ -28,7 +28,6 @@
   citecolor=PaperLinkBlue,
   urlcolor=PaperLinkBlue
 ]{hyperref}
-\pdfstringdefDisableCommands{\def\revision#1{#1}}
 \input{generated/results_macros.tex}
 \input{generated/final_biology_macros.tex}
 
@@ -54,7 +53,7 @@
 heterogeneity and neoadjuvant immune remodeling\par}
 \vspace{8pt}
 % Affiliations pending confirmation as in the main manuscript.
-{\normalsizeJoel Eliason\textsuperscript{1}, Chase Christenson, Samantha Downing,\\
+{\normalsize Joel Eliason\textsuperscript{1}, Chase Christenson, Samantha Downing,\\
 Elizabeth M. Jaffee, Atul Deshpande, and Aleksander Popel\textsuperscript{1}\par}
 \vspace{3pt}
 {\small\textsuperscript{1}Department of Biomedical Engineering, Johns Hopkins University,\par}
@@ -69,7 +68,7 @@ Table~\ref{tab:full-evidence} are available in the
 GitHub repository}.
 
 \medskip
-\noindentReading guide. The supplement follows the path from model
+\noindent Reading guide. The supplement follows the path from model
 mechanisms to evidence, inference, and supporting results.
 \begin{itemize}
 \item Model equations and treatments:
@@ -2923,13 +2922,6 @@ the exact analysis inputs used for every reported posterior result.
 \bibliographystyle{plainnat}
 \begingroup
 \small
-\let\originalbibitem\bibitem
-\renewcommand{\bibitem}[2][]{%
-  \color{black}\originalbibitem[#1]{#2}%
-  \ifcsname revisionbib@#2\endcsname\color{blue}\fi}
-\expandafter\def\csname revisionbib@zhang2024spatial\endcsname{}
-\expandafter\def\csname revisionbib@zhang2026hcc\endcsname{}
-\expandafter\def\csname revisionbib@bajaj2017nivolumab\endcsname{}
 \bibliography{references}
 \endgroup
 

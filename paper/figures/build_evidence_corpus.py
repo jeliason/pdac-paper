@@ -588,7 +588,7 @@ def _render_supplement_table(cohorts, targets) -> str:
             r"\setlength{\tabcolsep}{2.5pt}",
             r"\scriptsize",
             r"\begin{longtable}{@{}r>{\centering\arraybackslash}p{0.055\linewidth}>{\raggedright\arraybackslash}p{0.245\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\centering\arraybackslash}p{0.035\linewidth}>{\centering\arraybackslash}p{0.055\linewidth}>{\raggedleft\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}@{}}",
-            r"\caption{Complete whole-model calibration evidence. Each row is one source-reported statistic used in calibration; target and cohort identifiers match the machine-readable \revision{dataset}. Values are shown in each target's natural calibration units. $n$, cohort sample size; Q, quantile; B, untreated baseline; P, untreated progression; G, GVAX plus cyclophosphamide; G+N, GVAX plus cyclophosphamide and nivolumab.}\label{tab:full-evidence}\\",
+            r"\caption{Complete whole-model calibration evidence. Each row is one source-reported statistic used in calibration; target and cohort identifiers match the machine-readable dataset. Values are shown in each target's natural calibration units. $n$, cohort sample size; Q, quantile; B, untreated baseline; P, untreated progression; G, GVAX plus cyclophosphamide; G+N, GVAX plus cyclophosphamide and nivolumab.}\label{tab:full-evidence}\\",
             r"\toprule",
             r"\# & Scenario & Target & Cohort & $n$ & Statistic & Value & Units & Source \\",
             r"\midrule",
