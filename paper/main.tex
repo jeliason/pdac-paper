@@ -37,27 +37,25 @@
 \input{generated/results_macros.tex}
 \input{generated/final_biology_macros.tex}
 
-\title{A calibrated virtual population quantitative systems pharmacology model of pancreatic cancer
-heterogeneity and neoadjuvant immune remodeling}
-% TODO: Confirm affiliations for Christenson, Downing, Jaffee, and Deshpande
-% with the co-authors before submission; do not infer current affiliations.
+\title{Quantitative systems pharmacology modeling of stromal--immune interactions and immunotherapy response in pancreatic cancer}
 \author{\parbox{0.95\textwidth}{\centering
-Joel Eliason\textsuperscript{1}, Chase Christenson\textsuperscript{2}, Samantha Downing\textsuperscript{1},\\
-Eric S. Christenson\textsuperscript{2},\\
-Elizabeth M. Jaffee\textsuperscript{2,3,4}, Atul Deshpande\textsuperscript{2,3,4}, and Aleksander Popel\textsuperscript{1}\textsuperscript{,2}\\[4pt]
+Joel Eliason\textsuperscript{1}, Chase Christenson\textsuperscript{2}, Samantha Downing\textsuperscript{1}, Eric S. Christenson\textsuperscript{2},\\
+Elizabeth M. Jaffee\textsuperscript{2,3,4}, Atul Deshpande\textsuperscript{2,3,5,6}, and Aleksander S. Popel\textsuperscript{1,2}\\[4pt]
 \small \textsuperscript{1}Department of Biomedical Engineering, Johns Hopkins University,\\
 Baltimore, Maryland, USA\\
 \textsuperscript{2}Department of Oncology, Sidney Kimmel Comprehensive Cancer Center,\\
 The Johns Hopkins University School of Medicine, Baltimore, Maryland, USA\\
 \textsuperscript{3}Convergence Institute, Johns Hopkins University, Baltimore, Maryland, USA\\
-\textsuperscript{4}Bloomberg-Kimmel Immunotherapy Institute for Cancer Immunotherapy,\\
-Johns Hopkins University School of Medicine, Baltimore, Maryland, USA}}
+\textsuperscript{4}Bloomberg-Kimmel Institute for Cancer Immunotherapy,\\
+Johns Hopkins University School of Medicine, Baltimore, Maryland, USA\\
+\textsuperscript{5}Department of Electrical and Computer Engineering, Johns Hopkins University,\\
+Baltimore, Maryland, USA\\
+\textsuperscript{6}Data Science and AI Institute, Johns Hopkins University, Baltimore, Maryland, USA}}
 \date{}
 
 \hypersetup{
-  pdftitle={A calibrated virtual population quantitative systems pharmacology model of pancreatic cancer
-    heterogeneity and neoadjuvant immune remodeling},
-  pdfauthor={Joel Eliason, Chase Christenson, Samantha Downing, Eric S. Christenson, Elizabeth M. Jaffee, Atul Deshpande, and Aleksander Popel}
+  pdftitle={Quantitative systems pharmacology modeling of stromal-immune interactions and immunotherapy response in pancreatic cancer},
+  pdfauthor={Joel Eliason, Chase Christenson, Samantha Downing, Eric S. Christenson, Elizabeth M. Jaffee, Atul Deshpande, and Aleksander S. Popel}
 }
 
 \begin{document}
@@ -65,9 +63,6 @@ Johns Hopkins University School of Medicine, Baltimore, Maryland, USA}}
 \maketitle
 
 \noindent Correspondence: Joel Eliason, PhD. Email: \href{mailto:joel.eliason119@gmail.com}{joel.eliason119@gmail.com}.
-
-\noindent[Author review: affiliations for C.C., S.D., E.S.C., E.M.J., and A.D.,
-and any additional affiliation for A.S.P., remain to be confirmed.]
 
 \begin{abstract}
 Pancreatic ductal adenocarcinoma (PDAC) exhibits marked immune and stromal
@@ -910,7 +905,10 @@ data from the neoadjuvant studies could help connect these readouts to the
 model \citep{li2022multiomic,montagne2025cd137}. The current comparisons identify
 specific questions for those data: whether collagen reduction increases vaccine
 benefit, how CAF state supports cancer growth, and when macrophage recruitment
-or polarization favors cancer control.
+or polarization favors cancer control. Beyond GVAX, the same framework could be
+adapted to other pancreatic cancer vaccines, such as KRAS-targeted or
+personalized neoantigen vaccines, by updating how the model represents vaccine
+antigen delivery and T-cell priming.
 
 \section{Methods}
 
@@ -1469,6 +1467,9 @@ Of the \ExactSampledRows{} sampled virtual-patient assignments,
 three arms. The median number retained per posterior population was
 \ExactCompleteMedianPerPopulation{} (range,
 \ExactCompleteMinimumPerPopulation--\ExactCompleteMaximumPerPopulation).
+Because fitting already weighted virtual patients by their chance of passing
+diagnosis screening, excluding patients that failed the exact diagnosis check
+matches how the population was calibrated.
 Computational details and exclusion counts are given in Supplementary Methods.
 
 \paragraph{Exploratory baseline-response associations.}
@@ -1581,20 +1582,22 @@ the exact analysis inputs used for every reported posterior result.
 \section*{Acknowledgments}
 
 This work was supported by the Lustgarten Foundation and in part by
-National Institutes of Health grant R21CA299548. The authors thank Nathaniel
-Wolff for his constructive comments.
-
-[Author review: confirm the funding attribution, grant recipients,
-and any additional support.]
+National Institutes of Health grant R21CA299548 and National Science
+Foundation grant 2527296. A.D. reports funding from the National Cancer
+Institute (U24CA284156) and Break Through Cancer. The authors thank
+Nathaniel Wolff for his constructive comments.
 
 \section*{Author contributions}
 
 J.E. designed and performed the research, analyzed the data, and wrote
-the manuscript. A.S.P. designed the research and wrote the manuscript.
-
-[Author review: confirm these roles and add the individual
-contributions of C.C., S.D., E.S.C., E.M.J., and A.D. Confirm manuscript review and
-approval by all authors before submission.]
+the manuscript. C.C. contributed to methodology and revised and edited
+the manuscript. S.D. contributed to initial model development. E.S.C.
+provided medical oncology perspective and contributed feedback and
+revisions to the manuscript. E.M.J. provided clinical trial data, helped
+formulate the scientific questions, acquired funding, and reviewed the
+manuscript. A.D. provided supervision and reviewed and edited the
+manuscript. A.S.P. designed the research, provided supervision, and wrote
+the manuscript. All authors reviewed and approved the final manuscript.
 
 \section*{Competing interests}
 
@@ -1603,24 +1606,36 @@ approval by all authors before submission.]
 A.S.P. receives research funding from Merck and Pfizer in QSP
 modeling, consults for Johnson \& Johnson/Innovative Medicine, and is a founder
 of and holds equity in OptaNova Pharma and Terebra Therapeutics, outside the
-work described here.
+work described here. This arrangement has been reviewed and approved by the
+Johns Hopkins University in accordance with its conflict-of-interest policies.
 
 E.S.C. receives consulting fees from Boston Scientific, Parabilis,
 Roche, and Tatum Biosciences; travel support from NextCure; and has research
 collaborations with Affirmed GMBH, Parabilis, Haystack, Incyte, NextCure, Pfizer,
 and Regeneron.
 
-E.M.J. reports grants from Lustgarten, Genentech, BMS, NeoTx, and Break
-Through Cancer. E.M.J. also reports other support from Abmeta and Adventris
-and personal fees from
-Dragonfly, Neuvogen, STIMIT Tx, Mestag, Candel Therapeutics, and HDTbio.
-E.M.J. is a founder of, holds equity in, and consults for Adventris
-Pharmaceuticals. The terms of these arrangements are managed by Johns Hopkins
-University in accordance with its conflict-of-interest policies.
+E.M.J. serves as Chief Medical Advisor for the Lustgarten Foundation, is a
+co-founder of Abmeta Therapeutics and Adventris, and serves on the Scientific
+Advisory Boards of Mestag Therapeutics, Surge Therapeutics, Break Through
+Cancer Foundation, HDT Bio, Neuvogen, Candel Therapeutics, Sanofi, NeoTX,
+Moderna, and AstraZeneca. E.M.J. reports industry grants from Genentech and
+Agenus. E.M.J. is a founder of, holds equity in, and serves as a consultant to
+Adventris Pharmaceuticals. Further, Adventris Pharmaceuticals has licensed a
+technology described in this study from the Johns Hopkins University; as a
+result of that agreement, E.M.J. and the University are entitled to royalty
+distributions related to technology described in the study discussed in this
+publication. This arrangement has been reviewed and approved by the Johns
+Hopkins University in accordance with its conflict-of-interest policies. Outside
+the submitted work, E.M.J. reports personal fees from Abmeta, Adventris, HDT
+Bio, Surge, NeoTX, Neuvogen, Candel, Moderna, and AstraZeneca; grants from
+Lustgarten, Genentech, and Break Through Cancer; and other support from Mestag
+and Agenus.
 
 J.E. is employed by Vylor, an agricultural seed and genetics company. This employment is unrelated to the work reported here. J.E. declares no other competing interests.
 
-Disclosures for C.C., S.D., and A.D. remain to be supplied.
+C.C. declares no competing interests.
+
+Disclosures for S.D. and A.D. remain to be supplied.
 
 \bibliographystyle{plainnat}
 \begingroup
