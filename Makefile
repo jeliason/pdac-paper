@@ -35,7 +35,7 @@ LIVE_TARGETS := $(shell find $(addprefix corpus/,$(LIVE_ARMS)) -name '*.yaml' 2>
 .PHONY: help check-model-root check-priors-sync check-posterior-ready \
         paper-evidence paper-results paper-exact-treatment paper-baseline-response \
         paper-biomarker-trajectories paper-baseline-mechanism paper-gvax-proliferation paper-nivolumab-diagnostics paper-antigen-gate-compensation paper-exhaustion-turnover paper-treatment-followup paper-collagen-vaccine paper-stromal-barriers paper-collagen-growth-diagnostic paper-caf-state paper-caf-growth-diagnostic paper-macrophage paper-pex-space paper-nivolumab-cell-balance paper-progenitor-supply paper-progenitor-sources paper-model-schematic \
-        paper-macros check-paper-sync paper-pdfs paper-chase-responses paper-reproduce \
+        paper-macros check-paper-sync paper-pdfs paper-reproduce \
         exact-treatment-pool \
         refresh-observables check-observables-sync check-cpp-sync \
         test test-fast test-slow
@@ -55,7 +55,6 @@ help:
 	@echo "  make paper-macros             -- validate records and emit LaTeX result macros"
 	@echo "  make check-paper-sync         -- fail if the committed result macros are stale"
 	@echo "  make paper-pdfs               -- refresh macros and compile main + supplement"
-	@echo "  make paper-chase-responses    -- compile point-by-point Chase response draft"
 	@echo "  make paper-reproduce          -- fit artifacts -> all figures/numbers/PDFs"
 	@echo "  make exact-treatment-pool     -- emit deduplicated posterior patients for exact QSP runs"
 	@echo "  make refresh-observables      -- re-emit $(OBSERVABLES) from the SBML"
@@ -215,12 +214,6 @@ paper-pdfs: paper-macros paper-intervention-figure paper-treatment-overview pape
 		-jobname=paper_main -outdir=build/main main.tex
 	cp paper/build/main/paper_main.pdf paper/main.pdf
 	cp paper/build/supplement/paper_supplement.pdf paper/supplement.pdf
-
-paper-chase-responses: paper-pdfs
-	mkdir -p paper/build/chase_responses
-	cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error \
-		-jobname=paper_chase_responses -outdir=build/chase_responses chase_responses.tex
-	cp paper/build/chase_responses/paper_chase_responses.pdf paper/chase_responses.pdf
 
 # Deliberately sequential: each record is regenerated before the macro layer
 # validates fit tags and hashes, and the PDFs are compiled only after that.

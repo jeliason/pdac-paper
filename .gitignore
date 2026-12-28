@@ -142,6 +142,11 @@ paper/analysis/confirmation/selections/*_population_ranking.csv
 
 # Private research planning and exploratory review notes.
 paper/SUBMISSION_RELEASE_CHECKLIST.md
+paper/SASHA_COMMENTS.md
+paper/chase_responses.tex
+paper/submission_status.json
+paper/analysis/CHASE_REVIEW_PROGRESS.md
+paper/analysis/BASELINE_RESPONSE_QUESTIONS.md
 paper/analysis/PDAC_BIOLOGICAL_QUESTIONS.md
 paper/analysis/MANUSCRIPT_WRITING_GUIDE.md
 paper/analysis/FINAL_ANALYSIS_PLAN.md

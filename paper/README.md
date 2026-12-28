@@ -107,14 +107,6 @@ clinical fit test. Outputs are under `paper/analysis/exhaustion_*`, including
 `EXHAUSTION_TURNOVER_REVIEW.md`; raw trajectories are cached in
 `tmp/exhaustion_turnover/`. This exploratory target is not yet part of the paper.
 
-The point-by-point working response to all 19 Chase comments is
-[`chase_responses.tex`](chase_responses.tex). Build it with
-`make paper-chase-responses`, which first builds the manuscript/supplement so
-its external section, figure, and table references resolve automatically.
-The rendered review copy is `paper/chase_responses.pdf`. Each item preserves
-the original comment, gives a response and manuscript/analysis location, and
-explicitly identifies pending work. Update this document as comments close.
-
 The mechanism-analysis code is organized under `analysis/experiments/`,
 `analysis/native/` and `analysis/confirmation/`. The
 [analysis directory guide](analysis/README.md) lists the entry points, and the
